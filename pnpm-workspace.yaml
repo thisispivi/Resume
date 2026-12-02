@@ -15,6 +15,9 @@ allowBuilds:
   "@parcel/watcher": false
   "core-js": false
 
+overrides:
+  "cross-spawn@>=7.0.0 <7.1.0": ^7.1.2
+
 auditConfig:
   ignoreGhsas:
     # picomatch ReDoS on repeated extglobs: every release up to 4.0.7 is affected
