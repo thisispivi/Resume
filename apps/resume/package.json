@@ -1,7 +1,7 @@
 {
   "name": "resume",
   "private": true,
-  "version": "1.0.9",
+  "version": "1.0.10",
   "type": "module",
   "homepage": "https://resume.pivi.dev",
   "scripts": {
@@ -37,7 +37,7 @@
   },
   "dependencies": {
     "html2canvas": "^1.4.1",
-    "i18next": "^27.2.10",
+    "i18next": "^27.2.11",
     "jspdf": "^4.2.1",
     "react": "^19.3.1",
     "react-avatar-editor": "^16.0.0",
@@ -61,10 +61,10 @@
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.8",
     "globals": "^17.15.0",
-    "knip": "^6.50.0",
+    "knip": "^6.52.0",
     "lint-staged": "^17.6.3",
     "postcss": "^8.5.34",
-    "prettier": "^3.10.1",
+    "prettier": "^3.10.2",
     "sass": "^1.108.2",
     "typescript": "5.9.3",
     "vite": "^8.4.1",
