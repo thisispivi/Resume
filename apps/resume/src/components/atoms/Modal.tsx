@@ -1,17 +1,18 @@
 import { useCallback, useEffect, useId, useRef } from "react";
-import type { ReactNode } from "react";
+import type { ReactNode, RefObject } from "react";
 import { createPortal } from "react-dom";
 import CloseIcon from "@/assets/icons/close.svg?react";
 
 interface ModalProps {
   children: ReactNode;
+  initialFocusRef?: RefObject<HTMLElement | null>;
   onClose: () => void;
   isOpen: boolean;
   title: string;
 }
 
 /** Accessible modal dialog rendered via portal with backdrop, focus trap and Escape-to-close. */
-function Modal({ children, isOpen, onClose, title }: ModalProps) {
+function Modal({ children, initialFocusRef, isOpen, onClose, title }: ModalProps) {
   const dialogRef = useRef<HTMLDivElement>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
   const titleId = useId();
@@ -51,17 +52,20 @@ function Modal({ children, isOpen, onClose, title }: ModalProps) {
     document.addEventListener("keydown", handleKeyDown);
     document.body.style.overflow = "hidden";
 
-    requestAnimationFrame(() => {
-      const firstInput = dialogRef.current?.querySelector<HTMLElement>("input, textarea, button");
-      firstInput?.focus();
+    const frame = requestAnimationFrame(() => {
+      const initialFocus =
+        initialFocusRef?.current ??
+        dialogRef.current?.querySelector<HTMLElement>("input, textarea, button");
+      initialFocus?.focus();
     });
 
     return () => {
+      cancelAnimationFrame(frame);
       document.removeEventListener("keydown", handleKeyDown);
       document.body.style.overflow = "";
       previousFocusRef.current?.focus();
     };
-  }, [isOpen, handleKeyDown]);
+  }, [isOpen, handleKeyDown, initialFocusRef]);
 
   const handleBackdropClick = useCallback(
     (e: React.MouseEvent) => {

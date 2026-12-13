@@ -253,6 +253,7 @@ function ResumeBuilderPage() {
 
   const handleReset = useCallback(() => {
     window.localStorage.removeItem(STORAGE_KEY);
+    setUploadErrorKey(null);
     setResumeDataMap(DEFAULT_DATA);
     setPdfLocale(getFirstLocale(DEFAULT_DATA, DEFAULT_LOCALE));
     setIsStartOpen(true);

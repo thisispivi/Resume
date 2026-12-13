@@ -1,6 +1,6 @@
-import type { ButtonHTMLAttributes } from "react";
+import type { ComponentPropsWithRef } from "react";
 
-interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "type"> {
+interface ButtonProps extends Omit<ComponentPropsWithRef<"button">, "type"> {
   variant?: "primary" | "ghost" | "brand";
   size?: "sm" | "md";
 }
