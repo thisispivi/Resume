@@ -1,5 +1,6 @@
 import type { ComponentType, SVGProps } from "react";
 import type { ContactType } from "@/types";
+import { normalizeUrl } from "@/utils/urls";
 import MailIcon from "@/assets/icons/mail.svg?react";
 import PhoneIcon from "@/assets/icons/phone.svg?react";
 import LocationIcon from "@/assets/icons/location.svg?react";
@@ -20,9 +21,6 @@ import LinkIcon from "@/assets/icons/link.svg?react";
 
 /** Strips a leading protocol (and "www.") from a URL for display purposes. */
 const stripProtocol = (value: string) => value.replace(/^https?:\/\/(www\.)?/, "");
-
-/** Prefixes a bare domain/handle with https:// if it has no protocol. */
-const normalizeUrl = (value: string) => (/^https?:\/\//i.test(value) ? value : `https://${value}`);
 
 /** Configuration for rendering and linking a single contact type. */
 export interface ContactTypeConfig {

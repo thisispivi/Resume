@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
+import ResumeLink from "@/components/resume/ResumeLink";
 import ResumeTags from "@/components/resume/ResumeTags";
 import ResumeHighlights from "@/components/resume/ResumeHighlights";
 import type { ResumeData } from "@/types";
@@ -36,11 +37,7 @@ const renderEntries = (entries: GenericEntry[]) =>
       {entry.subtitle ? <p className="resume-entry__subtitle">{entry.subtitle}</p> : null}
       {entry.description ? <p className="resume-entry__body">{entry.description}</p> : null}
       <ResumeHighlights items={entry.highlights} />
-      {entry.link ? (
-        <a className="resume-entry__link" href={entry.link} rel="noreferrer" target="_blank">
-          {entry.link}
-        </a>
-      ) : null}
+      <ResumeLink href={entry.link} />
     </div>
   ));
 

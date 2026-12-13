@@ -1,3 +1,5 @@
+import { normalizeUrl } from "@/utils/urls";
+
 interface ResumeLinkProps {
   href?: string;
   label?: string;
@@ -6,7 +8,12 @@ interface ResumeLinkProps {
 function ResumeLink({ href, label }: ResumeLinkProps) {
   if (!href?.trim()) return null;
   return (
-    <a className="resume-entry__link" href={href} rel="noopener noreferrer" target="_blank">
+    <a
+      className="resume-entry__link"
+      href={normalizeUrl(href)}
+      rel="noopener noreferrer"
+      target="_blank"
+    >
       {label ?? href}
     </a>
   );
