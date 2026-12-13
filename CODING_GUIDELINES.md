@@ -32,8 +32,9 @@ written. Existing deviations are not precedent.
 
 ## Styles
 
-- SCSS with BEM class names. Spacing, font sizes, and colors come from the
-  shared tokens in `src/styles/`; never hard-code them.
+- Use SCSS with BEM class names and use color tokens from `src/styles/`.
+- Use the existing spacing and font-size tokens when the value matches. Resume
+  templates retain fixed pixel dimensions to preserve the printed page layout.
 
 ## Tooling
 

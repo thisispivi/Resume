@@ -51,11 +51,11 @@
   aspect-ratio: 210 / 297;
   padding: 4px;
   border-radius: $radius-xs;
-  background: #ffffff;
+  background: var(--white);
   overflow: hidden;
 
   [data-theme="dark"] & {
-    background: #e2e8f0;
+    background: var(--slate-200);
   }
 
   &__banner {
@@ -107,7 +107,7 @@
   &__line {
     height: 2px;
     border-radius: 1px;
-    background: rgba(15, 23, 42, 0.22);
+    background: var(--slate-900-alpha-22);
 
     &:nth-child(even) {
       width: 80%;
@@ -116,7 +116,7 @@
 
   // Lines drawn on the colored sidebar need to read as light on dark.
   &__aside &__line {
-    background: rgba(255, 255, 255, 0.6);
+    background: var(--white-alpha-60);
   }
 
   &--sidebar-right &__body {

@@ -115,8 +115,8 @@
     }
 
     &--danger:hover {
-      color: #dc2626;
-      background: color-mix(in srgb, #dc2626, transparent 90%);
+      color: var(--danger);
+      background: color-mix(in srgb, var(--danger), transparent 90%);
     }
   }
 

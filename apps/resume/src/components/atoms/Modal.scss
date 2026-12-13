@@ -39,7 +39,7 @@
   }
 
   &::backdrop {
-    background: rgba(0, 0, 0, 0.45);
+    background: var(--black-alpha-45);
     backdrop-filter: blur(0.25rem);
     opacity: 0;
     transition:

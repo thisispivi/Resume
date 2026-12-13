@@ -106,10 +106,10 @@
     position: absolute;
     top: 0.25rem;
     right: 0.5rem;
-    padding: 0.125rem 0.5rem;
+    padding: 0.125rem $space-2;
     border-radius: $radius-full;
     background: var(--brand-primary);
-    color: #ffffff;
+    color: var(--white);
     font-size: 9px;
     font-weight: $fw-semibold;
     letter-spacing: 0.03em;

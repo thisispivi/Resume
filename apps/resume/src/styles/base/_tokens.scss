@@ -10,6 +10,36 @@
   --color-surface: #ffffff;
   --color-text: #1f2937;
 
+  // Fixed colors and alpha variants used in either theme.
+  --black: #000;
+  --black-alpha-10: rgba(0, 0, 0, 0.1);
+  --black-alpha-12: rgba(0, 0, 0, 0.12);
+  --black-alpha-15: rgba(0, 0, 0, 0.15);
+  --black-alpha-18: rgba(0, 0, 0, 0.18);
+  --black-alpha-20: rgba(0, 0, 0, 0.2);
+  --black-alpha-22: rgba(0, 0, 0, 0.22);
+  --black-alpha-35: rgba(0, 0, 0, 0.35);
+  --black-alpha-45: rgba(0, 0, 0, 0.45);
+  --black-alpha-6: rgba(0, 0, 0, 0.06);
+  --black-alpha-8: rgba(0, 0, 0, 0.08);
+  --danger: #dc2626;
+  --error-text-dark: #fca5a5;
+  --error-text-light: #b91c1c;
+  --slate-200: #e2e8f0;
+  --slate-900-alpha-22: rgba(15, 23, 42, 0.22);
+  --slate-900-alpha-6: rgba(15, 23, 42, 0.06);
+  --white: #fff;
+  --white-alpha-10: rgba(255, 255, 255, 0.1);
+  --white-alpha-15: rgba(255, 255, 255, 0.15);
+  --white-alpha-25: rgba(255, 255, 255, 0.25);
+  --white-alpha-30: rgba(255, 255, 255, 0.3);
+  --white-alpha-50: rgba(255, 255, 255, 0.5);
+  --white-alpha-60: rgba(255, 255, 255, 0.6);
+  --white-alpha-62: rgba(255, 255, 255, 0.62);
+  --white-alpha-76: rgba(255, 255, 255, 0.76);
+  --white-alpha-84: rgba(255, 255, 255, 0.84);
+  --white-alpha-86: rgba(255, 255, 255, 0.86);
+
   // Fixed app brand color (matches the logo) — independent of the selected resume palette
   --brand-primary: #0f4c5c;
 
@@ -53,12 +83,12 @@
 [data-theme="dark"] {
   --color-background: #0f172a;
   --color-surface: #1e293b;
-  --color-text: #e2e8f0;
+  --color-text: var(--slate-200);
 
   // Lightened so even a near-black bold-palette primary clears WCAG AA here
   --color-primary-ink: color-mix(in srgb, var(--color-primary), #fff 55%);
 
-  --ink: #e2e8f0;
+  --ink: var(--slate-200);
   --ink-secondary: rgba(226, 232, 240, 0.8);
   --ink-muted: rgba(226, 232, 240, 0.76);
   --ink-hint: rgba(226, 232, 240, 0.7);

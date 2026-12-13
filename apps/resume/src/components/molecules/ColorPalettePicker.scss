@@ -80,8 +80,8 @@
     width: 1.125rem;
     height: 1.125rem;
     border-radius: $radius-full;
-    background: rgba(0, 0, 0, 0.35);
-    color: #ffffff;
+    background: var(--black-alpha-35);
+    color: var(--white);
     backdrop-filter: blur(2px);
   }
 }

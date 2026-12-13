@@ -96,9 +96,9 @@
   display: block;
   font-size: $fs-sm;
   font-weight: $fw-medium;
-  color: #b91c1c;
+  color: var(--error-text-light);
 
   [data-theme="dark"] & {
-    color: #fca5a5;
+    color: var(--error-text-dark);
   }
 }
