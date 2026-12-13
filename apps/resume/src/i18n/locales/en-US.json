@@ -36,6 +36,7 @@
   "pdfExportError": "Could not export the PDF. Please try again.",
   "dismissLabel": "Dismiss",
   "uploadErrorInvalid": "Invalid JSON. Please upload a valid resume data file.",
+  "uploadErrorInvalidLocale": "Resume language keys must be valid language tags, such as en-US.",
   "uploadErrorMissing": "No resume data found in the uploaded file.",
   "workspace": {
     "content": "Content",
@@ -44,6 +45,7 @@
     "preview": "Preview"
   },
   "preview": {
+    "renderError": "The resume preview could not be displayed.",
     "zoomIn": "Zoom in",
     "zoomOut": "Zoom out",
     "pageCount": "{{count}} page",

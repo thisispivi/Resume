@@ -9,6 +9,7 @@ import ExportPanel from "@/components/organisms/ExportPanel";
 import MobileNav from "@/components/organisms/MobileNav";
 import Navbar from "@/components/organisms/Navbar";
 import PreviewStage from "@/components/organisms/PreviewStage";
+import PreviewErrorBoundary from "@/components/organisms/PreviewErrorBoundary";
 import ResumePreview from "@/components/organisms/ResumePreview";
 import Workspace from "@/components/organisms/Workspace";
 import type { WorkspaceTab } from "@/data/workspaceTabs";
@@ -120,7 +121,10 @@ function ResumeBuilderPage() {
 
   const [workspaceTab, setWorkspaceTab] = useState<WorkspaceTab>("content");
   const [isPreviewVisible, setIsPreviewVisible] = useState(false);
-  const [uploadError, setUploadError] = useState<string | null>(null);
+  const [uploadErrorKey, setUploadErrorKey] = useState<
+    "uploadErrorInvalid" | "uploadErrorInvalidLocale" | null
+  >(null);
+  const uploadError = uploadErrorKey ? t(uploadErrorKey) : null;
   const [hasPdfExportError, setHasPdfExportError] = useState(false);
   const [isDownloading, setIsDownloading] = useState(false);
   const [isFontLoading, setIsFontLoading] = useState(false);
@@ -184,28 +188,27 @@ function ResumeBuilderPage() {
     "--font-sans": buildFontFamily(resumeFont),
   } as CSSProperties;
 
-  const importJson = useCallback(
-    async (file: File | null) => {
-      if (!file) return false;
-      try {
-        const parsed = JSON.parse(await file.text()) as unknown;
-        const validation = validateResumeDataMap(parsed);
-        if (validation.errors.length > 0 || !validation.data) {
-          setUploadError(t("uploadErrorInvalid"));
-          return false;
-        }
-        setUploadError(null);
-        setResumeDataMap(validation.data);
-        setPdfLocale(getFirstLocale(validation.data, DEFAULT_LOCALE));
-        return true;
-      } catch (error) {
-        console.error("Failed to parse uploaded JSON:", error);
-        setUploadError(t("uploadErrorInvalid"));
+  const importJson = useCallback(async (file: File | null) => {
+    if (!file) return false;
+    try {
+      const parsed = JSON.parse(await file.text()) as unknown;
+      const validation = validateResumeDataMap(parsed);
+      if (validation.errors.length > 0 || !validation.data) {
+        setUploadErrorKey(
+          validation.hasInvalidLocale ? "uploadErrorInvalidLocale" : "uploadErrorInvalid",
+        );
         return false;
       }
-    },
-    [t],
-  );
+      setUploadErrorKey(null);
+      setResumeDataMap(validation.data);
+      setPdfLocale(getFirstLocale(validation.data, DEFAULT_LOCALE));
+      return true;
+    } catch (error) {
+      console.error("Failed to parse uploaded JSON:", error);
+      setUploadErrorKey("uploadErrorInvalid");
+      return false;
+    }
+  }, []);
 
   const handleResumeChange = useCallback(
     (updated: ResumeData) => {
@@ -259,9 +262,15 @@ function ResumeBuilderPage() {
     const blankLocale = getFirstLocale(resumeDataMap, DEFAULT_LOCALE);
     setResumeDataMap({ [blankLocale]: buildBlankResumeData() });
     setPdfLocale(blankLocale);
+    setUploadErrorKey(null);
     setIsStartOpen(false);
     setWorkspaceTab("content");
   }, [resumeDataMap]);
+
+  const handleUseExample = useCallback(() => {
+    setUploadErrorKey(null);
+    setIsStartOpen(false);
+  }, []);
 
   const handleStartImport = useCallback(
     async (file: File | null) => {
@@ -366,11 +375,20 @@ function ResumeBuilderPage() {
               isPdfDark={isPdfDark}
               themeStyle={pdfThemeStyle}
             >
-              <ResumePreview
-                data={resumeData}
-                pdfLocale={activePdfLocale}
-                templateId={templateId}
-              />
+              <PreviewErrorBoundary
+                fallback={
+                  <p className="preview-empty" role="status">
+                    {t("preview.renderError")}
+                  </p>
+                }
+                key={`${activePdfLocale}:${templateId}`}
+              >
+                <ResumePreview
+                  data={resumeData}
+                  pdfLocale={activePdfLocale}
+                  templateId={templateId}
+                />
+              </PreviewErrorBoundary>
             </PreviewStage>
           ) : (
             <div className="preview-empty">{t("uploadErrorMissing")}</div>
@@ -389,7 +407,8 @@ function ResumeBuilderPage() {
         isOpen={isStartOpen}
         onImport={(file) => void handleStartImport(file)}
         onStartBlank={handleStartBlank}
-        onUseExample={() => setIsStartOpen(false)}
+        onUseExample={handleUseExample}
+        uploadError={uploadError}
       />
     </div>
   );

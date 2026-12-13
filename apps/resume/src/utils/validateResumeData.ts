@@ -278,6 +278,15 @@ export const validateResumeDataMap = (payload: unknown): ValidationResult => {
     return { errors: ["No locale entries found."] };
   }
 
+  for (const locale of locales) {
+    try {
+      Intl.getCanonicalLocales(locale);
+    } catch (error) {
+      if (!(error instanceof RangeError)) throw error;
+      return { errors: [`Invalid locale key: ${locale}`], hasInvalidLocale: true };
+    }
+  }
+
   const errors: string[] = [];
   const dataMap: ResumeDataMap = {};
 

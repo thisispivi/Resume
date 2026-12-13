@@ -20,10 +20,17 @@ interface StartModalProps {
   onStartBlank: () => void;
   onUseExample: () => void;
   onImport: (file: File | null) => void;
+  uploadError: string | null;
 }
 
 /** First-run choice between the bundled example, a blank resume, or a JSON import. */
-function StartModal({ isOpen, onImport, onStartBlank, onUseExample }: StartModalProps) {
+function StartModal({
+  isOpen,
+  onImport,
+  onStartBlank,
+  onUseExample,
+  uploadError,
+}: StartModalProps) {
   const { t } = useTranslation();
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -49,6 +56,9 @@ function StartModal({ isOpen, onImport, onStartBlank, onUseExample }: StartModal
               <span className="start-modal__option-body">{t(option.bodyKey)}</span>
             </button>
           ))}
+        </div>
+        <div className="panel-error" role="alert">
+          {uploadError}
         </div>
         <input
           accept=".json,application/json"

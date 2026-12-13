@@ -74,7 +74,9 @@ function ExportPanel({
 
       <CollapsibleSection isOpenByDefault title={t("dataLabel")}>
         <FileUploader hint={t("uploadHint")} label={t("uploadLabel")} onFileSelect={onUploadData} />
-        {uploadError ? <span className="panel-error">{uploadError}</span> : null}
+        <div className="panel-error" role="alert">
+          {uploadError}
+        </div>
 
         <div className="export-panel__actions">
           <Button onClick={onDownloadData} variant="ghost">

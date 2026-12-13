@@ -249,4 +249,5 @@ export interface TemplateOption {
 export interface ValidationResult {
   data?: ResumeDataMap;
   errors: string[];
+  hasInvalidLocale?: boolean;
 }
