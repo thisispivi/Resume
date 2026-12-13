@@ -7,7 +7,21 @@ import autoprefixer from "autoprefixer";
 import { version } from "./package.json";
 
 export default defineConfig({
-  plugins: [react(), svgr(), qrcode()],
+  plugins: [
+    react(),
+    svgr(),
+    qrcode(),
+    {
+      name: "dev-content-security-policy",
+      apply: "serve",
+      transformIndexHtml(html) {
+        // Vite uses an inline React refresh preamble and a WebSocket in development.
+        return html
+          .replace("script-src 'self';", "script-src 'self' 'unsafe-inline';")
+          .replace("connect-src 'self';", "connect-src 'self' ws: wss:;");
+      },
+    },
+  ],
   base: "./",
   define: { __APP_VERSION__: JSON.stringify(version) },
   server: {

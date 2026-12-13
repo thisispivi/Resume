@@ -39,6 +39,9 @@ const readString = (value: unknown): string | undefined => {
   return value.length > 0 ? value : undefined;
 };
 
+const readPhoto = (value: unknown): string | undefined =>
+  typeof value === "string" && /^data:image\//i.test(value) ? value : undefined;
+
 /** Returns a required string field, defaulting to "" so a partial resume still loads. */
 const readRequiredString = (value: unknown): string => readString(value) ?? "";
 
@@ -226,7 +229,7 @@ const readCustomSection = (raw: Record<string, unknown>): CustomSection => ({
 const readResumeData = (raw: Record<string, unknown>): ResumeData => ({
   name: readRequiredString(raw.name),
   jobTitle: readRequiredString(raw.jobTitle),
-  photo: readString(raw.photo),
+  photo: readPhoto(raw.photo),
   contact: readContact(raw.contact),
   personalDetails: readPersonalDetails(raw.personalDetails),
   summary: readString(raw.summary),
