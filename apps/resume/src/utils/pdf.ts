@@ -7,8 +7,17 @@ interface PdfOptions {
   backgroundColor?: string;
 }
 
+interface PdfLinkBox {
+  left: number;
+  top: number;
+  width: number;
+  height: number;
+  url: string;
+}
+
 /** A4 aspect ratio (height / width), used to slice the capture into pages. */
 const A4_RATIO = 297 / 210;
+const CAPTURE_SCALE = 2;
 
 /**
  * Captures a DOM element as an image and saves it as an A4 PDF.
@@ -27,12 +36,44 @@ export const generateResumePdf = async ({
     throw new Error("Resume element not found.");
   }
 
+  let linkBoxes: PdfLinkBox[] = [];
   const canvas = await html2canvas(element, {
-    scale: 2,
+    scale: CAPTURE_SCALE,
+    scrollX: 0,
+    scrollY: 0,
     useCORS: true,
     logging: false,
     backgroundColor,
+    onclone: async (clonedDocument, clonedElement) => {
+      clonedElement.closest(".app__preview")?.classList.add("app__preview--capturing");
+      const scaler = clonedElement.closest<HTMLElement>(".preview-stage__scaler");
+      scaler?.style.removeProperty("transform");
+      scaler?.style.removeProperty("height");
+
+      // Lay out the revealed preview so its fonts are requested before we measure it.
+      clonedElement.getBoundingClientRect();
+      await clonedDocument.fonts.ready;
+
+      const { left, top } = clonedElement.getBoundingClientRect();
+      linkBoxes = Array.from(
+        clonedElement.querySelectorAll<HTMLAnchorElement>("a[href]"),
+        (link) => {
+          const bounds = link.getBoundingClientRect();
+          return {
+            left: bounds.left - left,
+            top: bounds.top - top,
+            width: bounds.width,
+            height: bounds.height,
+            url: link.href,
+          };
+        },
+      );
+    },
   });
+
+  if (canvas.width === 0 || canvas.height === 0) {
+    throw new Error("Resume capture is empty.");
+  }
 
   const pdf = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
   const pageWidth = pdf.internal.pageSize.getWidth();
@@ -81,24 +122,20 @@ export const generateResumePdf = async ({
     );
   }
 
-  const elementRect = element.getBoundingClientRect();
-  const canvasPxPerDomPx = canvas.width / element.offsetWidth;
-  const pageHeightInDomPx = sliceHeight / canvasPxPerDomPx;
+  const pageHeightInDomPx = sliceHeight / CAPTURE_SCALE;
+  const mmPerDomPx = CAPTURE_SCALE * mmPerCanvasPx;
 
-  element.querySelectorAll("a[href]").forEach((link) => {
-    const linkRect = link.getBoundingClientRect();
-    const relativeY = linkRect.top - elementRect.top;
-    const page = Math.floor(relativeY / pageHeightInDomPx);
+  linkBoxes.forEach(({ left, top, width, height, url }) => {
+    const page = Math.floor(top / pageHeightInDomPx);
     if (page < 0 || page >= pageCount) return;
 
-    const mmPerDomPx = canvasPxPerDomPx * mmPerCanvasPx;
     pdf.setPage(page + 1);
     pdf.link(
-      (linkRect.left - elementRect.left) * mmPerDomPx,
-      (relativeY - page * pageHeightInDomPx) * mmPerDomPx,
-      linkRect.width * mmPerDomPx,
-      linkRect.height * mmPerDomPx,
-      { url: (link as HTMLAnchorElement).href },
+      left * mmPerDomPx,
+      (top - page * pageHeightInDomPx) * mmPerDomPx,
+      width * mmPerDomPx,
+      height * mmPerDomPx,
+      { url },
     );
   });
 

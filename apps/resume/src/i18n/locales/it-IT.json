@@ -33,6 +33,8 @@
   "darkModeLabel": "Modalità scura",
   "pdfDarkModeLabel": "CV scuro",
   "generatingLabel": "Generazione…",
+  "pdfExportError": "Impossibile esportare il PDF. Riprova.",
+  "dismissLabel": "Chiudi",
   "uploadErrorInvalid": "JSON non valido. Carica un file di dati del CV corretto.",
   "uploadErrorMissing": "Nessun dato del CV trovato nel file caricato.",
   "workspace": {

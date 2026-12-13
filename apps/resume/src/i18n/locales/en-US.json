@@ -33,6 +33,8 @@
   "darkModeLabel": "Dark mode",
   "pdfDarkModeLabel": "Dark resume",
   "generatingLabel": "Generating…",
+  "pdfExportError": "Could not export the PDF. Please try again.",
+  "dismissLabel": "Dismiss",
   "uploadErrorInvalid": "Invalid JSON. Please upload a valid resume data file.",
   "uploadErrorMissing": "No resume data found in the uploaded file.",
   "workspace": {
