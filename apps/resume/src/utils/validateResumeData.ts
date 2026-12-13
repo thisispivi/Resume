@@ -20,11 +20,9 @@ import type {
   ValidationResult,
   Volunteering,
 } from "@/types";
-import { CONTACT_TYPES } from "@/data/contactTypes";
+import { isContactType } from "@/data/contactKinds";
 import { PERSONAL_DETAIL_FIELDS } from "@/data/resumeSections";
 import { parseDurationString } from "@/utils/dates";
-
-const CONTACT_TYPE_VALUES = new Set<string>(CONTACT_TYPES.map((config) => config.type));
 
 /** Legacy fixed-object contact keys (pre-v3), kept only to migrate old data on load. */
 const LEGACY_CONTACT_KEYS: ContactType[] = ["email", "phone", "linkedin", "github", "website"];
@@ -89,9 +87,9 @@ const readContact = (value: unknown): ContactLink[] => {
     return value.filter(isRecord).flatMap((raw) => {
       const type = readString(raw.type);
       const linkValue = readString(raw.value);
-      if (!type || !linkValue || !CONTACT_TYPE_VALUES.has(type)) return [];
+      if (!type || !linkValue || !isContactType(type)) return [];
       const label = readString(raw.label);
-      return [{ type: type as ContactType, value: linkValue, ...(label ? { label } : {}) }];
+      return [{ type, value: linkValue, ...(label ? { label } : {}) }];
     });
   }
 

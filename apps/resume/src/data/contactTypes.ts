@@ -1,4 +1,5 @@
 import type { ComponentType, SVGProps } from "react";
+import { CONTACT_TYPE_VALUES } from "@/data/contactKinds";
 import type { ContactType } from "@/types";
 import { normalizeUrl } from "@/utils/urls";
 import MailIcon from "@/assets/icons/mail.svg?react";
@@ -32,143 +33,131 @@ export interface ContactTypeConfig {
   formatDisplay?: (value: string) => string;
 }
 
-/** All supported contact types, in the order offered to users. */
-export const CONTACT_TYPES: ContactTypeConfig[] = [
-  {
-    type: "email",
+const CONFIG: Record<ContactType, Omit<ContactTypeConfig, "type">> = {
+  email: {
     icon: MailIcon,
     labelKey: "contactType.email",
     fallbackLabel: "Email",
     buildHref: (v) => `mailto:${v}`,
   },
-  {
-    type: "phone",
+  phone: {
     icon: PhoneIcon,
     labelKey: "contactType.phone",
     fallbackLabel: "Phone",
     buildHref: (v) => `tel:${v.replace(/\s+/g, "")}`,
   },
-  {
-    type: "location",
+  location: {
     icon: LocationIcon,
     labelKey: "contactType.location",
     fallbackLabel: "Location",
   },
-  {
-    type: "website",
+  website: {
     icon: GlobeIcon,
     labelKey: "contactType.website",
     fallbackLabel: "Website",
     buildHref: normalizeUrl,
     formatDisplay: stripProtocol,
   },
-  {
-    type: "linkedin",
+  linkedin: {
     icon: LinkedInIcon,
     labelKey: "contactType.linkedin",
     fallbackLabel: "LinkedIn",
     buildHref: normalizeUrl,
     formatDisplay: stripProtocol,
   },
-  {
-    type: "github",
+  github: {
     icon: GitHubIcon,
     labelKey: "contactType.github",
     fallbackLabel: "GitHub",
     buildHref: normalizeUrl,
     formatDisplay: stripProtocol,
   },
-  {
-    type: "x",
+  x: {
     icon: XIcon,
     labelKey: "contactType.x",
     fallbackLabel: "X",
     buildHref: normalizeUrl,
     formatDisplay: stripProtocol,
   },
-  {
-    type: "instagram",
+  instagram: {
     icon: InstagramIcon,
     labelKey: "contactType.instagram",
     fallbackLabel: "Instagram",
     buildHref: normalizeUrl,
     formatDisplay: stripProtocol,
   },
-  {
-    type: "telegram",
+  telegram: {
     icon: TelegramIcon,
     labelKey: "contactType.telegram",
     fallbackLabel: "Telegram",
     buildHref: normalizeUrl,
     formatDisplay: stripProtocol,
   },
-  {
-    type: "whatsapp",
+  whatsapp: {
     icon: WhatsappIcon,
     labelKey: "contactType.whatsapp",
     fallbackLabel: "WhatsApp",
     buildHref: (v) => `https://wa.me/${v.replace(/\D/g, "")}`,
   },
-  {
-    type: "youtube",
+  youtube: {
     icon: YoutubeIcon,
     labelKey: "contactType.youtube",
     fallbackLabel: "YouTube",
     buildHref: normalizeUrl,
     formatDisplay: stripProtocol,
   },
-  {
-    type: "behance",
+  behance: {
     icon: ImageIcon,
     labelKey: "contactType.behance",
     fallbackLabel: "Behance",
     buildHref: normalizeUrl,
     formatDisplay: stripProtocol,
   },
-  {
-    type: "dribbble",
+  dribbble: {
     icon: DribbbleIcon,
     labelKey: "contactType.dribbble",
     fallbackLabel: "Dribbble",
     buildHref: normalizeUrl,
     formatDisplay: stripProtocol,
   },
-  {
-    type: "stackoverflow",
+  stackoverflow: {
     icon: CodeIcon,
     labelKey: "contactType.stackoverflow",
     fallbackLabel: "Stack Overflow",
     buildHref: normalizeUrl,
     formatDisplay: stripProtocol,
   },
-  {
-    type: "medium",
+  medium: {
     icon: PencilIcon,
     labelKey: "contactType.medium",
     fallbackLabel: "Medium",
     buildHref: normalizeUrl,
     formatDisplay: stripProtocol,
   },
-  {
-    type: "mastodon",
+  mastodon: {
     icon: AtSignIcon,
     labelKey: "contactType.mastodon",
     fallbackLabel: "Mastodon",
     buildHref: normalizeUrl,
     formatDisplay: stripProtocol,
   },
-  {
-    type: "custom",
+  custom: {
     icon: LinkIcon,
     labelKey: "contactType.custom",
     fallbackLabel: "Custom",
     buildHref: normalizeUrl,
     formatDisplay: stripProtocol,
   },
-];
+};
 
-const CONTACT_TYPE_MAP = new Map(CONTACT_TYPES.map((config) => [config.type, config]));
+/** All supported contact types, in the order offered to users. */
+export const CONTACT_TYPES: ContactTypeConfig[] = CONTACT_TYPE_VALUES.map((type) => ({
+  type,
+  ...CONFIG[type],
+}));
 
 /** Looks up display/link config for a contact type, falling back to "custom". */
-export const getContactTypeConfig = (type: ContactType): ContactTypeConfig =>
-  CONTACT_TYPE_MAP.get(type) ?? CONTACT_TYPE_MAP.get("custom")!;
+export const getContactTypeConfig = (type: ContactType): ContactTypeConfig => ({
+  type,
+  ...(CONFIG[type] ?? CONFIG.custom),
+});
