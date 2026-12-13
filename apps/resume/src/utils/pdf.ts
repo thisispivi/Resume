@@ -79,7 +79,6 @@ export const generateResumePdf = async ({
       clonedElement.closest(".app__preview")?.classList.add("app__preview--capturing");
       const scaler = clonedElement.closest<HTMLElement>(".preview-stage__scaler");
       scaler?.style.removeProperty("transform");
-      scaler?.style.removeProperty("height");
 
       // Lay out the revealed preview so its fonts are requested before we measure it.
       clonedElement.getBoundingClientRect();

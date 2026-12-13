@@ -19,8 +19,8 @@
     // PDF dark mode is controlled separately via data-theme on .preview-wrapper.
     --ink: #111827;
     --ink-secondary: rgba(15, 23, 42, 0.72);
-    --ink-muted: rgba(15, 23, 42, 0.56);
-    --ink-hint: rgba(15, 23, 42, 0.48);
+    --ink-muted: rgba(15, 23, 42, 0.74);
+    --ink-hint: rgba(15, 23, 42, 0.70);
     --ink-tag: rgba(15, 23, 42, 0.8);
     --border: rgba(15, 23, 42, 0.1);
     --border-light: rgba(15, 23, 42, 0.08);
@@ -37,8 +37,8 @@
 .preview-wrapper[data-theme="dark"] .resume-preview__page {
   --ink: #e2e8f0;
   --ink-secondary: rgba(226, 232, 240, 0.8);
-  --ink-muted: rgba(226, 232, 240, 0.55);
-  --ink-hint: rgba(226, 232, 240, 0.45);
+  --ink-muted: rgba(226, 232, 240, 0.76);
+  --ink-hint: rgba(226, 232, 240, 0.70);
   --ink-tag: rgba(226, 232, 240, 0.85);
   --border: rgba(226, 232, 240, 0.1);
   --border-light: rgba(226, 232, 240, 0.08);
@@ -131,12 +131,8 @@
 
   &__link {
     font-size: 10px;
-    color: var(--color-accent);
-    text-decoration: none;
-
-    &:hover {
-      text-decoration: underline;
-    }
+    color: var(--ink-secondary);
+    text-decoration: underline;
   }
 }
 

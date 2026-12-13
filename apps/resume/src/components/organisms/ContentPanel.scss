@@ -38,7 +38,7 @@
   &__progress-bar {
     height: 100%;
     border-radius: $radius-full;
-    background: var(--color-primary);
+    background: var(--color-primary-ink);
     @include transition(width);
   }
 

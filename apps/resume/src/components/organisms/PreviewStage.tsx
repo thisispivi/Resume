@@ -88,40 +88,41 @@ function PreviewStage({ children, isFontLoading, isPdfDark, themeStyle }: Previe
 
       <div className="preview-stage__scroll" ref={containerRef}>
         <div
-          className="preview-stage__scaler"
-          style={{
-            transform: `scale(${String(scale)})`,
-            width: A4_WIDTH,
-            height: pageHeight * scale,
-          }}
+          className="preview-stage__sizer"
+          style={{ width: A4_WIDTH * scale, height: pageHeight * scale }}
         >
           <div
-            className="preview-wrapper"
-            data-theme={isPdfDark ? "dark" : "light"}
-            ref={pageRef}
-            style={themeStyle}
+            className="preview-stage__scaler"
+            style={{ transform: `scale(${String(scale)})`, width: A4_WIDTH }}
           >
-            {children}
-            {breakCount > 0 ? (
-              <div aria-hidden="true" className="preview-stage__guides">
-                {Array.from({ length: breakCount }, (_, index) => (
-                  <span
-                    className="preview-stage__guide"
-                    key={index}
-                    style={{ top: A4_HEIGHT * (index + 1) }}
-                  >
-                    <span className="preview-stage__guide-label">
-                      {t("preview.pageBreak", { page: index + 2 })}
+            <div
+              className="preview-wrapper"
+              data-theme={isPdfDark ? "dark" : "light"}
+              ref={pageRef}
+              style={themeStyle}
+            >
+              {children}
+              {breakCount > 0 ? (
+                <div aria-hidden="true" className="preview-stage__guides">
+                  {Array.from({ length: breakCount }, (_, index) => (
+                    <span
+                      className="preview-stage__guide"
+                      key={index}
+                      style={{ top: A4_HEIGHT * (index + 1) }}
+                    >
+                      <span className="preview-stage__guide-label">
+                        {t("preview.pageBreak", { page: index + 2 })}
+                      </span>
                     </span>
-                  </span>
-                ))}
-              </div>
-            ) : null}
-            {isFontLoading ? (
-              <div className="preview-stage__loading">
-                <Spinner size={40} />
-              </div>
-            ) : null}
+                  ))}
+                </div>
+              ) : null}
+              {isFontLoading ? (
+                <div className="preview-stage__loading">
+                  <Spinner size={40} />
+                </div>
+              ) : null}
+            </div>
           </div>
         </div>
       </div>

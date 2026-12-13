@@ -52,6 +52,14 @@
         padding: 0;
       }
 
+      .preview-stage__sizer {
+        display: contents;
+      }
+
+      .preview-stage__scaler {
+        position: static;
+      }
+
       .preview-wrapper {
         animation: none;
       }
