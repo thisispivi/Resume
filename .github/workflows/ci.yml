@@ -58,6 +58,9 @@ jobs:
       - name: Date parsing self-check
         run: pnpm selfcheck
 
+      - name: Unit tests
+        run: pnpm test
+
       # `build` runs `tsc --noEmit` before Vite, so this covers type-checking too.
       - name: Type-check and build
         run: pnpm build

@@ -23,7 +23,7 @@ copy rules into them.
 From the repository root, every change must pass:
 
 ```bash
-pnpm lint && pnpm format:check && pnpm knip && pnpm selfcheck && pnpm build && pnpm audit && pnpm test:e2e
+pnpm lint && pnpm format:check && pnpm knip && pnpm selfcheck && pnpm test && pnpm build && pnpm audit && pnpm test:e2e
 ```
 
 Install the browser for `pnpm test:e2e` with
