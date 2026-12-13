@@ -125,6 +125,7 @@ function ResumeBuilderPage() {
     "uploadErrorInvalid" | "uploadErrorInvalidLocale" | null
   >(null);
   const uploadError = uploadErrorKey ? t(uploadErrorKey) : null;
+  const [hasStorageError, setHasStorageError] = useState(false);
   const [hasPdfExportError, setHasPdfExportError] = useState(false);
   const [isDownloading, setIsDownloading] = useState(false);
   const [isFontLoading, setIsFontLoading] = useState(false);
@@ -164,7 +165,12 @@ function ResumeBuilderPage() {
       resumeFont,
     };
     const timer = window.setTimeout(() => {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      try {
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        setHasStorageError(false);
+      } catch {
+        setHasStorageError(true);
+      }
     }, PERSIST_DELAY_MS);
 
     return () => window.clearTimeout(timer);
@@ -252,7 +258,12 @@ function ResumeBuilderPage() {
   );
 
   const handleReset = useCallback(() => {
-    window.localStorage.removeItem(STORAGE_KEY);
+    try {
+      window.localStorage.removeItem(STORAGE_KEY);
+      setHasStorageError(false);
+    } catch {
+      setHasStorageError(true);
+    }
     setUploadErrorKey(null);
     setResumeDataMap(DEFAULT_DATA);
     setPdfLocale(getFirstLocale(DEFAULT_DATA, DEFAULT_LOCALE));
@@ -322,6 +333,13 @@ function ResumeBuilderPage() {
             {t("dismissLabel")}
           </Button>
         ) : null}
+      </div>
+
+      <div
+        className={hasStorageError ? "app__storage-warning panel-error" : undefined}
+        role="alert"
+      >
+        {hasStorageError ? t("resumeStorageError") : null}
       </div>
 
       <div className="app__body">

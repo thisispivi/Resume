@@ -64,7 +64,7 @@ test("announces an export failure and lets the user dismiss it", async ({ page }
   await page.locator("#resume-preview").evaluate((preview) => preview.removeAttribute("id"));
   await page.getByRole("button", { name: "Download PDF" }).click();
 
-  const alert = page.getByRole("alert");
+  const alert = page.locator(".app__export-error").getByRole("alert");
   await expect(alert).toBeVisible();
   await expect(alert).toHaveText("Could not export the PDF. Please try again.");
   const results = await new AxeBuilder({ page }).include('[role="alert"]').analyze();

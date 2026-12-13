@@ -35,6 +35,7 @@
   "darkModeLabel": "Dark mode",
   "pdfDarkModeLabel": "Dark resume",
   "generatingLabel": "Generating…",
+  "resumeStorageError": "Could not save your resume in this browser. Export your resume data from the Export tab to keep a copy.",
   "pdfExportError": "Could not export the PDF. Please try again.",
   "closeDialogLabel": "Close dialog",
   "loadingLabel": "Loading",

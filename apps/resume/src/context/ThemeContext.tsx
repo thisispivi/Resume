@@ -4,13 +4,20 @@ import { ThemeContext } from "./ThemeContextValue";
 /** Provides dark/light theme state and toggle to the component tree. */
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [isDark, setIsDark] = useState(() => {
-    const stored = localStorage.getItem("theme");
-    return stored === "dark";
+    try {
+      return window.localStorage.getItem("theme") === "dark";
+    } catch {
+      return false;
+    }
   });
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", isDark ? "dark" : "light");
-    localStorage.setItem("theme", isDark ? "dark" : "light");
+    try {
+      window.localStorage.setItem("theme", isDark ? "dark" : "light");
+    } catch {
+      // The selected theme remains active for this session.
+    }
   }, [isDark]);
 
   const toggleDark = useCallback(() => setIsDark((prev) => !prev), []);

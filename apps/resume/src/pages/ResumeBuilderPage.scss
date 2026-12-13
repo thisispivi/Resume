@@ -58,6 +58,11 @@
     }
   }
 
+  &__storage-warning {
+    padding: $space-2 $space-4;
+    background: var(--color-surface);
+  }
+
   &__export-error {
     @include flex-between;
     gap: $space-3;

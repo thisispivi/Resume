@@ -35,6 +35,7 @@
   "darkModeLabel": "Modalità scura",
   "pdfDarkModeLabel": "CV scuro",
   "generatingLabel": "Generazione…",
+  "resumeStorageError": "Impossibile salvare il CV in questo browser. Esporta i dati del CV dalla scheda Esporta per conservarne una copia.",
   "pdfExportError": "Impossibile esportare il PDF. Riprova.",
   "closeDialogLabel": "Chiudi finestra",
   "loadingLabel": "Caricamento",
