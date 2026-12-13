@@ -14,13 +14,13 @@ import type { ResumeData } from "@/types";
 
 interface TemplateModernProps {
   data: ResumeData;
-  pdfLocale: string;
+  resumeLocale: string;
 }
 
 /** Modern resume layout with a colored sidebar containing avatar, contact, and skills. */
-function TemplateModern({ data, pdfLocale }: TemplateModernProps) {
+function TemplateModern({ data, resumeLocale }: TemplateModernProps) {
   const { i18n } = useTranslation();
-  const t = i18n.getFixedT(pdfLocale);
+  const t = i18n.getFixedT(resumeLocale);
 
   return (
     <div className="template template--modern">
@@ -41,7 +41,7 @@ function TemplateModern({ data, pdfLocale }: TemplateModernProps) {
         {hasPersonalDetails(data.personalDetails) ? (
           <div className="template-modern__section">
             <h2 className="template-modern__section-title">{t("sectionTitles.details")}</h2>
-            <PersonalDetailsList details={data.personalDetails} pdfLocale={pdfLocale} />
+            <PersonalDetailsList details={data.personalDetails} resumeLocale={resumeLocale} />
           </div>
         ) : null}
 
@@ -86,31 +86,31 @@ function TemplateModern({ data, pdfLocale }: TemplateModernProps) {
         {data.experience && data.experience.length > 0 ? (
           <section className="resume-section">
             <h2 className="resume-section__title">{t("sectionTitles.experience")}</h2>
-            <ExperienceSection entries={data.experience} pdfLocale={pdfLocale} />
+            <ExperienceSection entries={data.experience} resumeLocale={resumeLocale} />
           </section>
         ) : null}
 
         {data.education && data.education.length > 0 ? (
           <section className="resume-section">
             <h2 className="resume-section__title">{t("sectionTitles.education")}</h2>
-            <EducationSection entries={data.education} pdfLocale={pdfLocale} />
+            <EducationSection entries={data.education} resumeLocale={resumeLocale} />
           </section>
         ) : null}
 
         {data.projects && data.projects.length > 0 ? (
           <section className="resume-section">
             <h2 className="resume-section__title">{t("sectionTitles.projects")}</h2>
-            <ProjectsSection entries={data.projects} pdfLocale={pdfLocale} />
+            <ProjectsSection entries={data.projects} resumeLocale={resumeLocale} />
           </section>
         ) : null}
 
         {data.certifications && data.certifications.length > 0 ? (
           <section className="resume-section">
             <h2 className="resume-section__title">{t("sectionTitles.certifications")}</h2>
-            <CertificationsSection entries={data.certifications} pdfLocale={pdfLocale} />
+            <CertificationsSection entries={data.certifications} resumeLocale={resumeLocale} />
           </section>
         ) : null}
-        <ResumeExtraSections data={data} pdfLocale={pdfLocale} />
+        <ResumeExtraSections data={data} resumeLocale={resumeLocale} />
       </main>
     </div>
   );

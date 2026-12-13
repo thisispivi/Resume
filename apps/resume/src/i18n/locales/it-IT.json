@@ -26,14 +26,14 @@
   "addLocalePlaceholder": "Scegli una lingua…",
   "removeLocaleLabel": "Rimuovi questa lingua",
   "appLanguageLabel": "Lingua dell'app",
-  "pdfLanguageLabel": "Lingua del CV",
+  "resumeLanguageLabel": "Lingua del CV",
   "uploadLabel": "Importa JSON",
   "uploadHint": "Carica un file di dati esportato da questa app.",
   "downloadLabel": "Scarica PDF",
   "downloadDataLabel": "Esporta JSON",
   "downloadTemplateLabel": "JSON di esempio",
   "darkModeLabel": "Modalità scura",
-  "pdfDarkModeLabel": "CV scuro",
+  "resumeDarkModeLabel": "CV scuro",
   "generatingLabel": "Generazione…",
   "resumeStorageError": "Impossibile salvare il CV in questo browser. Esporta i dati del CV dalla scheda Esporta per conservarne una copia.",
   "pdfExportError": "Impossibile esportare il PDF. Riprova.",
@@ -42,7 +42,6 @@
   "dismissLabel": "Chiudi",
   "uploadErrorInvalid": "JSON non valido. Carica un file di dati del CV corretto.",
   "uploadErrorInvalidLocale": "Le chiavi della lingua del CV devono essere tag di lingua validi, come it-IT.",
-  "uploadErrorMissing": "Nessun dato del CV trovato nel file caricato.",
   "workspace": {
     "label": "Area di lavoro",
     "content": "Contenuti",
@@ -51,6 +50,7 @@
     "preview": "Anteprima"
   },
   "preview": {
+    "empty": "Nessun dato del CV trovato nel file caricato.",
     "renderError": "Impossibile visualizzare l’anteprima del CV.",
     "zoomIn": "Ingrandisci",
     "zoomOut": "Riduci",

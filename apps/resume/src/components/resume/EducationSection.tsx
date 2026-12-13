@@ -6,23 +6,23 @@ import { formatPeriod, joinMeta } from "@/utils/resumeFormat";
 
 interface EducationSectionProps {
   entries: Education[];
-  pdfLocale: string;
+  resumeLocale: string;
   layout?: "timeline" | "compact";
 }
 
-function EducationSection({ entries, layout, pdfLocale }: EducationSectionProps) {
+function EducationSection({ entries, layout, resumeLocale }: EducationSectionProps) {
   const { i18n } = useTranslation();
-  const t = i18n.getFixedT(pdfLocale);
+  const t = i18n.getFixedT(resumeLocale);
 
   return entries.map((entry, index) => (
     <ResumeEntry
-      date={formatPeriod(entry, pdfLocale, t)}
+      date={formatPeriod(entry, resumeLocale, t)}
       key={index}
       layout={layout}
       subtitle={joinMeta(entry.institution, entry.location)}
       title={entry.degree}
     >
-      <EducationDetails education={entry} pdfLocale={pdfLocale} />
+      <EducationDetails education={entry} resumeLocale={resumeLocale} />
     </ResumeEntry>
   ));
 }

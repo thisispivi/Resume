@@ -16,7 +16,7 @@ function ResumeBuilderPage() {
   const { t } = useTranslation();
   const builder = useResumeBuilder();
   const {
-    activePdfLocale,
+    activeResumeLocale,
     hasPdfExportError,
     hasStorageError,
     isPreviewVisible,
@@ -67,17 +67,17 @@ function ResumeBuilderPage() {
                     {t("preview.renderError")}
                   </p>
                 }
-                key={`${activePdfLocale}:${templateId}`}
+                key={`${activeResumeLocale}:${templateId}`}
               >
                 <ResumePreview
                   data={resumeData}
-                  pdfLocale={activePdfLocale}
+                  resumeLocale={activeResumeLocale}
                   templateId={templateId}
                 />
               </PreviewErrorBoundary>
             </PreviewStage>
           ) : (
-            <div className="preview-empty">{t("uploadErrorMissing")}</div>
+            <div className="preview-empty">{t("preview.empty")}</div>
           )}
         </main>
       </div>

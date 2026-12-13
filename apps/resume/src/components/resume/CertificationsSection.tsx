@@ -6,17 +6,17 @@ import { formatCertificationPeriod, joinMeta } from "@/utils/resumeFormat";
 
 interface CertificationsSectionProps {
   entries: Certification[];
-  pdfLocale: string;
+  resumeLocale: string;
   layout?: "compact" | "stacked";
 }
 
-function CertificationsSection({ entries, layout, pdfLocale }: CertificationsSectionProps) {
+function CertificationsSection({ entries, layout, resumeLocale }: CertificationsSectionProps) {
   const { i18n } = useTranslation();
-  const t = i18n.getFixedT(pdfLocale);
+  const t = i18n.getFixedT(resumeLocale);
 
   return entries.map((entry, index) => (
     <ResumeEntry
-      date={formatCertificationPeriod(entry, pdfLocale) || undefined}
+      date={formatCertificationPeriod(entry, resumeLocale) || undefined}
       key={index}
       layout={layout}
       subtitle={joinMeta(entry.issuer, entry.credentialId)}

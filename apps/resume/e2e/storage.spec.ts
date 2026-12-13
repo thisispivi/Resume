@@ -39,3 +39,33 @@ test("starts and can switch theme when access to browser storage is blocked", as
   await page.getByRole("button", { name: "Dark mode" }).click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
 });
+
+test("keeps the existing storage keys for resume language and dark mode", async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem(
+      "resume-builder-state-v3",
+      JSON.stringify({
+        pdfLocale: "it-IT",
+        isPdfDark: true,
+        resumeDataMap: {
+          "en-US": { name: "English example" },
+          "it-IT": { name: "Esempio italiano" },
+        },
+      }),
+    );
+  });
+  await page.goto("/");
+  const resume = page.locator("#resume-preview");
+  await expect(resume).toHaveAttribute("lang", "it-IT");
+  await expect(resume.getByRole("heading", { name: "Esempio italiano" })).toBeVisible();
+
+  await page.getByRole("tab", { name: "Design" }).click();
+  const mode = page.getByRole("switch", { name: "Dark resume" });
+  await expect(mode).toHaveAttribute("aria-checked", "true");
+  await mode.click();
+  await expect
+    .poll(() =>
+      page.evaluate(() => JSON.parse(localStorage.getItem("resume-builder-state-v3") ?? "{}")),
+    )
+    .toMatchObject({ pdfLocale: "it-IT", isPdfDark: false });
+});

@@ -13,11 +13,11 @@ interface ExportPanelProps {
   onAddLocale: (locale: string) => void;
   onDownloadData: () => void;
   onDownloadTemplate: () => void;
-  onPdfLocaleChange: (value: string) => void;
+  onResumeLocaleChange: (value: string) => void;
   onRemoveLocale: (locale: string) => void;
   onReset: () => void;
   onUploadData: (file: File | null) => void;
-  pdfLocale: string;
+  resumeLocale: string;
   uploadError: string | null;
 }
 
@@ -30,11 +30,11 @@ function ExportPanel({
   onAddLocale,
   onDownloadData,
   onDownloadTemplate,
-  onPdfLocaleChange,
+  onResumeLocaleChange,
   onRemoveLocale,
   onReset,
   onUploadData,
-  pdfLocale,
+  resumeLocale,
   uploadError,
 }: ExportPanelProps) {
   const { t } = useTranslation();
@@ -47,13 +47,13 @@ function ExportPanel({
 
   return (
     <div className="export-panel">
-      <CollapsibleSection isOpenByDefault title={t("pdfLanguageLabel")}>
+      <CollapsibleSection isOpenByDefault title={t("resumeLanguageLabel")}>
         <p className="panel-hint">{t("localesHint")}</p>
         <LocalePicker
-          label={t("pdfLanguageLabel")}
+          label={t("resumeLanguageLabel")}
           locales={availableLocales}
-          onChange={onPdfLocaleChange}
-          value={pdfLocale}
+          onChange={onResumeLocaleChange}
+          value={resumeLocale}
         />
 
         {addableLocales.length > 0 ? (
@@ -113,14 +113,14 @@ function ExportPanel({
             confirmation.action === "reset"
               ? t("confirmResetMessage")
               : t("confirmRemoveLocaleMessage", {
-                  language: t(`localeNames.${pdfLocale}`, { defaultValue: pdfLocale }),
+                  language: t(`localeNames.${resumeLocale}`, { defaultValue: resumeLocale }),
                 })
           }
           onCancel={() => setConfirmation({ ...confirmation, isOpen: false })}
           onConfirm={() => {
             setConfirmation({ ...confirmation, isOpen: false });
             if (confirmation.action === "reset") onReset();
-            else onRemoveLocale(pdfLocale);
+            else onRemoveLocale(resumeLocale);
           }}
         />
       ) : null}

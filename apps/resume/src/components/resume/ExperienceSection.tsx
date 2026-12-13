@@ -7,17 +7,17 @@ import { formatPeriod, joinMeta } from "@/utils/resumeFormat";
 
 interface ExperienceSectionProps {
   entries: Experience[];
-  pdfLocale: string;
+  resumeLocale: string;
   layout?: "timeline";
 }
 
-function ExperienceSection({ entries, layout, pdfLocale }: ExperienceSectionProps) {
+function ExperienceSection({ entries, layout, resumeLocale }: ExperienceSectionProps) {
   const { i18n } = useTranslation();
-  const t = i18n.getFixedT(pdfLocale);
+  const t = i18n.getFixedT(resumeLocale);
 
   return entries.map((entry, index) => (
     <ResumeEntry
-      date={formatPeriod(entry, pdfLocale, t)}
+      date={formatPeriod(entry, resumeLocale, t)}
       description={entry.description}
       key={index}
       layout={layout}

@@ -13,13 +13,13 @@ import type { ResumeData } from "@/types";
 
 interface TemplateTimelineProps {
   data: ResumeData;
-  pdfLocale: string;
+  resumeLocale: string;
 }
 
 /** Timeline template with vertical timeline markers for experience and education entries. */
-function TemplateTimeline({ data, pdfLocale }: TemplateTimelineProps) {
+function TemplateTimeline({ data, resumeLocale }: TemplateTimelineProps) {
   const { i18n } = useTranslation();
-  const t = i18n.getFixedT(pdfLocale);
+  const t = i18n.getFixedT(resumeLocale);
 
   return (
     <div className="template template--timeline">
@@ -30,7 +30,7 @@ function TemplateTimeline({ data, pdfLocale }: TemplateTimelineProps) {
         </div>
         <ContactList contact={data.contact} />
         {hasPersonalDetails(data.personalDetails) ? (
-          <PersonalDetailsList compact details={data.personalDetails} pdfLocale={pdfLocale} />
+          <PersonalDetailsList compact details={data.personalDetails} resumeLocale={resumeLocale} />
         ) : null}
       </header>
 
@@ -45,7 +45,11 @@ function TemplateTimeline({ data, pdfLocale }: TemplateTimelineProps) {
         <section className="template-timeline__section">
           <h2 className="template-timeline__section-title">{t("sectionTitles.experience")}</h2>
           <div className="template-timeline__entries">
-            <ExperienceSection entries={data.experience} layout="timeline" pdfLocale={pdfLocale} />
+            <ExperienceSection
+              entries={data.experience}
+              layout="timeline"
+              resumeLocale={resumeLocale}
+            />
           </div>
         </section>
       ) : null}
@@ -54,7 +58,11 @@ function TemplateTimeline({ data, pdfLocale }: TemplateTimelineProps) {
         <section className="template-timeline__section">
           <h2 className="template-timeline__section-title">{t("sectionTitles.education")}</h2>
           <div className="template-timeline__entries">
-            <EducationSection entries={data.education} layout="timeline" pdfLocale={pdfLocale} />
+            <EducationSection
+              entries={data.education}
+              layout="timeline"
+              resumeLocale={resumeLocale}
+            />
           </div>
         </section>
       ) : null}
@@ -62,7 +70,7 @@ function TemplateTimeline({ data, pdfLocale }: TemplateTimelineProps) {
       {data.projects && data.projects.length > 0 ? (
         <section className="resume-section">
           <h2 className="resume-section__title">{t("sectionTitles.projects")}</h2>
-          <ProjectsSection entries={data.projects} pdfLocale={pdfLocale} />
+          <ProjectsSection entries={data.projects} resumeLocale={resumeLocale} />
         </section>
       ) : null}
 
@@ -87,11 +95,11 @@ function TemplateTimeline({ data, pdfLocale }: TemplateTimelineProps) {
       {data.certifications && data.certifications.length > 0 ? (
         <section className="resume-section">
           <h2 className="resume-section__title">{t("sectionTitles.certifications")}</h2>
-          <CertificationsSection entries={data.certifications} pdfLocale={pdfLocale} />
+          <CertificationsSection entries={data.certifications} resumeLocale={resumeLocale} />
         </section>
       ) : null}
 
-      <ResumeExtraSections data={data} pdfLocale={pdfLocale} />
+      <ResumeExtraSections data={data} resumeLocale={resumeLocale} />
     </div>
   );
 }

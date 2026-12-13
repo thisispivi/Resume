@@ -8,16 +8,16 @@ import { formatPeriod } from "@/utils/resumeFormat";
 
 interface ProjectsSectionProps {
   entries: Project[];
-  pdfLocale: string;
+  resumeLocale: string;
   featured?: boolean;
 }
 
-function ProjectsSection({ entries, featured = false, pdfLocale }: ProjectsSectionProps) {
+function ProjectsSection({ entries, featured = false, resumeLocale }: ProjectsSectionProps) {
   const { i18n } = useTranslation();
-  const t = i18n.getFixedT(pdfLocale);
+  const t = i18n.getFixedT(resumeLocale);
 
   return entries.map((entry, index) => {
-    const date = formatPeriod(entry, pdfLocale, t);
+    const date = formatPeriod(entry, resumeLocale, t);
     const highlights = <ResumeHighlights items={entry.highlights} />;
     const link = <ResumeLink href={entry.link} />;
     return featured ? (

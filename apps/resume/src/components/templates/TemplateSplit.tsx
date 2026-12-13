@@ -14,13 +14,13 @@ import type { ResumeData } from "@/types";
 
 interface TemplateSplitProps {
   data: ResumeData;
-  pdfLocale: string;
+  resumeLocale: string;
 }
 
 /** Split resume layout with a side panel for profile and skills alongside a main content area. */
-function TemplateSplit({ data, pdfLocale }: TemplateSplitProps) {
+function TemplateSplit({ data, resumeLocale }: TemplateSplitProps) {
   const { i18n } = useTranslation();
-  const t = i18n.getFixedT(pdfLocale);
+  const t = i18n.getFixedT(resumeLocale);
 
   return (
     <div className="template template--split">
@@ -33,7 +33,7 @@ function TemplateSplit({ data, pdfLocale }: TemplateSplitProps) {
         {hasPersonalDetails(data.personalDetails) ? (
           <section className="template-split__section">
             <h2 className="template-split__section-title">{t("sectionTitles.details")}</h2>
-            <PersonalDetailsList details={data.personalDetails} pdfLocale={pdfLocale} />
+            <PersonalDetailsList details={data.personalDetails} resumeLocale={resumeLocale} />
           </section>
         ) : null}
 
@@ -62,28 +62,28 @@ function TemplateSplit({ data, pdfLocale }: TemplateSplitProps) {
         {data.experience && data.experience.length > 0 ? (
           <section className="resume-section">
             <h2 className="resume-section__title">{t("sectionTitles.experience")}</h2>
-            <ExperienceSection entries={data.experience} pdfLocale={pdfLocale} />
+            <ExperienceSection entries={data.experience} resumeLocale={resumeLocale} />
           </section>
         ) : null}
 
         {data.education && data.education.length > 0 ? (
           <section className="resume-section">
             <h2 className="resume-section__title">{t("sectionTitles.education")}</h2>
-            <EducationSection entries={data.education} pdfLocale={pdfLocale} />
+            <EducationSection entries={data.education} resumeLocale={resumeLocale} />
           </section>
         ) : null}
 
         {data.projects && data.projects.length > 0 ? (
           <section className="resume-section">
             <h2 className="resume-section__title">{t("sectionTitles.projects")}</h2>
-            <ProjectsSection entries={data.projects} pdfLocale={pdfLocale} />
+            <ProjectsSection entries={data.projects} resumeLocale={resumeLocale} />
           </section>
         ) : null}
 
         {data.certifications && data.certifications.length > 0 ? (
           <section className="resume-section">
             <h2 className="resume-section__title">{t("sectionTitles.certifications")}</h2>
-            <CertificationsSection entries={data.certifications} pdfLocale={pdfLocale} />
+            <CertificationsSection entries={data.certifications} resumeLocale={resumeLocale} />
           </section>
         ) : null}
 
@@ -95,7 +95,7 @@ function TemplateSplit({ data, pdfLocale }: TemplateSplitProps) {
             </ul>
           </section>
         ) : null}
-        <ResumeExtraSections data={data} pdfLocale={pdfLocale} />
+        <ResumeExtraSections data={data} resumeLocale={resumeLocale} />
       </main>
     </div>
   );

@@ -14,7 +14,7 @@ interface PreviewStageProps {
   children: ReactNode;
   /** CSS custom properties describing the resume palette and font. */
   themeStyle: CSSProperties;
-  isPdfDark: boolean;
+  isResumeDark: boolean;
   isFontLoading: boolean;
 }
 
@@ -25,7 +25,7 @@ interface PreviewStageProps {
  * the user. Dashed guides mark where each PDF page will break; they live
  * outside the captured element so they never reach the export.
  */
-function PreviewStage({ children, isFontLoading, isPdfDark, themeStyle }: PreviewStageProps) {
+function PreviewStage({ children, isFontLoading, isResumeDark, themeStyle }: PreviewStageProps) {
   const { t } = useTranslation();
   const containerRef = useRef<HTMLDivElement>(null);
   const pageRef = useRef<HTMLDivElement>(null);
@@ -97,7 +97,7 @@ function PreviewStage({ children, isFontLoading, isPdfDark, themeStyle }: Previe
           >
             <div
               className="preview-wrapper"
-              data-theme={isPdfDark ? "dark" : "light"}
+              data-theme={isResumeDark ? "dark" : "light"}
               ref={pageRef}
               style={themeStyle}
             >

@@ -11,12 +11,12 @@ import type { TemplateId, TemplateOption, ThemeColors, ThemePalette } from "@/ty
 interface DesignPanelProps {
   colors: ThemeColors;
   fontFamily: string;
-  isPdfDark: boolean;
+  isResumeDark: boolean;
   onColorsChange: (colors: ThemeColors) => void;
   onFontChange: (font: GoogleFont) => void;
   onPaletteChange: (palette: ThemePalette) => void;
   onTemplateChange: (value: TemplateId) => void;
-  onTogglePdfDark: () => void;
+  onToggleResumeDark: () => void;
   paletteId: string;
   palettes: ThemePalette[];
   templateId: TemplateId;
@@ -27,12 +27,12 @@ interface DesignPanelProps {
 function DesignPanel({
   colors,
   fontFamily,
-  isPdfDark,
+  isResumeDark,
   onColorsChange,
   onFontChange,
   onPaletteChange,
   onTemplateChange,
-  onTogglePdfDark,
+  onToggleResumeDark,
   paletteId,
   palettes,
   templateId,
@@ -64,7 +64,11 @@ function DesignPanel({
       </CollapsibleSection>
 
       <CollapsibleSection isOpenByDefault title={t("pageOptionsLabel")}>
-        <Toggle isChecked={isPdfDark} label={t("pdfDarkModeLabel")} onChange={onTogglePdfDark} />
+        <Toggle
+          isChecked={isResumeDark}
+          label={t("resumeDarkModeLabel")}
+          onChange={onToggleResumeDark}
+        />
       </CollapsibleSection>
     </div>
   );

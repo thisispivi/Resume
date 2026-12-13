@@ -12,13 +12,13 @@ import type { ResumeData } from "@/types";
 
 interface TemplateEditorialProps {
   data: ResumeData;
-  pdfLocale: string;
+  resumeLocale: string;
 }
 
 /** Editorial resume layout with magazine-style hierarchy and dense scannable columns. */
-function TemplateEditorial({ data, pdfLocale }: TemplateEditorialProps) {
+function TemplateEditorial({ data, resumeLocale }: TemplateEditorialProps) {
   const { i18n } = useTranslation();
-  const t = i18n.getFixedT(pdfLocale);
+  const t = i18n.getFixedT(resumeLocale);
 
   return (
     <div className="template template--editorial">
@@ -36,24 +36,24 @@ function TemplateEditorial({ data, pdfLocale }: TemplateEditorialProps) {
         <section className="template-editorial__lead">
           <h2>{t("sectionTitles.profile")}</h2>
           {data.summary ? <p>{data.summary}</p> : null}
-          <PersonalDetailsList compact details={data.personalDetails} pdfLocale={pdfLocale} />
+          <PersonalDetailsList compact details={data.personalDetails} resumeLocale={resumeLocale} />
         </section>
 
         <section className="template-editorial__column template-editorial__column--wide">
           {data.experience && data.experience.length > 0 ? (
             <div className="resume-section">
               <h2 className="resume-section__title">{t("sectionTitles.experience")}</h2>
-              <ExperienceSection entries={data.experience} pdfLocale={pdfLocale} />
+              <ExperienceSection entries={data.experience} resumeLocale={resumeLocale} />
             </div>
           ) : null}
 
           {data.projects && data.projects.length > 0 ? (
             <div className="resume-section">
               <h2 className="resume-section__title">{t("sectionTitles.projects")}</h2>
-              <ProjectsSection entries={data.projects} pdfLocale={pdfLocale} />
+              <ProjectsSection entries={data.projects} resumeLocale={resumeLocale} />
             </div>
           ) : null}
-          <ResumeExtraSections data={data} pdfLocale={pdfLocale} />
+          <ResumeExtraSections data={data} resumeLocale={resumeLocale} />
         </section>
 
         <aside className="template-editorial__column">
@@ -67,7 +67,11 @@ function TemplateEditorial({ data, pdfLocale }: TemplateEditorialProps) {
           {data.education && data.education.length > 0 ? (
             <section className="template-editorial__side-section">
               <h2>{t("sectionTitles.education")}</h2>
-              <EducationSection entries={data.education} layout="compact" pdfLocale={pdfLocale} />
+              <EducationSection
+                entries={data.education}
+                layout="compact"
+                resumeLocale={resumeLocale}
+              />
             </section>
           ) : null}
 
@@ -86,7 +90,7 @@ function TemplateEditorial({ data, pdfLocale }: TemplateEditorialProps) {
               <CertificationsSection
                 entries={data.certifications}
                 layout="compact"
-                pdfLocale={pdfLocale}
+                resumeLocale={resumeLocale}
               />
             </section>
           ) : null}

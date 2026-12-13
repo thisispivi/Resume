@@ -8,7 +8,7 @@ import { formatPeriod, formatSingleDate } from "@/utils/resumeFormat";
 
 interface ResumeExtraSectionsProps {
   data: ResumeData;
-  pdfLocale: string;
+  resumeLocale: string;
   /** Lets a template pass its own section-heading class instead of the shared one. */
   titleClassName?: string;
 }
@@ -49,11 +49,11 @@ const renderEntries = (entries: GenericEntry[]) =>
  */
 function ResumeExtraSections({
   data,
-  pdfLocale,
+  resumeLocale,
   titleClassName = "resume-section__title",
 }: ResumeExtraSectionsProps) {
   const { i18n } = useTranslation();
-  const t = i18n.getFixedT(pdfLocale);
+  const t = i18n.getFixedT(resumeLocale);
 
   const renderSection = (title: string, key: string, children: ReactNode) => (
     <section className="resume-section" key={key}>
@@ -74,7 +74,7 @@ function ResumeExtraSections({
             key: `volunteering-${String(index)}`,
             title: entry.role,
             subtitle: joinParts(entry.organization, entry.location),
-            date: formatPeriod(entry, pdfLocale, t),
+            date: formatPeriod(entry, resumeLocale, t),
             description: entry.description,
             highlights: entry.highlights,
           })),
@@ -93,7 +93,7 @@ function ResumeExtraSections({
             key: `award-${String(index)}`,
             title: entry.title,
             subtitle: entry.issuer,
-            date: formatSingleDate(entry.date, pdfLocale),
+            date: formatSingleDate(entry.date, resumeLocale),
             description: entry.description,
           })),
         ),
@@ -111,7 +111,7 @@ function ResumeExtraSections({
             key: `publication-${String(index)}`,
             title: entry.title,
             subtitle: entry.publisher,
-            date: formatSingleDate(entry.date, pdfLocale),
+            date: formatSingleDate(entry.date, resumeLocale),
             description: entry.description,
             link: entry.link,
           })),
@@ -130,7 +130,7 @@ function ResumeExtraSections({
             key: `course-${String(index)}`,
             title: entry.name,
             subtitle: entry.institution,
-            date: formatSingleDate(entry.date, pdfLocale),
+            date: formatSingleDate(entry.date, resumeLocale),
             description: entry.description,
           })),
         ),

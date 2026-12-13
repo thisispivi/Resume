@@ -53,8 +53,8 @@ export function useResumeBuilder() {
   const initialDataMap = initialState.resumeDataMap ?? DEFAULT_DATA;
 
   const [resumeDataMap, setResumeDataMap] = useState<ResumeDataMap>(initialDataMap);
-  const [pdfLocale, setPdfLocale] = useState<string>(
-    initialState.pdfLocale ?? getFirstLocale(initialDataMap, DEFAULT_LOCALE),
+  const [resumeLocale, setResumeLocale] = useState<string>(
+    initialState.resumeLocale ?? getFirstLocale(initialDataMap, DEFAULT_LOCALE),
   );
   const [templateId, setTemplateId] = useState<TemplateId>(initialState.templateId ?? "modern");
   const [paletteId, setPaletteId] = useState(initialState.paletteId ?? THEME_PALETTES[0].id);
@@ -62,7 +62,7 @@ export function useResumeBuilder() {
     initialState.colors ?? THEME_PALETTES[0].colors,
   );
   const [resumeFont, setResumeFont] = useState<GoogleFont>(initialState.resumeFont ?? DEFAULT_FONT);
-  const [isPdfDark, setIsPdfDark] = useState(initialState.isPdfDark ?? false);
+  const [isResumeDark, setIsResumeDark] = useState(initialState.isResumeDark ?? false);
 
   const [workspaceTab, setWorkspaceTab] = useState<WorkspaceTab>("content");
   const [isPreviewVisible, setIsPreviewVisible] = useState(false);
@@ -92,21 +92,21 @@ export function useResumeBuilder() {
 
   const availableLocales = useMemo(() => Object.keys(resumeDataMap), [resumeDataMap]);
 
-  const activePdfLocale = availableLocales.includes(pdfLocale)
-    ? pdfLocale
+  const activeResumeLocale = availableLocales.includes(resumeLocale)
+    ? resumeLocale
     : getFirstLocale(resumeDataMap, DEFAULT_LOCALE);
 
-  const resumeData = resumeDataMap[activePdfLocale] ?? resumeDataMap[availableLocales[0]];
-  const effectiveColors = isPdfDark ? { ...colors, ...DARK_OVERRIDES } : colors;
+  const resumeData = resumeDataMap[activeResumeLocale] ?? resumeDataMap[availableLocales[0]];
+  const effectiveColors = isResumeDark ? { ...colors, ...DARK_OVERRIDES } : colors;
 
   useEffect(() => {
     const state: PersistedBuilderState = {
       resumeDataMap,
-      pdfLocale: activePdfLocale,
+      resumeLocale: activeResumeLocale,
       templateId,
       paletteId,
       colors,
-      isPdfDark,
+      isResumeDark,
       resumeFont,
     };
     const timer = window.setTimeout(() => {
@@ -114,7 +114,7 @@ export function useResumeBuilder() {
     }, PERSIST_DELAY_MS);
 
     return () => window.clearTimeout(timer);
-  }, [activePdfLocale, colors, isPdfDark, paletteId, resumeDataMap, resumeFont, templateId]);
+  }, [activeResumeLocale, colors, isResumeDark, paletteId, resumeDataMap, resumeFont, templateId]);
 
   // Set on :root (not .app) so portaled dropdowns/modals inherit the palette too
   useEffect(() => {
@@ -148,7 +148,7 @@ export function useResumeBuilder() {
       }
       setUploadErrorKey(null);
       setResumeDataMap(validation.data);
-      setPdfLocale(getFirstLocale(validation.data, DEFAULT_LOCALE));
+      setResumeLocale(getFirstLocale(validation.data, DEFAULT_LOCALE));
       return true;
     } catch (error) {
       console.error("Failed to parse uploaded JSON:", error);
@@ -159,9 +159,9 @@ export function useResumeBuilder() {
 
   const handleResumeChange = useCallback(
     (updated: ResumeData) => {
-      setResumeDataMap((prev) => ({ ...prev, [activePdfLocale]: updated }));
+      setResumeDataMap((prev) => ({ ...prev, [activeResumeLocale]: updated }));
     },
-    [activePdfLocale],
+    [activeResumeLocale],
   );
 
   const handlePaletteChange = useCallback((palette: ThemePalette) => {
@@ -179,11 +179,11 @@ export function useResumeBuilder() {
       if (!locale || resumeDataMap[locale]) return;
       setResumeDataMap((prev) => ({
         ...prev,
-        [locale]: structuredClone(prev[activePdfLocale] ?? buildBlankResumeData()),
+        [locale]: structuredClone(prev[activeResumeLocale] ?? buildBlankResumeData()),
       }));
-      setPdfLocale(locale);
+      setResumeLocale(locale);
     },
-    [activePdfLocale, resumeDataMap],
+    [activeResumeLocale, resumeDataMap],
   );
 
   const handleRemoveLocale = useCallback(
@@ -193,7 +193,7 @@ export function useResumeBuilder() {
       const next = { ...resumeDataMap };
       delete next[locale];
       setResumeDataMap(next);
-      setPdfLocale(getFirstLocale(next, DEFAULT_LOCALE));
+      setResumeLocale(getFirstLocale(next, DEFAULT_LOCALE));
     },
     [resumeDataMap],
   );
@@ -202,14 +202,14 @@ export function useResumeBuilder() {
     setHasStorageError(!clearPersistedState());
     setUploadErrorKey(null);
     setResumeDataMap(DEFAULT_DATA);
-    setPdfLocale(getFirstLocale(DEFAULT_DATA, DEFAULT_LOCALE));
+    setResumeLocale(getFirstLocale(DEFAULT_DATA, DEFAULT_LOCALE));
     setIsStartOpen(true);
   }, []);
 
   const handleStartBlank = useCallback(() => {
     const blankLocale = getFirstLocale(resumeDataMap, DEFAULT_LOCALE);
     setResumeDataMap({ [blankLocale]: buildBlankResumeData() });
-    setPdfLocale(blankLocale);
+    setResumeLocale(blankLocale);
     setUploadErrorKey(null);
     setIsStartOpen(false);
     setWorkspaceTab("content");
@@ -253,7 +253,7 @@ export function useResumeBuilder() {
   }, []);
 
   return {
-    activePdfLocale,
+    activeResumeLocale,
     dismissPdfExportError: () => setHasPdfExportError(false),
     hasPdfExportError,
     hasStorageError,
@@ -272,12 +272,12 @@ export function useResumeBuilder() {
     designPanel: {
       colors,
       fontFamily: resumeFont.family,
-      isPdfDark,
+      isResumeDark,
       onColorsChange: handleColorsChange,
       onFontChange: setResumeFont,
       onPaletteChange: handlePaletteChange,
       onTemplateChange: setTemplateId,
-      onTogglePdfDark: () => setIsPdfDark((prev) => !prev),
+      onToggleResumeDark: () => setIsResumeDark((prev) => !prev),
       paletteId,
       palettes: THEME_PALETTES,
       templateId,
@@ -288,11 +288,11 @@ export function useResumeBuilder() {
       onAddLocale: handleAddLocale,
       onDownloadData: () => downloadJsonFile(resumeDataMap, "resume-data.json"),
       onDownloadTemplate: () => downloadJsonFile(buildResumeTemplate(), "resume-template.json"),
-      onPdfLocaleChange: setPdfLocale,
+      onResumeLocaleChange: setResumeLocale,
       onRemoveLocale: handleRemoveLocale,
       onReset: handleReset,
       onUploadData: (file: File | null) => void importJson(file),
-      pdfLocale: activePdfLocale,
+      resumeLocale: activeResumeLocale,
       uploadError,
     },
     workspace: {
@@ -300,7 +300,7 @@ export function useResumeBuilder() {
       isHiddenOnMobile: isPreviewVisible,
       onTabChange: handleSelectTab,
     },
-    previewStage: { isFontLoading, isPdfDark, themeStyle: pdfThemeStyle },
+    previewStage: { isFontLoading, isResumeDark, themeStyle: pdfThemeStyle },
     mobileNav: {
       activeTab: workspaceTab,
       isPreviewVisible,

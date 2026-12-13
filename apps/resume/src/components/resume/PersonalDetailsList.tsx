@@ -4,14 +4,14 @@ import type { PersonalDetails } from "@/types";
 
 interface PersonalDetailsListProps {
   details?: PersonalDetails;
-  pdfLocale: string;
+  resumeLocale: string;
   compact?: boolean;
 }
 
 /** Renders optional personal facts such as location, license, age, and availability. */
-function PersonalDetailsList({ compact = false, details, pdfLocale }: PersonalDetailsListProps) {
+function PersonalDetailsList({ compact = false, details, resumeLocale }: PersonalDetailsListProps) {
   const { i18n } = useTranslation();
-  const t = i18n.getFixedT(pdfLocale);
+  const t = i18n.getFixedT(resumeLocale);
   const entries = PERSONAL_DETAIL_FIELDS.map(({ key, labelKey }) => ({
     key,
     label: t(labelKey),

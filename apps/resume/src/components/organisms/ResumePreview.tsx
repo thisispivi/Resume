@@ -18,7 +18,7 @@ import type { ResumeData, TemplateId } from "@/types";
 interface ResumePreviewProps {
   data: ResumeData;
   templateId: TemplateId;
-  pdfLocale: string;
+  resumeLocale: string;
 }
 
 const templateMap = {
@@ -74,7 +74,7 @@ function visibleResume(data: ResumeData): ResumeData {
 }
 
 /** Renders the selected resume template inside a preview container. */
-function ResumePreview({ data, templateId, pdfLocale }: ResumePreviewProps) {
+function ResumePreview({ data, templateId, resumeLocale }: ResumePreviewProps) {
   const Template = templateMap[templateId] ?? TemplateModern;
 
   return (
@@ -82,9 +82,9 @@ function ResumePreview({ data, templateId, pdfLocale }: ResumePreviewProps) {
       <div
         className={`resume-preview__page resume-preview__page--${templateId}`}
         id="resume-preview"
-        lang={pdfLocale}
+        lang={resumeLocale}
       >
-        <Template data={visibleResume(data)} pdfLocale={pdfLocale} />
+        <Template data={visibleResume(data)} resumeLocale={resumeLocale} />
       </div>
     </div>
   );

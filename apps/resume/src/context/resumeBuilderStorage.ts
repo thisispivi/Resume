@@ -9,11 +9,11 @@ const STORAGE_KEY = "resume-builder-state-v3";
 
 export interface PersistedBuilderState {
   resumeDataMap?: ResumeDataMap;
-  pdfLocale?: string;
+  resumeLocale?: string;
   templateId?: TemplateId;
   paletteId?: string;
   colors?: ThemeColors;
-  isPdfDark?: boolean;
+  isResumeDark?: boolean;
   resumeFont?: GoogleFont;
 }
 
@@ -52,7 +52,7 @@ export const readPersistedState = (): PersistedBuilderState => {
     const state: PersistedBuilderState = {};
     const resumeValidation = validateResumeDataMap(parsed.resumeDataMap);
     if (resumeValidation.data) state.resumeDataMap = resumeValidation.data;
-    if (typeof parsed.pdfLocale === "string") state.pdfLocale = parsed.pdfLocale;
+    if (typeof parsed.pdfLocale === "string") state.resumeLocale = parsed.pdfLocale;
     if (isTemplateId(parsed.templateId)) state.templateId = parsed.templateId;
     if (
       typeof parsed.paletteId === "string" &&
@@ -61,7 +61,7 @@ export const readPersistedState = (): PersistedBuilderState => {
       state.paletteId = parsed.paletteId;
     }
     if (isThemeColors(parsed.colors)) state.colors = parsed.colors;
-    if (typeof parsed.isPdfDark === "boolean") state.isPdfDark = parsed.isPdfDark;
+    if (typeof parsed.isPdfDark === "boolean") state.isResumeDark = parsed.isPdfDark;
     state.resumeFont = findFont(parsed.resumeFont);
     return state;
   } catch (error) {
@@ -71,8 +71,12 @@ export const readPersistedState = (): PersistedBuilderState => {
 };
 
 export function savePersistedState(state: PersistedBuilderState) {
+  const { resumeLocale, isResumeDark, ...data } = state;
   try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    window.localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({ ...data, pdfLocale: resumeLocale, isPdfDark: isResumeDark }),
+    );
     return true;
   } catch {
     return false;

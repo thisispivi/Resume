@@ -14,13 +14,13 @@ import type { ResumeData } from "@/types";
 
 interface TemplateNeoProps {
   data: ResumeData;
-  pdfLocale: string;
+  resumeLocale: string;
 }
 
 /** Neo resume layout with a gradient hero header and card-style entries. */
-function TemplateNeo({ data, pdfLocale }: TemplateNeoProps) {
+function TemplateNeo({ data, resumeLocale }: TemplateNeoProps) {
   const { i18n } = useTranslation();
-  const t = i18n.getFixedT(pdfLocale);
+  const t = i18n.getFixedT(resumeLocale);
 
   return (
     <div className="template template--neo">
@@ -31,7 +31,11 @@ function TemplateNeo({ data, pdfLocale }: TemplateNeoProps) {
         <div className="template-neo__meta">
           <ContactList contact={data.contact} />
           {hasPersonalDetails(data.personalDetails) ? (
-            <PersonalDetailsList compact details={data.personalDetails} pdfLocale={pdfLocale} />
+            <PersonalDetailsList
+              compact
+              details={data.personalDetails}
+              resumeLocale={resumeLocale}
+            />
           ) : null}
         </div>
       </header>
@@ -47,7 +51,7 @@ function TemplateNeo({ data, pdfLocale }: TemplateNeoProps) {
         {data.experience && data.experience.length > 0 ? (
           <section className="template-neo__card">
             <h2 className="template-neo__card-title">{t("sectionTitles.experience")}</h2>
-            <ExperienceSection entries={data.experience} pdfLocale={pdfLocale} />
+            <ExperienceSection entries={data.experience} resumeLocale={resumeLocale} />
           </section>
         ) : null}
 
@@ -55,7 +59,7 @@ function TemplateNeo({ data, pdfLocale }: TemplateNeoProps) {
           {data.education && data.education.length > 0 ? (
             <section className="template-neo__card">
               <h2 className="template-neo__card-title">{t("sectionTitles.education")}</h2>
-              <EducationSection entries={data.education} pdfLocale={pdfLocale} />
+              <EducationSection entries={data.education} resumeLocale={resumeLocale} />
             </section>
           ) : null}
 
@@ -72,11 +76,11 @@ function TemplateNeo({ data, pdfLocale }: TemplateNeoProps) {
         {data.projects && data.projects.length > 0 ? (
           <section className="template-neo__card">
             <h2 className="template-neo__card-title">{t("sectionTitles.projects")}</h2>
-            <ProjectsSection entries={data.projects} pdfLocale={pdfLocale} />
+            <ProjectsSection entries={data.projects} resumeLocale={resumeLocale} />
           </section>
         ) : null}
 
-        <ResumeExtraSections data={data} pdfLocale={pdfLocale} />
+        <ResumeExtraSections data={data} resumeLocale={resumeLocale} />
 
         <div className="template-neo__grid">
           {data.languages && data.languages.length > 0 ? (
@@ -91,7 +95,7 @@ function TemplateNeo({ data, pdfLocale }: TemplateNeoProps) {
           {data.certifications && data.certifications.length > 0 ? (
             <section className="template-neo__card">
               <h2 className="template-neo__card-title">{t("sectionTitles.certifications")}</h2>
-              <CertificationsSection entries={data.certifications} pdfLocale={pdfLocale} />
+              <CertificationsSection entries={data.certifications} resumeLocale={resumeLocale} />
             </section>
           ) : null}
         </div>

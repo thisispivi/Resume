@@ -13,13 +13,13 @@ import type { ResumeData } from "@/types";
 
 interface TemplateBoldProps {
   data: ResumeData;
-  pdfLocale: string;
+  resumeLocale: string;
 }
 
 /** Bold resume layout with oversized editorial type and a heavy accent rule. */
-function TemplateBold({ data, pdfLocale }: TemplateBoldProps) {
+function TemplateBold({ data, resumeLocale }: TemplateBoldProps) {
   const { i18n } = useTranslation();
-  const t = i18n.getFixedT(pdfLocale);
+  const t = i18n.getFixedT(resumeLocale);
 
   return (
     <div className="template template--bold">
@@ -30,7 +30,11 @@ function TemplateBold({ data, pdfLocale }: TemplateBoldProps) {
         <div className="template-bold__meta">
           <ContactList contact={data.contact} />
           {hasPersonalDetails(data.personalDetails) ? (
-            <PersonalDetailsList compact details={data.personalDetails} pdfLocale={pdfLocale} />
+            <PersonalDetailsList
+              compact
+              details={data.personalDetails}
+              resumeLocale={resumeLocale}
+            />
           ) : null}
         </div>
       </header>
@@ -45,32 +49,32 @@ function TemplateBold({ data, pdfLocale }: TemplateBoldProps) {
       {data.experience && data.experience.length > 0 ? (
         <section className="resume-section">
           <h2 className="resume-section__title">{t("sectionTitles.experience")}</h2>
-          <ExperienceSection entries={data.experience} pdfLocale={pdfLocale} />
+          <ExperienceSection entries={data.experience} resumeLocale={resumeLocale} />
         </section>
       ) : null}
 
       {data.education && data.education.length > 0 ? (
         <section className="resume-section">
           <h2 className="resume-section__title">{t("sectionTitles.education")}</h2>
-          <EducationSection entries={data.education} pdfLocale={pdfLocale} />
+          <EducationSection entries={data.education} resumeLocale={resumeLocale} />
         </section>
       ) : null}
 
       {data.projects && data.projects.length > 0 ? (
         <section className="resume-section">
           <h2 className="resume-section__title">{t("sectionTitles.projects")}</h2>
-          <ProjectsSection entries={data.projects} pdfLocale={pdfLocale} />
+          <ProjectsSection entries={data.projects} resumeLocale={resumeLocale} />
         </section>
       ) : null}
 
       {data.certifications && data.certifications.length > 0 ? (
         <section className="resume-section">
           <h2 className="resume-section__title">{t("sectionTitles.certifications")}</h2>
-          <CertificationsSection entries={data.certifications} pdfLocale={pdfLocale} />
+          <CertificationsSection entries={data.certifications} resumeLocale={resumeLocale} />
         </section>
       ) : null}
 
-      <ResumeExtraSections data={data} pdfLocale={pdfLocale} />
+      <ResumeExtraSections data={data} resumeLocale={resumeLocale} />
 
       <div className="template-bold__footer-grid">
         {data.skills && data.skills.length > 0 ? (
