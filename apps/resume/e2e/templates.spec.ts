@@ -6,7 +6,22 @@ const data = {
     name: "Template fixture",
     jobTitle: "Engineer",
     contact: [],
-    experience: [{ position: "Engineer", company: "Example Studio", startDate: "2020-03" }],
+    personalDetails: {
+      birthPlace: "Example birthplace",
+      gender: "Example gender",
+      maritalStatus: "Example marital status",
+      noticePeriod: "Example notice period",
+      willingToRelocate: "Example relocation",
+      desiredSalary: "Example salary",
+    },
+    experience: [
+      {
+        position: "Engineer",
+        company: "Example Studio",
+        startDate: "2020-03",
+        technologies: ["Work technology"],
+      },
+    ],
     education: [
       {
         degree: "Master of Science",
@@ -30,7 +45,12 @@ const data = {
       { name: "Fourth project" },
     ],
     certifications: [
-      { name: "Example Certification", expiryDate: "2028-04", credentialId: "CERT-123" },
+      {
+        name: "Example Certification",
+        expiryDate: "2028-04",
+        credentialId: "CERT-123",
+        link: "https://example.com/credential",
+      },
     ],
     languages: [{ language: "English", proficiency: "Native" }, { language: "English" }],
     skills: [
@@ -69,6 +89,8 @@ test("renders the resume fields consistently in all 15 templates", async ({ page
     "Example Certification",
     "Apr 2028",
     "CERT-123",
+    "Work technology",
+    ...Object.values(data["en-US"].personalDetails),
   ];
   for (const template of await templates.all()) {
     const name = await template.innerText();
@@ -85,6 +107,36 @@ test("renders the resume fields consistently in all 15 templates", async ({ page
     const pdf = await readFile(await (await pdfPromise).path(), "latin1");
     expect(pdf, name).toMatch(/^%PDF-/);
     expect(pdf, name).toContain("/URI (https://example.com/portfolio)");
+    expect(pdf, name).toContain("/URI (https://example.com/credential)");
   }
   expect(keyWarnings).toEqual([]);
+});
+
+test("does not print headings for blank sections", async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem(
+      "resume-builder-state-v3",
+      JSON.stringify({
+        resumeDataMap: {
+          "en-US": {
+            name: "Example",
+            jobTitle: "Engineer",
+            contact: [{ type: "email", value: "" }],
+            personalDetails: { gender: " " },
+            experience: [{ position: "" }],
+            education: [{ degree: "" }],
+            skills: [{ category: " ", items: [""] }],
+            projects: [{ name: "" }],
+            certifications: [{ name: "" }],
+            volunteering: [{ organization: "" }],
+            interests: [""],
+            customSections: [{ title: "Blank section", entries: [{ title: "" }] }],
+          },
+        },
+      }),
+    );
+  });
+  await page.goto("/");
+  await expect(page.locator("#resume-preview h1")).toHaveText("Example");
+  await expect(page.locator("#resume-preview h2")).toHaveCount(0);
 });

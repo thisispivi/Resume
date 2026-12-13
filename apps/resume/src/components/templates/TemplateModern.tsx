@@ -31,10 +31,12 @@ function TemplateModern({ data, pdfLocale }: TemplateModernProps) {
           <p className="template-modern__title">{data.jobTitle}</p>
         </div>
 
-        <div className="template-modern__section">
-          <h2 className="template-modern__section-title">{t("sectionTitles.contact")}</h2>
-          <ContactList contact={data.contact} />
-        </div>
+        {data.contact.length > 0 ? (
+          <div className="template-modern__section">
+            <h2 className="template-modern__section-title">{t("sectionTitles.contact")}</h2>
+            <ContactList contact={data.contact} />
+          </div>
+        ) : null}
 
         {hasPersonalDetails(data.personalDetails) ? (
           <div className="template-modern__section">

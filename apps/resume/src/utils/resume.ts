@@ -2,7 +2,9 @@ import type { PersonalDetails, ResumeData, ResumeDataMap } from "@/types";
 
 /** Returns true if any personal-details field has a non-empty value. */
 export const hasPersonalDetails = (details?: PersonalDetails) =>
-  Boolean(details && Object.values(details).some(Boolean));
+  Boolean(
+    details && Object.values(details).some((value) => typeof value === "string" && value.trim()),
+  );
 
 /**
  * Returns a starter ResumeDataMap with example values for every supported

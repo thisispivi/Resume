@@ -29,10 +29,12 @@ function TemplateCompact({ data, pdfLocale }: TemplateCompactProps) {
           <p className="template-compact__title">{data.jobTitle}</p>
         </div>
 
-        <div className="template-compact__section">
-          <h2 className="template-compact__section-title">{t("sectionTitles.contact")}</h2>
-          <ContactList contact={data.contact} />
-        </div>
+        {data.contact.length > 0 ? (
+          <div className="template-compact__section">
+            <h2 className="template-compact__section-title">{t("sectionTitles.contact")}</h2>
+            <ContactList contact={data.contact} />
+          </div>
+        ) : null}
 
         {hasPersonalDetails(data.personalDetails) ? (
           <div className="template-compact__section">

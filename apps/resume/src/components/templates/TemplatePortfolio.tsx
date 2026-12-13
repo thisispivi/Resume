@@ -35,10 +35,12 @@ function TemplatePortfolio({ data, pdfLocale }: TemplatePortfolioProps) {
 
       <div className="template-portfolio__body">
         <aside className="template-portfolio__sidebar">
-          <section className="template-portfolio__section">
-            <h2 className="template-portfolio__section-title">{t("sectionTitles.contact")}</h2>
-            <ContactList contact={data.contact} />
-          </section>
+          {data.contact.length > 0 ? (
+            <section className="template-portfolio__section">
+              <h2 className="template-portfolio__section-title">{t("sectionTitles.contact")}</h2>
+              <ContactList contact={data.contact} />
+            </section>
+          ) : null}
 
           {hasPersonalDetails(data.personalDetails) ? (
             <section className="template-portfolio__section">

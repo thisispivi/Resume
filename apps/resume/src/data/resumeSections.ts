@@ -1,3 +1,5 @@
+import type { PersonalDetails } from "@/types";
+
 /**
  * How a single entry field is rendered by the content editor.
  *
@@ -273,7 +275,7 @@ export const CUSTOM_ENTRY_FIELDS: FieldDef[] = [
 ];
 
 /** Personal-details fields, in the order Europass-style resumes list them. */
-export const PERSONAL_DETAIL_FIELDS: FieldDef[] = [
+export const PERSONAL_DETAIL_FIELDS: (FieldDef & { key: keyof PersonalDetails })[] = [
   { key: "location", kind: "text", labelKey: "fieldLabels.location" },
   { key: "birthDate", kind: "text", labelKey: "fieldLabels.birthDate" },
   { key: "birthPlace", kind: "text", labelKey: "fieldLabels.birthPlace" },

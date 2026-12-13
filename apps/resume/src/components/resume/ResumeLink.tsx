@@ -1,12 +1,13 @@
 interface ResumeLinkProps {
   href?: string;
+  label?: string;
 }
 
-function ResumeLink({ href }: ResumeLinkProps) {
-  if (!href) return null;
+function ResumeLink({ href, label }: ResumeLinkProps) {
+  if (!href?.trim()) return null;
   return (
     <a className="resume-entry__link" href={href} rel="noopener noreferrer" target="_blank">
-      {href}
+      {label ?? href}
     </a>
   );
 }

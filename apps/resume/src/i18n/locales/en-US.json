@@ -93,6 +93,8 @@
     "references": "References"
   },
   "fieldLabels": {
+    "technologies": "Technologies",
+    "credentialLink": "View credential",
     "present": "Present",
     "grade": "Grade",
     "thesis": "Thesis",

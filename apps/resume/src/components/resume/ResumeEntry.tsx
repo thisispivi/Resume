@@ -20,7 +20,9 @@ function ResumeEntry({
   const entryClass = layout === "timeline" ? "template-timeline__entry" : "resume-entry";
   const prefix = layout === "timeline" ? "template-timeline__entry-" : "resume-entry__";
   const compact = layout === "compact";
-  const heading = <h3 className={compact ? undefined : prefix + "title"}>{title}</h3>;
+  const heading = title ? (
+    <h3 className={compact ? undefined : prefix + "title"}>{title}</h3>
+  ) : null;
   const period =
     date === undefined ? null : (
       <span className={compact ? undefined : prefix + "date"}>{date}</span>

@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import { PERSONAL_DETAIL_FIELDS } from "@/data/resumeSections";
 import type { PersonalDetails } from "@/types";
 
 interface PersonalDetailsListProps {
@@ -7,24 +8,15 @@ interface PersonalDetailsListProps {
   compact?: boolean;
 }
 
-const detailFields: { key: keyof PersonalDetails; labelKey: string }[] = [
-  { key: "location", labelKey: "fieldLabels.location" },
-  { key: "birthDate", labelKey: "fieldLabels.birthDate" },
-  { key: "age", labelKey: "fieldLabels.age" },
-  { key: "nationality", labelKey: "fieldLabels.nationality" },
-  { key: "drivingLicense", labelKey: "fieldLabels.drivingLicense" },
-  { key: "workAuthorization", labelKey: "fieldLabels.workAuthorization" },
-  { key: "availability", labelKey: "fieldLabels.availability" },
-  { key: "pronouns", labelKey: "fieldLabels.pronouns" },
-];
-
 /** Renders optional personal facts such as location, license, age, and availability. */
 function PersonalDetailsList({ compact = false, details, pdfLocale }: PersonalDetailsListProps) {
   const { i18n } = useTranslation();
   const t = i18n.getFixedT(pdfLocale);
-  const entries = detailFields
-    .map(({ key, labelKey }) => ({ key, label: t(labelKey), value: details?.[key] }))
-    .filter((entry) => entry.value);
+  const entries = PERSONAL_DETAIL_FIELDS.map(({ key, labelKey }) => ({
+    key,
+    label: t(labelKey),
+    value: details?.[key],
+  })).filter((entry) => entry.value?.trim());
 
   if (entries.length === 0) return null;
 

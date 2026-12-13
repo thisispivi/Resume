@@ -21,29 +21,13 @@ import type {
   Volunteering,
 } from "@/types";
 import { CONTACT_TYPES } from "@/data/contactTypes";
+import { PERSONAL_DETAIL_FIELDS } from "@/data/resumeSections";
 import { parseDurationString } from "@/utils/dates";
 
 const CONTACT_TYPE_VALUES = new Set<string>(CONTACT_TYPES.map((config) => config.type));
 
 /** Legacy fixed-object contact keys (pre-v3), kept only to migrate old data on load. */
 const LEGACY_CONTACT_KEYS: ContactType[] = ["email", "phone", "linkedin", "github", "website"];
-
-const PERSONAL_DETAIL_KEYS: (keyof PersonalDetails)[] = [
-  "location",
-  "birthDate",
-  "birthPlace",
-  "age",
-  "nationality",
-  "gender",
-  "maritalStatus",
-  "drivingLicense",
-  "workAuthorization",
-  "availability",
-  "noticePeriod",
-  "willingToRelocate",
-  "desiredSalary",
-  "pronouns",
-];
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null && !Array.isArray(value);
@@ -120,7 +104,7 @@ const readPersonalDetails = (value: unknown): PersonalDetails | undefined => {
   if (!isRecord(value)) return undefined;
 
   const details: PersonalDetails = {};
-  PERSONAL_DETAIL_KEYS.forEach((key) => {
+  PERSONAL_DETAIL_FIELDS.forEach(({ key }) => {
     const fieldValue = readString(value[key]);
     if (fieldValue) details[key] = fieldValue;
   });

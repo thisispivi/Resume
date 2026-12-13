@@ -93,6 +93,8 @@
     "references": "Referenze"
   },
   "fieldLabels": {
+    "technologies": "Tecnologie",
+    "credentialLink": "Vedi certificazione",
     "present": "in corso",
     "grade": "Voto",
     "thesis": "Tesi",
