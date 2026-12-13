@@ -125,6 +125,15 @@
     animation: fade-in $duration-fast $ease-out both;
   }
 
+  &__undo {
+    font-size: $fs-sm;
+    color: var(--ink-secondary);
+
+    &--empty {
+      position: absolute;
+    }
+  }
+
   &__add {
     align-self: flex-start;
     padding: $space-2 $space-3;

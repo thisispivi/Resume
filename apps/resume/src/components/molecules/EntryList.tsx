@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
+import Button from "@/components/atoms/Button";
 import ChevronDownIcon from "@/assets/icons/chevron-down.svg?react";
 import TrashIcon from "@/assets/icons/trash.svg?react";
 import type { EditableEntry } from "@/components/molecules/EntryFields";
@@ -38,13 +39,34 @@ function EntryList<T extends EditableEntry>({
   const { t } = useTranslation();
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
+  const [removed, setRemoved] = useState<{ entry: T; index: number; remaining: T[] } | null>(null);
+  const undo = removed?.remaining === entries ? removed : null;
+  const undoRef = useRef<HTMLButtonElement>(null);
+  const addRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (undo) undoRef.current?.focus();
+  }, [undo]);
+
+  const handleUndo = () => {
+    if (!undo) return;
+    const restored = [...entries];
+    restored.splice(undo.index, 0, undo.entry);
+    onChange(restored);
+    setRemoved(null);
+    setOpenIndex((current) => (current !== null && current >= undo.index ? current + 1 : current));
+    addRef.current?.focus();
+  };
+
   const handleAdd = () => {
     onChange([...entries, structuredClone(emptyEntry)]);
     setOpenIndex(entries.length);
   };
 
   const handleRemove = (index: number) => {
-    onChange(entries.filter((_, position) => position !== index));
+    const remaining = entries.filter((_, position) => position !== index);
+    setRemoved({ entry: entries[index], index, remaining });
+    onChange(remaining);
     setOpenIndex((current) => {
       if (current === null || current === index) return null;
       return current > index ? current - 1 : current;
@@ -154,7 +176,21 @@ function EntryList<T extends EditableEntry>({
         </details>
       ))}
 
-      <button className="entry-list__add" onClick={handleAdd} type="button">
+      <div
+        className={undo ? "entry-list__undo" : "entry-list__undo entry-list__undo--empty"}
+        role="status"
+      >
+        {undo ? (
+          <span>
+            {t("editor.entryRemoved")}{" "}
+            <Button onClick={handleUndo} ref={undoRef} size="sm" variant="ghost">
+              {t("editor.undo")}
+            </Button>
+          </span>
+        ) : null}
+      </div>
+
+      <button className="entry-list__add" onClick={handleAdd} ref={addRef} type="button">
         + {addLabel}
       </button>
     </div>
