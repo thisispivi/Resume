@@ -1,0 +1,49 @@
+import { expect, test } from "@playwright/test";
+
+const invalidLocaleFile = {
+  name: "resume.json",
+  mimeType: "application/json",
+  buffer: Buffer.from(
+    JSON.stringify({
+      en_US: { name: "Imported resume", contact: [], experience: [{ startDate: "2021-03" }] },
+    }),
+  ),
+};
+
+test("rejects an invalid locale without replacing the current resume", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Edit the example" }).click();
+  const preview = page.locator("#resume-preview");
+  const originalResume = await preview.innerText();
+
+  await page.getByRole("tab", { name: "Export", exact: true }).click();
+  await page.locator('input[type="file"]:visible').setInputFiles(invalidLocaleFile);
+
+  await expect(page.getByText("Resume language keys must be valid language tags")).toBeVisible();
+  expect(await preview.innerText()).toBe(originalResume);
+});
+
+test("shows an invalid locale error in the welcome dialog", async ({ page }) => {
+  await page.goto("/");
+  const welcome = page.getByRole("dialog");
+  await welcome.locator('input[type="file"]').setInputFiles(invalidLocaleFile);
+  await expect(welcome.getByRole("alert")).toContainText(
+    "Resume language keys must be valid language tags",
+  );
+});
+
+test("keeps the editor usable when the preview cannot render", async ({ page }) => {
+  await page.addInitScript(() => {
+    Intl.DateTimeFormat = new Proxy(Intl.DateTimeFormat, {
+      construct() {
+        throw new Error("Formatting failed");
+      },
+    });
+  });
+
+  await page.goto("/");
+  await page.getByRole("button", { name: "Edit the example" }).click();
+  await expect(page.getByText("The resume preview could not be displayed.")).toBeVisible();
+  await page.getByRole("tab", { name: "Export", exact: true }).click();
+  await expect(page.getByText("Import JSON", { exact: true })).toBeVisible();
+});
