@@ -24,17 +24,11 @@
     padding: 0;
   }
 
-  .navbar,
-  .sidebar,
-  .fab-download {
+  .navbar {
     display: none !important;
   }
 
   .app {
     padding-top: 0;
-  }
-
-  .preview-container {
-    margin-left: 0;
   }
 }

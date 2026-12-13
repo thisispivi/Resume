@@ -225,7 +225,6 @@ export type TemplateLayout = "sidebar-left" | "sidebar-right" | "columns" | "sin
 /** Metadata for a selectable resume template option. */
 export interface TemplateOption {
   id: TemplateId;
-  labelKey: string;
   fallbackLabel: string;
   layout: TemplateLayout;
 }

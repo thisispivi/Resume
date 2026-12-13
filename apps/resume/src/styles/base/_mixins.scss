@@ -74,12 +74,6 @@
   white-space: nowrap;
 }
 
-// Glass effect for surfaces
-@mixin glass-surface {
-  background: rgba(var(--surface-rgb, 255, 255, 255), 0.8);
-  backdrop-filter: blur(0.75rem);
-}
-
 // Card / elevated surface
 @mixin card {
   background: var(--color-surface);
@@ -90,12 +84,6 @@
 // Responsive breakpoint helpers
 @mixin below($bp) {
   @media (max-width: $bp) {
-    @content;
-  }
-}
-
-@mixin above($bp) {
-  @media (min-width: $bp) {
     @content;
   }
 }

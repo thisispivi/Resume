@@ -4,7 +4,8 @@ import ResumeLink from "@/components/resume/ResumeLink";
 import ResumeTags from "@/components/resume/ResumeTags";
 import ResumeHighlights from "@/components/resume/ResumeHighlights";
 import type { ResumeData } from "@/types";
-import { formatPeriod, formatSingleDate } from "@/utils/resumeFormat";
+import { formatDateValue } from "@/utils/dates";
+import { formatPeriod, joinMeta } from "@/utils/resumeFormat";
 
 interface ResumeExtraSectionsProps {
   data: ResumeData;
@@ -22,9 +23,6 @@ interface GenericEntry {
   highlights?: string[];
   link?: string;
 }
-
-/** Joins the non-empty parts of a subtitle line, e.g. "Issuer · Location". */
-const joinParts = (...parts: (string | undefined)[]) => parts.filter(Boolean).join(" · ");
 
 /** Renders a run of generic entries; shared by every section below. */
 const renderEntries = (entries: GenericEntry[]) =>
@@ -73,7 +71,7 @@ function ResumeExtraSections({
           data.volunteering.map((entry, index) => ({
             key: `volunteering-${String(index)}`,
             title: entry.role,
-            subtitle: joinParts(entry.organization, entry.location),
+            subtitle: joinMeta(entry.organization, entry.location),
             date: formatPeriod(entry, resumeLocale, t),
             description: entry.description,
             highlights: entry.highlights,
@@ -93,7 +91,7 @@ function ResumeExtraSections({
             key: `award-${String(index)}`,
             title: entry.title,
             subtitle: entry.issuer,
-            date: formatSingleDate(entry.date, resumeLocale),
+            date: formatDateValue(entry.date, resumeLocale),
             description: entry.description,
           })),
         ),
@@ -111,7 +109,7 @@ function ResumeExtraSections({
             key: `publication-${String(index)}`,
             title: entry.title,
             subtitle: entry.publisher,
-            date: formatSingleDate(entry.date, resumeLocale),
+            date: formatDateValue(entry.date, resumeLocale),
             description: entry.description,
             link: entry.link,
           })),
@@ -130,7 +128,7 @@ function ResumeExtraSections({
             key: `course-${String(index)}`,
             title: entry.name,
             subtitle: entry.institution,
-            date: formatSingleDate(entry.date, resumeLocale),
+            date: formatDateValue(entry.date, resumeLocale),
             description: entry.description,
           })),
         ),
@@ -183,7 +181,7 @@ function ResumeExtraSections({
             (data.references ?? []).map((entry, index) => ({
               key: `reference-${String(index)}`,
               title: entry.name,
-              subtitle: joinParts(entry.role, entry.organization),
+              subtitle: joinMeta(entry.role, entry.organization),
               date: entry.contact,
               description: entry.note,
             })),
