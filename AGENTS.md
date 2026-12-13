@@ -14,7 +14,8 @@ copy rules into them.
 - `apps/resume/src/components/` follows Atomic Design: `atoms`, `molecules`,
   `organisms`, and the resume `templates`.
 - `apps/resume/src/data/` holds palettes, fonts, templates, and section metadata;
-  `apps/resume/src/context/` the resume state.
+  `apps/resume/src/context/` provides the app theme, and `apps/resume/src/pages/`
+  contains `ResumeBuilderPage`, which owns the resume state and persistence.
 - `mine.json` at the root is your personal resume data. It is gitignored and
   never committed.
 
@@ -23,7 +24,7 @@ copy rules into them.
 From the repository root, every change must pass:
 
 ```bash
-pnpm lint && pnpm format:check && pnpm knip && pnpm selfcheck && pnpm test && pnpm build && pnpm audit && pnpm test:e2e
+pnpm lint && pnpm format:check && pnpm knip && pnpm selfcheck && pnpm test && pnpm build && pnpm audit && pnpm peers check && pnpm test:e2e
 ```
 
 Install the browser for `pnpm test:e2e` with
