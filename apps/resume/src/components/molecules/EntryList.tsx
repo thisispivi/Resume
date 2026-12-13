@@ -4,9 +4,8 @@ import { useTranslation } from "react-i18next";
 import Button from "@/components/atoms/Button";
 import ChevronDownIcon from "@/assets/icons/chevron-down.svg?react";
 import TrashIcon from "@/assets/icons/trash.svg?react";
-import type { EditableEntry } from "@/components/molecules/EntryFields";
 
-interface EntryListProps<T extends EditableEntry> {
+interface EntryListProps<T extends object> {
   entries: T[];
   onChange: (entries: T[]) => void;
   /** Blank entry appended by the add button. */
@@ -27,7 +26,7 @@ interface EntryListProps<T extends EditableEntry> {
  * leaving `<details>` to manage its own state would expand the wrong row after
  * a reorder. One entry is open at a time, which also keeps long lists readable.
  */
-function EntryList<T extends EditableEntry>({
+function EntryList<T extends object>({
   addLabel,
   emptyEntry,
   emptyMessage,

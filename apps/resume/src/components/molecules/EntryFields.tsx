@@ -4,14 +4,12 @@ import MonthInput from "@/components/atoms/MonthInput";
 import StringListInput from "@/components/atoms/StringListInput";
 import TextArea from "@/components/atoms/TextArea";
 import TextInput from "@/components/atoms/TextInput";
+import { readEntryField } from "@/utils/resume";
 import type { FieldDef } from "@/data/resumeSections";
-
-/** An entry being edited, addressed by the string keys declared in its FieldDef list. */
-export type EditableEntry = Record<string, unknown>;
 
 interface EntryFieldsProps {
   fields: FieldDef[];
-  entry: EditableEntry;
+  entry: object;
   onChange: (key: string, value: unknown) => void;
 }
 
@@ -29,7 +27,9 @@ function EntryFields({ entry, fields, onChange }: EntryFieldsProps) {
   return (
     <div className="entry-fields">
       {fields.map((field) => {
-        if (field.hiddenWhenTrue && entry[field.hiddenWhenTrue] === true) return null;
+        if (field.hiddenWhenTrue && readEntryField(entry, field.hiddenWhenTrue) === true)
+          return null;
+        const value = readEntryField(entry, field.key);
 
         const label = t(field.labelKey);
         const placeholder = field.placeholderKey ? t(field.placeholderKey) : undefined;
@@ -42,7 +42,7 @@ function EntryFields({ entry, fields, onChange }: EntryFieldsProps) {
                 label={label}
                 onChange={(event) => onChange(field.key, event.target.value)}
                 placeholder={placeholder}
-                value={readText(entry[field.key])}
+                value={readText(value)}
               />
             ) : null}
 
@@ -52,7 +52,7 @@ function EntryFields({ entry, fields, onChange }: EntryFieldsProps) {
                 onChange={(event) => onChange(field.key, event.target.value)}
                 placeholder={placeholder}
                 rows={3}
-                value={readText(entry[field.key])}
+                value={readText(value)}
               />
             ) : null}
 
@@ -60,7 +60,7 @@ function EntryFields({ entry, fields, onChange }: EntryFieldsProps) {
               <MonthInput
                 label={label}
                 onChange={(value) => onChange(field.key, value)}
-                value={readText(entry[field.key])}
+                value={readText(value)}
               />
             ) : null}
 
@@ -69,14 +69,14 @@ function EntryFields({ entry, fields, onChange }: EntryFieldsProps) {
                 label={label}
                 onChange={(value) => onChange(field.key, value)}
                 placeholder={placeholder}
-                value={readList(entry[field.key])}
+                value={readList(value)}
                 variant={field.kind === "bullets" ? "line" : "comma"}
               />
             ) : null}
 
             {field.kind === "checkbox" ? (
               <Checkbox
-                isChecked={entry[field.key] === true}
+                isChecked={value === true}
                 label={label}
                 onChange={(isChecked) => onChange(field.key, isChecked)}
               />

@@ -25,7 +25,9 @@ import {
 } from "@/utils/resume";
 import { validateResumeDataMap } from "@/utils/validateResumeData";
 
-const DEFAULT_DATA = rawData as ResumeDataMap;
+const bundledResume = validateResumeDataMap(rawData);
+if (!bundledResume.data) throw new Error("The bundled resume data is invalid.");
+const DEFAULT_DATA = bundledResume.data;
 
 /** Delay before persisting to localStorage, so typing does not write on every keystroke. */
 const PERSIST_DELAY_MS = 400;
@@ -136,7 +138,7 @@ export function useResumeBuilder() {
   const importJson = useCallback(async (file: File | null) => {
     if (!file) return false;
     try {
-      const parsed = JSON.parse(await file.text()) as unknown;
+      const parsed: unknown = JSON.parse(await file.text());
       const validation = validateResumeDataMap(parsed);
       if (validation.errors.length > 0 || !validation.data) {
         setUploadErrorKey(

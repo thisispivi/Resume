@@ -17,21 +17,27 @@ export interface PersistedBuilderState {
   resumeFont?: GoogleFont;
 }
 
-const isThemeColors = (value: unknown): value is ThemeColors => {
-  if (typeof value !== "object" || value === null || Array.isArray(value)) return false;
-  const colors = value as Record<keyof ThemeColors, unknown>;
-  return ["primary", "secondary", "accent", "background", "surface", "text"].every(
-    (key) => typeof colors[key as keyof ThemeColors] === "string",
-  );
-};
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+  typeof value === "object" && value !== null && !Array.isArray(value);
+
+const COLOR_KEYS: (keyof ThemeColors)[] = [
+  "primary",
+  "secondary",
+  "accent",
+  "background",
+  "surface",
+  "text",
+];
+
+const isThemeColors = (value: unknown): value is ThemeColors =>
+  isRecord(value) && COLOR_KEYS.every((key) => typeof value[key] === "string");
 
 const isTemplateId = (value: unknown): value is TemplateId =>
   typeof value === "string" && TEMPLATE_OPTIONS.some((template) => template.id === value);
 
 const findFont = (value: unknown) => {
-  if (typeof value !== "object" || value === null || Array.isArray(value)) return undefined;
-  const candidate = value as Partial<GoogleFont>;
-  return GOOGLE_FONTS.find((font) => font.family === candidate.family);
+  if (!isRecord(value)) return undefined;
+  return GOOGLE_FONTS.find((font) => font.family === value.family);
 };
 
 export const readPersistedState = (): PersistedBuilderState => {
@@ -41,7 +47,8 @@ export const readPersistedState = (): PersistedBuilderState => {
     const rawState = window.localStorage.getItem(STORAGE_KEY);
     if (!rawState) return {};
 
-    const parsed = JSON.parse(rawState) as Record<string, unknown>;
+    const parsed: unknown = JSON.parse(rawState);
+    if (!isRecord(parsed)) return {};
     const state: PersistedBuilderState = {};
     const resumeValidation = validateResumeDataMap(parsed.resumeDataMap);
     if (resumeValidation.data) state.resumeDataMap = resumeValidation.data;
