@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import ResumeHighlights from "@/components/molecules/ResumeHighlights";
+import ResumeHighlights from "@/components/resume/ResumeHighlights";
 import type { Education } from "@/types";
 
 interface EducationDetailsProps {

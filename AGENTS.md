@@ -31,6 +31,8 @@ Install the browser for `pnpm test:e2e` with
 
 ## Repository rules
 
+- Render resume sections with shared components in `apps/resume/src/components/resume/`. Templates arrange and style those sections.
+
 - Never commit personal resume data, photos, or exported PDFs.
 
 ## Versioning and releases

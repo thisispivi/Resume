@@ -19,6 +19,37 @@ interface PdfLinkBox {
 const A4_RATIO = 297 / 210;
 const CAPTURE_SCALE = 2;
 
+const CAPTURE_COLOR_PROPERTIES = [
+  "background-color",
+  "background-image",
+  "border-top-color",
+  "border-right-color",
+  "border-bottom-color",
+  "border-left-color",
+  "color",
+] as const;
+
+const SRGB_COLOR = /color\(srgb ([\d.+-]+) ([\d.+-]+) ([\d.+-]+)(?: \/ ([\d.+-]+))?\)/g;
+
+function normalizeCaptureColors(root: HTMLElement) {
+  const view = root.ownerDocument.defaultView;
+  if (!view) return;
+
+  // Browsers serialize color-mix() as color(srgb ...), which html2canvas cannot parse.
+  for (const element of [root, ...root.querySelectorAll<HTMLElement>("*")]) {
+    const styles = view.getComputedStyle(element);
+    for (const property of CAPTURE_COLOR_PROPERTIES) {
+      const current = styles.getPropertyValue(property);
+      if (!current.includes("color(srgb ")) continue;
+      const compatible = current.replace(SRGB_COLOR, (_, red, green, blue, alpha = "1") => {
+        const channels = [red, green, blue].map((value) => Math.round(Number(value) * 255));
+        return `rgba(${channels.join(", ")}, ${alpha})`;
+      });
+      element.style.setProperty(property, compatible);
+    }
+  }
+}
+
 /**
  * Captures a DOM element as an image and saves it as an A4 PDF.
  *
@@ -53,6 +84,7 @@ export const generateResumePdf = async ({
       // Lay out the revealed preview so its fonts are requested before we measure it.
       clonedElement.getBoundingClientRect();
       await clonedDocument.fonts.ready;
+      normalizeCaptureColors(clonedElement);
 
       const { left, top } = clonedElement.getBoundingClientRect();
       linkBoxes = Array.from(

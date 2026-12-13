@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import ResumeHighlights from "@/components/molecules/ResumeHighlights";
+import ResumeTags from "@/components/resume/ResumeTags";
+import ResumeHighlights from "@/components/resume/ResumeHighlights";
 import type { ResumeData } from "@/types";
 import { formatPeriod, formatSingleDate } from "@/utils/resumeFormat";
 
@@ -167,13 +168,7 @@ function ResumeExtraSections({
       renderSection(
         t("sectionTitles.interests"),
         "interests",
-        <div className="resume-tags">
-          {data.interests.map((interest) => (
-            <span className="resume-tag" key={interest}>
-              {interest}
-            </span>
-          ))}
-        </div>,
+        <ResumeTags items={data.interests} />,
       ),
     );
   }
