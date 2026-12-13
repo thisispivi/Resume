@@ -32,12 +32,6 @@ const DEFAULT_DATA = bundledResume.data;
 /** Delay before persisting to localStorage, so typing does not write on every keystroke. */
 const PERSIST_DELAY_MS = 400;
 
-const DARK_OVERRIDES = {
-  background: "#0f172a",
-  surface: "#1e293b",
-  text: "#e2e8f0",
-};
-
 function primaryTagFill(primary: string) {
   const match = /^#([\da-f]{2})([\da-f]{2})([\da-f]{2})$/i.exec(primary);
   if (!match) return undefined;
@@ -97,7 +91,6 @@ export function useResumeBuilder() {
     : getFirstLocale(resumeDataMap, DEFAULT_LOCALE);
 
   const resumeData = resumeDataMap[activeResumeLocale] ?? resumeDataMap[availableLocales[0]];
-  const effectiveColors = isResumeDark ? { ...colors, ...DARK_OVERRIDES } : colors;
 
   useEffect(() => {
     const state: PersistedBuilderState = {
@@ -129,9 +122,9 @@ export function useResumeBuilder() {
     "--creative-tag-fill": primaryTagFill(colors.primary),
     "--color-secondary": colors.secondary,
     "--color-accent": colors.accent,
-    "--color-background": effectiveColors.background,
-    "--color-surface": effectiveColors.surface,
-    "--color-text": effectiveColors.text,
+    "--color-background": isResumeDark ? undefined : colors.background,
+    "--color-surface": isResumeDark ? undefined : colors.surface,
+    "--color-text": isResumeDark ? undefined : colors.text,
     "--font-sans": buildFontFamily(resumeFont),
   } as CSSProperties;
 
@@ -235,7 +228,6 @@ export function useResumeBuilder() {
       await generateResumePdf({
         elementId: "resume-preview",
         fileName: buildPdfFileName(resumeData?.name ?? ""),
-        backgroundColor: effectiveColors.surface,
       });
     } catch (error) {
       console.error("PDF generation failed:", error);
@@ -243,7 +235,7 @@ export function useResumeBuilder() {
     } finally {
       setIsDownloading(false);
     }
-  }, [effectiveColors.surface, resumeData]);
+  }, [resumeData]);
 
   const handleSelectTab = useCallback((tab: WorkspaceTab) => {
     startTransition(() => {

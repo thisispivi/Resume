@@ -1,10 +1,10 @@
 import html2canvas from "html2canvas";
 import { jsPDF } from "jspdf";
+import { A4_HEIGHT_PX, A4_WIDTH_PX } from "@/data/resumePage";
 
 interface PdfOptions {
   elementId: string;
   fileName: string;
-  backgroundColor?: string;
 }
 
 interface PdfLinkBox {
@@ -15,8 +15,6 @@ interface PdfLinkBox {
   url: string;
 }
 
-/** A4 aspect ratio (height / width), used to slice the capture into pages. */
-const A4_RATIO = 297 / 210;
 const CAPTURE_SCALE = 2;
 
 const CAPTURE_COLOR_PROPERTIES = [
@@ -57,16 +55,13 @@ function normalizeCaptureColors(root: HTMLElement) {
  * long resume is never silently cropped. Anchors are re-drawn as invisible link
  * boxes on whichever page they land on, keeping URLs clickable in the export.
  */
-export const generateResumePdf = async ({
-  elementId,
-  fileName,
-  backgroundColor = "#ffffff",
-}: PdfOptions) => {
+export const generateResumePdf = async ({ elementId, fileName }: PdfOptions) => {
   const element = document.getElementById(elementId);
   if (!element) {
     throw new Error("Resume element not found.");
   }
 
+  const backgroundColor = getComputedStyle(element).backgroundColor;
   let linkBoxes: PdfLinkBox[] = [];
   const canvas = await html2canvas(element, {
     scale: CAPTURE_SCALE,
@@ -110,7 +105,7 @@ export const generateResumePdf = async ({
   const pageWidth = pdf.internal.pageSize.getWidth();
   const pageHeight = pdf.internal.pageSize.getHeight();
 
-  const sliceHeight = Math.round(canvas.width * A4_RATIO);
+  const sliceHeight = Math.round((canvas.width * A4_HEIGHT_PX) / A4_WIDTH_PX);
   const pageCount = Math.max(1, Math.ceil(canvas.height / sliceHeight));
   const mmPerCanvasPx = pageWidth / canvas.width;
 

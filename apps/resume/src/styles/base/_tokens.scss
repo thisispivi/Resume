@@ -33,6 +33,21 @@
   // Palette primary, adjusted to stay readable as UI text (see dark override below)
   --color-primary-ink: var(--color-primary);
 
+  // Shadows
+  --shadow-soft: 0 0.25rem 1.5rem rgba(15, 23, 42, 0.08);
+  --shadow-medium: 0 0.5rem 2rem rgba(15, 23, 42, 0.12);
+  --shadow-strong: rgba(15, 23, 42, 0.18);
+  --shadow-light: rgba(15, 23, 42, 0.06);
+  --shadow-lighter: rgba(15, 23, 42, 0.04);
+  --shadow-elevated: 0 0.75rem 2.5rem rgba(15, 23, 42, 0.15);
+
+  // App background
+  --app-gradient-end: #e7ecf3;
+  --app-gradient-overlay: rgba(255, 255, 255, 0.85);
+}
+
+:root,
+[data-theme="light"] {
   // Ink – text variants
   --ink: #111827;
   --ink-secondary: rgba(15, 23, 42, 0.72);
@@ -46,24 +61,12 @@
   --border-lighter: rgba(15, 23, 42, 0.05);
   --border-ghost: rgba(15, 23, 42, 0.16);
 
-  // Shadows
-  --shadow-soft: 0 0.25rem 1.5rem rgba(15, 23, 42, 0.08);
-  --shadow-medium: 0 0.5rem 2rem rgba(15, 23, 42, 0.12);
-  --shadow-strong: rgba(15, 23, 42, 0.18);
-  --shadow-light: rgba(15, 23, 42, 0.06);
-  --shadow-lighter: rgba(15, 23, 42, 0.04);
-  --shadow-elevated: 0 0.75rem 2.5rem rgba(15, 23, 42, 0.15);
-
   // Fills
   --fill-subtle: rgba(15, 23, 42, 0.04);
   --fill-tag: rgba(15, 23, 42, 0.06);
   --creative-tag-fill: var(--fill-tag);
   --fill-ring: rgba(15, 23, 42, 0.4);
   --fill-hover: rgba(15, 23, 42, 0.03);
-
-  // App background
-  --app-gradient-end: #e7ecf3;
-  --app-gradient-overlay: rgba(255, 255, 255, 0.85);
 }
 
 [data-theme="dark"] {
