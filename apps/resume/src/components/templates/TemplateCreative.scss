@@ -9,7 +9,7 @@
   height: 100%;
 
   .resume-tag {
-    background: rgba(var(--color-primary-rgb, 99, 102, 241), 0.12);
+    background: var(--creative-tag-fill);
     color: var(--color-primary);
     font-weight: $fw-medium;
   }

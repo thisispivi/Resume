@@ -31,6 +31,8 @@ Install the browser for `pnpm test:e2e` with
 
 ## Repository rules
 
+- Use CSS custom properties defined in the shared tokens. Use PDF-compatible colors in the resume preview.
+
 - Render resume sections with shared components in `apps/resume/src/components/resume/`. Templates arrange and style those sections.
 - Add each resume data field to the type, validator, editor, and resume component in the same change.
 

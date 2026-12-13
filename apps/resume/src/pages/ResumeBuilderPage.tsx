@@ -43,6 +43,13 @@ const DARK_OVERRIDES = {
   text: "#e2e8f0",
 };
 
+function primaryTagFill(primary: string) {
+  const match = /^#([\da-f]{2})([\da-f]{2})([\da-f]{2})$/i.exec(primary);
+  if (!match) return undefined;
+  const channels = match.slice(1).map((hex) => Number.parseInt(hex, 16));
+  return `rgba(${channels.join(", ")}, 0.12)`;
+}
+
 const DEFAULT_FONT = GOOGLE_FONTS[0];
 
 interface PersistedBuilderState {
@@ -186,6 +193,7 @@ function ResumeBuilderPage() {
 
   const pdfThemeStyle = {
     "--color-primary": colors.primary,
+    "--creative-tag-fill": primaryTagFill(colors.primary),
     "--color-secondary": colors.secondary,
     "--color-accent": colors.accent,
     "--color-background": effectiveColors.background,
