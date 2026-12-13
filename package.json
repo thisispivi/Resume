@@ -4,6 +4,7 @@
   "packageManager": "pnpm@12.21.0",
   "scripts": {
     "dev": "pnpm --filter resume dev",
+    "dev:lan": "pnpm --filter resume dev:lan",
     "build": "pnpm --filter resume build",
     "audit": "pnpm --filter resume audit",
     "lint": "pnpm --filter resume lint",

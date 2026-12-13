@@ -5,7 +5,8 @@
   "type": "module",
   "homepage": "https://resume.pivi.dev",
   "scripts": {
-    "dev": "vite --host",
+    "dev": "vite",
+    "dev:lan": "vite --host",
     "build": "tsc && vite build",
     "audit": "pnpm audit --audit-level=moderate",
     "lint": "eslint . --report-unused-disable-directives --max-warnings=0",

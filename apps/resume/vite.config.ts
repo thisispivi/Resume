@@ -10,7 +10,10 @@ export default defineConfig({
   plugins: [react(), svgr(), qrcode()],
   base: "./",
   define: { __APP_VERSION__: JSON.stringify(version) },
-  server: { watch: { usePolling: true }, host: true },
+  server: {
+    watch: { usePolling: true },
+    fs: { allow: [import.meta.dirname, resolve(import.meta.dirname, "../../node_modules")] },
+  },
   css: { postcss: { plugins: [autoprefixer({})] } },
   resolve: {
     alias: [{ find: "@", replacement: resolve(import.meta.dirname, "./src") }],

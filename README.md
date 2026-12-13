@@ -78,6 +78,8 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
+The development server listens on localhost by default. Run `pnpm dev:lan` from the repository root when testing on a phone on your local network.
+
 To build and preview the production version:
 
 ```bash
