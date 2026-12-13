@@ -41,7 +41,7 @@ const buildHeader = (entry: EditableEntry, keys: string[]) =>
  */
 function ContentPanel({ data, onChange }: ContentPanelProps) {
   const { t } = useTranslation();
-  const [pendingPhoto, setPendingPhoto] = useState<File | null>(null);
+  const [photo, setPhoto] = useState<{ file: File; id: number; isOpen: boolean } | null>(null);
   const photoInputRef = useRef<HTMLInputElement>(null);
 
   const completeness = getCompleteness(data);
@@ -64,7 +64,7 @@ function ContentPanel({ data, onChange }: ContentPanelProps) {
   const handlePhotoSelect = (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0] ?? null;
     event.target.value = "";
-    if (file) setPendingPhoto(file);
+    if (file) setPhoto((current) => ({ file, id: (current?.id ?? 0) + 1, isOpen: true }));
   };
 
   const contactOptions = CONTACT_TYPES.map((config) => ({
@@ -82,7 +82,7 @@ function ContentPanel({ data, onChange }: ContentPanelProps) {
         <div className="content-panel__progress-track">
           <div
             className="content-panel__progress-bar"
-            style={{ width: `${String(completeness)}%` }}
+            style={{ transform: `scaleX(${String(completeness / 100)})` }}
           />
         </div>
       </div>
@@ -277,14 +277,15 @@ function ContentPanel({ data, onChange }: ContentPanelProps) {
         />
       </CollapsibleSection>
 
-      {pendingPhoto ? (
+      {photo ? (
         <PhotoEditorModal
-          image={pendingPhoto}
-          isOpen
-          onCancel={() => setPendingPhoto(null)}
+          image={photo.file}
+          isOpen={photo.isOpen}
+          key={photo.id}
+          onCancel={() => setPhoto({ ...photo, isOpen: false })}
           onSave={(dataUrl) => {
             updateField("photo", dataUrl);
-            setPendingPhoto(null);
+            setPhoto({ ...photo, isOpen: false });
           }}
         />
       ) : null}

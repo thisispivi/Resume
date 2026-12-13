@@ -87,7 +87,26 @@
     margin: 0;
     max-height: 15rem;
     overflow-y: auto;
-    animation: slide-down $duration-normal $ease-out both;
+    display: none;
+    opacity: 0;
+    transform: translateY(-0.25rem) scale(0.98);
+    transition:
+      opacity $duration-fast $ease-in,
+      transform $duration-fast $ease-in,
+      display $duration-fast allow-discrete;
+
+    &[data-open="true"] {
+      display: block;
+      opacity: 1;
+      transform: none;
+      transition-duration: $duration-normal;
+      transition-timing-function: $ease-out;
+
+      @starting-style {
+        opacity: 0;
+        transform: translateY(-0.25rem) scale(0.98);
+      }
+    }
 
     &--icon {
       min-width: 10rem;

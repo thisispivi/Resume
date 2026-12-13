@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { startTransition, useCallback, useEffect, useMemo, useState } from "react";
 import type { CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
 import rawData from "@/assets/template/data.json";
@@ -317,8 +317,10 @@ function ResumeBuilderPage() {
   }, [effectiveColors.surface, resumeData]);
 
   const handleSelectTab = useCallback((tab: WorkspaceTab) => {
-    setWorkspaceTab(tab);
-    setIsPreviewVisible(false);
+    startTransition(() => {
+      setWorkspaceTab(tab);
+      setIsPreviewVisible(false);
+    });
   }, []);
 
   return (
@@ -354,7 +356,7 @@ function ResumeBuilderPage() {
         <Workspace
           activeTab={workspaceTab}
           isHiddenOnMobile={isPreviewVisible}
-          onTabChange={setWorkspaceTab}
+          onTabChange={handleSelectTab}
           panels={{
             content: resumeData ? (
               <ContentPanel data={resumeData} onChange={handleResumeChange} />

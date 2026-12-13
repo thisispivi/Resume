@@ -38,7 +38,10 @@ function ExportPanel({
   uploadError,
 }: ExportPanelProps) {
   const { t } = useTranslation();
-  const [confirmAction, setConfirmAction] = useState<"reset" | "removeLocale" | null>(null);
+  const [confirmation, setConfirmation] = useState<{
+    action: "reset" | "removeLocale";
+    isOpen: boolean;
+  } | null>(null);
 
   const addableLocales = SUPPORTED_LOCALES.filter((locale) => !availableLocales.includes(locale));
 
@@ -69,7 +72,11 @@ function ExportPanel({
         ) : null}
 
         {availableLocales.length > 1 ? (
-          <Button onClick={() => setConfirmAction("removeLocale")} size="sm" variant="ghost">
+          <Button
+            onClick={() => setConfirmation({ action: "removeLocale", isOpen: true })}
+            size="sm"
+            variant="ghost"
+          >
             {t("removeLocaleLabel")}
           </Button>
         ) : null}
@@ -93,25 +100,26 @@ function ExportPanel({
 
       <CollapsibleSection title={t("dangerZoneLabel")}>
         <p className="panel-hint">{t("resetHint")}</p>
-        <Button onClick={() => setConfirmAction("reset")} variant="ghost">
+        <Button onClick={() => setConfirmation({ action: "reset", isOpen: true })} variant="ghost">
           {t("resetLabel")}
         </Button>
       </CollapsibleSection>
 
-      {confirmAction ? (
+      {confirmation ? (
         <ConfirmModal
-          actionLabel={t(confirmAction === "reset" ? "resetLabel" : "removeLocaleLabel")}
+          actionLabel={t(confirmation.action === "reset" ? "resetLabel" : "removeLocaleLabel")}
+          isOpen={confirmation.isOpen}
           message={
-            confirmAction === "reset"
+            confirmation.action === "reset"
               ? t("confirmResetMessage")
               : t("confirmRemoveLocaleMessage", {
                   language: t(`localeNames.${pdfLocale}`, { defaultValue: pdfLocale }),
                 })
           }
-          onCancel={() => setConfirmAction(null)}
+          onCancel={() => setConfirmation({ ...confirmation, isOpen: false })}
           onConfirm={() => {
-            setConfirmAction(null);
-            if (confirmAction === "reset") onReset();
+            setConfirmation({ ...confirmation, isOpen: false });
+            if (confirmation.action === "reset") onReset();
             else onRemoveLocale(pdfLocale);
           }}
         />

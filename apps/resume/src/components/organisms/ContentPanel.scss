@@ -39,7 +39,8 @@
     height: 100%;
     border-radius: $radius-full;
     background: var(--color-primary-ink);
-    @include transition(width);
+    transform-origin: left center;
+    @include transition(transform);
   }
 
   &__photo {

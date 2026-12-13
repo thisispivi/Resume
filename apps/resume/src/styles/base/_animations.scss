@@ -1,15 +1,6 @@
-// ── Keyframe Animations ──
+@use "variables" as *;
 
-@keyframes rise-in {
-  from {
-    opacity: 0;
-    transform: translateY(0.75rem);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
+// ── Keyframe Animations ──
 
 @keyframes drop-in {
   from {
@@ -42,13 +33,66 @@
   }
 }
 
-@keyframes slide-down {
+@keyframes panel-enter {
   from {
     opacity: 0;
-    transform: translateY(-0.5rem) scale(0.96);
+    transform: translateY(0.25rem);
   }
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: none;
+  }
+}
+
+@keyframes panel-exit {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-group(.workspace-panel) {
+  animation: none;
+}
+
+::view-transition-old(.workspace-panel) {
+  animation: panel-exit $duration-fast $ease-in both;
+}
+
+::view-transition-new(.workspace-panel) {
+  animation: panel-enter $duration-normal $ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-name: none !important;
+    transition-property:
+      opacity, color, background-color, border-color, box-shadow, display, overlay !important;
+    scroll-behavior: auto !important;
+  }
+
+  .modal,
+  .dropdown__menu {
+    transform: none !important;
+  }
+
+  ::view-transition-group(*) {
+    animation: none;
+  }
+
+  ::view-transition-old(.workspace-panel) {
+    animation: panel-exit $duration-fast $ease-in both;
+  }
+
+  ::view-transition-new(.workspace-panel) {
+    animation: fade-in $duration-fast $ease-out both;
   }
 }

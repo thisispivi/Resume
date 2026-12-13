@@ -5,17 +5,18 @@ import Modal from "@/components/atoms/Modal";
 
 interface ConfirmModalProps {
   actionLabel: string;
+  isOpen: boolean;
   message: string;
   onCancel: () => void;
   onConfirm: () => void;
 }
 
-function ConfirmModal({ actionLabel, message, onCancel, onConfirm }: ConfirmModalProps) {
+function ConfirmModal({ actionLabel, isOpen, message, onCancel, onConfirm }: ConfirmModalProps) {
   const { t } = useTranslation();
   const cancelRef = useRef<HTMLButtonElement>(null);
 
   return (
-    <Modal initialFocusRef={cancelRef} isOpen onClose={onCancel} title={actionLabel}>
+    <Modal initialFocusRef={cancelRef} isOpen={isOpen} onClose={onCancel} title={actionLabel}>
       <p>{message}</p>
       <div className="modal__footer">
         <Button onClick={onCancel} ref={cancelRef} variant="ghost">

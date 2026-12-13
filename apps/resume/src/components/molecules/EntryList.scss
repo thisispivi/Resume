@@ -128,7 +128,6 @@
     padding: $space-3;
     border-top: 0.0625rem solid var(--border-lighter);
     background: var(--color-surface);
-    animation: fade-in $duration-fast $ease-out both;
   }
 
   &__undo {

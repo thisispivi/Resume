@@ -1,4 +1,4 @@
-import { useId, useRef } from "react";
+import { useId, useRef, ViewTransition } from "react";
 import type { KeyboardEvent, ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { WORKSPACE_TABS } from "@/data/workspaceTabs";
@@ -57,19 +57,23 @@ function Workspace({ activeTab, panels, isHiddenOnMobile, onTabChange }: Workspa
           </button>
         ))}
       </div>
-      {WORKSPACE_TABS.map((tab) => (
-        <div
-          aria-labelledby={`${id}-${tab.id}`}
-          className="workspace__content"
-          hidden={activeTab !== tab.id}
-          id={`${id}-panel-${tab.id}`}
-          key={tab.id}
-          role="tabpanel"
-          tabIndex={0}
-        >
-          {panels[tab.id]}
+      <ViewTransition default="none" update="workspace-panel">
+        <div className="workspace__panels">
+          {WORKSPACE_TABS.map((tab) => (
+            <div
+              aria-labelledby={`${id}-${tab.id}`}
+              className="workspace__content"
+              hidden={activeTab !== tab.id}
+              id={`${id}-panel-${tab.id}`}
+              key={tab.id}
+              role="tabpanel"
+              tabIndex={0}
+            >
+              {panels[tab.id]}
+            </div>
+          ))}
         </div>
-      ))}
+      </ViewTransition>
     </aside>
   );
 }

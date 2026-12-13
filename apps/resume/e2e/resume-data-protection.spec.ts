@@ -9,7 +9,7 @@ test("cancel keeps the resume and all languages", async ({ page }) => {
   const name = page.getByRole("textbox", { name: "Full name" });
   await name.fill("Keep these changes");
   await page.getByRole("tab", { name: "Export" }).press("Enter");
-  await page.locator("summary").filter({ hasText: "Danger zone" }).press("Enter");
+  await page.locator("summary:visible").filter({ hasText: "Danger zone" }).press("Enter");
   const reset = page.getByRole("button", { name: "Reset everything" });
   await reset.press("Enter");
   const dialog = page.getByRole("dialog");
@@ -60,9 +60,9 @@ test("undo restores a nested entry to its original position", async ({ page }) =
   await expect(page.locator("#resume-preview")).toContainText("Morning class");
   await page.getByRole("tab", { name: "Content" }).press("Enter");
 
-  await page.locator("summary").filter({ hasText: "Custom sections" }).press("Enter");
-  await page.locator("summary").filter({ hasText: "Workshops" }).press("Enter");
-  const row = page.locator("summary").filter({ hasText: "Afternoon class" });
+  await page.locator("summary:visible").filter({ hasText: "Custom sections" }).press("Enter");
+  await page.locator("summary:visible").filter({ hasText: "Workshops" }).press("Enter");
+  const row = page.locator("summary:visible").filter({ hasText: "Afternoon class" });
   await row
     .locator("..")
     .locator("..")
@@ -84,7 +84,7 @@ test("announces an invalid file in the welcome dialog and clears the error on cl
   page,
 }) => {
   await page.getByRole("tab", { name: "Export" }).press("Enter");
-  await page.locator("summary").filter({ hasText: "Danger zone" }).press("Enter");
+  await page.locator("summary:visible").filter({ hasText: "Danger zone" }).press("Enter");
   const reset = page.getByRole("button", { name: "Reset everything" });
   await reset.press("Enter");
   await page.getByRole("dialog").getByRole("button", { name: "Reset everything" }).press("Enter");

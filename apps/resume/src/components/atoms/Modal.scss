@@ -1,26 +1,60 @@
 @use "../../styles/base/variables" as *;
 @use "../../styles/base/mixins" as *;
 
-.modal-backdrop {
+.modal {
   position: fixed;
   inset: 0;
-  z-index: 50;
-  @include flex-center;
-  background: rgba(0, 0, 0, 0.45);
-  backdrop-filter: blur(0.25rem);
-  animation: fade-in $duration-fast $ease-out both;
-}
-
-.modal {
+  margin: auto;
   width: min(40rem, 92vw);
+  max-width: none;
   max-height: 85vh;
-  display: flex;
+  display: none;
   flex-direction: column;
+  padding: 0;
+  border: 0;
+  color: var(--color-text);
   background: var(--color-surface);
   border-radius: $radius-lg;
   box-shadow: var(--shadow-elevated);
-  animation: slide-up $duration-normal $ease-out both;
   overflow: hidden;
+  opacity: 0;
+  transform: translateY(1rem) scale(0.98);
+  transition:
+    opacity $duration-fast $ease-in,
+    transform $duration-fast $ease-in,
+    display $duration-fast allow-discrete,
+    overlay $duration-fast allow-discrete;
+
+  &[open] {
+    display: flex;
+    opacity: 1;
+    transform: none;
+    transition-duration: $duration-normal;
+    transition-timing-function: $ease-out;
+
+    @starting-style {
+      opacity: 0;
+      transform: translateY(1rem) scale(0.98);
+    }
+  }
+
+  &::backdrop {
+    background: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(0.25rem);
+    opacity: 0;
+    transition:
+      opacity $duration-fast $ease-in,
+      display $duration-fast allow-discrete,
+      overlay $duration-fast allow-discrete;
+  }
+
+  &[open]::backdrop {
+    opacity: 1;
+
+    @starting-style {
+      opacity: 0;
+    }
+  }
 
   @include below($bp-sm) {
     width: 100vw;
@@ -100,16 +134,5 @@
     flex-shrink: 0;
     gap: $space-3;
     justify-content: flex-end;
-  }
-}
-
-@keyframes slide-up {
-  from {
-    opacity: 0;
-    transform: translateY(1rem) scale(0.98);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
   }
 }

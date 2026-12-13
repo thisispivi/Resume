@@ -171,13 +171,15 @@ function Dropdown({ icon, label, options, value, onChange }: DropdownProps) {
           </>
         )}
       </button>
-      {isOpen
+      {menuStyle
         ? createPortal(
             <ul
               aria-label={isIconTrigger ? label : undefined}
               aria-labelledby={isIconTrigger ? undefined : labelId}
               className={isIconTrigger ? "dropdown__menu dropdown__menu--icon" : "dropdown__menu"}
+              data-open={isOpen}
               id={listboxId}
+              inert={!isOpen}
               ref={listRef}
               role="listbox"
               style={menuStyle}
