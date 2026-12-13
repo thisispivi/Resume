@@ -7,7 +7,7 @@
   "scripts": {
     "dev": "vite",
     "dev:lan": "vite --host",
-    "build": "tsc && vite build",
+    "build": "tsc -b && vite build",
     "audit": "pnpm audit --audit-level=moderate",
     "lint": "eslint . --report-unused-disable-directives --max-warnings=0",
     "lint:fix": "eslint . --fix --max-warnings=0",
@@ -18,12 +18,11 @@
     "format": "prettier . --write",
     "format:check": "prettier . --check",
     "knip": "knip",
-    "peers": "pnpm peers check",
-    "update:packages": "npx npm-check-updates -u --reject @eslint/js,eslint,typescript"
+    "peers": "pnpm peers check"
   },
   "lint-staged": {
     "*.js": "pnpm run lint",
-    "*.{js,css,md,html,json}": "pnpm run format"
+    "*.{js,ts,tsx,css,scss,md,html,json}": "prettier --write"
   },
   "browserslist": {
     "production": [

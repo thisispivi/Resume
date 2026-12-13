@@ -63,7 +63,7 @@ jobs:
       - name: Unit tests
         run: pnpm test
 
-      # `build` runs `tsc --noEmit` before Vite, so this covers type-checking too.
+      # `build` runs `tsc -b` before Vite, so this covers type-checking too.
       - name: Type-check and build
         run: pnpm build
 

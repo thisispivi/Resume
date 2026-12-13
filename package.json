@@ -17,7 +17,6 @@
     "format:check": "pnpm --filter resume format:check",
     "knip": "pnpm --filter resume knip",
     "peers": "pnpm --filter resume peers",
-    "update:packages": "pnpm --filter resume update:packages",
     "prepare": "husky"
   },
   "devDependencies": {
