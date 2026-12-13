@@ -57,20 +57,19 @@ function Workspace({ activeTab, panels, isHiddenOnMobile, onTabChange }: Workspa
           </button>
         ))}
       </div>
-      <div className="workspace__content">
-        {WORKSPACE_TABS.map((tab) => (
-          <div
-            aria-labelledby={`${id}-${tab.id}`}
-            hidden={activeTab !== tab.id}
-            id={`${id}-panel-${tab.id}`}
-            key={tab.id}
-            role="tabpanel"
-            tabIndex={0}
-          >
-            {activeTab === tab.id ? panels[tab.id] : null}
-          </div>
-        ))}
-      </div>
+      {WORKSPACE_TABS.map((tab) => (
+        <div
+          aria-labelledby={`${id}-${tab.id}`}
+          className="workspace__content"
+          hidden={activeTab !== tab.id}
+          id={`${id}-panel-${tab.id}`}
+          key={tab.id}
+          role="tabpanel"
+          tabIndex={0}
+        >
+          {panels[tab.id]}
+        </div>
+      ))}
     </aside>
   );
 }

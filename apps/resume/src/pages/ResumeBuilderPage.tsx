@@ -28,7 +28,6 @@ import {
   downloadJsonFile,
   getFirstLocale,
 } from "@/utils/resume";
-import { generateResumePdf } from "@/utils/pdf";
 import { validateResumeDataMap } from "@/utils/validateResumeData";
 
 const DEFAULT_DATA = rawData as ResumeDataMap;
@@ -303,6 +302,7 @@ function ResumeBuilderPage() {
     setHasPdfExportError(false);
     setIsDownloading(true);
     try {
+      const { generateResumePdf } = await import("@/utils/pdf");
       await generateResumePdf({
         elementId: "resume-preview",
         fileName: buildPdfFileName(resumeData?.name ?? ""),
