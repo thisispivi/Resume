@@ -17,11 +17,3 @@ allowBuilds:
 
 overrides:
   "cross-spawn@>=7.0.0 <7.1.0": ^7.1.2
-
-auditConfig:
-  ignoreGhsas:
-    # picomatch ReDoS on repeated extglobs: every release up to 4.0.7 is affected
-    # and no fix exists yet. It is reached only through build and lint tooling
-    # that matches glob patterns this repository writes itself. Drop this entry
-    # once picomatch publishes a patched release.
-    - GHSA-fc5q-39xc-vjpf

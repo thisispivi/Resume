@@ -120,10 +120,6 @@ When enabled, `.github/workflows/ci.yml` runs on pushes to `main`, on pull reque
 - ESLint 10: `eslint-plugin-react@7.37.5` crashes on it (`contextOrFilename.getFilename is not a function`).
 - TypeScript 7: `typescript-eslint` [does not support the TS 7 compiler yet](https://github.com/typescript-eslint/typescript-eslint/issues/10940). `tsc` passes, but `pnpm lint` refuses to run.
 
-### Accepted advisory
-
-`pnpm-workspace.yaml` accepts [GHSA-fc5q-39xc-vjpf](https://github.com/advisories/GHSA-fc5q-39xc-vjpf) under `auditConfig.ignoreGhsas`. The picomatch advisory affects repeated extglobs. Resume reaches it through build and lint tooling that matches repository-defined patterns. Remove the exception after updating to a patched picomatch release.
-
 ## Deployment
 
 Deployment is automatic. When a new version reaches `main` and CI passes, the Release workflow builds `apps/resume/` and deploys it to GitHub Pages at <https://resume.pivi.dev/>. There is no manual deploy command.
