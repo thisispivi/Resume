@@ -38,6 +38,31 @@
         display: flex;
       }
     }
+
+    // Applied only to html2canvas's clone, where the preview needs its full page layout.
+    &--capturing {
+      position: absolute;
+      inset: 0 auto auto 0;
+      display: block;
+      width: max-content;
+      overflow: visible;
+
+      .preview-stage__scroll {
+        overflow: visible;
+        padding: 0;
+      }
+
+      .preview-wrapper {
+        animation: none;
+      }
+    }
+  }
+
+  &__export-error {
+    @include flex-between;
+    gap: $space-3;
+    padding: $space-2 $space-4;
+    background: var(--color-surface);
   }
 }
 

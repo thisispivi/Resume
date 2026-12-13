@@ -22,6 +22,8 @@ lib-cov
 # Coverage directory used by tools like istanbul
 coverage
 *.lcov
+apps/resume/test-results/
+apps/resume/playwright-report/
 
 # nyc test coverage
 .nyc_output

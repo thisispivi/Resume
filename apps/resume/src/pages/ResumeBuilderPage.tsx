@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import type { CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
 import rawData from "@/assets/template/data.json";
+import Button from "@/components/atoms/Button";
 import ContentPanel from "@/components/organisms/ContentPanel";
 import DesignPanel from "@/components/organisms/DesignPanel";
 import ExportPanel from "@/components/organisms/ExportPanel";
@@ -120,6 +121,7 @@ function ResumeBuilderPage() {
   const [workspaceTab, setWorkspaceTab] = useState<WorkspaceTab>("content");
   const [isPreviewVisible, setIsPreviewVisible] = useState(false);
   const [uploadError, setUploadError] = useState<string | null>(null);
+  const [hasPdfExportError, setHasPdfExportError] = useState(false);
   const [isDownloading, setIsDownloading] = useState(false);
   const [isFontLoading, setIsFontLoading] = useState(false);
   const [prevFont, setPrevFont] = useState<GoogleFont | null>(null);
@@ -269,6 +271,7 @@ function ResumeBuilderPage() {
   );
 
   const handleDownloadPdf = useCallback(async () => {
+    setHasPdfExportError(false);
     setIsDownloading(true);
     try {
       await generateResumePdf({
@@ -278,6 +281,7 @@ function ResumeBuilderPage() {
       });
     } catch (error) {
       console.error("PDF generation failed:", error);
+      setHasPdfExportError(true);
     } finally {
       setIsDownloading(false);
     }
@@ -298,6 +302,17 @@ function ResumeBuilderPage() {
         onDownloadPdf={() => void handleDownloadPdf()}
         onToggleDark={toggleDark}
       />
+
+      <div className={hasPdfExportError ? "app__export-error" : undefined}>
+        <div className="panel-error" role="alert">
+          {hasPdfExportError ? t("pdfExportError") : null}
+        </div>
+        {hasPdfExportError ? (
+          <Button onClick={() => setHasPdfExportError(false)} size="sm" variant="ghost">
+            {t("dismissLabel")}
+          </Button>
+        ) : null}
+      </div>
 
       <div className="app__body">
         <Workspace

@@ -61,3 +61,9 @@ jobs:
       # `build` runs `tsc --noEmit` before Vite, so this covers type-checking too.
       - name: Type-check and build
         run: pnpm build
+
+      - name: Install Chromium for browser tests
+        run: pnpm exec playwright install --with-deps chromium --only-shell
+
+      - name: Browser tests
+        run: pnpm test:e2e
