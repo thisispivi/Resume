@@ -48,6 +48,7 @@ function ResumePreview({ data, templateId, pdfLocale }: ResumePreviewProps) {
       <div
         className={`resume-preview__page resume-preview__page--${templateId}`}
         id="resume-preview"
+        lang={pdfLocale}
       >
         <Template data={data} pdfLocale={pdfLocale} />
       </div>

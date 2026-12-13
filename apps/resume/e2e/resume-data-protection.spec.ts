@@ -63,7 +63,11 @@ test("undo restores a nested entry to its original position", async ({ page }) =
   await page.locator("summary").filter({ hasText: "Custom sections" }).press("Enter");
   await page.locator("summary").filter({ hasText: "Workshops" }).press("Enter");
   const row = page.locator("summary").filter({ hasText: "Afternoon class" });
-  await row.getByRole("button", { name: "Remove", exact: true }).press("Enter");
+  await row
+    .locator("..")
+    .locator("..")
+    .getByRole("button", { name: "Remove", exact: true })
+    .press("Enter");
   await expect(row).toHaveCount(0);
 
   const undo = page.getByRole("button", { name: "Undo", exact: true });

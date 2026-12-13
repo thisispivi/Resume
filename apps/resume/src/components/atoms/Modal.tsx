@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useId, useRef } from "react";
 import type { ReactNode, RefObject } from "react";
+import { useTranslation } from "react-i18next";
 import { createPortal } from "react-dom";
 import CloseIcon from "@/assets/icons/close.svg?react";
 
@@ -13,6 +14,7 @@ interface ModalProps {
 
 /** Accessible modal dialog rendered via portal with backdrop, focus trap and Escape-to-close. */
 function Modal({ children, initialFocusRef, isOpen, onClose, title }: ModalProps) {
+  const { t } = useTranslation();
   const dialogRef = useRef<HTMLDivElement>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
   const titleId = useId();
@@ -25,9 +27,11 @@ function Modal({ children, initialFocusRef, isOpen, onClose, title }: ModalProps
       }
 
       if (e.key === "Tab" && dialogRef.current) {
-        const focusable = dialogRef.current.querySelectorAll<HTMLElement>(
-          'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
-        );
+        const focusable = [
+          ...dialogRef.current.querySelectorAll<HTMLElement>(
+            'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
+          ),
+        ].filter((element) => element.getClientRects().length > 0 && !element.matches(":disabled"));
         if (focusable.length === 0) return;
 
         const first = focusable[0];
@@ -91,7 +95,12 @@ function Modal({ children, initialFocusRef, isOpen, onClose, title }: ModalProps
           <h2 className="modal__title" id={titleId}>
             {title}
           </h2>
-          <button aria-label="Close" className="modal__close" onClick={onClose} type="button">
+          <button
+            aria-label={t("closeDialogLabel")}
+            className="modal__close"
+            onClick={onClose}
+            type="button"
+          >
             <CloseIcon aria-hidden="true" height={18} width={18} />
           </button>
         </div>

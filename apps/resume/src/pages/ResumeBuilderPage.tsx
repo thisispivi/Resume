@@ -329,45 +329,44 @@ function ResumeBuilderPage() {
           activeTab={workspaceTab}
           isHiddenOnMobile={isPreviewVisible}
           onTabChange={setWorkspaceTab}
-        >
-          {workspaceTab === "content" && resumeData ? (
-            <ContentPanel data={resumeData} onChange={handleResumeChange} />
-          ) : null}
-
-          {workspaceTab === "design" ? (
-            <DesignPanel
-              colors={colors}
-              fontFamily={resumeFont.family}
-              isPdfDark={isPdfDark}
-              onColorsChange={handleColorsChange}
-              onFontChange={setResumeFont}
-              onPaletteChange={handlePaletteChange}
-              onTemplateChange={setTemplateId}
-              onTogglePdfDark={() => setIsPdfDark((prev) => !prev)}
-              paletteId={paletteId}
-              palettes={THEME_PALETTES}
-              templateId={templateId}
-              templates={TEMPLATE_OPTIONS}
-            />
-          ) : null}
-
-          {workspaceTab === "export" ? (
-            <ExportPanel
-              availableLocales={availableLocales}
-              onAddLocale={handleAddLocale}
-              onDownloadData={() => downloadJsonFile(resumeDataMap, "resume-data.json")}
-              onDownloadTemplate={() =>
-                downloadJsonFile(buildResumeTemplate(), "resume-template.json")
-              }
-              onPdfLocaleChange={setPdfLocale}
-              onRemoveLocale={handleRemoveLocale}
-              onReset={handleReset}
-              onUploadData={(file) => void importJson(file)}
-              pdfLocale={activePdfLocale}
-              uploadError={uploadError}
-            />
-          ) : null}
-        </Workspace>
+          panels={{
+            content: resumeData ? (
+              <ContentPanel data={resumeData} onChange={handleResumeChange} />
+            ) : null,
+            design: (
+              <DesignPanel
+                colors={colors}
+                fontFamily={resumeFont.family}
+                isPdfDark={isPdfDark}
+                onColorsChange={handleColorsChange}
+                onFontChange={setResumeFont}
+                onPaletteChange={handlePaletteChange}
+                onTemplateChange={setTemplateId}
+                onTogglePdfDark={() => setIsPdfDark((prev) => !prev)}
+                paletteId={paletteId}
+                palettes={THEME_PALETTES}
+                templateId={templateId}
+                templates={TEMPLATE_OPTIONS}
+              />
+            ),
+            export: (
+              <ExportPanel
+                availableLocales={availableLocales}
+                onAddLocale={handleAddLocale}
+                onDownloadData={() => downloadJsonFile(resumeDataMap, "resume-data.json")}
+                onDownloadTemplate={() =>
+                  downloadJsonFile(buildResumeTemplate(), "resume-template.json")
+                }
+                onPdfLocaleChange={setPdfLocale}
+                onRemoveLocale={handleRemoveLocale}
+                onReset={handleReset}
+                onUploadData={(file) => void importJson(file)}
+                pdfLocale={activePdfLocale}
+                uploadError={uploadError}
+              />
+            ),
+          }}
+        />
 
         <main className={`app__preview${isPreviewVisible ? " app__preview--mobile-visible" : ""}`}>
           {resumeData ? (

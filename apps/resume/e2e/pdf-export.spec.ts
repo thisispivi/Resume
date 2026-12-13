@@ -73,7 +73,7 @@ test("announces an export failure and lets the user dismiss it", async ({ page }
   await page.getByRole("button", { name: "Dismiss" }).click();
   await expect(alert).toBeHidden();
 
-  await page.getByRole("button", { name: "App language" }).click();
+  await page.getByRole("combobox", { name: "App language" }).click();
   await page.getByRole("option", { name: "Italiano" }).click();
   await page.getByRole("button", { name: "Scarica PDF" }).click();
   await expect(alert).toHaveText("Impossibile esportare il PDF. Riprova.");
