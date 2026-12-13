@@ -14,8 +14,8 @@ copy rules into them.
 - `apps/resume/src/components/` follows Atomic Design: `atoms`, `molecules`,
   `organisms`, and the resume `templates`.
 - `apps/resume/src/data/` holds palettes, fonts, templates, and section metadata;
-  `apps/resume/src/context/` provides the app theme, and `apps/resume/src/pages/`
-  contains `ResumeBuilderPage`, which owns the resume state and persistence.
+  `apps/resume/src/context/` owns the app theme, resume state, and persistence.
+  `apps/resume/src/pages/` contains the page that composes the editor and preview.
 - `mine.json` at the root is your personal resume data. It is gitignored and
   never committed.
 
