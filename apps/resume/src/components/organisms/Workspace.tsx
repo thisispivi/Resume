@@ -53,6 +53,7 @@ function Workspace({ activeTab, panels, isHiddenOnMobile, onTabChange }: Workspa
             tabIndex={activeTab === tab.id ? 0 : -1}
             type="button"
           >
+            <tab.icon aria-hidden="true" className="icon icon--sm" />
             {t(tab.labelKey)}
           </button>
         ))}

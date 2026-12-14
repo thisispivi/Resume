@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import SpinnerIcon from "@/assets/icons/spinner.svg?react";
+import { LoaderCircle } from "lucide-react";
 
 interface SpinnerProps {
   size?: number;
@@ -9,7 +9,7 @@ interface SpinnerProps {
 function Spinner({ size = 32 }: SpinnerProps) {
   const { t } = useTranslation();
   return (
-    <SpinnerIcon
+    <LoaderCircle
       aria-label={t("loadingLabel")}
       className="spinner"
       height={size}

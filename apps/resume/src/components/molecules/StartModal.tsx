@@ -1,3 +1,5 @@
+import { FilePlus, Sparkles, Upload } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import { useRef } from "react";
 import { useTranslation } from "react-i18next";
 import Modal from "@/components/atoms/Modal";
@@ -6,13 +8,24 @@ interface StartOption {
   id: "example" | "blank" | "import";
   titleKey: string;
   bodyKey: string;
+  icon: LucideIcon;
 }
 
 /** The three ways to begin, in the order they are offered. */
 const START_OPTIONS: StartOption[] = [
-  { id: "example", titleKey: "welcome.useExample", bodyKey: "welcome.useExampleBody" },
-  { id: "blank", titleKey: "welcome.startBlank", bodyKey: "welcome.startBlankBody" },
-  { id: "import", titleKey: "welcome.import", bodyKey: "welcome.importBody" },
+  {
+    id: "example",
+    titleKey: "welcome.useExample",
+    bodyKey: "welcome.useExampleBody",
+    icon: Sparkles,
+  },
+  {
+    id: "blank",
+    titleKey: "welcome.startBlank",
+    bodyKey: "welcome.startBlankBody",
+    icon: FilePlus,
+  },
+  { id: "import", titleKey: "welcome.import", bodyKey: "welcome.importBody", icon: Upload },
 ];
 
 interface StartModalProps {
@@ -52,7 +65,10 @@ function StartModal({
               onClick={() => handleSelect(option.id)}
               type="button"
             >
-              <span className="start-modal__option-title">{t(option.titleKey)}</span>
+              <span className="start-modal__option-title">
+                <option.icon aria-hidden="true" className="icon icon--lg" />
+                {t(option.titleKey)}
+              </span>
               <span className="start-modal__option-body">{t(option.bodyKey)}</span>
             </button>
           ))}

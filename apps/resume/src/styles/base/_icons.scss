@@ -1,0 +1,24 @@
+@use "./variables" as *;
+
+// Interface icons size themselves from tokens, not from per-call width and height.
+.icon {
+  flex-shrink: 0;
+  width: $icon-md;
+  height: $icon-md;
+  stroke-width: $icon-stroke;
+
+  &--xs {
+    width: $icon-xs;
+    height: $icon-xs;
+  }
+
+  &--sm {
+    width: $icon-sm;
+    height: $icon-sm;
+  }
+
+  &--lg {
+    width: $icon-lg;
+    height: $icon-lg;
+  }
+}

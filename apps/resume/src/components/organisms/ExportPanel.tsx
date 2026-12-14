@@ -1,3 +1,12 @@
+import {
+  Download,
+  FileDown,
+  FileJson,
+  Languages,
+  RotateCcw,
+  Trash2,
+  TriangleAlert,
+} from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import Button from "@/components/atoms/Button";
@@ -48,7 +57,7 @@ function ExportPanel({
 
   return (
     <div className="export-panel">
-      <CollapsibleSection isOpenByDefault title={t("resumeLanguageLabel")}>
+      <CollapsibleSection icon={Languages} isOpenByDefault title={t("resumeLanguageLabel")}>
         <p className="panel-hint">{t("localesHint")}</p>
         <LocalePicker
           label={t("resumeLanguageLabel")}
@@ -79,12 +88,13 @@ function ExportPanel({
             size="sm"
             variant="ghost"
           >
+            <Trash2 aria-hidden="true" className="icon icon--sm" />
             {t("removeLocaleLabel")}
           </Button>
         ) : null}
       </CollapsibleSection>
 
-      <CollapsibleSection isOpenByDefault title={t("dataLabel")}>
+      <CollapsibleSection icon={FileJson} isOpenByDefault title={t("dataLabel")}>
         <FileUploader hint={t("uploadHint")} label={t("uploadLabel")} onFileSelect={onUploadData} />
         <div className="panel-error" role="alert">
           {uploadError}
@@ -92,17 +102,20 @@ function ExportPanel({
 
         <div className="export-panel__actions">
           <Button onClick={onDownloadData} variant="ghost">
+            <Download aria-hidden="true" className="icon icon--sm" />
             {t("downloadDataLabel")}
           </Button>
           <Button onClick={onDownloadTemplate} variant="ghost">
+            <FileDown aria-hidden="true" className="icon icon--sm" />
             {t("downloadTemplateLabel")}
           </Button>
         </div>
       </CollapsibleSection>
 
-      <CollapsibleSection title={t("dangerZoneLabel")}>
+      <CollapsibleSection icon={TriangleAlert} title={t("dangerZoneLabel")}>
         <p className="panel-hint">{t("resetHint")}</p>
         <Button onClick={() => setConfirmation({ action: "reset", isOpen: true })} variant="ghost">
+          <RotateCcw aria-hidden="true" className="icon icon--sm" />
           {t("resetLabel")}
         </Button>
       </CollapsibleSection>

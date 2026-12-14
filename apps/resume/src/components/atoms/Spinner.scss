@@ -1,13 +1,5 @@
 .spinner {
   animation: spinner-rotate 0.8s linear infinite;
-
-  &__track {
-    opacity: 0.2;
-  }
-
-  &__arc {
-    opacity: 1;
-  }
 }
 
 @keyframes spinner-rotate {

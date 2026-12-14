@@ -1,12 +1,10 @@
+import { Download, Languages, Moon, Sun } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import Dropdown from "@/components/atoms/Dropdown";
 import Flag from "@/components/atoms/Flag";
 import Spinner from "@/components/atoms/Spinner";
 import { SUPPORTED_LOCALES } from "@/i18n";
 import Logo from "@/assets/icons/logo.svg?react";
-import LanguageIcon from "@/assets/icons/language.svg?react";
-import MoonIcon from "@/assets/icons/moon.svg?react";
-import SunIcon from "@/assets/icons/sun.svg?react";
 
 interface NavbarProps {
   appLocale: string;
@@ -67,7 +65,7 @@ function Navbar({
 
       <nav className="navbar__actions">
         <Dropdown
-          icon={<LanguageIcon aria-hidden="true" height={20} width={20} />}
+          icon={<Languages aria-hidden="true" className="icon icon--lg" />}
           label={t("appLanguageLabel")}
           onChange={onAppLocaleChange}
           options={SUPPORTED_LOCALES.map((locale) => ({
@@ -86,9 +84,9 @@ function Navbar({
           type="button"
         >
           {isDark ? (
-            <SunIcon aria-hidden="true" height={20} width={20} />
+            <Sun aria-hidden="true" className="icon icon--lg" />
           ) : (
-            <MoonIcon aria-hidden="true" height={20} width={20} />
+            <Moon aria-hidden="true" className="icon icon--lg" />
           )}
         </button>
 
@@ -98,7 +96,11 @@ function Navbar({
           onClick={onDownloadPdf}
           type="button"
         >
-          {isDownloading ? <Spinner size={16} /> : null}
+          {isDownloading ? (
+            <Spinner size={16} />
+          ) : (
+            <Download aria-hidden="true" className="icon icon--sm" />
+          )}
           <span>{isDownloading ? t("generatingLabel") : t("downloadLabel")}</span>
         </button>
       </nav>

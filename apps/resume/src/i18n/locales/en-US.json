@@ -235,6 +235,7 @@
     "addEntry": "Entry",
     "entryRemoved": "Entry removed.",
     "undo": "Undo",
+    "addItem": "Add {{item}}",
     "emptyCustomEntries": "No entries in this section yet.",
     "entryTitle": "Title",
     "entrySubtitle": "Subtitle",

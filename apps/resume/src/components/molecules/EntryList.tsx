@@ -1,9 +1,8 @@
+import { ArrowDown, ArrowUp, ChevronDown, Plus, Trash2, Undo2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import Button from "@/components/atoms/Button";
-import ChevronDownIcon from "@/assets/icons/chevron-down.svg?react";
-import TrashIcon from "@/assets/icons/trash.svg?react";
 
 interface EntryListProps<T extends object> {
   entries: T[];
@@ -108,12 +107,7 @@ function EntryList<T extends object>({
                 setOpenIndex((current) => (current === index ? null : index));
               }}
             >
-              <ChevronDownIcon
-                aria-hidden="true"
-                className="entry-list__marker"
-                height={6}
-                width={10}
-              />
+              <ChevronDown aria-hidden="true" className="entry-list__marker icon icon--sm" />
               <span className="entry-list__title">
                 {getHeader(entry) || `${addLabel} ${String(index + 1)}`}
               </span>
@@ -128,36 +122,29 @@ function EntryList<T extends object>({
               className="entry-list__action"
               disabled={index === 0}
               onClick={() => handleMove(index, -1)}
+              title={t("editor.moveUp")}
               type="button"
             >
-              <ChevronDownIcon
-                aria-hidden="true"
-                className="entry-list__action-icon entry-list__action-icon--up"
-                height={6}
-                width={10}
-              />
+              <ArrowUp aria-hidden="true" className="icon icon--sm" />
             </button>
             <button
               aria-label={t("editor.moveDown")}
               className="entry-list__action"
               disabled={index === entries.length - 1}
               onClick={() => handleMove(index, 1)}
+              title={t("editor.moveDown")}
               type="button"
             >
-              <ChevronDownIcon
-                aria-hidden="true"
-                className="entry-list__action-icon"
-                height={6}
-                width={10}
-              />
+              <ArrowDown aria-hidden="true" className="icon icon--sm" />
             </button>
             <button
               aria-label={t("editor.remove")}
               className="entry-list__action entry-list__action--danger"
               onClick={() => handleRemove(index)}
+              title={t("editor.remove")}
               type="button"
             >
-              <TrashIcon aria-hidden="true" height={13} width={13} />
+              <Trash2 aria-hidden="true" className="icon icon--sm" />
             </button>
           </span>
         </div>
@@ -171,14 +158,22 @@ function EntryList<T extends object>({
           <span>
             {t("editor.entryRemoved")}{" "}
             <Button onClick={handleUndo} ref={undoRef} size="sm" variant="ghost">
+              <Undo2 aria-hidden="true" className="icon icon--sm" />
               {t("editor.undo")}
             </Button>
           </span>
         ) : null}
       </div>
 
-      <button className="entry-list__add" onClick={handleAdd} ref={addRef} type="button">
-        + {addLabel}
+      <button
+        aria-label={t("editor.addItem", { item: addLabel })}
+        className="entry-list__add"
+        onClick={handleAdd}
+        ref={addRef}
+        type="button"
+      >
+        <Plus aria-hidden="true" className="icon icon--sm" />
+        {addLabel}
       </button>
     </div>
   );

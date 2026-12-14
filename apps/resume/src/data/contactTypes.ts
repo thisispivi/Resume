@@ -1,11 +1,8 @@
+import { AtSign, Code, Globe, Image, Link, Mail, MapPin, Pencil, Phone } from "lucide-react";
 import type { ComponentType, SVGProps } from "react";
 import { CONTACT_TYPE_VALUES } from "@/data/contactKinds";
 import type { ContactType } from "@/types";
 import { normalizeUrl } from "@/utils/urls";
-import MailIcon from "@/assets/icons/mail.svg?react";
-import PhoneIcon from "@/assets/icons/phone.svg?react";
-import LocationIcon from "@/assets/icons/location.svg?react";
-import GlobeIcon from "@/assets/icons/globe.svg?react";
 import LinkedInIcon from "@/assets/icons/linkedin.svg?react";
 import GitHubIcon from "@/assets/icons/github.svg?react";
 import XIcon from "@/assets/icons/x.svg?react";
@@ -13,12 +10,7 @@ import InstagramIcon from "@/assets/icons/instagram.svg?react";
 import TelegramIcon from "@/assets/icons/telegram.svg?react";
 import WhatsappIcon from "@/assets/icons/whatsapp.svg?react";
 import YoutubeIcon from "@/assets/icons/youtube.svg?react";
-import ImageIcon from "@/assets/icons/image.svg?react";
 import DribbbleIcon from "@/assets/icons/dribbble.svg?react";
-import CodeIcon from "@/assets/icons/code.svg?react";
-import PencilIcon from "@/assets/icons/pencil.svg?react";
-import AtSignIcon from "@/assets/icons/at-sign.svg?react";
-import LinkIcon from "@/assets/icons/link.svg?react";
 
 /** Strips a leading protocol (and "www.") from a URL for display purposes. */
 const stripProtocol = (value: string) => value.replace(/^https?:\/\/(www\.)?/, "");
@@ -35,24 +27,24 @@ export interface ContactTypeConfig {
 
 const CONFIG: Record<ContactType, Omit<ContactTypeConfig, "type">> = {
   email: {
-    icon: MailIcon,
+    icon: Mail,
     labelKey: "contactType.email",
     fallbackLabel: "Email",
     buildHref: (v) => `mailto:${v}`,
   },
   phone: {
-    icon: PhoneIcon,
+    icon: Phone,
     labelKey: "contactType.phone",
     fallbackLabel: "Phone",
     buildHref: (v) => `tel:${v.replace(/\s+/g, "")}`,
   },
   location: {
-    icon: LocationIcon,
+    icon: MapPin,
     labelKey: "contactType.location",
     fallbackLabel: "Location",
   },
   website: {
-    icon: GlobeIcon,
+    icon: Globe,
     labelKey: "contactType.website",
     fallbackLabel: "Website",
     buildHref: normalizeUrl,
@@ -107,7 +99,7 @@ const CONFIG: Record<ContactType, Omit<ContactTypeConfig, "type">> = {
     formatDisplay: stripProtocol,
   },
   behance: {
-    icon: ImageIcon,
+    icon: Image,
     labelKey: "contactType.behance",
     fallbackLabel: "Behance",
     buildHref: normalizeUrl,
@@ -121,28 +113,28 @@ const CONFIG: Record<ContactType, Omit<ContactTypeConfig, "type">> = {
     formatDisplay: stripProtocol,
   },
   stackoverflow: {
-    icon: CodeIcon,
+    icon: Code,
     labelKey: "contactType.stackoverflow",
     fallbackLabel: "Stack Overflow",
     buildHref: normalizeUrl,
     formatDisplay: stripProtocol,
   },
   medium: {
-    icon: PencilIcon,
+    icon: Pencil,
     labelKey: "contactType.medium",
     fallbackLabel: "Medium",
     buildHref: normalizeUrl,
     formatDisplay: stripProtocol,
   },
   mastodon: {
-    icon: AtSignIcon,
+    icon: AtSign,
     labelKey: "contactType.mastodon",
     fallbackLabel: "Mastodon",
     buildHref: normalizeUrl,
     formatDisplay: stripProtocol,
   },
   custom: {
-    icon: LinkIcon,
+    icon: Link,
     labelKey: "contactType.custom",
     fallbackLabel: "Custom",
     buildHref: normalizeUrl,

@@ -21,6 +21,8 @@
 
   &__item {
     @include flex-center;
+    flex-direction: column;
+    gap: $space-1;
     border: none;
     background: transparent;
     font-family: inherit;
