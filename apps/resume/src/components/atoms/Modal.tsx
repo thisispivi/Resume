@@ -26,7 +26,7 @@ function Modal({ children, initialFocusRef, isOpen, isWide = false, onClose, tit
   const { t } = useTranslation();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleId = useId();
-  const pressedBackdrop = useRef(false);
+  const pressedBackdropRef = useRef(false);
 
   useLayoutEffect(() => {
     const dialog = dialogRef.current;
@@ -53,11 +53,11 @@ function Modal({ children, initialFocusRef, isOpen, isWide = false, onClose, tit
         onClose();
       }}
       onPointerDown={(event) => {
-        pressedBackdrop.current = clickedBackdrop(event);
+        pressedBackdropRef.current = clickedBackdrop(event);
       }}
       onPointerUp={(event) => {
-        if (pressedBackdrop.current && clickedBackdrop(event)) onClose();
-        pressedBackdrop.current = false;
+        if (pressedBackdropRef.current && clickedBackdrop(event)) onClose();
+        pressedBackdropRef.current = false;
       }}
       ref={dialogRef}
     >

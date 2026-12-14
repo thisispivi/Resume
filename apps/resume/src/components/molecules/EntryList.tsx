@@ -52,17 +52,17 @@ function EntryList<T extends object>({
   const undo = removed?.remaining === entries ? removed : null;
   const undoRef = useRef<HTMLButtonElement>(null);
   const addRef = useRef<HTMLButtonElement>(null);
-  const itemRefs = useRef<(HTMLDivElement | null)[]>([]);
-  const pendingShift = useRef<PendingShift | null>(null);
+  const itemsRef = useRef<(HTMLDivElement | null)[]>([]);
+  const pendingShiftRef = useRef<PendingShift | null>(null);
 
   // Rows are keyed by index, so the DOM stays put while content moves: slide
   // each row from where its content used to be (FLIP) and fade in new ones.
   useLayoutEffect(() => {
-    const shift = pendingShift.current;
-    pendingShift.current = null;
+    const shift = pendingShiftRef.current;
+    pendingShiftRef.current = null;
     if (!shift) return;
     const isReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    itemRefs.current.slice(0, entries.length).forEach((item, index) => {
+    itemsRef.current.slice(0, entries.length).forEach((item, index) => {
       if (!item) return;
       const source = shift.sourceOf(index);
       if (source < 0) {
@@ -79,9 +79,9 @@ function EntryList<T extends object>({
   }, [entries]);
 
   const recordShift = (sourceOf: PendingShift["sourceOf"]) => {
-    pendingShift.current = {
+    pendingShiftRef.current = {
       sourceOf,
-      tops: itemRefs.current
+      tops: itemsRef.current
         .slice(0, entries.length)
         .map((item) => item?.getBoundingClientRect().top ?? 0),
     };
@@ -157,7 +157,7 @@ function EntryList<T extends object>({
           className="entry-list__item"
           key={`entry-${String(index)}`}
           ref={(item) => {
-            itemRefs.current[index] = item;
+            itemsRef.current[index] = item;
           }}
         >
           <details className="entry-list__details" open={openIndex === index}>

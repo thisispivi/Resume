@@ -9,11 +9,17 @@ interface TextInputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "ty
 }
 
 /** Labeled text input field styled consistently with the app theme. */
-function TextInput({ hint, label, type = "text", ...props }: TextInputProps) {
+function TextInput({
+  "aria-describedby": ariaDescribedBy,
+  hint,
+  label,
+  type = "text",
+  ...props
+}: TextInputProps) {
   const id = useId();
   const hintId = `${id}-hint`;
   const describedBy =
-    [hint ? hintId : "", props["aria-describedby"] ?? ""].filter(Boolean).join(" ") || undefined;
+    [hint ? hintId : "", ariaDescribedBy ?? ""].filter(Boolean).join(" ") || undefined;
 
   return (
     <div className="text-input">
