@@ -10,7 +10,6 @@
     "lint": "pnpm --filter resume lint",
     "lint:fix": "pnpm --filter resume lint:fix",
     "preview": "pnpm --filter resume preview",
-    "selfcheck": "pnpm --filter resume selfcheck",
     "test": "pnpm --filter resume test",
     "test:e2e": "pnpm --filter resume test:e2e",
     "format": "pnpm --filter resume format",

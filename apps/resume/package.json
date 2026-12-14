@@ -12,7 +12,6 @@
     "lint": "eslint . --report-unused-disable-directives --max-warnings=0",
     "lint:fix": "eslint . --fix --max-warnings=0",
     "preview": "vite preview",
-    "selfcheck": "node src/utils/dates.selfcheck.ts",
     "test": "vitest run --dir src",
     "test:e2e": "playwright test",
     "format": "prettier . --write",

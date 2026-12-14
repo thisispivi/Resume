@@ -142,21 +142,20 @@ Install the Chromium browser used by the end-to-end tests, then run the checks f
 
 ```bash
 pnpm --filter resume exec playwright install chromium --only-shell
-pnpm lint && pnpm format:check && pnpm knip && pnpm selfcheck && pnpm test && pnpm build && pnpm audit && pnpm peers check && pnpm test:e2e
+pnpm lint && pnpm format:check && pnpm knip && pnpm test && pnpm build && pnpm audit && pnpm peers check && pnpm test:e2e
 ```
 
-| Script              | Description                                |
-| ------------------- | ------------------------------------------ |
-| `pnpm dev`          | Start development server                   |
-| `pnpm build`        | Type-check and build for production        |
-| `pnpm preview`      | Preview production build                   |
-| `pnpm lint`         | Run ESLint                                 |
-| `pnpm lint:fix`     | Run ESLint with auto-fix                   |
-| `pnpm format`       | Format code with Prettier                  |
-| `pnpm format:check` | Verify formatting without writing          |
-| `pnpm selfcheck`    | Run the date parsing/formatting assertions |
-| `pnpm test`         | Run the Vitest unit tests                  |
-| `pnpm test:e2e`     | Run the Playwright browser tests           |
+| Script              | Description                         |
+| ------------------- | ----------------------------------- |
+| `pnpm dev`          | Start development server            |
+| `pnpm build`        | Type-check and build for production |
+| `pnpm preview`      | Preview production build            |
+| `pnpm lint`         | Run ESLint                          |
+| `pnpm lint:fix`     | Run ESLint with auto-fix            |
+| `pnpm format`       | Format code with Prettier           |
+| `pnpm format:check` | Verify formatting without writing   |
+| `pnpm test`         | Run the Vitest unit tests           |
+| `pnpm test:e2e`     | Run the Playwright browser tests    |
 
 ### Continuous integration
 

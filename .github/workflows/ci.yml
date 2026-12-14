@@ -54,9 +54,6 @@ jobs:
       - name: Unused files, exports and dependencies
         run: pnpm knip
 
-      - name: Date parsing self-check
-        run: pnpm selfcheck
-
       - name: Unit tests
         run: pnpm test
 

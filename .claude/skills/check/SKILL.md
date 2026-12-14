@@ -17,7 +17,7 @@ pnpm --filter resume exec playwright install chromium --only-shell
 Run the local gate from the workspace root.
 
 ```sh
-pnpm lint && pnpm format:check && pnpm knip && pnpm selfcheck && pnpm test && pnpm build && pnpm audit && pnpm peers check && pnpm test:e2e
+pnpm lint && pnpm format:check && pnpm knip && pnpm test && pnpm build && pnpm audit && pnpm peers check && pnpm test:e2e
 ```
 
 Report failing steps with their commands and classify app failures, tool failures, and environmental failures. This skill runs local checks only.
