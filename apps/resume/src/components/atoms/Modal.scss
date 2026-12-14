@@ -25,6 +25,10 @@
     display $duration-fast allow-discrete,
     overlay $duration-fast allow-discrete;
 
+  &--wide {
+    width: min(56rem, 92vw);
+  }
+
   &[open] {
     display: flex;
     opacity: 1;

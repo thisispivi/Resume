@@ -68,6 +68,7 @@ export function useResumeBuilder() {
 
   const [workspaceTab, setWorkspaceTab] = useState<WorkspaceTab>("content");
   const [isPreviewVisible, setIsPreviewVisible] = useState(false);
+  const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const [uploadErrorKey, setUploadErrorKey] = useState<
     "uploadErrorInvalid" | "uploadErrorInvalidLocale" | null
   >(null);
@@ -295,11 +296,16 @@ export function useResumeBuilder() {
     onResumeChange: handleResumeChange,
     templateId,
     navbar: {
+      isDownloading,
+      onDownloadPdf: () => void handleDownloadPdf(),
+      onOpenSettings: () => setIsSettingsOpen(true),
+    },
+    settings: {
       appLocale,
       isDark,
-      isDownloading,
+      isOpen: isSettingsOpen,
       onAppLocaleChange: (locale: string) => void i18n.changeLanguage(locale),
-      onDownloadPdf: () => void handleDownloadPdf(),
+      onClose: () => setIsSettingsOpen(false),
       onToggleDark: toggleDark,
     },
     designPanel: {

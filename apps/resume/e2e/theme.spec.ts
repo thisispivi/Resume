@@ -19,7 +19,11 @@ test.beforeEach(async ({ page }) => {
 
 for (const theme of ["light", "dark"] as const) {
   test(`builder text passes AA contrast in the ${theme} theme`, async ({ page }) => {
-    if (theme === "dark") await page.getByRole("button", { name: "Dark mode" }).click();
+    if (theme === "dark") {
+      await page.getByRole("button", { name: "Settings" }).click();
+      await page.getByRole("switch", { name: "Dark mode" }).click();
+      await page.keyboard.press("Escape");
+    }
     await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
 
     for (const tab of ["Content", "Design", "Export"]) {

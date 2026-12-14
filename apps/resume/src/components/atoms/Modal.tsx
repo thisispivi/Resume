@@ -9,6 +9,8 @@ interface ModalProps {
   initialFocusRef?: RefObject<HTMLElement | null>;
   onClose: () => void;
   isOpen: boolean;
+  /** Wider dialog for content laid out in columns. */
+  isWide?: boolean;
   title: string;
 }
 
@@ -20,7 +22,7 @@ function clickedBackdrop(event: PointerEvent<HTMLDialogElement>) {
   );
 }
 
-function Modal({ children, initialFocusRef, isOpen, onClose, title }: ModalProps) {
+function Modal({ children, initialFocusRef, isOpen, isWide = false, onClose, title }: ModalProps) {
   const { t } = useTranslation();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleId = useId();
@@ -44,7 +46,7 @@ function Modal({ children, initialFocusRef, isOpen, onClose, title }: ModalProps
   return createPortal(
     <dialog
       aria-labelledby={titleId}
-      className="modal"
+      className={isWide ? "modal modal--wide" : "modal"}
       inert={!isOpen}
       onCancel={(event) => {
         event.preventDefault();

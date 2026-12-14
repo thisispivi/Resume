@@ -23,6 +23,7 @@ test("changes language by keyboard and persists the app and document language", 
   page,
 }) => {
   await page.getByRole("button", { name: "Edit the example" }).click();
+  await page.getByRole("button", { name: "Settings" }).click();
   const appLanguage = page.getByRole("combobox", { name: "App language" });
   await appLanguage.press("Enter");
   await appLanguage.press("i");
@@ -33,6 +34,7 @@ test("changes language by keyboard and persists the app and document language", 
   await expect(page.locator("#resume-preview")).toHaveAttribute("lang", "en-US");
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("lang", "it-IT");
+  await page.getByRole("button", { name: "Impostazioni" }).click();
 
   const italianLanguagePicker = page.getByRole("combobox", { name: "Lingua dell'app" });
   await italianLanguagePicker.press("ArrowDown");

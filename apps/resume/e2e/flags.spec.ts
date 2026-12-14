@@ -3,6 +3,7 @@ import { expect, test } from "@playwright/test";
 test("shows bundled round flags next to language names", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "Edit the example" }).click();
+  await page.getByRole("button", { name: "Settings" }).click();
   await page.getByRole("combobox", { name: "App language" }).press("Enter");
 
   const options = page.getByRole("listbox", { name: "App language" }).getByRole("option");

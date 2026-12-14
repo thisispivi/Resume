@@ -1,3 +1,4 @@
+import { GitFork, Heart, Info, Tag, User } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import ExternalLink from "@/components/atoms/ExternalLink";
 import { AUTHOR, CREDITS, NOTICES_URL, REPOSITORY_URL } from "@/data/about";
@@ -8,10 +9,16 @@ function AboutSection() {
 
   return (
     <section className="about">
-      <h3 className="about__heading">{t("settings.about")}</h3>
+      <h3 className="about__heading">
+        <Info aria-hidden="true" className="icon" />
+        {t("settings.about")}
+      </h3>
       <dl className="about__facts">
         <div className="about__fact">
-          <dt className="about__label">{t("settings.madeBy")}</dt>
+          <dt className="about__label">
+            <User aria-hidden="true" className="about__icon icon icon--sm" />
+            {t("settings.madeBy")}
+          </dt>
           <dd className="about__value">
             <span className="about__name">{AUTHOR.name}</span>
             {AUTHOR.links.map((link) => (
@@ -22,7 +29,10 @@ function AboutSection() {
           </dd>
         </div>
         <div className="about__fact">
-          <dt className="about__label">{t("settings.source")}</dt>
+          <dt className="about__label">
+            <GitFork aria-hidden="true" className="about__icon icon icon--sm" />
+            {t("settings.source")}
+          </dt>
           <dd className="about__value">
             <ExternalLink href={REPOSITORY_URL}>
               {REPOSITORY_URL.replace("https://", "")}
@@ -30,7 +40,10 @@ function AboutSection() {
           </dd>
         </div>
         <div className="about__fact">
-          <dt className="about__label">{t("settings.version")}</dt>
+          <dt className="about__label">
+            <Tag aria-hidden="true" className="about__icon icon icon--sm" />
+            {t("settings.version")}
+          </dt>
           <dd className="about__value">
             <ExternalLink href={`${REPOSITORY_URL}/releases/tag/v${__APP_VERSION__}`}>
               {`v${__APP_VERSION__} (${__APP_COMMIT__})`}
@@ -38,7 +51,10 @@ function AboutSection() {
           </dd>
         </div>
         <div className="about__fact">
-          <dt className="about__label">{t("settings.credits")}</dt>
+          <dt className="about__label">
+            <Heart aria-hidden="true" className="about__icon icon icon--sm" />
+            {t("settings.credits")}
+          </dt>
           <dd className="about__value">
             <ul className="about__credits">
               {CREDITS.map((credit) => (

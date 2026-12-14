@@ -2,7 +2,7 @@
 export const REPOSITORY_URL = "https://github.com/thisispivi/Resume";
 
 /** The author page the navbar links to. */
-export const AUTHOR_URL = "https://linktree.pivi.dev/";
+const AUTHOR_URL = "https://linktree.pivi.dev/";
 
 /** Who made the app and where to find them. */
 export const AUTHOR = {
