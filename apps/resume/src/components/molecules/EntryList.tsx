@@ -1,8 +1,19 @@
 import { ArrowDown, ArrowUp, ChevronDown, Plus, Trash2, Undo2 } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import Button from "@/components/atoms/Button";
+
+// Mirror $ease-out and the fast/normal durations in styles/base/_variables.scss.
+const EASE_OUT = "cubic-bezier(0.16, 1, 0.3, 1)";
+const ENTER_MS = 150;
+const SHIFT_MS = 200;
+
+/** Positions before a list change, and where each row's content came from (-1 for new rows). */
+interface PendingShift {
+  tops: number[];
+  sourceOf: (index: number) => number;
+}
 
 interface EntryListProps<T extends object> {
   entries: T[];
@@ -41,6 +52,40 @@ function EntryList<T extends object>({
   const undo = removed?.remaining === entries ? removed : null;
   const undoRef = useRef<HTMLButtonElement>(null);
   const addRef = useRef<HTMLButtonElement>(null);
+  const itemRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const pendingShift = useRef<PendingShift | null>(null);
+
+  // Rows are keyed by index, so the DOM stays put while content moves: slide
+  // each row from where its content used to be (FLIP) and fade in new ones.
+  useLayoutEffect(() => {
+    const shift = pendingShift.current;
+    pendingShift.current = null;
+    if (!shift) return;
+    const isReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    itemRefs.current.slice(0, entries.length).forEach((item, index) => {
+      if (!item) return;
+      const source = shift.sourceOf(index);
+      if (source < 0) {
+        item.animate([{ opacity: 0 }, { opacity: 1 }], { duration: ENTER_MS, easing: EASE_OUT });
+        return;
+      }
+      const offset = shift.tops[source] - item.getBoundingClientRect().top;
+      if (isReduced || !offset) return;
+      item.animate([{ transform: `translateY(${String(offset)}px)` }, { transform: "none" }], {
+        duration: SHIFT_MS,
+        easing: EASE_OUT,
+      });
+    });
+  }, [entries]);
+
+  const recordShift = (sourceOf: PendingShift["sourceOf"]) => {
+    pendingShift.current = {
+      sourceOf,
+      tops: itemRefs.current
+        .slice(0, entries.length)
+        .map((item) => item?.getBoundingClientRect().top ?? 0),
+    };
+  };
 
   useEffect(() => {
     if (undo) undoRef.current?.focus();
@@ -50,6 +95,10 @@ function EntryList<T extends object>({
     if (!undo) return;
     const restored = [...entries];
     restored.splice(undo.index, 0, undo.entry);
+    recordShift((index) => {
+      if (index === undo.index) return -1;
+      return index > undo.index ? index - 1 : index;
+    });
     onChange(restored);
     setRemoved(null);
     setOpenIndex((current) => (current !== null && current >= undo.index ? current + 1 : current));
@@ -57,12 +106,14 @@ function EntryList<T extends object>({
   };
 
   const handleAdd = () => {
+    recordShift((index) => (index === entries.length ? -1 : index));
     onChange([...entries, structuredClone(emptyEntry)]);
     setOpenIndex(entries.length);
   };
 
   const handleRemove = (index: number) => {
     const remaining = entries.filter((_, position) => position !== index);
+    recordShift((position) => (position >= index ? position + 1 : position));
     setRemoved({ entry: entries[index], index, remaining });
     onChange(remaining);
     setOpenIndex((current) => {
@@ -77,6 +128,11 @@ function EntryList<T extends object>({
 
     const next = [...entries];
     [next[index], next[target]] = [next[target], next[index]];
+    recordShift((position) => {
+      if (position === index) return target;
+      if (position === target) return index;
+      return position;
+    });
     onChange(next);
 
     setOpenIndex((current) => {
@@ -97,7 +153,13 @@ function EntryList<T extends object>({
       {entries.length === 0 ? <p className="entry-list__empty">{emptyMessage}</p> : null}
 
       {entries.map((entry, index) => (
-        <div className="entry-list__item" key={`entry-${String(index)}`}>
+        <div
+          className="entry-list__item"
+          key={`entry-${String(index)}`}
+          ref={(item) => {
+            itemRefs.current[index] = item;
+          }}
+        >
           <details className="entry-list__details" open={openIndex === index}>
             <summary
               className="entry-list__summary"

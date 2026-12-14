@@ -42,6 +42,11 @@
   }
 }
 
+:root {
+  // Lets disclosures transition their height to and from `auto`.
+  interpolate-size: allow-keywords;
+}
+
 ::view-transition {
   pointer-events: none;
 }
@@ -58,11 +63,54 @@
   animation: panel-enter $duration-normal $ease-out both;
 }
 
+// Template and palette switches crossfade the preview in place.
+::view-transition-group(.resume-switch) {
+  animation: none;
+}
+
+::view-transition-old(.resume-switch) {
+  animation: panel-exit $duration-fast $ease-in both;
+}
+
+::view-transition-new(.resume-switch) {
+  animation: fade-in $duration-normal $ease-out both;
+}
+
+// Shared height animation for native disclosures; content-visibility keeps the
+// closing body rendered until the collapse finishes.
+@mixin disclosure-motion {
+  &::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition:
+      block-size $duration-normal $ease-out,
+      content-visibility $duration-normal allow-discrete;
+
+    // The global reduced-motion rule cannot reach this pseudo-element.
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  &[open]::details-content {
+    block-size: auto;
+  }
+}
+
+.collapsible,
+.entry-list__details {
+  @include disclosure-motion;
+}
+
+.entry-list__undo > span,
+.panel-error {
+  animation: panel-enter $duration-normal $ease-out both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
-    animation-name: none !important;
     transition-property:
       opacity, color, background-color, border-color, box-shadow, display, overlay !important;
     scroll-behavior: auto !important;
@@ -73,6 +121,23 @@
     transform: none !important;
   }
 
+  // Same names as above so every user of these keyframes keeps only the fade.
+  @keyframes drop-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes panel-enter {
+    from {
+      opacity: 0;
+    }
+  }
+
+  .spinner {
+    animation-name: none !important;
+  }
+
   ::view-transition-group(*) {
     animation: none;
   }
@@ -81,7 +146,8 @@
     animation: panel-exit $duration-fast $ease-in both;
   }
 
-  ::view-transition-new(.workspace-panel) {
+  ::view-transition-new(.workspace-panel),
+  ::view-transition-new(.resume-switch) {
     animation: fade-in $duration-fast $ease-out both;
   }
 }
