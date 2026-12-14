@@ -1,3 +1,4 @@
+import { SAVED_PALETTE_GROUP, SAVED_PALETTE_ID_PREFIX } from "@/data/palettes";
 import type { ThemeColors, ThemePalette } from "@/types";
 import { isRecord } from "@/utils/validateResumeData";
 
@@ -30,13 +31,17 @@ export const readCustomPalettes = (value: unknown): ThemePalette[] => {
   if (!Array.isArray(value)) return [];
   const ids = new Set<string>();
   return value.flatMap((item) => {
-    if (!isRecord(item) || typeof item.id !== "string" || !item.id.startsWith("custom-")) {
+    if (
+      !isRecord(item) ||
+      typeof item.id !== "string" ||
+      !item.id.startsWith(SAVED_PALETTE_ID_PREFIX)
+    ) {
       return [];
     }
     const colors = readThemeColors(item.colors);
     const name = typeof item.name === "string" ? item.name.trim().slice(0, MAX_NAME_LENGTH) : "";
     if (!colors || !name || ids.has(item.id)) return [];
     ids.add(item.id);
-    return [{ id: item.id, name, colors, group: "custom" as const }];
+    return [{ id: item.id, name, colors, group: SAVED_PALETTE_GROUP }];
   });
 };

@@ -4,6 +4,7 @@ import type { WorkspaceTab } from "@/data/workspaceTabs";
 import { GUIDE_STEPS } from "@/data/guideSteps";
 import type { GuideStepId } from "@/data/guideSteps";
 import { THEME_PALETTES } from "@/data/palettes";
+import { RESUME_PREVIEW_ID } from "@/data/resumePage";
 import { TEMPLATE_OPTIONS } from "@/data/templates";
 import { clearPersistedState, readPersistedState } from "@/context/resumeBuilderStorage";
 import { usePersistence } from "@/context/usePersistence";
@@ -64,7 +65,7 @@ export function useResumeBuilder() {
     try {
       const { generateResumePdf } = await import("@/utils/pdf");
       await generateResumePdf({
-        elementId: "resume-preview",
+        elementId: RESUME_PREVIEW_ID,
         fileName: buildPdfFileName(resumeData?.name ?? ""),
       });
       setHasDownloaded(true);

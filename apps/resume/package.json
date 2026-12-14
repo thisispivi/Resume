@@ -1,7 +1,7 @@
 {
   "name": "resume",
   "private": true,
-  "version": "1.13.4",
+  "version": "1.13.5",
   "type": "module",
   "homepage": "https://resume.pivi.dev",
   "scripts": {
