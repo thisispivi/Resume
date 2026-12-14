@@ -1,0 +1,45 @@
+// Pill-shaped title, contacts and headings with outlined skill capsules.
+
+.tpl--capsule {
+  .tpl__header {
+    padding-top: 46px;
+  }
+
+  .tpl__heading {
+    align-items: flex-start;
+  }
+
+  .tpl__name {
+    font-size: 34px;
+    font-weight: 800;
+  }
+
+  .tpl__title {
+    padding: 3px 12px;
+    border-radius: 999px;
+    background: var(--color-primary);
+    font-size: 11px;
+    color: var(--white);
+  }
+
+  .tpl__contact .contact-item {
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--fill-tag);
+  }
+
+  .tpl__section-title {
+    align-self: flex-start;
+    padding: 4px 14px;
+    border-radius: 999px;
+    background: var(--color-primary);
+    font-size: 10px;
+    color: var(--white);
+  }
+
+  .resume-tag {
+    border: 1.5px solid var(--color-primary);
+    background: transparent;
+    color: var(--ink);
+  }
+}

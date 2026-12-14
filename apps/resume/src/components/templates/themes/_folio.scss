@@ -1,0 +1,42 @@
+// Oversized display-serif name, tall portrait and a slim ruled fact column.
+
+.tpl--folio {
+  --tpl-aside: 200px;
+
+  .tpl__header {
+    padding-top: 54px;
+    padding-bottom: 32px;
+  }
+
+  .tpl__identity {
+    flex-direction: row-reverse;
+    justify-content: space-between;
+  }
+
+  .tpl__avatar {
+    width: 92px;
+    height: 112px;
+    border: 0;
+    border-radius: 4px;
+  }
+
+  .tpl__name {
+    font-size: 50px;
+    font-weight: 400;
+    letter-spacing: -1px;
+    line-height: 1;
+    color: var(--color-primary);
+  }
+
+  .tpl__aside {
+    padding-left: 22px;
+    border-left: 1px solid var(--border-ghost);
+  }
+
+  .tpl__section-title {
+    font-size: 18px;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+}

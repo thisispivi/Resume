@@ -46,7 +46,7 @@ const renderEntries = (entries: GenericEntry[]) =>
  * Renders the resume sections that no template lays out by hand — volunteering,
  * awards, publications, courses, interests, references, and user-defined
  * sections. Every template appends this once, so adding a section to the data
- * model never requires touching the fifteen template components.
+ * model never requires touching the templates.
  */
 function ResumeExtraSections({
   data,

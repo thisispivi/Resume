@@ -1,0 +1,45 @@
+// Large light name, wide margins, quiet grey labels and no decoration.
+
+.tpl--minimal {
+  --tpl-pad: 58px;
+
+  .tpl__header {
+    padding-top: 64px;
+    padding-bottom: 38px;
+  }
+
+  .tpl__name {
+    font-size: 42px;
+    font-weight: 300;
+    letter-spacing: -0.5px;
+  }
+
+  .tpl__title {
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--ink-hint);
+  }
+
+  .tpl__contact {
+    color: var(--ink-secondary);
+  }
+
+  .contact-icon {
+    display: none;
+  }
+
+  .tpl__section-title {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    color: var(--ink-hint);
+  }
+
+  .resume-section {
+    margin-bottom: 30px;
+  }
+
+  .resume-entry__subtitle {
+    color: var(--ink-secondary);
+  }
+}

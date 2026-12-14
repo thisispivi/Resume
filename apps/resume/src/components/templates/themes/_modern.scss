@@ -1,0 +1,37 @@
+// Dark sidebar with the identity, clean main column with trailing rules.
+@use "../mixins" as *;
+
+.tpl--modern {
+  .tpl__aside {
+    @include on-primary;
+  }
+
+  .tpl__avatar {
+    width: 104px;
+    height: 104px;
+  }
+
+  .tpl__aside .tpl__section-title {
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--white-alpha-25);
+    font-size: 11px;
+    letter-spacing: 2px;
+  }
+
+  .tpl__main .tpl__section-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    &::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border-ghost);
+    }
+  }
+
+  .resume-entry__subtitle {
+    font-weight: 500;
+  }
+}

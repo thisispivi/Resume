@@ -1,0 +1,47 @@
+// Monospaced margin labels and dashed rules between sections.
+
+.tpl--ledger {
+  --tpl-gutter: 110px;
+
+  .tpl__header {
+    margin: 0 var(--tpl-pad) 22px;
+    padding: 46px 0 18px;
+    border-bottom: 1px dashed var(--ink-hint);
+  }
+
+  .tpl__name {
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+  }
+
+  .tpl__title {
+    font-size: 11px;
+
+    &::before {
+      content: "> ";
+    }
+  }
+
+  .tpl__section-title {
+    font-size: 10px;
+    letter-spacing: 0.5px;
+    text-transform: lowercase;
+    color: var(--color-secondary);
+  }
+
+  .resume-entry__date {
+    font-family: var(--font-heading);
+    font-size: 9.5px;
+  }
+
+  .resume-section {
+    margin-bottom: 14px;
+    padding-bottom: 14px;
+    border-bottom: 1px dashed var(--border-ghost);
+
+    &:last-child {
+      border-bottom: 0;
+    }
+  }
+}

@@ -1,0 +1,33 @@
+// Dark sidebar with large circles and diamond markers before each heading.
+@use "../mixins" as *;
+
+.tpl--geometric {
+  .tpl__aside {
+    @include on-primary;
+
+    background:
+      radial-gradient(circle at 100% 0, var(--white-alpha-10) 0 80px, transparent 81px),
+      radial-gradient(circle at 0 100%, var(--white-alpha-10) 0 110px, transparent 111px),
+      var(--color-primary);
+  }
+
+  .tpl__avatar {
+    border-width: 3px;
+    border-radius: 0;
+  }
+
+  .tpl__section-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    &::before {
+      content: "";
+      flex-shrink: 0;
+      width: 8px;
+      height: 8px;
+      background: var(--color-accent);
+      transform: rotate(45deg);
+    }
+  }
+}

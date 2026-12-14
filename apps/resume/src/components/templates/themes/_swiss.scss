@@ -1,0 +1,58 @@
+// International Typographic Style: one primary bar, strict grid, flush-left sans.
+
+.tpl--swiss {
+  --tpl-pad: 48px;
+  --tpl-gutter: 150px;
+
+  border-top: 14px solid var(--color-primary);
+
+  .tpl__header {
+    display: grid;
+    grid-template-columns: var(--tpl-gutter) minmax(0, 1fr);
+    column-gap: 22px;
+    padding-top: 40px;
+    padding-bottom: 34px;
+
+    > * {
+      grid-column: 2;
+    }
+  }
+
+  .tpl__name {
+    font-size: 46px;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    line-height: 0.95;
+  }
+
+  .tpl__title {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .contact-icon {
+    display: none;
+  }
+
+  .resume-section {
+    padding-top: 8px;
+    border-top: 1px solid var(--ink);
+  }
+
+  .tpl__section-title {
+    font-size: 11px;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--ink);
+  }
+
+  .resume-entry__date {
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .resume-entry__subtitle {
+    color: var(--ink-secondary);
+  }
+}

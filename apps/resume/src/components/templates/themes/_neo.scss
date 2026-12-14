@@ -1,0 +1,63 @@
+// Neo-brutalism: thick ink outlines, hard offset shadows, tilted accent labels.
+
+.tpl--neo {
+  --tpl-pad: 32px;
+  --tpl-gap: 18px;
+
+  background: color-mix(in srgb, var(--color-secondary) 18%, var(--color-surface));
+
+  .tpl__header {
+    margin: 32px 32px 22px;
+    padding: 22px 24px;
+    border: 3px solid var(--ink);
+    background: var(--color-surface);
+    box-shadow: 6px 6px 0 var(--color-accent);
+  }
+
+  .tpl__name {
+    font-size: 40px;
+    font-weight: 400;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .tpl__title {
+    font-family: var(--font-body);
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .tpl__main,
+  .tpl__aside {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .resume-section {
+    margin-bottom: 0;
+    padding: 16px 18px;
+    border: 2.5px solid var(--ink);
+    background: var(--color-surface);
+    box-shadow: 5px 5px 0 var(--ink);
+  }
+
+  .tpl__section-title {
+    align-self: flex-start;
+    padding: 3px 10px;
+    border: 2px solid var(--ink);
+    background: var(--color-accent);
+    font-weight: 400;
+    letter-spacing: 1px;
+    color: var(--ink);
+    transform: rotate(-1.5deg);
+  }
+
+  .resume-tag {
+    border: 2px solid var(--ink);
+    border-radius: 0;
+    background: var(--color-surface);
+    font-weight: 600;
+    color: var(--ink);
+  }
+}

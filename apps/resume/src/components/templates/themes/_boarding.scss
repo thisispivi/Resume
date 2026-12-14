@@ -1,0 +1,77 @@
+// Boarding pass: rounded ticket, perforated stub column and a barcode strip.
+
+.tpl--boarding {
+  background: var(--color-background);
+
+  .tpl__header {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    margin: 32px 32px 0;
+    padding: 26px 30px;
+    border-radius: 16px 16px 0 0;
+  }
+
+  .tpl__body {
+    margin: 0 32px 32px;
+    padding: 26px 30px;
+    border-top: 2px dashed var(--border-ghost);
+    border-radius: 0 0 16px 16px;
+    background: var(--color-surface);
+  }
+
+  .tpl__aside {
+    padding-left: 22px;
+    border-left: 2px dashed var(--border-ghost);
+
+    &::after {
+      content: "";
+      height: 46px;
+      margin-top: auto;
+      background: linear-gradient(
+          90deg,
+          var(--ink) 0 2px,
+          transparent 2px 4px,
+          var(--ink) 4px 5px,
+          transparent 5px 8px,
+          var(--ink) 8px 11px,
+          transparent 11px 13px
+        )
+        0 0 / 13px 100%;
+    }
+  }
+
+  .tpl__name {
+    font-size: 36px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .tpl__title {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+
+  .tpl__contact .contact-list {
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: 4px 16px;
+  }
+
+  .tpl__section-title {
+    font-family: var(--font-body);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: var(--ink-hint);
+  }
+
+  .resume-entry__title {
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+}

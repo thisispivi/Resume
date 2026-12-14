@@ -6,16 +6,21 @@ const png = Buffer.from(
   "base64",
 );
 
-test("drops remote photos and permits uploaded photos, fonts, and PDF export", async ({ page }) => {
+test("drops remote photos and permits uploaded photos, fonts, and PDF export", async ({
+  baseURL,
+  page,
+}) => {
   const attemptedPhotoRequests: string[] = [];
-  const fontRequests: string[] = [];
+  const externalRequests: string[] = [];
+  page.on("request", (request) => {
+    const url = request.url();
+    if (/^https?:/.test(url) && new URL(url).origin !== new URL(baseURL ?? "").origin) {
+      externalRequests.push(url);
+    }
+  });
   await page.route("https://images.example.test/**", (route) => {
     attemptedPhotoRequests.push(route.request().url());
     return route.abort();
-  });
-  await page.route("https://fonts.googleapis.com/**", (route) => {
-    fontRequests.push(route.request().url());
-    return route.fulfill({ contentType: "text/css", body: "" });
   });
   await page.addInitScript(() => {
     document.addEventListener("securitypolicyviolation", (event) => {
@@ -57,10 +62,13 @@ test("drops remote photos and permits uploaded photos, fonts, and PDF export", a
   const font = page.getByRole("combobox", { name: "Font" });
   await font.press("End");
   await font.press("Enter");
-  await expect.poll(() => fontRequests.length).toBeGreaterThan(1);
+  await expect(resume.locator("h1")).toHaveCSS("font-family", /Permanent Marker/);
 
   const download = page.waitForEvent("download", { timeout: 10_000 });
   await page.getByRole("button", { name: "Download PDF" }).click();
   expect(await readFile(await (await download).path(), "latin1")).toMatch(/^%PDF-/);
   expect(await page.locator("html").getAttribute("data-violations")).toBeNull();
+  expect(externalRequests.filter((url) => !url.startsWith("https://images.example.test"))).toEqual(
+    [],
+  );
 });

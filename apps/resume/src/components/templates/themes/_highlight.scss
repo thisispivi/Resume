@@ -1,0 +1,40 @@
+// Name and headings look swiped with a highlighter in the accent colour.
+
+.tpl--highlight {
+  .tpl__header {
+    padding-top: 50px;
+    padding-bottom: 30px;
+  }
+
+  .tpl__heading {
+    align-items: flex-start;
+  }
+
+  .tpl__name {
+    padding: 0 4px;
+    background: linear-gradient(
+      transparent 55%,
+      color-mix(in srgb, var(--color-accent) 45%, transparent) 55%
+    );
+    font-size: 36px;
+    letter-spacing: -1px;
+  }
+
+  .tpl__section-title {
+    align-self: flex-start;
+    padding: 0 3px;
+    background: linear-gradient(
+      transparent 50%,
+      color-mix(in srgb, var(--color-accent) 45%, transparent) 50%
+    );
+    font-size: 15px;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--ink);
+  }
+
+  .resume-tag {
+    background: color-mix(in srgb, var(--color-accent) 22%, transparent);
+    color: var(--ink);
+  }
+}

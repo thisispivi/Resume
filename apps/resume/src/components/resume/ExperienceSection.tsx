@@ -9,10 +9,9 @@ import { formatPeriod } from "@/utils/resumeFormat";
 interface ExperienceSectionProps {
   entries: Experience[];
   resumeLocale: string;
-  layout?: "timeline";
 }
 
-function ExperienceSection({ entries, layout, resumeLocale }: ExperienceSectionProps) {
+function ExperienceSection({ entries, resumeLocale }: ExperienceSectionProps) {
   const { i18n } = useTranslation();
   const t = i18n.getFixedT(resumeLocale);
 
@@ -21,7 +20,6 @@ function ExperienceSection({ entries, layout, resumeLocale }: ExperienceSectionP
       date={formatPeriod(entry, resumeLocale, t)}
       description={entry.description}
       key={index}
-      layout={layout}
       subtitle={formatAffiliation(
         entry.company,
         entry.website,

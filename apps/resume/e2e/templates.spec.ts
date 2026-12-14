@@ -83,20 +83,19 @@ const data = {
   },
 };
 
-test("renders the resume fields consistently in all 15 templates", async ({ page }) => {
-  test.setTimeout(60_000);
+test("renders the resume fields consistently in all 45 templates", async ({ page }) => {
+  test.setTimeout(180_000);
   const keyWarnings: string[] = [];
   page.on("console", (message) => {
     if (message.text().includes("same key")) keyWarnings.push(message.text());
   });
-  await page.route(/https:\/\/fonts\.(googleapis|gstatic)\.com\//, (route) => route.abort());
   await page.addInitScript((resumeDataMap) => {
     localStorage.setItem("resume-builder-state-v3", JSON.stringify({ resumeDataMap }));
   }, data);
   await page.goto("/");
   await page.getByRole("tab", { name: "Design" }).click();
   const templates = page.locator(".template-gallery__card");
-  await expect(templates).toHaveCount(15);
+  await expect(templates).toHaveCount(45);
   const preview = page.locator("#resume-preview");
   const organizations = [
     ["Example Studio", "https://example.com/studio"],
@@ -123,9 +122,12 @@ test("renders the resume fields consistently in all 15 templates", async ({ page
     "Work technology",
     ...Object.values(data["en-US"].personalDetails),
   ];
+  // Every template shares one engine, so one PDF per page structure covers the capture paths.
+  const exportedLayouts = new Set<string>();
   for (const template of await templates.all()) {
     const name = await template.innerText();
     await template.click();
+    await expect(template).toHaveAttribute("aria-pressed", "true");
     for (const value of fields) {
       await expect(preview, name).toContainText(value);
     }
@@ -141,6 +143,13 @@ test("renders the resume fields consistently in all 15 templates", async ({ page
     }
     await expect(preview.getByText("Legacy Studio", { exact: true }), name).toBeVisible();
     await expect(preview.getByRole("link", { name: "Legacy Studio" }), name).toHaveCount(0);
+    const layout = await preview
+      .locator(".tpl")
+      .evaluate(
+        (root) => [...root.classList].find((name) => name.startsWith("tpl--layout-")) ?? "",
+      );
+    if (exportedLayouts.has(layout)) continue;
+    exportedLayouts.add(layout);
     const pdfPromise = page.waitForEvent("download", { timeout: 10_000 });
     await page.getByRole("button", { name: "Download PDF" }).click();
     const pdf = await readFile(await (await pdfPromise).path(), "latin1");
@@ -150,7 +159,91 @@ test("renders the resume fields consistently in all 15 templates", async ({ page
     expect(pdf, name).toContain("/URI (https://example.com/licence)");
     for (const [, href] of organizations) expect(pdf, name).toContain(`/URI (${href})`);
   }
+  expect([...exportedLayouts].sort()).toEqual([
+    "tpl--layout-banner",
+    "tpl--layout-columns",
+    "tpl--layout-gutter",
+    "tpl--layout-sidebar-left",
+    "tpl--layout-sidebar-right",
+    "tpl--layout-single",
+  ]);
   expect(keyWarnings).toEqual([]);
+});
+
+test("filters the gallery by tag and keeps Bold styles in their own group", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Edit the example" }).click();
+  await page.getByRole("tab", { name: "Design" }).click();
+  const filters = page.getByRole("group", { name: "Filter templates" });
+  const cards = page.locator(".template-gallery__card");
+  const bold = page.getByRole("region", { name: "Bold" });
+
+  await expect(bold).toContainText("not ATS-friendly");
+  await expect(bold.locator(".template-gallery__card")).toHaveCount(14);
+
+  await filters.getByRole("button", { name: "ATS-friendly" }).click();
+  await expect(filters.getByRole("button", { name: "ATS-friendly" })).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  await expect(cards).toHaveCount(8);
+  await expect(bold).toHaveCount(0);
+
+  await filters.getByRole("button", { name: "Photo" }).click();
+  for (const card of await cards.all()) {
+    await card.click();
+    await expect(page.locator("#resume-preview .tpl__avatar")).toBeVisible();
+  }
+
+  await filters.getByRole("button", { name: "All" }).click();
+  await expect(cards).toHaveCount(45);
+});
+
+test("uses each template's fonts until the user overrides them", async ({ page }) => {
+  // A font saved by an older version is dropped once so the template pairing shows.
+  await page.addInitScript((resumeDataMap) => {
+    if (sessionStorage.getItem("seeded")) return;
+    sessionStorage.setItem("seeded", "1");
+    localStorage.setItem(
+      "resume-builder-state-v3",
+      JSON.stringify({ resumeDataMap, templateId: "classic", resumeFont: { family: "Lato" } }),
+    );
+  }, data);
+  const fontRequests: string[] = [];
+  page.on("request", (request) => {
+    if (/\.(woff2?|ttf)(\?|$)/.test(request.url())) fontRequests.push(request.url());
+  });
+  await page.goto("/");
+  await page.getByRole("tab", { name: "Design" }).click();
+  const font = page.getByRole("combobox", { name: "Font" });
+  await expect(font).toContainText("Template fonts");
+  await expect(page.locator("#resume-preview h1")).toHaveCSS("font-family", /EB Garamond/);
+  await expect(page.locator("#resume-preview .resume-entry__subtitle").first()).toHaveCSS(
+    "font-family",
+    /Source Serif 4/,
+  );
+  await expect
+    .poll(() => page.evaluate(() => document.fonts.check('16px "EB Garamond Variable"')))
+    .toBe(true);
+
+  await page.getByRole("button", { name: "Terminal", exact: true }).click();
+  await expect(page.locator("#resume-preview h1")).toHaveCSS("font-family", /VT323/);
+
+  await font.click();
+  await page.getByRole("option", { name: "Lora", exact: true }).click();
+  await expect(page.locator("#resume-preview h1")).toHaveCSS("font-family", /Lora Variable/);
+  await page.reload();
+  await page.getByRole("tab", { name: "Design" }).click();
+  await expect(font).toContainText("Lora");
+
+  await font.click();
+  await page.getByRole("option", { name: "Template fonts" }).click();
+  await expect(page.locator("#resume-preview h1")).toHaveCSS("font-family", /VT323/);
+
+  // Every face comes from this site; nothing is requested from a font CDN.
+  expect(fontRequests.length).toBeGreaterThan(0);
+  const origin = new URL(page.url()).origin;
+  expect(fontRequests.filter((url) => !url.startsWith(origin))).toEqual([]);
 });
 
 test("does not print headings for blank sections", async ({ page }) => {

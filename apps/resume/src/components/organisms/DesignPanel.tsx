@@ -7,20 +7,20 @@ import ColorPalettePicker from "@/components/molecules/ColorPalettePicker";
 import FontPicker from "@/components/molecules/FontPicker";
 import TemplateGallery from "@/components/molecules/TemplateGallery";
 import ThemeCustomizer from "@/components/molecules/ThemeCustomizer";
-import type { GoogleFont } from "@/data/fonts";
 import type { TemplateId, TemplateOption, ThemeColors, ThemePalette } from "@/types";
 
 interface DesignPanelProps {
   colors: ThemeColors;
-  fontFamily: string;
+  fontOverride: string | null;
   isResumeDark: boolean;
   onColorsChange: (colors: ThemeColors) => void;
-  onFontChange: (font: GoogleFont) => void;
+  onFontChange: (family: string | null) => void;
   onPaletteChange: (palette: ThemePalette) => void;
   onTemplateChange: (value: TemplateId) => void;
   onToggleResumeDark: () => void;
   paletteId: string;
   palettes: ThemePalette[];
+  suggestedPaletteIds: string[];
   templateId: TemplateId;
   templates: TemplateOption[];
 }
@@ -28,7 +28,7 @@ interface DesignPanelProps {
 /** Design tab of the workspace: layout, colors, typography, and page options. */
 function DesignPanel({
   colors,
-  fontFamily,
+  fontOverride,
   isResumeDark,
   onColorsChange,
   onFontChange,
@@ -37,6 +37,7 @@ function DesignPanel({
   onToggleResumeDark,
   paletteId,
   palettes,
+  suggestedPaletteIds,
   templateId,
   templates,
 }: DesignPanelProps) {
@@ -64,6 +65,7 @@ function DesignPanel({
           onSelect={onPaletteChange}
           palettes={palettes}
           selectedId={paletteId}
+          suggestedIds={suggestedPaletteIds}
         />
       </CollapsibleSection>
 
@@ -72,7 +74,7 @@ function DesignPanel({
       </CollapsibleSection>
 
       <CollapsibleSection icon={Type} isOpenByDefault title={t("fontLabel")}>
-        <FontPicker onChange={onFontChange} value={fontFamily} />
+        <FontPicker onChange={onFontChange} value={fontOverride} />
       </CollapsibleSection>
 
       <CollapsibleSection icon={SlidersHorizontal} isOpenByDefault title={t("pageOptionsLabel")}>

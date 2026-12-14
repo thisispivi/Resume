@@ -4,7 +4,7 @@
 
 # [Resume Builder](https://resume.pivi.dev/)
 
-A resume builder where you edit inline next to a live A4 preview, built with React, TypeScript, Vite, and SCSS. It has 15 templates, 55 palettes, 22 fonts, a data model that follows the Europass sections, and a multi-page PDF export. Everything runs in the browser, and the resume is stored in the browser's `localStorage`.
+A resume builder where you edit inline next to a live A4 preview, built with React, TypeScript, Vite, and SCSS. It has 45 templates, 55 palettes, 50 self-hosted fonts, a data model that follows the Europass sections, and a multi-page PDF export. Everything runs in the browser, and the resume is stored in the browser's `localStorage`.
 
 ![React](https://img.shields.io/badge/react-%2361DAFB.svg?style=for-the-badge&logo=react&logoColor=black) ![TypeScript](https://img.shields.io/badge/typescript-%23007ACC.svg?style=for-the-badge&logo=typescript&logoColor=white) ![pnpm](https://img.shields.io/badge/pnpm-%23F69220.svg?style=for-the-badge&logo=pnpm&logoColor=white) ![Vite](https://img.shields.io/badge/vite-%23646CFF.svg?style=for-the-badge&logo=vite&logoColor=white) ![SASS](https://img.shields.io/badge/SASS-hotpink.svg?style=for-the-badge&logo=SASS&logoColor=white) ![i18next](https://img.shields.io/badge/i18next-26A69A.svg?style=for-the-badge&logo=i18next&logoColor=white) ![ESLint](https://img.shields.io/badge/ESLint-4B3263?style=for-the-badge&logo=eslint&logoColor=white) ![Prettier](https://img.shields.io/badge/prettier-F7B93E.svg?style=for-the-badge&logo=prettier&logoColor=black) ![GitHub Pages](https://img.shields.io/badge/github_pages-222222.svg?style=for-the-badge&logo=github&logoColor=white)
 
@@ -47,9 +47,10 @@ There is no save button. The app writes every change to `localStorage` shortly a
 
 ### Design
 
-- 15 templates: Modern, Classic, Minimal, Split, Executive, Creative, Compact, Elegant, Timeline, Portfolio, Editorial, Bold, Banner, Geometric, Neo.
+- 31 templates on six page structures, filterable by ATS-friendly, one or two columns, photo, creative, and formal. Each one has its own font pairing and suggested palettes.
+- 14 experimental Bold templates, such as Neo-brutalist, Bauhaus, Terminal, Blueprint, and Boarding Pass, for printed or portfolio use. They are not ATS-friendly.
 - 55 palettes in classic and bold groups, or six custom color values of your own.
-- 22 Google Fonts, loaded on demand.
+- 50 fonts bundled with the app and loaded on demand. No font is requested from a third-party server. A single font can override a template's pairing.
 - Dark mode for the app and, separately, for the resume itself.
 
 ### Export and languages
@@ -189,7 +190,7 @@ triages them.
 │       │   │   ├── molecules/   # EntryList, EntryFields, TemplateGallery, …
 │       │   │   ├── organisms/   # Navbar, Workspace, ContentPanel, DesignPanel, ExportPanel, PreviewStage
 │       │   │   ├── resume/      # Shared resume sections
-│       │   │   └── templates/   # 15 resume templates
+│       │   │   └── templates/   # Template engine and one stylesheet per template
 │       │   ├── context/         # Theme context (dark mode)
 │       │   ├── data/            # Palettes, fonts, templates, contact types, section registry
 │       │   ├── i18n/            # i18next localization (en-US, it-IT)

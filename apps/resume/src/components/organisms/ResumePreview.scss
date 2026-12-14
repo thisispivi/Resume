@@ -13,7 +13,7 @@
     min-height: $resume-height;
     background: var(--color-surface);
     color: var(--color-text);
-    font-family: var(--font-sans);
+    font-family: var(--font-body, var(--font-sans));
     box-shadow: var(--shadow-soft);
     overflow: hidden;
   }
@@ -179,12 +179,6 @@
   flex-direction: column;
   gap: 6px;
   font-size: 10px;
-
-  &--compact {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 5px 12px;
-  }
 
   &__item {
     display: grid;

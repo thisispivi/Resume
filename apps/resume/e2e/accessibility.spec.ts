@@ -15,7 +15,6 @@ async function expectNoSeriousViolations(page: Page) {
 }
 
 test.beforeEach(async ({ page }) => {
-  await page.route(/https:\/\/fonts\.(googleapis|gstatic)\.com\//, (route) => route.abort());
   await page.goto("/");
 });
 

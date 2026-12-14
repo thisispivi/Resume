@@ -1,0 +1,36 @@
+// Header over a heavy primary rule and a grey full-height fact column.
+
+.tpl--corporate {
+  .tpl__header {
+    padding-top: 46px;
+    padding-bottom: 22px;
+    border-bottom: 6px solid var(--color-primary);
+  }
+
+  .tpl__name {
+    font-size: 30px;
+    font-weight: 600;
+    color: var(--color-primary);
+  }
+
+  .tpl__body {
+    padding-right: 0;
+    padding-bottom: 0;
+  }
+
+  .tpl__main {
+    padding: 26px 0 var(--tpl-pad);
+  }
+
+  .tpl__aside {
+    padding: 26px 24px var(--tpl-pad);
+    background: var(--fill-subtle);
+  }
+
+  .tpl__section-title {
+    padding-bottom: 4px;
+    border-bottom: 2px solid var(--border-ghost);
+    font-size: 11px;
+    letter-spacing: 1px;
+  }
+}

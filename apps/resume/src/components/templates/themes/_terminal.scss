@@ -1,0 +1,62 @@
+// Retro terminal: glowing pixel-font name on a dark screen, prompts and dashed rules.
+@use "../mixins" as *;
+
+.tpl--terminal {
+  @include on-primary;
+
+  --tpl-pad: 42px;
+
+  font-size: 10.5px;
+
+  .tpl__name {
+    font-size: 48px;
+    font-weight: 400;
+    line-height: 1;
+    color: var(--color-accent);
+    text-shadow: 0 0 8px var(--color-accent);
+
+    &::before {
+      content: "> ";
+    }
+  }
+
+  .tpl__title {
+    font-family: var(--font-body);
+
+    &::before {
+      content: "$ ";
+    }
+  }
+
+  .contact-icon {
+    opacity: 1;
+  }
+
+  .resume-section {
+    padding-top: 12px;
+    border-top: 1px dashed var(--white-alpha-25);
+  }
+
+  .tpl__section-title {
+    font-size: 22px;
+    font-weight: 400;
+    letter-spacing: 1px;
+    text-transform: lowercase;
+    color: var(--color-accent);
+
+    &::before {
+      content: "# ";
+    }
+  }
+
+  .resume-entry__title {
+    font-size: 17px;
+    font-weight: 400;
+  }
+
+  .resume-tag {
+    border: 1px solid var(--white-alpha-50);
+    border-radius: 0;
+    background: transparent;
+  }
+}

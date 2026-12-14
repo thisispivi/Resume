@@ -37,22 +37,9 @@
 @use "../components/organisms/SettingsModal";
 @use "../components/organisms/ResumePreview";
 
-// Templates
-@use "../components/templates/TemplateModern";
-@use "../components/templates/TemplateClassic";
-@use "../components/templates/TemplateMinimal";
-@use "../components/templates/TemplateSplit";
-@use "../components/templates/TemplateExecutive";
-@use "../components/templates/TemplateCreative";
-@use "../components/templates/TemplateCompact";
-@use "../components/templates/TemplateElegant";
-@use "../components/templates/TemplateTimeline";
-@use "../components/templates/TemplatePortfolio";
-@use "../components/templates/TemplateEditorial";
-@use "../components/templates/TemplateBold";
-@use "../components/templates/TemplateBanner";
-@use "../components/templates/TemplateGeometric";
-@use "../components/templates/TemplateNeo";
+// Templates: the engine first, then each template's overrides.
+@use "../components/templates/ResumeTemplate";
+@use "../components/templates/themes/index";
 
 // Pages
 @use "../pages/ResumeBuilderPage";

@@ -1,0 +1,61 @@
+// Comic page: halftone gutters, outlined panels with caption-box headings.
+
+.tpl--comic {
+  --tpl-pad: 30px;
+  --tpl-gap: 16px;
+
+  background:
+    radial-gradient(
+        circle,
+        color-mix(in srgb, var(--color-accent) 35%, transparent) 0 1.5px,
+        transparent 2px
+      )
+      0 0 / 10px 10px,
+    var(--color-surface);
+
+  .tpl__header {
+    margin: 30px 30px 18px;
+    padding: 20px 24px;
+    border: 3px solid var(--ink);
+    background: var(--color-surface);
+    box-shadow: 5px 5px 0 var(--ink);
+    transform: rotate(-0.6deg);
+  }
+
+  .tpl__name {
+    font-size: 48px;
+    font-weight: 400;
+    letter-spacing: 2px;
+    line-height: 1;
+    color: var(--color-primary);
+    text-shadow: 3px 3px 0 var(--color-accent);
+  }
+
+  .tpl__main,
+  .tpl__aside {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .resume-section {
+    position: relative;
+    margin-bottom: 0;
+    padding: 32px 16px 14px;
+    border: 3px solid var(--ink);
+    background: var(--color-surface);
+  }
+
+  .tpl__section-title {
+    position: absolute;
+    top: -3px;
+    left: -3px;
+    padding: 3px 10px;
+    border: 3px solid var(--ink);
+    background: var(--color-accent);
+    font-size: 15px;
+    font-weight: 400;
+    letter-spacing: 1.5px;
+    color: var(--ink);
+  }
+}

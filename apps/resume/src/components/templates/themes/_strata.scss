@@ -1,0 +1,35 @@
+// Each section opens with a full-width tinted band.
+
+.tpl--strata {
+  .tpl__header {
+    padding-top: 50px;
+    padding-bottom: 30px;
+  }
+
+  .tpl__name {
+    font-size: 38px;
+    letter-spacing: -1px;
+  }
+
+  .tpl__title {
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-style: italic;
+  }
+
+  .tpl__body {
+    padding-right: 0;
+    padding-left: 0;
+  }
+
+  .tpl__section-title {
+    margin-bottom: 4px;
+    padding: 7px var(--tpl-pad);
+    background: color-mix(in srgb, var(--color-primary) 10%, var(--color-surface));
+  }
+
+  .resume-section > :not(.tpl__section-title) {
+    margin-right: var(--tpl-pad);
+    margin-left: var(--tpl-pad);
+  }
+}

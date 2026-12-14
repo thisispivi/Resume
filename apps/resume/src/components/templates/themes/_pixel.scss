@@ -1,0 +1,62 @@
+// 8-bit game screen: pixel font, stepped borders and drop-shadow title.
+@use "../mixins" as *;
+
+.tpl--pixel {
+  @include on-primary;
+
+  font-size: 10.5px;
+
+  .tpl__header {
+    margin: 34px 34px 24px;
+    padding: 24px;
+    box-shadow:
+      0 -4px 0 var(--white),
+      0 4px 0 var(--white),
+      -4px 0 0 var(--white),
+      4px 0 0 var(--white);
+  }
+
+  .tpl__body {
+    padding: 0 54px 44px;
+  }
+
+  .tpl__name {
+    font-size: 22px;
+    font-weight: 400;
+    line-height: 1.4;
+    color: var(--color-accent);
+    text-shadow: 3px 3px 0 var(--color-secondary);
+  }
+
+  .tpl__title {
+    font-family: var(--font-body);
+  }
+
+  .tpl__section-title {
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0;
+    line-height: 1.6;
+    color: var(--color-accent);
+
+    &::before {
+      content: "> ";
+    }
+  }
+
+  .resume-entry__title {
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .resume-tag {
+    margin: 2px;
+    border-radius: 0;
+    box-shadow:
+      0 -2px 0 var(--white-alpha-50),
+      0 2px 0 var(--white-alpha-50),
+      -2px 0 0 var(--white-alpha-50),
+      2px 0 0 var(--white-alpha-50);
+  }
+}

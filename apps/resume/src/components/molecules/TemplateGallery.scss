@@ -2,12 +2,85 @@
 @use "../../styles/base/mixins" as *;
 
 .template-gallery {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: $space-2;
+  @include flex-col($space-3);
 
-  @include below($bp-sm) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  &__filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-1;
+  }
+
+  &__filter {
+    padding: $space-1 $space-3;
+    border: 0.0625rem solid var(--ui-border);
+    border-radius: $radius-full;
+    background: var(--ui-surface);
+    color: var(--ui-ink-muted);
+    font-family: inherit;
+    font-size: $fs-sm;
+    font-weight: $fw-medium;
+    cursor: pointer;
+    @include transition(background, border-color, color);
+
+    &:hover {
+      background: var(--ui-surface-hover);
+      color: var(--ui-ink);
+    }
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+
+    &--active {
+      border-color: var(--ui-accent);
+      background: var(--ui-accent-subtle);
+      color: var(--ui-accent-ink);
+    }
+  }
+
+  &__about {
+    margin: 0;
+    font-size: $fs-sm;
+    line-height: 1.5;
+    color: var(--ui-ink-muted);
+
+    strong {
+      color: var(--ui-ink);
+    }
+  }
+
+  &__fonts {
+    white-space: nowrap;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: $space-2;
+
+    @include below($bp-sm) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  &__group {
+    @include flex-col($space-2);
+    padding-top: $space-3;
+    border-top: 0.0625rem solid var(--ui-border-subtle);
+  }
+
+  &__group-title {
+    margin: 0;
+    font-size: $fs-md;
+    font-weight: $fw-semibold;
+    color: var(--ui-ink);
+  }
+
+  &__group-note,
+  &__empty {
+    margin: 0;
+    font-size: $fs-sm;
+    color: var(--ui-ink-muted);
   }
 
   &__card {
@@ -94,13 +167,6 @@
     min-width: 0;
   }
 
-  &__column {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-    width: 38%;
-  }
-
   &__heading {
     height: 4px;
     width: 60%;
@@ -123,7 +189,21 @@
     background: var(--white-alpha-60);
   }
 
-  &--sidebar-right &__body {
+  &__gutter {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    width: 24%;
+  }
+
+  // Single and gutter pages open with a thin heading rule rather than a band.
+  &--single &__banner,
+  &--gutter &__banner {
+    height: 8%;
+    background: var(--color-secondary);
+  }
+
+  &--sidebar-left &__body {
     flex-direction: row-reverse;
   }
 }

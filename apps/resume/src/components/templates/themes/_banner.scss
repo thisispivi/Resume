@@ -1,0 +1,38 @@
+// Primary band with photo and contacts side by side, accent-underlined headings.
+
+.tpl--banner {
+  .tpl__header {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 38px;
+    padding-bottom: 34px;
+  }
+
+  .tpl__avatar {
+    width: 92px;
+    height: 92px;
+  }
+
+  .tpl__name {
+    font-size: 32px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .tpl__contact {
+    color: var(--white-alpha-86);
+  }
+
+  .tpl__contact .contact-list {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .tpl__section-title {
+    align-self: flex-start;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--color-accent);
+    letter-spacing: 3px;
+  }
+}

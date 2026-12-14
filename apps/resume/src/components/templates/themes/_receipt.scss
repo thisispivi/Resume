@@ -1,0 +1,72 @@
+// Till receipt: one narrow paper column, dashed separators and dotted leaders.
+
+.tpl--receipt {
+  align-items: center;
+  background: var(--color-background);
+
+  .tpl__header,
+  .tpl__body {
+    width: 470px;
+    background: var(--color-surface);
+  }
+
+  .tpl__header {
+    align-items: center;
+    margin-top: 40px;
+    padding: 36px 34px 18px;
+    border-bottom: 2px dashed var(--border-ghost);
+    text-align: center;
+  }
+
+  .tpl__body {
+    margin-bottom: 40px;
+    padding: 18px 34px 40px;
+  }
+
+  .tpl__name {
+    font-size: 24px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .tpl__title {
+    font-family: var(--font-body);
+    color: var(--ink-secondary);
+  }
+
+  .tpl__contact .contact-list {
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .contact-icon {
+    display: none;
+  }
+
+  .tpl__section-title {
+    padding: 4px 0;
+    border-top: 1px dashed var(--ink-hint);
+    border-bottom: 1px dashed var(--ink-hint);
+    letter-spacing: 2px;
+    text-align: center;
+    color: var(--ink);
+  }
+
+  .resume-entry__header {
+    border-bottom: 1px dotted var(--border-ghost);
+  }
+
+  .resume-entry__date {
+    font-family: var(--font-heading);
+  }
+
+  .tpl__main::after {
+    content: "* * * * *";
+    display: block;
+    margin-top: 22px;
+    letter-spacing: 6px;
+    text-align: center;
+    color: var(--ink-hint);
+  }
+}

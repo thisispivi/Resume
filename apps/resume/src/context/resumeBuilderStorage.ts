@@ -1,5 +1,4 @@
-import { GOOGLE_FONTS } from "@/data/fonts";
-import type { GoogleFont } from "@/data/fonts";
+import { findFont } from "@/data/fonts";
 import { THEME_PALETTES } from "@/data/palettes";
 import { TEMPLATE_OPTIONS } from "@/data/templates";
 import type { ResumeDataMap, TemplateId, ThemeColors } from "@/types";
@@ -14,7 +13,7 @@ export interface PersistedBuilderState {
   paletteId?: string;
   colors?: ThemeColors;
   isResumeDark?: boolean;
-  resumeFont?: GoogleFont;
+  fontOverride?: string | null;
 }
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
@@ -34,11 +33,6 @@ const isThemeColors = (value: unknown): value is ThemeColors =>
 
 const isTemplateId = (value: unknown): value is TemplateId =>
   typeof value === "string" && TEMPLATE_OPTIONS.some((template) => template.id === value);
-
-const findFont = (value: unknown) => {
-  if (!isRecord(value)) return undefined;
-  return GOOGLE_FONTS.find((font) => font.family === value.family);
-};
 
 export const readPersistedState = (): PersistedBuilderState => {
   if (typeof window === "undefined") return {};
@@ -62,7 +56,9 @@ export const readPersistedState = (): PersistedBuilderState => {
     }
     if (isThemeColors(parsed.colors)) state.colors = parsed.colors;
     if (typeof parsed.isPdfDark === "boolean") state.isResumeDark = parsed.isPdfDark;
-    state.resumeFont = findFont(parsed.resumeFont);
+    // The old single `resumeFont` key is ignored on purpose: templates now ship their
+    // own font pairings, so earlier saves start from the template's fonts.
+    state.fontOverride = findFont(parsed.fontOverride)?.family ?? null;
     return state;
   } catch (error) {
     console.warn("Failed to restore saved resume builder state:", error);

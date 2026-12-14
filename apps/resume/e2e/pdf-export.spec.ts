@@ -21,7 +21,6 @@ async function downloadPdf(page: Page) {
 
 test.beforeEach(async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.route(/https:\/\/fonts\.(googleapis|gstatic)\.com\//, (route) => route.abort());
   await page.goto("/");
   await page.getByRole("button", { name: "Edit the example" }).click();
 });
