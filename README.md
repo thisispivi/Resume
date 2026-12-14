@@ -69,7 +69,7 @@ There is no save button. The app writes every change to `localStorage` shortly a
 
 ## Getting Started
 
-You need [Node.js](https://nodejs.org/) 24 (the version CI uses) and [pnpm](https://pnpm.io/) 12.21.0, the version pinned in `package.json`. Every `pnpm` command runs from the repository root.
+You need [Node.js](https://nodejs.org/) 24 (the version CI uses) and [pnpm](https://pnpm.io/) 12.29.0, the version pinned in `package.json`. Every `pnpm` command runs from the repository root.
 
 ```bash
 git clone https://github.com/thisispivi/Resume.git

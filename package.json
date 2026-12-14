@@ -1,7 +1,7 @@
 {
   "name": "resume-workspace",
   "private": true,
-  "packageManager": "pnpm@12.21.0",
+  "packageManager": "pnpm@12.29.0",
   "scripts": {
     "dev": "pnpm --filter resume dev",
     "dev:lan": "pnpm --filter resume dev:lan",
