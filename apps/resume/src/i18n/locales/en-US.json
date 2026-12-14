@@ -1,6 +1,5 @@
 {
   "appTitle": "Resume Builder",
-  "author": "Author",
   "templateLabel": "Template",
   "paletteLabel": "Palette",
   "paletteGroupClassic": "Classic",
@@ -46,7 +45,9 @@
     "version": "Version",
     "credits": "Credits",
     "allLicenses": "All third-party licences",
-    "opensInNewTab": "{{name}} (opens in a new tab)"
+    "opensInNewTab": "{{name}} (opens in a new tab)",
+    "languageHint": "Language of the builder's menus and buttons. The resume has its own languages in Export.",
+    "themeHint": "Switch the builder between a light and a dark look. The resume keeps its own colors."
   },
   "closeDialogLabel": "Close dialog",
   "loadingLabel": "Loading",

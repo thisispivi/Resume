@@ -1,6 +1,5 @@
 {
   "appTitle": "Resume Builder",
-  "author": "Autore",
   "templateLabel": "Modello",
   "paletteLabel": "Palette",
   "paletteGroupClassic": "Classiche",
@@ -46,7 +45,9 @@
     "version": "Versione",
     "credits": "Riconoscimenti",
     "allLicenses": "Tutte le licenze di terze parti",
-    "opensInNewTab": "{{name}} (si apre in una nuova scheda)"
+    "opensInNewTab": "{{name}} (si apre in una nuova scheda)",
+    "languageHint": "Lingua di menu e pulsanti del builder. Il CV ha le sue lingue in Esporta.",
+    "themeHint": "Passa dall'aspetto chiaro a quello scuro del builder. Il CV mantiene i suoi colori."
   },
   "closeDialogLabel": "Chiudi finestra",
   "loadingLabel": "Caricamento",

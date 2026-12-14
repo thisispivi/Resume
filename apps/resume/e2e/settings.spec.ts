@@ -1,3 +1,4 @@
+import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import packageJson from "../package.json" with { type: "json" };
 
@@ -67,4 +68,55 @@ test("the language menu works inside the settings dialog by mouse and keyboard",
 
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog", { name: "Settings" })).toHaveCount(0);
+});
+
+test("the navbar keeps only brand, settings and download while settings use the width", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Edit the example" }).click();
+
+  const navbar = page.getByRole("banner");
+  await expect(navbar.getByRole("link")).toHaveCount(0);
+  await expect(navbar.getByRole("combobox")).toHaveCount(0);
+  const actions = navbar.getByRole("button");
+  await expect(actions).toHaveCount(2);
+  await expect(actions.nth(0)).toHaveAccessibleName("Settings");
+  await expect(actions.nth(1)).toHaveAccessibleName("Download PDF");
+
+  await actions.nth(0).click();
+  const dialog = page.getByRole("dialog", { name: "Settings" });
+  for (const heading of await dialog.getByRole("heading", { level: 3 }).all()) {
+    await expect(heading.locator("svg")).toHaveCount(1);
+  }
+  for (const row of await dialog.locator(".settings__row, .about__label").all()) {
+    await expect(row.locator("svg").first()).toBeVisible();
+  }
+
+  const columns = () =>
+    dialog
+      .locator(".settings__preferences, .about")
+      .evaluateAll((sections) => sections.map((section) => section.getBoundingClientRect().top));
+  const [preferencesTop, aboutTop] = await columns();
+  expect(aboutTop).toBe(preferencesTop);
+
+  for (const theme of ["light", "dark"]) {
+    if (theme === "dark") await dialog.getByRole("switch", { name: "Dark mode" }).click();
+    await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
+    // Colors are mid-transition until the theme crossfade finishes.
+    await page.evaluate(() =>
+      Promise.all(document.getAnimations().map((animation) => animation.finished)),
+    );
+    const { violations } = await new AxeBuilder({ page })
+      .include(".modal[open]")
+      .withRules(["color-contrast"])
+      .analyze();
+    expect(violations.flatMap(({ nodes }) => nodes.map(({ target }) => target.join(" ")))).toEqual(
+      [],
+    );
+  }
+
+  await page.setViewportSize({ width: 375, height: 812 });
+  const [stackedPreferences, stackedAbout] = await columns();
+  expect(stackedAbout).toBeGreaterThan(stackedPreferences);
 });

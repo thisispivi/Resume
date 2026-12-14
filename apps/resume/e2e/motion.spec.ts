@@ -58,6 +58,7 @@ test("finishes native dialog and dropdown exits without leaving a focusable surf
   if (browserName === "chromium") expect(exitFrames).toContain(150);
   await expect(modal).toHaveCount(0);
 
+  await page.getByRole("button", { name: "Settings" }).click();
   const picker = page.getByRole("combobox", { name: "App language" });
   await picker.press("Enter");
   const options = page.getByRole("listbox", { name: "App language" });
@@ -78,6 +79,7 @@ test("reduced motion keeps dialogs and dropdowns stationary", async ({ page }) =
   await expect(modal).not.toHaveCSS("transition-property", /transform/);
   await page.keyboard.press("Escape");
 
+  await page.getByRole("button", { name: "Settings" }).click();
   const picker = page.getByRole("combobox", { name: "App language" });
   await picker.press("Enter");
   const options = page.getByRole("listbox", { name: "App language" });
@@ -155,7 +157,8 @@ test("template, palette and theme switches crossfade while typing never does", a
   await expect.poll(count).toBeGreaterThan(afterTab);
 
   const afterTemplate = await count();
-  await page.getByRole("button", { name: "Dark mode" }).click();
+  await page.getByRole("button", { name: "Settings" }).click();
+  await page.getByRole("switch", { name: "Dark mode" }).click();
   await expect.poll(count).toBeGreaterThan(afterTemplate);
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
 });

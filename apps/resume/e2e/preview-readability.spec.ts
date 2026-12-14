@@ -52,7 +52,9 @@ test("passes axe text contrast and exports light and dark resumes", async ({ pag
   ].join(", ");
   for (const dark of [false, true]) {
     if (dark) {
-      await page.getByRole("button", { name: "Dark mode" }).click();
+      await page.getByRole("button", { name: "Settings" }).click();
+      await page.getByRole("switch", { name: "Dark mode" }).click();
+      await page.keyboard.press("Escape");
       await page.getByRole("tab", { name: "Design" }).click();
       await page.getByRole("switch", { name: "Dark resume" }).click();
       await page.getByRole("tab", { name: "Content" }).click();
@@ -77,7 +79,9 @@ test("passes axe text contrast and exports light and dark resumes", async ({ pag
 test("keeps dark-mode tab and selection indicators visible across all palettes", async ({
   page,
 }) => {
-  await page.getByRole("button", { name: "Dark mode" }).click();
+  await page.getByRole("button", { name: "Settings" }).click();
+  await page.getByRole("switch", { name: "Dark mode" }).click();
+  await page.keyboard.press("Escape");
   await page.getByRole("tab", { name: "Design" }).click();
   await page.mouse.move(0, 0);
   const swatches = page.locator(".palette-picker .swatch");

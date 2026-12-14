@@ -8,6 +8,7 @@ import Navbar from "@/components/organisms/Navbar";
 import PreviewStage from "@/components/organisms/PreviewStage";
 import PreviewErrorBoundary from "@/components/organisms/PreviewErrorBoundary";
 import ResumePreview from "@/components/organisms/ResumePreview";
+import SettingsModal from "@/components/organisms/SettingsModal";
 import Workspace from "@/components/organisms/Workspace";
 import StartModal from "@/components/molecules/StartModal";
 import { useResumeBuilder } from "@/context/useResumeBuilder";
@@ -27,6 +28,7 @@ function ResumeBuilderPage() {
   return (
     <div className="app">
       <Navbar {...builder.navbar} />
+      <SettingsModal {...builder.settings} />
 
       <div className={hasPdfExportError ? "app__export-error" : undefined}>
         <div className="panel-error" role="alert">

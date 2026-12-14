@@ -57,8 +57,10 @@ test("announces a failed resume save and keeps the editor usable", async ({ page
   await expect(warning).toBeVisible();
   await expect(page.locator("#resume-preview")).toContainText("Edited while storage was full");
 
+  await page.getByRole("button", { name: "Settings" }).click();
   await page.getByRole("combobox", { name: "App language" }).click();
   await page.getByRole("option", { name: "Italiano" }).click();
+  await page.keyboard.press("Escape");
   await expect(page.getByRole("alert").filter({ hasText: "Esporta i dati del CV" })).toBeVisible();
 });
 
@@ -76,7 +78,9 @@ test("starts and can switch theme when access to browser storage is blocked", as
   await expect(
     page.getByRole("alert").filter({ hasText: "Export your resume data" }),
   ).toBeVisible();
-  await page.getByRole("button", { name: "Dark mode" }).click();
+  await page.getByRole("button", { name: "Settings" }).click();
+  await page.getByRole("switch", { name: "Dark mode" }).click();
+  await page.keyboard.press("Escape");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
 });
 

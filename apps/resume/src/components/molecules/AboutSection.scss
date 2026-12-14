@@ -5,6 +5,9 @@
   @include flex-col($space-4);
 
   &__heading {
+    display: flex;
+    align-items: center;
+    gap: $space-2;
     margin: 0;
     font-size: $fs-base;
     font-weight: $fw-semibold;
@@ -22,6 +25,13 @@
 
   &__label {
     @include section-label;
+    display: flex;
+    align-items: center;
+    gap: $space-2;
+  }
+
+  &__icon {
+    color: var(--ui-ink-muted);
   }
 
   &__value {
