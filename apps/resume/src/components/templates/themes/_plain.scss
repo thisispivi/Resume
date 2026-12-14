@@ -1,0 +1,28 @@
+// Parser-first plain resume: standard headings, no icons, no colour blocks.
+
+.tpl--plain {
+  .tpl__header {
+    gap: 6px;
+    padding-bottom: 18px;
+  }
+
+  .tpl__name {
+    font-size: 26px;
+  }
+
+  .tpl__title {
+    color: var(--ink);
+  }
+
+  .contact-icon {
+    display: none;
+  }
+
+  .tpl__section-title {
+    padding-bottom: 3px;
+    border-bottom: 1px solid var(--border-ghost);
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    color: var(--ink);
+  }
+}

@@ -1,0 +1,71 @@
+// Centred serif masthead over a double rule, dates set in a left margin.
+
+.tpl--chronicle {
+  .tpl__header {
+    align-items: center;
+    margin: 0 var(--tpl-pad) 26px;
+    padding: 48px 0 18px;
+    border-bottom: 1px solid var(--ink);
+    box-shadow:
+      0 3px 0 var(--color-surface),
+      0 4px 0 var(--ink);
+    text-align: center;
+  }
+
+  .tpl__contact .contact-list {
+    justify-content: center;
+  }
+
+  .tpl__name {
+    font-size: 40px;
+    font-weight: 600;
+  }
+
+  .tpl__title {
+    font-family: var(--font-body);
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--ink-hint);
+  }
+
+  .tpl__section-title {
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--border-ghost);
+    font-size: 18px;
+    font-style: italic;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  // Dates move into a margin column beside each entry.
+  .resume-entry {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    column-gap: 16px;
+    row-gap: 0;
+
+    > * {
+      grid-column: 2;
+    }
+
+    > :not(.resume-entry__header) {
+      margin-top: 3px;
+    }
+  }
+
+  .resume-entry__header {
+    display: contents;
+  }
+
+  .resume-entry__date {
+    grid-row: 1 / span 8;
+    grid-column: 1;
+    padding-top: 2px;
+    font-size: 9.5px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    white-space: normal;
+  }
+}

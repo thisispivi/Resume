@@ -1,0 +1,50 @@
+// Career-office format: centred name, black ruled capital headings, no colour.
+
+.tpl--harvard {
+  --tpl-pad: 50px;
+
+  font-size: 11.5px;
+
+  .tpl__header {
+    align-items: center;
+    gap: 6px;
+    padding-bottom: 14px;
+    text-align: center;
+  }
+
+  .tpl__name {
+    font-size: 24px;
+  }
+
+  .tpl__title {
+    font-family: var(--font-body);
+    color: var(--ink);
+  }
+
+  .tpl__contact .contact-list {
+    justify-content: center;
+    gap: 2px 14px;
+  }
+
+  .contact-icon {
+    display: none;
+  }
+
+  .tpl__section-title {
+    padding-bottom: 2px;
+    border-bottom: 1px solid var(--ink);
+    letter-spacing: 1px;
+    color: var(--ink);
+  }
+
+  .resume-entry__date,
+  .resume-entry__body,
+  .resume-highlights__item {
+    color: var(--ink);
+  }
+
+  .resume-entry__subtitle {
+    font-style: italic;
+    color: var(--ink);
+  }
+}

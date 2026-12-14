@@ -2,7 +2,6 @@ import { expect, test } from "@playwright/test";
 import type { Locator, Page } from "@playwright/test";
 
 test.beforeEach(async ({ page }) => {
-  await page.route(/https:\/\/fonts\.(googleapis|gstatic)\.com\//, (route) => route.abort());
   await page.goto("/");
   await page.getByRole("button", { name: "Edit the example" }).click();
 });

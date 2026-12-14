@@ -1,0 +1,41 @@
+// Dense, quiet research CV with serif headings over light rules.
+
+.tpl--academic {
+  --tpl-pad: 48px;
+
+  .tpl__header {
+    gap: 8px;
+    padding-bottom: 16px;
+  }
+
+  .tpl__name {
+    font-size: 30px;
+    font-weight: 600;
+  }
+
+  .tpl__title {
+    font-family: var(--font-body);
+    color: var(--ink-secondary);
+  }
+
+  .tpl__contact .contact-list {
+    gap: 4px 14px;
+  }
+
+  .tpl__section-title {
+    padding-bottom: 3px;
+    border-bottom: 1px solid var(--border-ghost);
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  .resume-section {
+    margin-bottom: 16px;
+  }
+
+  .resume-entry {
+    margin-bottom: 9px;
+  }
+}

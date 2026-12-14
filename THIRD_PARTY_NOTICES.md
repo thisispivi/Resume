@@ -1,8 +1,11 @@
 # Third-party notices
 
 The Resume app bundles the open-source packages below. Each one's licence
-text is reproduced as published in the package. Fonts are not bundled: they load from
-Google Fonts under the SIL Open Font License 1.1 (https://openfontlicense.org).
+text is reproduced as published in the package. Fonts are bundled from the
+`@fontsource` and `@fontsource-variable` packages. Permanent Marker is under the
+Apache License 2.0 (https://www.apache.org/licenses/LICENSE-2.0); every other
+family is under the SIL Open Font License 1.1 (https://openfontlicense.org). Each
+font package ships its licence and copyright notice in its `LICENSE` file.
 
 Regenerate this list after dependency changes with
 `pnpm --filter resume licenses list --prod`.

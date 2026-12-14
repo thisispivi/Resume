@@ -1,41 +1,27 @@
-import { useEffect, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import Dropdown from "@/components/atoms/Dropdown";
-import { GOOGLE_FONTS, loadGoogleFont, type GoogleFont } from "@/data/fonts";
+import { RESUME_FONTS } from "@/data/fonts";
 
 interface FontPickerProps {
-  value: string;
-  onChange: (font: GoogleFont) => void;
+  /** The overriding family, or null to keep the template's own pairing. */
+  value: string | null;
+  onChange: (family: string | null) => void;
 }
 
-/** Dropdown for selecting a Google Font, auto-loading the chosen font stylesheet. */
+/** Keeps the template's font pairing or overrides it with one family for every role. */
 function FontPicker({ value, onChange }: FontPickerProps) {
   const { t } = useTranslation();
 
-  const options = useMemo(
-    () =>
-      GOOGLE_FONTS.map((f) => ({
-        value: f.family,
-        label: f.family,
-      })),
-    [],
-  );
-
-  useEffect(() => {
-    const font = GOOGLE_FONTS.find((f) => f.family === value);
-    if (font) void loadGoogleFont(font);
-  }, [value]);
-
-  const handleChange = (family: string) => {
-    const font = GOOGLE_FONTS.find((f) => f.family === family);
-    if (font) {
-      void loadGoogleFont(font);
-      onChange(font);
-    }
-  };
-
   return (
-    <Dropdown label={t("fontLabel")} onChange={handleChange} options={options} value={value} />
+    <Dropdown
+      label={t("fontLabel")}
+      onChange={(family) => onChange(family || null)}
+      options={[
+        { value: "", label: t("templateFontsLabel") },
+        ...RESUME_FONTS.map((font) => ({ value: font.family, label: font.family })),
+      ]}
+      value={value ?? ""}
+    />
   );
 }
 

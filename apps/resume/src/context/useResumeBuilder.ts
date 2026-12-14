@@ -13,8 +13,7 @@ import rawData from "@/assets/template/data.json";
 import type { WorkspaceTab } from "@/data/workspaceTabs";
 import { THEME_PALETTES } from "@/data/palettes";
 import { TEMPLATE_OPTIONS } from "@/data/templates";
-import { GOOGLE_FONTS, loadGoogleFont, buildFontFamily } from "@/data/fonts";
-import type { GoogleFont } from "@/data/fonts";
+import { RESUME_FONTS, buildFontStack, findFont, loadFont } from "@/data/fonts";
 import { DEFAULT_LOCALE } from "@/i18n";
 import {
   clearPersistedState,
@@ -40,15 +39,6 @@ const DEFAULT_DATA = bundledResume.data;
 /** Delay before persisting to localStorage, so typing does not write on every keystroke. */
 const PERSIST_DELAY_MS = 400;
 
-function primaryTagFill(primary: string) {
-  const match = /^#([\da-f]{2})([\da-f]{2})([\da-f]{2})$/i.exec(primary);
-  if (!match) return undefined;
-  const channels = match.slice(1).map((hex) => Number.parseInt(hex, 16));
-  return `rgba(${channels.join(", ")}, 0.12)`;
-}
-
-const DEFAULT_FONT = GOOGLE_FONTS[0];
-
 export function useResumeBuilder() {
   const { t, i18n } = useTranslation();
   const [initialState] = useState(readPersistedState);
@@ -63,7 +53,10 @@ export function useResumeBuilder() {
   const [colors, setColors] = useState<ThemeColors>(
     initialState.colors ?? THEME_PALETTES[0].colors,
   );
-  const [resumeFont, setResumeFont] = useState<GoogleFont>(initialState.resumeFont ?? DEFAULT_FONT);
+  // null keeps the template's own pairing; a family overrides both font roles.
+  const [fontOverride, setFontOverride] = useState<string | null>(
+    initialState.fontOverride ?? null,
+  );
   const [isResumeDark, setIsResumeDark] = useState(initialState.isResumeDark ?? false);
 
   const [workspaceTab, setWorkspaceTab] = useState<WorkspaceTab>("content");
@@ -77,21 +70,34 @@ export function useResumeBuilder() {
   const [hasPdfExportError, setHasPdfExportError] = useState(false);
   const [isDownloading, setIsDownloading] = useState(false);
   const [isFontLoading, setIsFontLoading] = useState(false);
-  const [prevFont, setPrevFont] = useState<GoogleFont | null>(null);
+  const [prevFontKey, setPrevFontKey] = useState<string | null>(null);
   const [isStartOpen, setIsStartOpen] = useState(() => !initialState.resumeDataMap);
 
   const { isDark, toggleDark } = useTheme();
   const appLocale = i18n.language;
 
-  // Flag loading as soon as the font changes, before the async load effect below runs.
-  if (resumeFont !== prevFont) {
-    setPrevFont(resumeFont);
+  const template =
+    TEMPLATE_OPTIONS.find((option) => option.id === templateId) ?? TEMPLATE_OPTIONS[0];
+  const overrideFont = findFont(fontOverride);
+  const headingFont = overrideFont ?? findFont(template.fonts.heading) ?? RESUME_FONTS[0];
+  const bodyFont = overrideFont ?? findFont(template.fonts.body) ?? RESUME_FONTS[0];
+  const fontKey = `${headingFont.family}|${bodyFont.family}`;
+
+  // Flag loading as soon as the fonts change, before the async load effect below runs.
+  if (fontKey !== prevFontKey) {
+    setPrevFontKey(fontKey);
     setIsFontLoading(true);
   }
 
   useEffect(() => {
-    void loadGoogleFont(resumeFont).then(() => setIsFontLoading(false));
-  }, [resumeFont]);
+    let isCurrent = true;
+    void Promise.all([loadFont(headingFont), loadFont(bodyFont)]).then(() => {
+      if (isCurrent) setIsFontLoading(false);
+    });
+    return () => {
+      isCurrent = false;
+    };
+  }, [headingFont, bodyFont]);
 
   const availableLocales = useMemo(() => Object.keys(resumeDataMap), [resumeDataMap]);
 
@@ -110,7 +116,7 @@ export function useResumeBuilder() {
       paletteId,
       colors,
       isResumeDark,
-      resumeFont,
+      fontOverride,
     };
     let timer: number | undefined = window.setTimeout(savePendingDraft, PERSIST_DELAY_MS);
 
@@ -144,19 +150,19 @@ export function useResumeBuilder() {
     isStartOpen,
     paletteId,
     resumeDataMap,
-    resumeFont,
+    fontOverride,
     templateId,
   ]);
 
   const pdfThemeStyle = {
     "--color-primary": colors.primary,
-    "--creative-tag-fill": primaryTagFill(colors.primary),
     "--color-secondary": colors.secondary,
     "--color-accent": colors.accent,
     "--color-background": isResumeDark ? undefined : colors.background,
     "--color-surface": isResumeDark ? undefined : colors.surface,
     "--color-text": isResumeDark ? undefined : colors.text,
-    "--font-sans": buildFontFamily(resumeFont),
+    "--font-heading": buildFontStack(headingFont),
+    "--font-body": buildFontStack(bodyFont),
   } as CSSProperties;
 
   const importJson = useCallback(async (file: File | null) => {
@@ -310,15 +316,16 @@ export function useResumeBuilder() {
     },
     designPanel: {
       colors,
-      fontFamily: resumeFont.family,
+      fontOverride,
       isResumeDark,
       onColorsChange: handleColorsChange,
-      onFontChange: setResumeFont,
+      onFontChange: setFontOverride,
       onPaletteChange: handlePaletteChange,
       onTemplateChange: handleTemplateChange,
       onToggleResumeDark: () => setIsResumeDark((prev) => !prev),
       paletteId,
       palettes: THEME_PALETTES,
+      suggestedPaletteIds: template.palettes,
       templateId,
       templates: TEMPLATE_OPTIONS,
     },

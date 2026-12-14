@@ -1,0 +1,27 @@
+// Repaints a block in the primary color and swaps the ink tokens to white, so
+// every shared section inside it stays readable without per-element rules.
+@mixin on-primary {
+  --ink: var(--white);
+  --ink-secondary: var(--white-alpha-86);
+  --ink-muted: var(--white-alpha-84);
+  --ink-hint: var(--white-alpha-76);
+  --ink-tag: var(--white);
+  --fill-tag: var(--white-alpha-15);
+  --fill-subtle: var(--white-alpha-10);
+  --border: var(--white-alpha-25);
+  --border-light: var(--white-alpha-15);
+  --border-ghost: var(--white-alpha-25);
+
+  background: var(--color-primary);
+  color: var(--white);
+
+  .tpl__section-title,
+  .tpl__name {
+    color: inherit;
+  }
+
+  .tpl__title,
+  .resume-entry__subtitle {
+    color: var(--white-alpha-86);
+  }
+}

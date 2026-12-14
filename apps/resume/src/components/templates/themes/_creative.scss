@@ -1,0 +1,38 @@
+// Big display name and a rounded primary panel holding the facts.
+@use "../mixins" as *;
+
+.tpl--creative {
+  .tpl__header {
+    padding-top: 50px;
+    padding-bottom: 30px;
+  }
+
+  .tpl__identity {
+    gap: 22px;
+  }
+
+  .tpl__avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 28px;
+  }
+
+  .tpl__name {
+    font-size: 40px;
+    font-weight: 800;
+    letter-spacing: -1px;
+  }
+
+  .tpl__aside {
+    @include on-primary;
+
+    align-self: flex-start;
+    padding: 24px 20px;
+    border-radius: 24px;
+  }
+
+  .tpl__section-title {
+    font-size: 13px;
+    letter-spacing: 0.5px;
+  }
+}

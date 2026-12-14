@@ -1,0 +1,53 @@
+// Primary header card and every section as a soft card on a tinted page.
+
+.tpl--cards {
+  --tpl-pad: 30px;
+  --tpl-gap: 16px;
+
+  background: var(--color-background);
+
+  .tpl__header {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    margin: 30px 30px 16px;
+    padding: 22px 26px;
+    border-radius: 16px;
+    background: var(--color-primary);
+    color: var(--white);
+  }
+
+  .tpl__name {
+    color: inherit;
+  }
+
+  .tpl__title {
+    color: var(--white-alpha-86);
+  }
+
+  .tpl__contact .contact-list {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .tpl__main,
+  .tpl__aside {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .resume-section {
+    margin-bottom: 0;
+    padding: 16px 18px;
+    border-radius: 14px;
+    background: var(--color-surface);
+    box-shadow: 0 1px 3px var(--slate-900-alpha-6);
+  }
+
+  .tpl__section-title {
+    font-size: 14px;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+}

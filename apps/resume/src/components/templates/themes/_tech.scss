@@ -1,0 +1,42 @@
+// Code-flavoured: dark sidebar, monospaced headings with comment slashes.
+@use "../mixins" as *;
+
+.tpl--tech {
+  .tpl__aside {
+    @include on-primary;
+  }
+
+  .tpl__name {
+    font-size: 24px;
+    letter-spacing: -0.5px;
+  }
+
+  .tpl__title {
+    font-size: 11px;
+
+    &::before {
+      content: "$ ";
+    }
+  }
+
+  .tpl__section-title {
+    font-size: 12px;
+    letter-spacing: 0;
+    text-transform: none;
+
+    &::before {
+      content: "// ";
+      opacity: 0.6;
+    }
+  }
+
+  .resume-tag {
+    border-radius: 3px;
+    font-family: var(--font-heading);
+  }
+
+  .resume-entry__date {
+    font-family: var(--font-heading);
+    font-size: 9.5px;
+  }
+}

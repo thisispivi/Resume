@@ -203,10 +203,40 @@ export type TemplateId =
   | "timeline"
   | "portfolio"
   | "editorial"
-  | "bold"
   | "banner"
   | "geometric"
-  | "neo";
+  | "swiss"
+  | "academic"
+  | "harvard"
+  | "corporate"
+  | "ledger"
+  | "nordic"
+  | "tech"
+  | "monogram"
+  | "linear"
+  | "cards"
+  | "highlight"
+  | "folio"
+  | "studio"
+  | "capsule"
+  | "strata"
+  | "chronicle"
+  | "slate"
+  | "plain"
+  | "bold"
+  | "neo"
+  | "memphis"
+  | "terminal"
+  | "newspaper"
+  | "blueprint"
+  | "artdeco"
+  | "receipt"
+  | "boarding"
+  | "riso"
+  | "cyberpunk"
+  | "pixel"
+  | "comic"
+  | "zine";
 
 /** Color values used to style the resume theme. */
 export interface ThemeColors {
@@ -226,14 +256,26 @@ export interface ThemePalette {
   group?: "bold";
 }
 
-/** Coarse page structure of a template, used to draw its gallery thumbnail. */
-export type TemplateLayout = "sidebar-left" | "sidebar-right" | "columns" | "single" | "banner";
+/** Page structure a template is built on; the template engine renders each one. */
+export type TemplateLayout =
+  "single" | "gutter" | "sidebar-left" | "sidebar-right" | "banner" | "columns";
 
-/** Metadata for a selectable resume template option. */
+/** Gallery filters; the column count is derived from the layout. */
+export type TemplateTag = "ats" | "photo" | "creative" | "formal";
+
+/** A resume template: its structure, typography, and suggested palettes. */
 export interface TemplateOption {
   id: TemplateId;
   fallbackLabel: string;
   layout: TemplateLayout;
+  tags: TemplateTag[];
+  /** Font families from RESUME_FONTS for headings and body text. */
+  fonts: { heading: string; body: string };
+  /** Palette ids shown first in the palette picker. */
+  palettes: string[];
+  skills: "grouped" | "inline" | "tags" | "groupedTags";
+  /** Experimental styles that trade ATS parsing for impact. */
+  group?: "bold";
 }
 
 /** Result of validating a ResumeDataMap, containing parsed data or error messages. */

@@ -1,0 +1,41 @@
+// Magazine masthead, italic serif headings ruled in the left margin.
+
+.tpl--editorial {
+  --tpl-pad: 50px;
+
+  font-size: 11.5px;
+
+  .tpl__header {
+    margin: 0 var(--tpl-pad) 26px;
+    padding: 50px 0 20px;
+    border-bottom: 2px solid var(--ink);
+  }
+
+  .tpl__name {
+    font-size: 46px;
+    font-weight: 700;
+    letter-spacing: -1.5px;
+    line-height: 1;
+  }
+
+  .tpl__title {
+    font-size: 17px;
+    font-style: italic;
+    color: var(--ink-secondary);
+  }
+
+  .tpl__section-title {
+    padding-top: 4px;
+    border-top: 1px solid var(--ink);
+    font-size: 16px;
+    font-style: italic;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  .resume-entry__title {
+    font-size: 14px;
+    font-weight: 600;
+  }
+}

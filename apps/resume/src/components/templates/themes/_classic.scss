@@ -1,0 +1,58 @@
+// Centred name, hairline-flanked capital headings, Garamond throughout.
+
+.tpl--classic {
+  --tpl-pad: 52px;
+
+  .tpl__header {
+    align-items: center;
+    margin: 0 var(--tpl-pad) 24px;
+    padding: 48px 0 18px;
+    border-bottom: 1px solid var(--ink);
+    text-align: center;
+  }
+
+  .tpl__name {
+    font-size: 36px;
+    font-weight: 500;
+    letter-spacing: 1px;
+  }
+
+  .tpl__title {
+    font-size: 14px;
+    font-style: italic;
+    color: var(--ink-secondary);
+  }
+
+  .tpl__contact .contact-list {
+    justify-content: center;
+  }
+
+  .contact-icon {
+    display: none;
+  }
+
+  .tpl__section-title {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 3px;
+
+    &::before,
+    &::after {
+      content: "";
+      flex: 1;
+      border-top: 1px solid var(--border-ghost);
+    }
+  }
+
+  .resume-entry__title {
+    font-size: 13px;
+  }
+
+  .resume-entry__subtitle {
+    font-style: italic;
+    color: var(--ink-secondary);
+  }
+}

@@ -1,0 +1,31 @@
+// Numbered sections along a thin primary line down the left edge.
+
+.tpl--linear {
+  counter-reset: tpl-section;
+
+  .tpl__header {
+    padding-top: 50px;
+    padding-bottom: 30px;
+  }
+
+  .tpl__name {
+    font-size: 36px;
+    font-weight: 800;
+    letter-spacing: -1px;
+  }
+
+  .tpl__main {
+    padding-left: 22px;
+    border-left: 2px solid var(--color-primary);
+  }
+
+  .tpl__section-title {
+    counter-increment: tpl-section;
+    letter-spacing: 1px;
+
+    &::before {
+      content: counter(tpl-section, decimal-leading-zero) "  ";
+      color: var(--color-secondary);
+    }
+  }
+}

@@ -8,10 +8,9 @@ import { formatPeriod } from "@/utils/resumeFormat";
 interface EducationSectionProps {
   entries: Education[];
   resumeLocale: string;
-  layout?: "timeline" | "compact";
 }
 
-function EducationSection({ entries, layout, resumeLocale }: EducationSectionProps) {
+function EducationSection({ entries, resumeLocale }: EducationSectionProps) {
   const { i18n } = useTranslation();
   const t = i18n.getFixedT(resumeLocale);
 
@@ -19,7 +18,6 @@ function EducationSection({ entries, layout, resumeLocale }: EducationSectionPro
     <ResumeEntry
       date={formatPeriod(entry, resumeLocale, t)}
       key={index}
-      layout={layout}
       subtitle={formatAffiliation(entry.institution, entry.website, entry.location)}
       title={entry.degree}
     >

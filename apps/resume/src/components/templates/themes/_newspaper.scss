@@ -1,0 +1,78 @@
+// Broadsheet front page: masthead between heavy and double rules, dateline title.
+
+.tpl--newspaper {
+  --tpl-pad: 40px;
+
+  background: var(--color-background);
+
+  .tpl__header {
+    align-items: stretch;
+    margin: 0 var(--tpl-pad) 20px;
+    padding: 34px 0 10px;
+    border-bottom: 1px solid var(--ink);
+    box-shadow:
+      0 3px 0 var(--color-background),
+      0 4px 0 var(--ink);
+    text-align: center;
+
+    &::before {
+      content: "";
+      border-top: 4px solid var(--ink);
+    }
+  }
+
+  .tpl__identity {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .tpl__name {
+    font-size: 56px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .tpl__title {
+    padding: 4px 0;
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+    font-family: var(--font-body);
+    font-size: 9.5px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  .tpl__contact .contact-list {
+    justify-content: center;
+  }
+
+  .contact-icon {
+    display: none;
+  }
+
+  .tpl__aside {
+    padding-left: 18px;
+    border-left: 1px solid var(--ink);
+  }
+
+  .tpl__section-title {
+    padding-bottom: 2px;
+    border-bottom: 2px solid var(--ink);
+    font-size: 21px;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--ink);
+  }
+
+  .resume-entry__title {
+    font-size: 14px;
+  }
+
+  .resume-entry__body {
+    text-align: justify;
+    hyphens: auto;
+  }
+}

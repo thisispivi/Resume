@@ -1,0 +1,42 @@
+// Cyberpunk: neon accent edges and glow on a dark city-night page.
+@use "../mixins" as *;
+
+.tpl--cyberpunk {
+  @include on-primary;
+
+  .tpl__aside {
+    border-right: 2px solid var(--color-accent);
+    box-shadow: 4px 0 14px -6px var(--color-accent);
+  }
+
+  .tpl__avatar {
+    border: 2px solid var(--color-accent);
+    border-radius: 0;
+    box-shadow: 0 0 12px var(--color-accent);
+  }
+
+  .tpl__name {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--color-accent);
+    text-shadow: 0 0 8px var(--color-accent);
+  }
+
+  .tpl__section-title {
+    align-self: flex-start;
+    padding: 4px 10px;
+    border: 1px solid var(--color-accent);
+    border-left-width: 6px;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--color-accent);
+  }
+
+  .resume-tag {
+    border: 1px solid var(--color-secondary);
+    border-radius: 0;
+    background: transparent;
+  }
+}

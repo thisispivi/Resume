@@ -1,0 +1,41 @@
+// Tinted sidebar with a large rounded square photo and accent underlines.
+
+.tpl--portfolio {
+  .tpl__aside {
+    background: color-mix(in srgb, var(--color-primary) 9%, var(--color-surface));
+  }
+
+  .tpl__avatar {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    border: 0;
+    border-radius: 18px;
+  }
+
+  .tpl__aside .tpl__name {
+    color: var(--color-primary);
+  }
+
+  .tpl__section-title {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+
+    &::after {
+      content: "";
+      display: block;
+      width: 28px;
+      height: 4px;
+      margin-top: 5px;
+      border-radius: 2px;
+      background: var(--color-accent);
+    }
+  }
+
+  .resume-tag {
+    border: 1px solid var(--border-ghost);
+    background: var(--color-surface);
+  }
+}

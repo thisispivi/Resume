@@ -46,6 +46,8 @@ export default defineConfig({
     alias: [{ find: "@", replacement: resolve(import.meta.dirname, "./src") }],
   },
   build: {
+    // The CSP allows fonts from 'self' only, so font files must never become data: URLs.
+    assetsInlineLimit: (file) => (/\.woff2?$/.test(file) ? false : undefined),
     rollupOptions: {
       output: {
         manualChunks(id: string) {

@@ -1,0 +1,47 @@
+// Soft background with rounded white blocks and a calm serif body.
+
+.tpl--nordic {
+  background: var(--color-background);
+
+  .tpl__header {
+    margin: 28px 28px 14px;
+    padding: 26px 28px;
+    border-radius: 18px;
+    background: var(--color-surface);
+  }
+
+  .tpl__body {
+    padding: 0 28px 28px;
+  }
+
+  .tpl__main {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .tpl__main .resume-section {
+    margin-bottom: 0;
+    padding: 18px 22px;
+    border-radius: 18px;
+    background: var(--color-surface);
+  }
+
+  .tpl__name {
+    font-size: 30px;
+    font-weight: 600;
+  }
+
+  .tpl__title {
+    font-family: var(--font-body);
+    font-style: italic;
+    color: var(--ink-secondary);
+  }
+
+  .tpl__section-title {
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+}

@@ -1,0 +1,39 @@
+// Technical drawing: white on blueprint blue over a fine grid, boxed labels.
+@use "../mixins" as *;
+
+.tpl--blueprint {
+  @include on-primary;
+
+  background:
+    linear-gradient(var(--white-alpha-10) 1px, transparent 1px) 0 0 / 20px 20px,
+    linear-gradient(90deg, var(--white-alpha-10) 1px, transparent 1px) 0 0 / 20px 20px,
+    var(--color-primary);
+
+  .tpl__aside {
+    border-right: 1.5px solid var(--white-alpha-50);
+  }
+
+  .tpl__name {
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .tpl__section-title {
+    align-self: flex-start;
+    padding: 3px 8px;
+    border: 1px solid currentcolor;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--color-accent);
+  }
+
+  .tpl__main .resume-entry {
+    padding-left: 10px;
+    border-left: 1px dashed var(--white-alpha-50);
+  }
+
+  .resume-tag {
+    border-radius: 0;
+  }
+}

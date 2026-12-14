@@ -1,0 +1,59 @@
+// Bauhaus: primary circle and square in the band, shape markers on headings.
+
+.tpl--bold {
+  .tpl__header {
+    padding-top: 54px;
+    padding-right: 240px;
+    padding-bottom: 44px;
+    background:
+      radial-gradient(
+        circle at calc(100% - 130px) 50%,
+        var(--color-accent) 0 56px,
+        transparent 57px
+      ),
+      linear-gradient(var(--color-secondary), var(--color-secondary)) right 40px top 26px / 72px
+        72px no-repeat,
+      var(--color-primary);
+  }
+
+  .tpl__name {
+    font-size: 46px;
+    letter-spacing: -1px;
+    line-height: 0.95;
+    text-transform: uppercase;
+  }
+
+  .tpl__title {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+  }
+
+  .tpl__section-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    letter-spacing: 2px;
+    color: var(--ink);
+
+    &::before {
+      content: "";
+      flex-shrink: 0;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--color-accent);
+    }
+  }
+
+  .tpl__aside .tpl__section-title::before {
+    border-radius: 0;
+    background: var(--color-secondary);
+  }
+
+  .tpl__aside {
+    padding-left: 18px;
+    border-left: 6px solid var(--ink);
+  }
+}

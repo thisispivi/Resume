@@ -1,0 +1,70 @@
+// Cut-and-paste zine: marker name, taped tilted headings and paper blocks.
+
+.tpl--zine {
+  background: var(--color-background);
+
+  .tpl__header {
+    padding-top: 50px;
+    padding-bottom: 32px;
+  }
+
+  .tpl__heading {
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .tpl__name {
+    font-size: 44px;
+    font-weight: 400;
+    line-height: 1.05;
+    transform: rotate(-2deg);
+  }
+
+  .tpl__title {
+    padding: 2px 8px;
+    background: var(--ink);
+    font-family: var(--font-body);
+    color: var(--color-surface);
+    transform: rotate(1deg);
+  }
+
+  .tpl__main {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .tpl__main .resume-section {
+    margin-bottom: 0;
+    padding: 16px 18px;
+    background: var(--color-surface);
+    box-shadow: 2px 3px 0 var(--border-ghost);
+
+    &:nth-child(odd) {
+      transform: rotate(-0.4deg);
+    }
+  }
+
+  .tpl__section-title {
+    align-self: flex-start;
+    padding: 4px 14px;
+    background: color-mix(in srgb, var(--color-accent) 55%, var(--color-surface));
+    font-size: 17px;
+    font-weight: 400;
+    letter-spacing: 1px;
+    color: var(--ink);
+    transform: rotate(-1.5deg);
+  }
+
+  // The marker face is for display sizes only; entry titles stay legible.
+  .resume-entry__title {
+    font-family: var(--font-body);
+    font-weight: 700;
+  }
+
+  .resume-tag {
+    border: 1.5px dashed var(--ink);
+    border-radius: 0;
+    background: transparent;
+  }
+}

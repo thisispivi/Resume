@@ -1,0 +1,51 @@
+// Entries hang from a vertical line with ringed dots; a colour edge marks the header.
+
+.tpl--timeline {
+  .tpl__header {
+    padding-top: 48px;
+    border-left: 8px solid var(--color-primary);
+  }
+
+  .tpl__name {
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+  }
+
+  .tpl__section-title {
+    letter-spacing: 2px;
+  }
+
+  .tpl__section--experience,
+  .tpl__section--education,
+  .tpl__section--projects {
+    .resume-entry {
+      position: relative;
+      margin: 0 0 0 5px;
+      padding: 0 0 14px 22px;
+      border-left: 2px solid var(--border-ghost);
+
+      &::before {
+        content: "";
+        position: absolute;
+        top: 3px;
+        left: -7px;
+        box-sizing: border-box;
+        width: 12px;
+        height: 12px;
+        border: 3px solid var(--color-primary);
+        border-radius: 50%;
+        background: var(--color-surface);
+      }
+
+      &:last-child {
+        border-left-color: transparent;
+      }
+    }
+  }
+
+  .resume-entry__date {
+    font-weight: 600;
+    color: var(--color-secondary);
+  }
+}

@@ -1,0 +1,38 @@
+// Thick rule under a two-sided header, two columns split by a hairline.
+
+.tpl--split {
+  .tpl__header {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin: 0 var(--tpl-pad) 26px;
+    padding: 50px 0 20px;
+    border-bottom: 3px solid var(--color-primary);
+  }
+
+  .tpl__contact .contact-list {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+  }
+
+  .tpl__name {
+    font-size: 34px;
+    letter-spacing: -1px;
+  }
+
+  .tpl__aside {
+    padding-left: 24px;
+    border-left: 1px solid var(--border-ghost);
+  }
+
+  .tpl__section-title {
+    font-size: 11px;
+    color: var(--ink);
+
+    &::before {
+      content: "/ ";
+      color: var(--color-secondary);
+    }
+  }
+}
