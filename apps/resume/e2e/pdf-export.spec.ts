@@ -13,6 +13,9 @@ async function downloadPdf(page: Page) {
   return {
     pageCount: [...pdf.matchAll(/\/Type \/Page\b/g)].length,
     links: [...pdf.matchAll(/\/Subtype \/Link\b[^\r\n]*/g)].map(([link]) => link),
+    imageHeights: [...pdf.matchAll(/\/Subtype \/Image\s+\/Width \d+\s+\/Height (\d+)/g)].map(
+      ([, height]) => Number(height),
+    ),
   };
 }
 
@@ -58,6 +61,37 @@ test("exports the same PDF from every mobile editing tab", async ({ page }) => {
   await mobileNav.getByRole("button", { name: "Preview" }).click();
   await expect(page.locator("#resume-preview")).toBeVisible();
   expect(await downloadPdf(page)).toEqual(baseline);
+});
+
+test("breaks before a line crossing the A4 boundary and keeps its link intact", async ({
+  page,
+}) => {
+  const preview = page.locator("#resume-preview");
+  const line = await preview.evaluate((element) => {
+    const link = document.createElement("a");
+    link.href = "https://example.com/pdf-page-break";
+    link.textContent = "Keep this line together";
+    const pageHeight = 1123;
+    element.style.position = "relative";
+    link.style.cssText = `position: absolute; top: ${pageHeight - 12}px; left: 20px; font: 20px/24px sans-serif`;
+    element.append(link);
+
+    const range = document.createRange();
+    range.selectNodeContents(link);
+    const offset = element.getBoundingClientRect().top;
+    const { top, bottom } = range.getBoundingClientRect();
+    return { top: top - offset, bottom: bottom - offset, pageHeight };
+  });
+  expect(line.top).toBeLessThan(line.pageHeight);
+  expect(line.bottom).toBeGreaterThan(line.pageHeight);
+
+  const pdf = await downloadPdf(page);
+  expect(pdf.pageCount).toBe(2);
+  expect(pdf.imageHeights).toHaveLength(2);
+  expect(pdf.imageHeights[0]).toBeLessThanOrEqual(Math.floor(line.top * 2));
+  expect(
+    pdf.links.filter((link) => link.includes("https://example.com/pdf-page-break")),
+  ).toHaveLength(1);
 });
 
 test("announces an export failure and lets the user dismiss it", async ({ page }) => {

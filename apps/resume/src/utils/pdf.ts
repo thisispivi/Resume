@@ -15,6 +15,11 @@ interface PdfLinkBox {
   url: string;
 }
 
+interface CaptureBand {
+  top: number;
+  bottom: number;
+}
+
 const CAPTURE_SCALE = 2;
 
 const CAPTURE_COLOR_PROPERTIES = [
@@ -48,12 +53,61 @@ function normalizeCaptureColors(root: HTMLElement) {
   }
 }
 
+function restoreCaptureStyles(clone: Document) {
+  // Firefox can block the linked CSS in html2canvas's about:blank frame under the site CSP.
+  for (const link of clone.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"]')) {
+    if (link.sheet || new URL(link.href).origin !== window.location.origin) continue;
+
+    const sheet = Array.from(document.styleSheets).find((sheet) => sheet.href === link.href);
+    if (!sheet) continue;
+
+    const style = clone.createElement("style");
+    style.media = link.media;
+    style.textContent = Array.from(sheet.cssRules, (rule) => rule.cssText).join("\n");
+    link.replaceWith(style);
+  }
+}
+
+function measureCaptureBands(root: HTMLElement, top: number): CaptureBand[] {
+  const document = root.ownerDocument;
+  const range = document.createRange();
+  const text = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  const bands: CaptureBand[] = [];
+
+  function addBand(rect: DOMRect) {
+    if (!rect.width || !rect.height) return;
+    bands.push({
+      top: Math.floor((rect.top - top) * CAPTURE_SCALE),
+      bottom: Math.ceil((rect.bottom - top) * CAPTURE_SCALE),
+    });
+  }
+
+  for (let node = text.nextNode(); node; node = text.nextNode()) {
+    if (!node.textContent?.trim()) continue;
+    range.selectNodeContents(node);
+    for (const rect of range.getClientRects()) addBand(rect);
+  }
+  for (const element of root.querySelectorAll("a, img, svg"))
+    addBand(element.getBoundingClientRect());
+
+  return bands.sort((a, b) => b.top - a.top);
+}
+
+function findPageEnd(start: number, limit: number, bands: CaptureBand[]) {
+  let end = limit;
+  for (const band of bands) {
+    if (band.top < end && end < band.bottom) end = band.top;
+  }
+
+  // An oversized or continuous block can leave no nearby gap. Always make forward progress.
+  return end > start + (limit - start) * 0.75 ? end : limit;
+}
+
 /**
  * Captures a DOM element as an image and saves it as an A4 PDF.
  *
- * Content taller than one page is sliced into as many pages as it needs, so a
- * long resume is never silently cropped. Anchors are re-drawn as invisible link
- * boxes on whichever page they land on, keeping URLs clickable in the export.
+ * Page boundaries avoid visible text and images when there is room to move the
+ * break. Anchors are re-drawn as invisible link boxes over the captured pages.
  */
 export const generateResumePdf = async ({ elementId, fileName }: PdfOptions) => {
   const element = document.getElementById(elementId);
@@ -63,6 +117,7 @@ export const generateResumePdf = async ({ elementId, fileName }: PdfOptions) => 
 
   const backgroundColor = getComputedStyle(element).backgroundColor;
   let linkBoxes: PdfLinkBox[] = [];
+  let bands: CaptureBand[] = [];
   const captureOptions = {
     scale: CAPTURE_SCALE,
     scrollX: 0,
@@ -72,6 +127,7 @@ export const generateResumePdf = async ({ elementId, fileName }: PdfOptions) => 
     backgroundColor,
     // html2canvas awaits the clone callback even though its public type returns void.
     onclone: async (clonedDocument: Document, clonedElement: HTMLElement) => {
+      restoreCaptureStyles(clonedDocument);
       clonedElement.closest(".app__preview")?.classList.add("app__preview--capturing");
       const scaler = clonedElement.closest<HTMLElement>(".preview-stage__scaler");
       scaler?.style.removeProperty("transform");
@@ -82,6 +138,7 @@ export const generateResumePdf = async ({ elementId, fileName }: PdfOptions) => 
       normalizeCaptureColors(clonedElement);
 
       const { left, top } = clonedElement.getBoundingClientRect();
+      bands = measureCaptureBands(clonedElement, top);
       linkBoxes = Array.from(
         clonedElement.querySelectorAll<HTMLAnchorElement>("a[href]"),
         (link) => {
@@ -108,8 +165,8 @@ export const generateResumePdf = async ({ elementId, fileName }: PdfOptions) => 
   const pageHeight = pdf.internal.pageSize.getHeight();
 
   const sliceHeight = Math.round((canvas.width * A4_HEIGHT_PX) / A4_WIDTH_PX);
-  const pageCount = Math.max(1, Math.ceil(canvas.height / sliceHeight));
   const mmPerCanvasPx = pageWidth / canvas.width;
+  const mmPerDomPx = CAPTURE_SCALE * mmPerCanvasPx;
 
   const sliceCanvas = document.createElement("canvas");
   sliceCanvas.width = canvas.width;
@@ -118,9 +175,10 @@ export const generateResumePdf = async ({ elementId, fileName }: PdfOptions) => 
     throw new Error("Unable to prepare the PDF canvas.");
   }
 
-  for (let page = 0; page < pageCount; page += 1) {
-    const sourceY = page * sliceHeight;
-    const sourceHeight = Math.min(sliceHeight, canvas.height - sourceY);
+  for (let sourceY = 0; sourceY < canvas.height;) {
+    const limit = sourceY + sliceHeight;
+    const sourceEnd = limit < canvas.height ? findPageEnd(sourceY, limit, bands) : canvas.height;
+    const sourceHeight = sourceEnd - sourceY;
 
     sliceCanvas.height = sourceHeight;
     sliceContext.fillStyle = backgroundColor;
@@ -137,7 +195,7 @@ export const generateResumePdf = async ({ elementId, fileName }: PdfOptions) => 
       sourceHeight,
     );
 
-    if (page > 0) pdf.addPage();
+    if (sourceY > 0) pdf.addPage();
     pdf.addImage(
       sliceCanvas.toDataURL("image/jpeg", 0.95),
       "JPEG",
@@ -148,24 +206,23 @@ export const generateResumePdf = async ({ elementId, fileName }: PdfOptions) => 
       undefined,
       "FAST",
     );
+
+    const pageTop = sourceY / CAPTURE_SCALE;
+    const pageBottom = sourceEnd / CAPTURE_SCALE;
+    for (const { left, top, width, height, url } of linkBoxes) {
+      const linkTop = Math.max(top, pageTop);
+      const linkBottom = Math.min(top + height, pageBottom);
+      if (linkTop >= linkBottom) continue;
+      pdf.link(
+        left * mmPerDomPx,
+        (linkTop - pageTop) * mmPerDomPx,
+        width * mmPerDomPx,
+        (linkBottom - linkTop) * mmPerDomPx,
+        { url },
+      );
+    }
+    sourceY = sourceEnd;
   }
-
-  const pageHeightInDomPx = sliceHeight / CAPTURE_SCALE;
-  const mmPerDomPx = CAPTURE_SCALE * mmPerCanvasPx;
-
-  linkBoxes.forEach(({ left, top, width, height, url }) => {
-    const page = Math.floor(top / pageHeightInDomPx);
-    if (page < 0 || page >= pageCount) return;
-
-    pdf.setPage(page + 1);
-    pdf.link(
-      left * mmPerDomPx,
-      (top - page * pageHeightInDomPx) * mmPerDomPx,
-      width * mmPerDomPx,
-      height * mmPerDomPx,
-      { url },
-    );
-  });
 
   pdf.save(fileName);
 };
