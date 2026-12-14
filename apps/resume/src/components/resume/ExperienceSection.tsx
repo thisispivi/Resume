@@ -27,13 +27,14 @@ function ExperienceSection({ entries, layout, resumeLocale }: ExperienceSectionP
         entry.website,
         entry.location,
         entry.employmentType,
+        entry.industry,
       )}
       title={entry.position}
     >
       <ResumeHighlights items={entry.highlights} />
       {entry.technologies?.some((technology) => technology.trim()) ? (
         <div>
-          <p className="resume-entry__detail">{t("fieldLabels.technologies")}</p>
+          <p className="resume-entry__detail">{t("fieldLabels.workTools")}</p>
           <ResumeTags items={entry.technologies} />
         </div>
       ) : null}

@@ -29,6 +29,7 @@ const SECTION_IDS = [
   "languages",
   "projects",
   "certifications",
+  "licenses",
   "awards",
   "publications",
   "courses",
@@ -52,6 +53,12 @@ const DATE_FIELDS: FieldDef[] = [
   { key: "isCurrent", kind: "checkbox", labelKey: "editor.isCurrent" },
 ];
 const WEBSITE_FIELD: FieldDef = { key: "website", kind: "url", labelKey: "editor.website" };
+const CREDENTIAL_FIELDS: FieldDef[] = [
+  { key: "issuer", kind: "text", labelKey: "editor.issuer" },
+  { key: "date", kind: "month", labelKey: "editor.date" },
+  { key: "expiryDate", kind: "month", labelKey: "editor.expiryDate" },
+  { key: "credentialId", kind: "text", labelKey: "editor.credentialId" },
+];
 
 /**
  * Every repeatable section the editor knows how to render, in the order they
@@ -68,6 +75,12 @@ export const LIST_SECTIONS: { [K in ListSectionId]: ListSectionDef<K> } = {
       { key: "position", kind: "text", labelKey: "editor.position" },
       { key: "company", kind: "text", labelKey: "editor.company" },
       WEBSITE_FIELD,
+      {
+        key: "industry",
+        kind: "text",
+        labelKey: "editor.industry",
+        placeholderKey: "editor.industryPlaceholder",
+      },
       { key: "location", kind: "text", labelKey: "editor.entryLocation" },
       {
         key: "employmentType",
@@ -87,8 +100,8 @@ export const LIST_SECTIONS: { [K in ListSectionId]: ListSectionDef<K> } = {
       {
         key: "technologies",
         kind: "tags",
-        labelKey: "editor.technologies",
-        placeholderKey: "editor.technologiesPlaceholder",
+        labelKey: "editor.workTools",
+        placeholderKey: "editor.workToolsPlaceholder",
         isWide: true,
       },
     ],
@@ -177,11 +190,23 @@ export const LIST_SECTIONS: { [K in ListSectionId]: ListSectionDef<K> } = {
     emptyEntry: { name: "", issuer: "" },
     fields: [
       { key: "name", kind: "text", labelKey: "editor.certName" },
-      { key: "issuer", kind: "text", labelKey: "editor.issuer" },
-      { key: "date", kind: "month", labelKey: "editor.date" },
-      { key: "expiryDate", kind: "month", labelKey: "editor.expiryDate" },
-      { key: "credentialId", kind: "text", labelKey: "editor.credentialId" },
+      ...CREDENTIAL_FIELDS,
       { key: "link", kind: "text", labelKey: "editor.link" },
+    ],
+  },
+  licenses: {
+    titleKey: "sectionTitles.licenses",
+    headerFields: ["name", "issuer"],
+    emptyEntry: { name: "", issuer: "" },
+    fields: [
+      {
+        key: "name",
+        kind: "text",
+        labelKey: "editor.licenseName",
+        placeholderKey: "editor.licenseNamePlaceholder",
+      },
+      ...CREDENTIAL_FIELDS,
+      { key: "link", kind: "url", labelKey: "editor.link" },
     ],
   },
   awards: {
@@ -279,6 +304,18 @@ export const PERSONAL_DETAIL_FIELDS: (FieldDef & { key: keyof PersonalDetails })
   { key: "drivingLicense", kind: "text", labelKey: "fieldLabels.drivingLicense" },
   { key: "workAuthorization", kind: "text", labelKey: "fieldLabels.workAuthorization" },
   { key: "availability", kind: "text", labelKey: "fieldLabels.availability" },
+  {
+    key: "shiftAvailability",
+    kind: "text",
+    labelKey: "fieldLabels.shiftAvailability",
+    placeholderKey: "editor.shiftAvailabilityPlaceholder",
+  },
+  {
+    key: "travelAvailability",
+    kind: "text",
+    labelKey: "fieldLabels.travelAvailability",
+    placeholderKey: "editor.travelAvailabilityPlaceholder",
+  },
   { key: "noticePeriod", kind: "text", labelKey: "fieldLabels.noticePeriod" },
   { key: "willingToRelocate", kind: "text", labelKey: "fieldLabels.willingToRelocate" },
   { key: "desiredSalary", kind: "text", labelKey: "fieldLabels.desiredSalary" },

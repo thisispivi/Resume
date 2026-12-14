@@ -45,7 +45,8 @@ There is no save button. The app writes every change to `localStorage` shortly a
 ### Editing
 
 - Inline editing with no modal and no save step. The preview is the source of truth.
-- Sections for experience, education, skills, languages, projects, certifications, awards, publications, training, volunteering, interests, references, and your own custom sections.
+- Sections for experience, education, skills, languages, projects, certifications, licences and permits, awards, publications, training, volunteering, interests, references, and your own custom sections.
+- Work entries can include an industry and tools or equipment. Personal details can include shift and travel availability.
 - A month picker per entry, formatted per locale, with an "I am still here" switch.
 - A bullet list of achievements per role, project, or qualification, next to the prose description.
 - Photo upload with in-app cropping and positioning. The photo is stored inline, so CORS never breaks the PDF export.
@@ -62,6 +63,7 @@ There is no save button. The app writes every change to `localStorage` shortly a
 - Multi-page PDF. Content taller than one page flows onto more pages instead of being cropped, and the preview marks the page breaks.
 - Contact and project URLs stay clickable in the PDF.
 - The interface is in English and Italian, and each language keeps its own version of the resume.
+- To try a non-technical resume, download the [hospitality example](./examples/hospitality.json) and open it with **Import JSON**.
 
 ### Accessibility
 
