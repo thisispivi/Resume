@@ -1,14 +1,18 @@
 import { addTransitionType, startTransition, useCallback, useEffect, useState } from "react";
 import type { CSSProperties } from "react";
-import { THEME_PALETTES } from "@/data/palettes";
+import {
+  CUSTOM_PALETTE_ID,
+  DARK_RESUME_SURFACE,
+  SAVED_PALETTE_GROUP,
+  SAVED_PALETTE_ID_PREFIX,
+  THEME_PALETTES,
+} from "@/data/palettes";
 import { TEMPLATE_OPTIONS } from "@/data/templates";
 import { RESUME_FONTS, buildFontStack, findFont, loadFont } from "@/data/fonts";
 import type { PersistedBuilderState } from "@/context/resumeBuilderStorage";
 import type { TemplateId, ThemeColors, ThemePalette } from "@/types";
 import { RESUME_INK, contrastRatio, readableOn } from "@/utils/color";
 
-// Matches --color-surface under [data-theme="dark"] in the shared tokens.
-const DARK_RESUME_SURFACE = "#1e293b";
 // Above the 4.5:1 minimum so text keeps it on tinted panels too.
 const TEXT_CONTRAST = 5;
 
@@ -102,7 +106,7 @@ export function useResumeStyle(initialState: PersistedBuilderState) {
           ),
         );
       } else {
-        setPaletteId("custom");
+        setPaletteId(CUSTOM_PALETTE_ID);
       }
     },
     [activeCustomPalette],
@@ -111,10 +115,10 @@ export function useResumeStyle(initialState: PersistedBuilderState) {
   const handleSavePalette = useCallback(
     (name: string) => {
       const palette: ThemePalette = {
-        id: `custom-${crypto.randomUUID()}`,
+        id: `${SAVED_PALETTE_ID_PREFIX}${crypto.randomUUID()}`,
         name: name.trim(),
         colors,
-        group: "custom",
+        group: SAVED_PALETTE_GROUP,
       };
       setCustomPalettes((prev) => [...prev, palette]);
       setPaletteId(palette.id);
@@ -137,7 +141,7 @@ export function useResumeStyle(initialState: PersistedBuilderState) {
   const handleDeletePalette = useCallback(() => {
     if (!activeCustomPalette) return;
     setCustomPalettes((prev) => prev.filter((palette) => palette.id !== activeCustomPalette.id));
-    setPaletteId("custom");
+    setPaletteId(CUSTOM_PALETTE_ID);
   }, [activeCustomPalette]);
 
   // Imported palettes replace saved ones with the same id and add the rest.

@@ -1,5 +1,5 @@
 import { findFont } from "@/data/fonts";
-import { THEME_PALETTES } from "@/data/palettes";
+import { CUSTOM_PALETTE_ID, THEME_PALETTES } from "@/data/palettes";
 import { TEMPLATE_OPTIONS } from "@/data/templates";
 import type { ResumeDataMap, TemplateId, ThemeColors, ThemePalette } from "@/types";
 import { isRecord, validateResumeDataMap } from "@/utils/validateResumeData";
@@ -39,10 +39,10 @@ export const readPersistedState = (): PersistedBuilderState => {
     if (customPalettes.length > 0) state.customPalettes = customPalettes;
     const colors = readThemeColors(parsed.colors);
     if (colors) state.colors = colors;
-    // "custom" marks unsaved edited colors, valid only when those colors came back too.
+    // CUSTOM_PALETTE_ID marks unsaved edited colors, valid only when those colors came back too.
     if (
       typeof parsed.paletteId === "string" &&
-      ((parsed.paletteId === "custom" && colors) ||
+      ((parsed.paletteId === CUSTOM_PALETTE_ID && colors) ||
         [...THEME_PALETTES, ...customPalettes].some((palette) => palette.id === parsed.paletteId))
     ) {
       state.paletteId = parsed.paletteId;

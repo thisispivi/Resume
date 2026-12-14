@@ -1,4 +1,5 @@
 import ResumeTemplate from "@/components/templates/ResumeTemplate";
+import { RESUME_PREVIEW_ID } from "@/data/resumePage";
 import { TEMPLATE_OPTIONS } from "@/data/templates";
 import type { ResumeData, TemplateId } from "@/types";
 
@@ -55,7 +56,7 @@ function ResumePreview({ data, templateId, resumeLocale }: ResumePreviewProps) {
     <div className="resume-preview">
       <div
         className={`resume-preview__page resume-preview__page--${templateId}`}
-        id="resume-preview"
+        id={RESUME_PREVIEW_ID}
         lang={resumeLocale}
       >
         <ResumeTemplate

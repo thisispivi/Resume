@@ -1,5 +1,13 @@
 import type { ThemePalette } from "@/types";
 
+/** Palette id while the colors are edited without being saved as a palette. */
+export const CUSTOM_PALETTE_ID = "custom";
+/** Group of the palettes the user saved; their ids start with SAVED_PALETTE_ID_PREFIX. */
+export const SAVED_PALETTE_GROUP = "custom";
+export const SAVED_PALETTE_ID_PREFIX = "custom-";
+// Matches --color-surface under [data-theme="dark"] in the shared tokens.
+export const DARK_RESUME_SURFACE = "#1e293b";
+
 /** Built-in color palettes available for resume theming. */
 export const THEME_PALETTES: ThemePalette[] = [
   {

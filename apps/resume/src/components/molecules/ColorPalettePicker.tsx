@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import Swatch from "@/components/atoms/Swatch";
+import { SAVED_PALETTE_GROUP } from "@/data/palettes";
 import type { ThemePalette } from "@/types";
 
 interface ColorPalettePickerProps {
@@ -30,7 +31,7 @@ function ColorPalettePicker({
         suggestedPalettes: suggestedIds.flatMap(
           (id) => palettes.find((palette) => palette.id === id) ?? [],
         ),
-        customPalettes: others.filter((palette) => palette.group === "custom"),
+        customPalettes: others.filter((palette) => palette.group === SAVED_PALETTE_GROUP),
         classicPalettes: others.filter((palette) => palette.group === undefined),
         boldPalettes: others.filter((palette) => palette.group === "bold"),
         selectedPalette: palettes.find((palette) => palette.id === selectedId),
