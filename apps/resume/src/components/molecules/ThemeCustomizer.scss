@@ -17,4 +17,52 @@
     border-radius: $radius-md;
     border: 0.0625rem solid var(--ui-border-subtle);
   }
+
+  &__warnings:empty {
+    display: none;
+  }
+
+  &__warning-list {
+    @include flex-col($space-2);
+
+    margin: 0;
+    padding: $space-3;
+    list-style: none;
+    background: var(--ui-danger-subtle);
+    border-radius: $radius-md;
+  }
+
+  &__warning {
+    display: flex;
+    gap: $space-2;
+    align-items: flex-start;
+    font-size: $fs-sm;
+    color: var(--ui-danger);
+
+    .icon {
+      flex-shrink: 0;
+      margin-top: 0.0625rem;
+    }
+  }
+
+  &__save {
+    display: flex;
+    gap: $space-2;
+    align-items: flex-end;
+
+    .text-input {
+      flex: 1;
+    }
+
+    .btn {
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+  }
+
+  &__hint {
+    margin: 0;
+    font-size: $fs-sm;
+    color: var(--ui-ink-muted);
+  }
 }

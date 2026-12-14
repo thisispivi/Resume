@@ -22,18 +22,20 @@ function ColorPalettePicker({
 }: ColorPalettePickerProps) {
   const { t } = useTranslation();
 
-  const { classicPalettes, boldPalettes, selectedPalette, suggestedPalettes } = useMemo(() => {
-    // Suggested palettes move to the top instead of appearing twice.
-    const others = palettes.filter((palette) => !suggestedIds.includes(palette.id));
-    return {
-      suggestedPalettes: suggestedIds.flatMap(
-        (id) => palettes.find((palette) => palette.id === id) ?? [],
-      ),
-      classicPalettes: others.filter((palette) => palette.group !== "bold"),
-      boldPalettes: others.filter((palette) => palette.group === "bold"),
-      selectedPalette: palettes.find((palette) => palette.id === selectedId),
-    };
-  }, [palettes, selectedId, suggestedIds]);
+  const { classicPalettes, boldPalettes, customPalettes, selectedPalette, suggestedPalettes } =
+    useMemo(() => {
+      // Suggested palettes move to the top instead of appearing twice.
+      const others = palettes.filter((palette) => !suggestedIds.includes(palette.id));
+      return {
+        suggestedPalettes: suggestedIds.flatMap(
+          (id) => palettes.find((palette) => palette.id === id) ?? [],
+        ),
+        customPalettes: others.filter((palette) => palette.group === "custom"),
+        classicPalettes: others.filter((palette) => palette.group === undefined),
+        boldPalettes: others.filter((palette) => palette.group === "bold"),
+        selectedPalette: palettes.find((palette) => palette.id === selectedId),
+      };
+    }, [palettes, selectedId, suggestedIds]);
 
   const renderGroup = (groupLabel: string, groupPalettes: ThemePalette[]) => (
     <div className="palette-picker__group">
@@ -63,6 +65,7 @@ function ColorPalettePicker({
       {suggestedPalettes.length > 0
         ? renderGroup(t("paletteGroupSuggested"), suggestedPalettes)
         : null}
+      {customPalettes.length > 0 ? renderGroup(t("paletteGroupCustom"), customPalettes) : null}
       {renderGroup(t("paletteGroupClassic"), classicPalettes)}
       {renderGroup(t("paletteGroupBold"), boldPalettes)}
     </div>

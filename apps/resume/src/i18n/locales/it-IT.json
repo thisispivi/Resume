@@ -372,5 +372,17 @@
     "creative": "Creativi",
     "formal": "Formali",
     "empty": "Nessun modello corrisponde a questo filtro."
-  }
+  },
+  "paletteGroupCustom": "Le tue palette",
+  "paletteNameLabel": "Nome della palette",
+  "paletteNamePlaceholder": "La mia palette",
+  "savePaletteLabel": "Salva palette",
+  "deletePaletteLabel": "Elimina palette",
+  "paletteSaveHint": "Scegli i colori, dai un nome e salvali per usarli con qualsiasi modello.",
+  "paletteEditingHint": "Le modifiche a colori e nome vengono salvate in questa palette.",
+  "contrastWarning": "{{pair}}: poco leggibile ({{ratio}}:1, serve 4,5:1).",
+  "contrastInkOnSurface": "Testo sul colore del foglio",
+  "contrastInkOnBackground": "Testo sul colore di sfondo",
+  "contrastWhiteOnPrimary": "Testo bianco sul colore primario",
+  "contrastTextOnSurface": "Colore del testo sul colore del foglio"
 }

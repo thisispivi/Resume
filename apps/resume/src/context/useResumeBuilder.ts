@@ -30,19 +30,21 @@ import {
   downloadJsonFile,
   getFirstLocale,
 } from "@/utils/resume";
-import { contrastRatio, readableOn } from "@/utils/color";
+import { RESUME_INK, contrastRatio, readableOn } from "@/utils/color";
 import { validateResumeDataMap } from "@/utils/validateResumeData";
+import { readCustomPalettes } from "@/utils/validatePalettes";
 
 // Matches --color-surface under [data-theme="dark"] in the shared tokens.
 const DARK_RESUME_SURFACE = "#1e293b";
 // Above the 4.5:1 minimum so text keeps it on tinted panels too.
 const TEXT_CONTRAST = 5;
-// Matches the light --ink token; labels on the accent pick it or white.
-const DARK_INK = "#111827";
 
 const bundledResume = validateResumeDataMap(rawData);
 if (!bundledResume.data) throw new Error("The bundled resume data is invalid.");
 const DEFAULT_DATA = bundledResume.data;
+
+const isRecordLike = (value: unknown): value is Record<string, unknown> =>
+  typeof value === "object" && value !== null && !Array.isArray(value);
 
 /** Delay before persisting to localStorage, so typing does not write on every keystroke. */
 const PERSIST_DELAY_MS = 400;
@@ -60,6 +62,9 @@ export function useResumeBuilder() {
   const [paletteId, setPaletteId] = useState(initialState.paletteId ?? THEME_PALETTES[0].id);
   const [colors, setColors] = useState<ThemeColors>(
     initialState.colors ?? THEME_PALETTES[0].colors,
+  );
+  const [customPalettes, setCustomPalettes] = useState<ThemePalette[]>(
+    initialState.customPalettes ?? [],
   );
   // null keeps the template's own pairing; a family overrides both font roles.
   const [fontOverride, setFontOverride] = useState<string | null>(
@@ -123,6 +128,7 @@ export function useResumeBuilder() {
       templateId,
       paletteId,
       colors,
+      customPalettes,
       isResumeDark,
       fontOverride,
     };
@@ -154,6 +160,7 @@ export function useResumeBuilder() {
   }, [
     activeResumeLocale,
     colors,
+    customPalettes,
     isResumeDark,
     isStartOpen,
     paletteId,
@@ -174,10 +181,11 @@ export function useResumeBuilder() {
     "--secondary-ink-on-primary": readableOn(colors.secondary, colors.primary, TEXT_CONTRAST),
     "--accent-ink": readableOn(colors.accent, resumeSurface, TEXT_CONTRAST),
     "--accent-ink-on-primary": readableOn(colors.accent, colors.primary, TEXT_CONTRAST),
+    // Labels on the accent pick dark ink or white, whichever reads better.
     "--on-accent":
-      contrastRatio("#ffffff", colors.accent) > contrastRatio(DARK_INK, colors.accent)
+      contrastRatio("#ffffff", colors.accent) > contrastRatio(RESUME_INK, colors.accent)
         ? "#ffffff"
-        : DARK_INK,
+        : RESUME_INK,
     "--font-heading": buildFontStack(headingFont),
     "--font-body": buildFontStack(bodyFont),
   } as CSSProperties;
@@ -194,6 +202,14 @@ export function useResumeBuilder() {
         return false;
       }
       setUploadErrorKey(null);
+      // Imported palettes replace saved ones with the same id and add the rest.
+      const imported = isRecordLike(parsed) ? readCustomPalettes(parsed._palettes) : [];
+      if (imported.length > 0) {
+        setCustomPalettes((prev) => [
+          ...prev.filter((palette) => !imported.some((item) => item.id === palette.id)),
+          ...imported,
+        ]);
+      }
       setResumeDataMap(validation.data);
       setResumeLocale(getFirstLocale(validation.data, DEFAULT_LOCALE));
       return true;
@@ -226,10 +242,56 @@ export function useResumeBuilder() {
     });
   }, []);
 
-  const handleColorsChange = useCallback((nextColors: ThemeColors) => {
+  const activeCustomPalette = customPalettes.find((palette) => palette.id === paletteId) ?? null;
+
+  // Editing a saved palette updates it; editing a built-in one starts an unsaved copy.
+  const handleColorsChange = useCallback(
+    (nextColors: ThemeColors) => {
+      setColors(nextColors);
+      if (activeCustomPalette) {
+        setCustomPalettes((prev) =>
+          prev.map((palette) =>
+            palette.id === activeCustomPalette.id ? { ...palette, colors: nextColors } : palette,
+          ),
+        );
+      } else {
+        setPaletteId("custom");
+      }
+    },
+    [activeCustomPalette],
+  );
+
+  const handleSavePalette = useCallback(
+    (name: string) => {
+      const palette: ThemePalette = {
+        id: `custom-${crypto.randomUUID()}`,
+        name: name.trim(),
+        colors,
+        group: "custom",
+      };
+      setCustomPalettes((prev) => [...prev, palette]);
+      setPaletteId(palette.id);
+    },
+    [colors],
+  );
+
+  const handleRenamePalette = useCallback(
+    (name: string) => {
+      if (!activeCustomPalette) return;
+      setCustomPalettes((prev) =>
+        prev.map((palette) =>
+          palette.id === activeCustomPalette.id ? { ...palette, name } : palette,
+        ),
+      );
+    },
+    [activeCustomPalette],
+  );
+
+  const handleDeletePalette = useCallback(() => {
+    if (!activeCustomPalette) return;
+    setCustomPalettes((prev) => prev.filter((palette) => palette.id !== activeCustomPalette.id));
     setPaletteId("custom");
-    setColors(nextColors);
-  }, []);
+  }, [activeCustomPalette]);
 
   const handleAddLocale = useCallback(
     (locale: string) => {
@@ -335,13 +397,17 @@ export function useResumeBuilder() {
       colors,
       fontOverride,
       isResumeDark,
+      activeCustomPalette,
       onColorsChange: handleColorsChange,
+      onDeletePalette: handleDeletePalette,
+      onRenamePalette: handleRenamePalette,
+      onSavePalette: handleSavePalette,
       onFontChange: setFontOverride,
       onPaletteChange: handlePaletteChange,
       onTemplateChange: handleTemplateChange,
       onToggleResumeDark: () => setIsResumeDark((prev) => !prev),
       paletteId,
-      palettes: THEME_PALETTES,
+      palettes: [...customPalettes, ...THEME_PALETTES],
       suggestedPaletteIds: template.palettes,
       templateId,
       templates: TEMPLATE_OPTIONS,
@@ -349,7 +415,14 @@ export function useResumeBuilder() {
     exportPanel: {
       availableLocales,
       onAddLocale: handleAddLocale,
-      onDownloadData: () => downloadJsonFile(resumeDataMap, "resume-data.json"),
+      onDownloadData: () =>
+        downloadJsonFile(
+          // Older versions skip keys that start with "_", so the file still imports there.
+          customPalettes.length > 0
+            ? { ...resumeDataMap, _palettes: customPalettes }
+            : resumeDataMap,
+          "resume-data.json",
+        ),
       onDownloadTemplate: () => downloadJsonFile(buildResumeTemplate(), "resume-template.json"),
       onResumeLocaleChange: setResumeLocale,
       onRemoveLocale: handleRemoveLocale,
