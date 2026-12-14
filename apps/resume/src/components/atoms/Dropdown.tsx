@@ -1,7 +1,7 @@
 import { useId, useRef, useState, useEffect, useCallback } from "react";
 import type { CSSProperties, KeyboardEvent, ReactNode } from "react";
 import { createPortal } from "react-dom";
-import ChevronDownIcon from "@/assets/icons/chevron-down.svg?react";
+import { ChevronDown } from "lucide-react";
 
 interface DropdownOption {
   value: string;
@@ -165,12 +165,7 @@ function Dropdown({ icon, label, options, value, onChange }: DropdownProps) {
               {options[selectedIndex]?.decoration}
               {options[selectedIndex]?.label}
             </span>
-            <ChevronDownIcon
-              aria-hidden="true"
-              className="dropdown__chevron"
-              height={6}
-              width={10}
-            />
+            <ChevronDown aria-hidden="true" className="dropdown__chevron icon icon--sm" />
           </>
         )}
       </button>

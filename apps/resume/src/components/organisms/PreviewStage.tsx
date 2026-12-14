@@ -1,3 +1,4 @@
+import { Minus, Plus } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import type { CSSProperties, ReactNode } from "react";
 import { useTranslation } from "react-i18next";
@@ -65,9 +66,10 @@ function PreviewStage({ children, isFontLoading, isResumeDark, themeStyle }: Pre
             className="preview-stage__zoom-btn"
             disabled={zoomIndex === 0}
             onClick={() => setZoomIndex((index) => Math.max(0, index - 1))}
+            title={t("preview.zoomOut")}
             type="button"
           >
-            −
+            <Minus aria-hidden="true" className="icon icon--sm" />
           </button>
           <span className="preview-stage__zoom-value">{Math.round(scale * 100)}%</span>
           <button
@@ -75,9 +77,10 @@ function PreviewStage({ children, isFontLoading, isResumeDark, themeStyle }: Pre
             className="preview-stage__zoom-btn"
             disabled={zoomIndex === ZOOM_STEPS.length - 1}
             onClick={() => setZoomIndex((index) => Math.min(ZOOM_STEPS.length - 1, index + 1))}
+            title={t("preview.zoomIn")}
             type="button"
           >
-            +
+            <Plus aria-hidden="true" className="icon icon--sm" />
           </button>
         </div>
         <span className="preview-stage__pages">{t("preview.pageCount", { count: pageCount })}</span>

@@ -1,4 +1,4 @@
-import CheckIcon from "@/assets/icons/check.svg?react";
+import { Check } from "lucide-react";
 
 interface SwatchProps {
   colors: string[];
@@ -26,7 +26,7 @@ function Swatch({ colors, isActive, label, onClick }: SwatchProps) {
     >
       {isActive ? (
         <span className="swatch__check">
-          <CheckIcon aria-hidden="true" height={12} width={12} />
+          <Check aria-hidden="true" className="icon icon--xs" />
         </span>
       ) : null}
     </button>

@@ -1,3 +1,4 @@
+import { Contact, Heart, IdCard, ImageUp, LayoutList, Trash2, User } from "lucide-react";
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import CollapsibleSection from "@/components/atoms/CollapsibleSection";
@@ -80,7 +81,12 @@ function ContentPanel({ data, onChange }: ContentPanelProps) {
     const entries = sectionData[id] ?? [];
 
     return (
-      <CollapsibleSection badge={entries.length} key={id} title={t(section.titleKey)}>
+      <CollapsibleSection
+        badge={entries.length}
+        icon={section.icon}
+        key={id}
+        title={t(section.titleKey)}
+      >
         {id === "references" ? (
           <div className="content-panel__inline-toggle">
             <Toggle
@@ -121,7 +127,7 @@ function ContentPanel({ data, onChange }: ContentPanelProps) {
         </div>
       </div>
 
-      <CollapsibleSection isOpenByDefault title={t("editor.basics")}>
+      <CollapsibleSection icon={User} isOpenByDefault title={t("editor.basics")}>
         <div className="entry-fields">
           <div className="entry-fields__field">
             <TextInput
@@ -154,10 +160,12 @@ function ContentPanel({ data, onChange }: ContentPanelProps) {
               <Avatar name={data.name} photo={data.photo} />
               <div className="content-panel__photo-actions">
                 <Button onClick={() => photoInputRef.current?.click()} size="sm" variant="ghost">
+                  <ImageUp aria-hidden="true" className="icon icon--sm" />
                   {t("editor.uploadPhoto")}
                 </Button>
                 {data.photo ? (
                   <Button onClick={() => updateField("photo", "")} size="sm" variant="ghost">
+                    <Trash2 aria-hidden="true" className="icon icon--sm" />
                     {t("editor.removePhoto")}
                   </Button>
                 ) : null}
@@ -174,7 +182,11 @@ function ContentPanel({ data, onChange }: ContentPanelProps) {
         </div>
       </CollapsibleSection>
 
-      <CollapsibleSection badge={data.contact.length} title={t("sectionTitles.contact")}>
+      <CollapsibleSection
+        badge={data.contact.length}
+        icon={Contact}
+        title={t("sectionTitles.contact")}
+      >
         <EntryList<ContactLink>
           addLabel={t("editor.addContact")}
           emptyEntry={EMPTY_CONTACT}
@@ -214,7 +226,7 @@ function ContentPanel({ data, onChange }: ContentPanelProps) {
         />
       </CollapsibleSection>
 
-      <CollapsibleSection title={t("editor.details")}>
+      <CollapsibleSection icon={IdCard} title={t("editor.details")}>
         <EntryFields
           entry={data.personalDetails ?? {}}
           fields={PERSONAL_DETAIL_FIELDS}
@@ -224,7 +236,11 @@ function ContentPanel({ data, onChange }: ContentPanelProps) {
 
       {LIST_SECTION_IDS.map(renderListSection)}
 
-      <CollapsibleSection badge={data.interests?.length ?? 0} title={t("sectionTitles.interests")}>
+      <CollapsibleSection
+        badge={data.interests?.length ?? 0}
+        icon={Heart}
+        title={t("sectionTitles.interests")}
+      >
         <div className="entry-fields">
           <div className="entry-fields__field entry-fields__field--wide">
             <StringListInput
@@ -240,6 +256,7 @@ function ContentPanel({ data, onChange }: ContentPanelProps) {
 
       <CollapsibleSection
         badge={data.customSections?.length ?? 0}
+        icon={LayoutList}
         title={t("editor.customSections")}
       >
         <EntryList<CustomSection>

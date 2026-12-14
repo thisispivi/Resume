@@ -1,3 +1,4 @@
+import { Check, X } from "lucide-react";
 import { useRef, useState } from "react";
 import AvatarEditor from "react-avatar-editor";
 import type { AvatarEditorRef } from "react-avatar-editor";
@@ -55,9 +56,13 @@ function PhotoEditorModal({ image, isOpen, onCancel, onSave }: PhotoEditorModalP
 
         <div className="modal__footer">
           <Button onClick={onCancel} variant="ghost">
+            <X aria-hidden="true" className="icon icon--sm" />
             {t("editor.cancel")}
           </Button>
-          <Button onClick={handleSave}>{t("editor.save")}</Button>
+          <Button onClick={handleSave}>
+            <Check aria-hidden="true" className="icon icon--sm" />
+            {t("editor.save")}
+          </Button>
         </div>
       </div>
     </Modal>

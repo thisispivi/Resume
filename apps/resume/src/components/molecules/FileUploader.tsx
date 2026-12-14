@@ -1,3 +1,4 @@
+import { Upload } from "lucide-react";
 import type { ChangeEvent } from "react";
 
 interface FileUploaderProps {
@@ -16,7 +17,10 @@ function FileUploader({ label, hint, onFileSelect }: FileUploaderProps) {
 
   return (
     <label className="file-uploader">
-      <span className="file-uploader__label">{label}</span>
+      <span className="file-uploader__label">
+        <Upload aria-hidden="true" className="icon icon--sm" />
+        {label}
+      </span>
       <input
         accept=".json,application/json"
         className="file-uploader__input"

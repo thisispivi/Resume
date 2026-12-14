@@ -43,6 +43,10 @@
     @include transition(transform);
   }
 
+  &__icon {
+    color: var(--ink-secondary);
+  }
+
   &__title {
     flex: 1;
     min-width: 0;

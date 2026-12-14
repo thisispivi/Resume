@@ -1,3 +1,4 @@
+import { LayoutTemplate, Palette, Pipette, SlidersHorizontal, Type } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import CollapsibleSection from "@/components/atoms/CollapsibleSection";
 import Toggle from "@/components/atoms/Toggle";
@@ -42,11 +43,11 @@ function DesignPanel({
 
   return (
     <div className="design-panel">
-      <CollapsibleSection isOpenByDefault title={t("templateLabel")}>
+      <CollapsibleSection icon={LayoutTemplate} isOpenByDefault title={t("templateLabel")}>
         <TemplateGallery onChange={onTemplateChange} templates={templates} value={templateId} />
       </CollapsibleSection>
 
-      <CollapsibleSection isOpenByDefault title={t("paletteLabel")}>
+      <CollapsibleSection icon={Palette} isOpenByDefault title={t("paletteLabel")}>
         <ColorPalettePicker
           label={t("paletteLabel")}
           onSelect={onPaletteChange}
@@ -55,15 +56,15 @@ function DesignPanel({
         />
       </CollapsibleSection>
 
-      <CollapsibleSection title={t("customColorsLabel")}>
+      <CollapsibleSection icon={Pipette} title={t("customColorsLabel")}>
         <ThemeCustomizer colors={colors} onChange={onColorsChange} />
       </CollapsibleSection>
 
-      <CollapsibleSection isOpenByDefault title={t("fontLabel")}>
+      <CollapsibleSection icon={Type} isOpenByDefault title={t("fontLabel")}>
         <FontPicker onChange={onFontChange} value={fontFamily} />
       </CollapsibleSection>
 
-      <CollapsibleSection isOpenByDefault title={t("pageOptionsLabel")}>
+      <CollapsibleSection icon={SlidersHorizontal} isOpenByDefault title={t("pageOptionsLabel")}>
         <Toggle
           isChecked={isResumeDark}
           label={t("resumeDarkModeLabel")}

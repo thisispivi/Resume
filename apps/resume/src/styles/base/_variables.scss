@@ -40,6 +40,13 @@ $space-6: 1.5rem; // 24px
 $space-7: 2rem; // 32px
 $space-8: 2.5rem; // 40px
 
+// Icons (Lucide): sizes and stroke shared by every interface icon
+$icon-xs: 0.75rem; // 12px
+$icon-sm: 0.875rem; // 14px
+$icon-md: 1rem; // 16px
+$icon-lg: 1.25rem; // 20px
+$icon-stroke: 2;
+
 // Border radius (rem)
 $radius-xs: 0.25rem; // 4px
 $radius-sm: 0.375rem; // 6px

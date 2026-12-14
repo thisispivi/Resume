@@ -1,3 +1,4 @@
+import { Check, X } from "lucide-react";
 import { useRef } from "react";
 import { useTranslation } from "react-i18next";
 import Button from "@/components/atoms/Button";
@@ -20,9 +21,11 @@ function ConfirmModal({ actionLabel, isOpen, message, onCancel, onConfirm }: Con
       <p>{message}</p>
       <div className="modal__footer">
         <Button onClick={onCancel} ref={cancelRef} variant="ghost">
+          <X aria-hidden="true" className="icon icon--sm" />
           {t("editor.cancel")}
         </Button>
         <Button onClick={onConfirm} variant="primary">
+          <Check aria-hidden="true" className="icon icon--sm" />
           {actionLabel}
         </Button>
       </div>

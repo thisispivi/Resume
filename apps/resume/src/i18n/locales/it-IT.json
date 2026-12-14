@@ -235,6 +235,7 @@
     "addEntry": "Voce",
     "entryRemoved": "Voce rimossa.",
     "undo": "Annulla",
+    "addItem": "Aggiungi {{item}}",
     "emptyCustomEntries": "Nessuna voce in questa sezione.",
     "entryTitle": "Titolo",
     "entrySubtitle": "Sottotitolo",

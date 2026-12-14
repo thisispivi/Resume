@@ -1,3 +1,18 @@
+import {
+  BadgeCheck,
+  BookOpen,
+  Briefcase,
+  FolderKanban,
+  GraduationCap,
+  HandHeart,
+  Languages,
+  Library,
+  MessageSquareQuote,
+  ScrollText,
+  Trophy,
+  Wrench,
+} from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import type { PersonalDetails, ResumeData } from "@/types";
 
 /**
@@ -42,6 +57,7 @@ export type SectionEntry<K extends ListSectionId> = NonNullable<ResumeData[K]>[n
 
 interface ListSectionDef<K extends ListSectionId> {
   titleKey: string;
+  icon: LucideIcon;
   fields: FieldDef[];
   emptyEntry: SectionEntry<K>;
   headerFields: string[];
@@ -68,6 +84,7 @@ const CREDENTIAL_FIELDS: FieldDef[] = [
 export const LIST_SECTION_IDS = SECTION_IDS;
 export const LIST_SECTIONS: { [K in ListSectionId]: ListSectionDef<K> } = {
   experience: {
+    icon: Briefcase,
     titleKey: "sectionTitles.experience",
     headerFields: ["position", "company"],
     emptyEntry: { company: "", position: "" },
@@ -107,6 +124,7 @@ export const LIST_SECTIONS: { [K in ListSectionId]: ListSectionDef<K> } = {
     ],
   },
   education: {
+    icon: GraduationCap,
     titleKey: "sectionTitles.education",
     headerFields: ["degree", "institution"],
     emptyEntry: { institution: "", degree: "" },
@@ -129,6 +147,7 @@ export const LIST_SECTIONS: { [K in ListSectionId]: ListSectionDef<K> } = {
     ],
   },
   skills: {
+    icon: Wrench,
     titleKey: "sectionTitles.skills",
     headerFields: ["category"],
     emptyEntry: { category: "", items: [] },
@@ -144,6 +163,7 @@ export const LIST_SECTIONS: { [K in ListSectionId]: ListSectionDef<K> } = {
     ],
   },
   languages: {
+    icon: Languages,
     titleKey: "sectionTitles.languages",
     headerFields: ["language", "proficiency"],
     emptyEntry: { language: "", proficiency: "" },
@@ -159,6 +179,7 @@ export const LIST_SECTIONS: { [K in ListSectionId]: ListSectionDef<K> } = {
     ],
   },
   projects: {
+    icon: FolderKanban,
     titleKey: "sectionTitles.projects",
     headerFields: ["name", "role"],
     emptyEntry: { name: "" },
@@ -185,6 +206,7 @@ export const LIST_SECTIONS: { [K in ListSectionId]: ListSectionDef<K> } = {
     ],
   },
   certifications: {
+    icon: BadgeCheck,
     titleKey: "sectionTitles.certifications",
     headerFields: ["name", "issuer"],
     emptyEntry: { name: "", issuer: "" },
@@ -195,6 +217,7 @@ export const LIST_SECTIONS: { [K in ListSectionId]: ListSectionDef<K> } = {
     ],
   },
   licenses: {
+    icon: ScrollText,
     titleKey: "sectionTitles.licenses",
     headerFields: ["name", "issuer"],
     emptyEntry: { name: "", issuer: "" },
@@ -210,6 +233,7 @@ export const LIST_SECTIONS: { [K in ListSectionId]: ListSectionDef<K> } = {
     ],
   },
   awards: {
+    icon: Trophy,
     titleKey: "sectionTitles.awards",
     headerFields: ["title", "issuer"],
     emptyEntry: { title: "" },
@@ -221,6 +245,7 @@ export const LIST_SECTIONS: { [K in ListSectionId]: ListSectionDef<K> } = {
     ],
   },
   publications: {
+    icon: BookOpen,
     titleKey: "sectionTitles.publications",
     headerFields: ["title", "publisher"],
     emptyEntry: { title: "" },
@@ -233,6 +258,7 @@ export const LIST_SECTIONS: { [K in ListSectionId]: ListSectionDef<K> } = {
     ],
   },
   courses: {
+    icon: Library,
     titleKey: "sectionTitles.courses",
     headerFields: ["name", "institution"],
     emptyEntry: { name: "" },
@@ -244,6 +270,7 @@ export const LIST_SECTIONS: { [K in ListSectionId]: ListSectionDef<K> } = {
     ],
   },
   volunteering: {
+    icon: HandHeart,
     titleKey: "sectionTitles.volunteering",
     headerFields: ["role", "organization"],
     emptyEntry: { organization: "", role: "" },
@@ -264,6 +291,7 @@ export const LIST_SECTIONS: { [K in ListSectionId]: ListSectionDef<K> } = {
     ],
   },
   references: {
+    icon: MessageSquareQuote,
     titleKey: "sectionTitles.references",
     headerFields: ["name", "organization"],
     emptyEntry: { name: "" },

@@ -1,8 +1,8 @@
+import { X } from "lucide-react";
 import { useId, useLayoutEffect, useRef } from "react";
 import type { PointerEvent, ReactNode, RefObject } from "react";
 import { useTranslation } from "react-i18next";
 import { createPortal } from "react-dom";
-import CloseIcon from "@/assets/icons/close.svg?react";
 
 interface ModalProps {
   children: ReactNode;
@@ -67,9 +67,10 @@ function Modal({ children, initialFocusRef, isOpen, onClose, title }: ModalProps
           aria-label={t("closeDialogLabel")}
           className="modal__close"
           onClick={onClose}
+          title={t("closeDialogLabel")}
           type="button"
         >
-          <CloseIcon aria-hidden="true" height={18} width={18} />
+          <X aria-hidden="true" className="icon icon--lg" />
         </button>
       </div>
       <div className="modal__body">{children}</div>

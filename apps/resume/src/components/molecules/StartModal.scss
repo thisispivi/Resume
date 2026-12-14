@@ -42,6 +42,9 @@
   }
 
   &__option-title {
+    display: flex;
+    align-items: center;
+    gap: $space-2;
     font-size: $fs-lg;
     font-weight: $fw-semibold;
     color: var(--ink);

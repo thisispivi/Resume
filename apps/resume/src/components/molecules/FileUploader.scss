@@ -7,6 +7,9 @@
 
   &__label {
     @include section-label;
+    display: inline-flex;
+    align-items: center;
+    gap: $space-1;
   }
 
   &__dropzone {

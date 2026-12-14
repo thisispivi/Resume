@@ -73,7 +73,7 @@ test("moves through tabs and operates font, resume language and contact type by 
   await exportTab.press("Home");
   await expect(content).toBeFocused();
   await page.locator("summary:visible").filter({ hasText: "Contact" }).first().press("Enter");
-  await page.getByRole("button", { name: /\+ Contact/ }).press("Enter");
+  await page.getByRole("button", { name: "Add Contact" }).press("Enter");
   const contactType = page.getByRole("combobox", { name: "Type" });
   await contactType.press("ArrowDown");
   await contactType.press("End");

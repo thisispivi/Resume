@@ -1,3 +1,4 @@
+import { Eye } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { WORKSPACE_TABS } from "@/data/workspaceTabs";
 import type { WorkspaceTab } from "@/data/workspaceTabs";
@@ -29,6 +30,7 @@ function MobileNav({ activeTab, isPreviewVisible, onSelectPreview, onSelectTab }
             onClick={() => onSelectTab(tab.id)}
             type="button"
           >
+            <tab.icon aria-hidden="true" className="icon" />
             {t(tab.labelKey)}
           </button>
         );
@@ -39,6 +41,7 @@ function MobileNav({ activeTab, isPreviewVisible, onSelectPreview, onSelectTab }
         onClick={onSelectPreview}
         type="button"
       >
+        <Eye aria-hidden="true" className="icon" />
         {t("workspace.preview")}
       </button>
     </nav>
