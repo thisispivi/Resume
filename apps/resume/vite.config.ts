@@ -5,7 +5,7 @@ import { qrcode } from "vite-plugin-qrcode";
 import { execSync } from "node:child_process";
 import { resolve } from "path";
 import autoprefixer from "autoprefixer";
-import { version } from "./package.json";
+import pkg from "./package.json" with { type: "json" };
 
 function readCommit() {
   try {
@@ -34,7 +34,7 @@ export default defineConfig({
   ],
   base: "./",
   define: {
-    __APP_VERSION__: JSON.stringify(version),
+    __APP_VERSION__: JSON.stringify(pkg.version),
     __APP_COMMIT__: JSON.stringify(readCommit()),
   },
   server: {
