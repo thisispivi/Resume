@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
+import { formatAffiliation } from "@/components/resume/formatAffiliation";
 import ResumeLink from "@/components/resume/ResumeLink";
 import ResumeTags from "@/components/resume/ResumeTags";
 import ResumeHighlights from "@/components/resume/ResumeHighlights";
@@ -17,7 +18,7 @@ interface ResumeExtraSectionsProps {
 interface GenericEntry {
   key: string;
   title: string;
-  subtitle?: string;
+  subtitle?: ReactNode;
   date?: string;
   description?: string;
   highlights?: string[];
@@ -71,7 +72,7 @@ function ResumeExtraSections({
           data.volunteering.map((entry, index) => ({
             key: `volunteering-${String(index)}`,
             title: entry.role,
-            subtitle: joinMeta(entry.organization, entry.location),
+            subtitle: formatAffiliation(entry.organization, entry.website, entry.location),
             date: formatPeriod(entry, resumeLocale, t),
             description: entry.description,
             highlights: entry.highlights,

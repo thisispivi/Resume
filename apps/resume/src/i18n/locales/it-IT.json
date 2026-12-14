@@ -175,6 +175,8 @@
     "emptyContact": "Nessun contatto inserito.",
     "position": "Ruolo",
     "company": "Azienda",
+    "website": "Sito web",
+    "invalidWebsite": "Inserisci un indirizzo web valido che inizi con https:// o http://.",
     "organization": "Organizzazione",
     "entryLocation": "Luogo",
     "employmentType": "Tipo di contratto",

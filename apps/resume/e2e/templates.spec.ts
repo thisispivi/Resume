@@ -18,18 +18,28 @@ const data = {
       {
         position: "Engineer",
         company: "Example Studio",
+        website: "https://example.com/studio",
         startDate: "2020-03",
         technologies: ["Work technology"],
       },
+      { position: "Designer", company: "Legacy Studio" },
     ],
     education: [
       {
         degree: "Master of Science",
         institution: "Example University",
+        website: "http://example.com/university",
         field: "Applied Mathematics",
         grades: "Distinction",
         thesis: "Numerical Methods",
         highlights: ["Research grant"],
+      },
+    ],
+    volunteering: [
+      {
+        organization: "Example Community",
+        role: "Mentor",
+        website: "https://example.com/community",
       },
     ],
     projects: [
@@ -76,6 +86,11 @@ test("renders the resume fields consistently in all 15 templates", async ({ page
   const templates = page.locator(".template-gallery__card");
   await expect(templates).toHaveCount(15);
   const preview = page.locator("#resume-preview");
+  const organizations = [
+    ["Example Studio", "https://example.com/studio"],
+    ["Example University", "http://example.com/university"],
+    ["Example Community", "https://example.com/community"],
+  ] as const;
 
   const fields = [
     "Applied Mathematics",
@@ -102,12 +117,21 @@ test("renders the resume fields consistently in all 15 templates", async ({ page
       preview.getByRole("link", { name: "https://example.com/portfolio" }),
       name,
     ).toHaveAttribute("href", "https://example.com/portfolio");
+    for (const [label, href] of organizations) {
+      await expect(preview.getByRole("link", { name: label, exact: true }), name).toHaveAttribute(
+        "href",
+        href,
+      );
+    }
+    await expect(preview.getByText("Legacy Studio", { exact: true }), name).toBeVisible();
+    await expect(preview.getByRole("link", { name: "Legacy Studio" }), name).toHaveCount(0);
     const pdfPromise = page.waitForEvent("download", { timeout: 10_000 });
     await page.getByRole("button", { name: "Download PDF" }).click();
     const pdf = await readFile(await (await pdfPromise).path(), "latin1");
     expect(pdf, name).toMatch(/^%PDF-/);
     expect(pdf, name).toContain("/URI (https://example.com/portfolio)");
     expect(pdf, name).toContain("/URI (https://example.com/credential)");
+    for (const [, href] of organizations) expect(pdf, name).toContain(`/URI (${href})`);
   }
   expect(keyWarnings).toEqual([]);
 });
@@ -123,7 +147,7 @@ test("does not print headings for blank sections", async ({ page }) => {
             jobTitle: "Engineer",
             contact: [{ type: "email", value: "" }],
             personalDetails: { gender: " " },
-            experience: [{ position: "" }],
+            experience: [{ position: "", website: "https://example.com/unnamed" }],
             education: [{ degree: "" }],
             skills: [{ category: " ", items: [""] }],
             projects: [{ name: "" }],

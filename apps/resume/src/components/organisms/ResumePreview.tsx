@@ -46,7 +46,10 @@ function hasVisibleValue(value: unknown): boolean {
 }
 
 function visibleEntries<T extends object>(entries?: T[]) {
-  return entries?.filter((entry) => Object.values(entry).some(hasVisibleValue));
+  // An organization website only changes how its name is displayed.
+  return entries?.filter((entry) =>
+    Object.entries(entry).some(([key, value]) => key !== "website" && hasVisibleValue(value)),
+  );
 }
 
 function visibleResume(data: ResumeData): ResumeData {

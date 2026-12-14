@@ -52,6 +52,7 @@ export const buildResumeTemplate = (): Record<string, unknown> => ({
     experience: [
       {
         company: "Acme Corp.",
+        website: "https://example.com/acme",
         position: "Senior Developer",
         location: "Berlin, Germany",
         employmentType: "Full-time",
@@ -75,6 +76,7 @@ export const buildResumeTemplate = (): Record<string, unknown> => ({
     education: [
       {
         institution: "State University",
+        website: "https://example.com/university",
         degree: "Master's Degree",
         field: "Computer Science",
         location: "Milan, Italy",
@@ -143,6 +145,7 @@ export const buildResumeTemplate = (): Record<string, unknown> => ({
     volunteering: [
       {
         organization: "Local Coding Club",
+        website: "https://example.com/coding-club",
         role: "Mentor",
         location: "Berlin, Germany",
         startDate: "2021-01",

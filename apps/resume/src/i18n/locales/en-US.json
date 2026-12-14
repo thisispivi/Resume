@@ -175,6 +175,8 @@
     "emptyContact": "No contact details yet.",
     "position": "Position",
     "company": "Company",
+    "website": "Website",
+    "invalidWebsite": "Enter a valid website address starting with https:// or http://.",
     "organization": "Organization",
     "entryLocation": "Location",
     "employmentType": "Employment type",

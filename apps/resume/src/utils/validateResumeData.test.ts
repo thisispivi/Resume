@@ -59,6 +59,39 @@ describe("validateResumeDataMap", () => {
     expect(result.data).toBeUndefined();
   });
 
+  it("keeps valid organization websites and ignores invalid or absent ones", () => {
+    const result = validateResumeDataMap({
+      en: {
+        experience: [
+          { company: "Example Studio", website: " https://studio.example.com/about " },
+          { company: "Legacy Studio" },
+          { company: "Invalid Studio", website: "https://" },
+        ],
+        education: [{ institution: "Example College", website: "http://college.example.com" }],
+        volunteering: [
+          { organization: "Example Group", website: "https://community.example.com" },
+          { organization: "Email only", website: "mailto:team@example.com" },
+          { organization: "Nonstring", website: 42 },
+          { organization: "Relative URL", website: "//example.com" },
+        ],
+      },
+    });
+
+    expect(result.errors).toEqual([]);
+    expect(result.data?.en.experience).toMatchObject([
+      { company: "Example Studio", website: "https://studio.example.com/about" },
+      { company: "Legacy Studio", website: undefined },
+      { company: "Invalid Studio", website: undefined },
+    ]);
+    expect(result.data?.en.education?.[0].website).toBe("http://college.example.com");
+    expect(result.data?.en.volunteering?.map(({ website }) => website)).toEqual([
+      "https://community.example.com",
+      undefined,
+      undefined,
+      undefined,
+    ]);
+  });
+
   it("keeps salvageable fields from messy input and drops malformed fields", () => {
     const result = validateResumeDataMap({
       en: {
