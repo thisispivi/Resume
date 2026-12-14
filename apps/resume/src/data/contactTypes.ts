@@ -149,7 +149,9 @@ export const CONTACT_TYPES: ContactTypeConfig[] = CONTACT_TYPE_VALUES.map((type)
 }));
 
 /** Looks up display/link config for a contact type, falling back to "custom". */
-export const getContactTypeConfig = (type: ContactType): ContactTypeConfig => ({
-  type,
-  ...(CONFIG[type] ?? CONFIG.custom),
-});
+export function getContactTypeConfig(type: ContactType): ContactTypeConfig {
+  return {
+    type,
+    ...(CONFIG[type] ?? CONFIG.custom),
+  };
+}

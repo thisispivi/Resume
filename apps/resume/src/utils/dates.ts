@@ -45,7 +45,7 @@ const getMonthFormatter = (locale: string) => {
  * returned unchanged, and any other string (imported free text such as
  * "Summer 2019") passes through verbatim so nothing is ever lost.
  */
-export const formatDateValue = (value: string | undefined, locale: string): string => {
+export function formatDateValue(value: string | undefined, locale: string): string {
   if (!value) return "";
 
   const monthMatch = MONTH_PATTERN.exec(value.trim());
@@ -54,19 +54,19 @@ export const formatDateValue = (value: string | undefined, locale: string): stri
   const [, year, month] = monthMatch;
   const date = new Date(Number(year), Number(month) - 1, 1);
   return getMonthFormatter(locale).format(date);
-};
+}
 
 /**
  * Renders a start/end pair as a single display string, e.g. "Mar 2021 – Present".
  * Returns an empty string when the entry carries no dates at all.
  */
-export const formatDateRange = (range: DateRange, locale: string, presentLabel: string): string => {
+export function formatDateRange(range: DateRange, locale: string, presentLabel: string): string {
   const start = formatDateValue(range.startDate, locale);
   const end = range.isCurrent ? presentLabel : formatDateValue(range.endDate, locale);
 
   if (start && end) return `${start} – ${end}`;
   return start || end;
-};
+}
 
 /** True when a free-text end date means the entry is still ongoing. */
 const isPresentWord = (value: string) => PRESENT_WORDS.includes(value.trim().toLowerCase());
@@ -85,7 +85,7 @@ const normalizeDateToken = (value: string): string => {
  * into a structured DateRange. Unparseable input is kept whole as the start date
  * so it still renders, rather than being silently dropped.
  */
-export const parseDurationString = (duration: string): DateRange => {
+export function parseDurationString(duration: string): DateRange {
   const trimmed = duration.trim();
   if (!trimmed) return {};
 
@@ -96,4 +96,4 @@ export const parseDurationString = (duration: string): DateRange => {
   const endDate = rest.join(" ");
   if (isPresentWord(endDate)) return { startDate: normalizeDateToken(startDate), isCurrent: true };
   return { startDate: normalizeDateToken(startDate), endDate: normalizeDateToken(endDate) };
-};
+}

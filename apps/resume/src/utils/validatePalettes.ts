@@ -15,7 +15,7 @@ const HEX_COLOR = /^#[\da-f]{6}$/i;
 const MAX_NAME_LENGTH = 40;
 
 /** Returns the six theme colors, lowercased, or null when any is missing or not hex. */
-export const readThemeColors = (value: unknown): ThemeColors | null => {
+export function readThemeColors(value: unknown): ThemeColors | null {
   if (!isRecord(value)) return null;
   const colors: Partial<ThemeColors> = {};
   for (const key of COLOR_KEYS) {
@@ -24,10 +24,10 @@ export const readThemeColors = (value: unknown): ThemeColors | null => {
     colors[key] = color.toLowerCase();
   }
   return colors as ThemeColors;
-};
+}
 
 /** Keeps the valid user palettes from stored or imported data and drops the rest. */
-export const readCustomPalettes = (value: unknown): ThemePalette[] => {
+export function readCustomPalettes(value: unknown): ThemePalette[] {
   if (!Array.isArray(value)) return [];
   const ids = new Set<string>();
   return value.flatMap((item) => {
@@ -44,4 +44,4 @@ export const readCustomPalettes = (value: unknown): ThemePalette[] => {
     ids.add(item.id);
     return [{ id: item.id, name, colors, group: SAVED_PALETTE_GROUP }];
   });
-};
+}
