@@ -2,9 +2,19 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import svgr from "vite-plugin-svgr";
 import { qrcode } from "vite-plugin-qrcode";
+import { execSync } from "node:child_process";
 import { resolve } from "path";
 import autoprefixer from "autoprefixer";
 import { version } from "./package.json";
+
+function readCommit() {
+  try {
+    return execSync("git rev-parse --short HEAD", { encoding: "utf8" }).trim();
+  } catch {
+    // A source archive has no .git, and the build should still succeed.
+    return "dev";
+  }
+}
 
 export default defineConfig({
   plugins: [
@@ -23,7 +33,10 @@ export default defineConfig({
     },
   ],
   base: "./",
-  define: { __APP_VERSION__: JSON.stringify(version) },
+  define: {
+    __APP_VERSION__: JSON.stringify(version),
+    __APP_COMMIT__: JSON.stringify(readCommit()),
+  },
   server: {
     watch: { usePolling: true },
     fs: { allow: [import.meta.dirname, resolve(import.meta.dirname, "../../node_modules")] },

@@ -1,0 +1,21 @@
+@use "../../styles/base/variables" as *;
+@use "../../styles/base/mixins" as *;
+
+.external-link {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-1;
+  border-radius: $radius-xs;
+  color: var(--color-primary-ink);
+  font-weight: $fw-medium;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}

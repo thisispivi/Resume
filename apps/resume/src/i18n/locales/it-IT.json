@@ -37,6 +37,17 @@
   "generatingLabel": "Generazione…",
   "resumeStorageError": "Impossibile salvare il CV in questo browser. Esporta i dati del CV dalla scheda Esporta per conservarne una copia.",
   "pdfExportError": "Impossibile esportare il PDF. Riprova.",
+  "settings": {
+    "title": "Impostazioni",
+    "preferences": "Preferenze",
+    "about": "Informazioni",
+    "madeBy": "Creato da",
+    "source": "Codice sorgente",
+    "version": "Versione",
+    "credits": "Riconoscimenti",
+    "allLicenses": "Tutte le licenze di terze parti",
+    "opensInNewTab": "{{name}} (si apre in una nuova scheda)"
+  },
   "closeDialogLabel": "Chiudi finestra",
   "loadingLabel": "Caricamento",
   "dismissLabel": "Chiudi",
