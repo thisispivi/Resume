@@ -24,7 +24,7 @@ export function useResumeDocuments(
   const initialDataMap = initialState.resumeDataMap ?? DEFAULT_DATA;
   const [resumeDataMap, setResumeDataMap] = useState<ResumeDataMap>(initialDataMap);
   const [resumeLocale, setResumeLocale] = useState<string>(
-    initialState.resumeLocale ?? getFirstLocale(initialDataMap, DEFAULT_LOCALE),
+    () => initialState.resumeLocale ?? getFirstLocale(initialDataMap, DEFAULT_LOCALE),
   );
   const [uploadErrorKey, setUploadErrorKey] = useState<
     "uploadErrorInvalid" | "uploadErrorInvalidLocale" | null

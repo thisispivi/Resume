@@ -159,12 +159,9 @@ pnpm lint && pnpm format:check && pnpm knip && pnpm test && pnpm build && pnpm a
 
 ### Continuous integration
 
-When enabled, `.github/workflows/ci.yml` runs on pushes to `main`, on pull requests, and on demand. It audits dependencies and checks peer dependencies, formatting, lint, unused code, date parsing, unit tests, the production build, and the Chromium browser tests.
+When enabled, `.github/workflows/ci.yml` runs on pushes to `main`, on pull requests, and on demand. It audits dependencies and checks peer dependencies, formatting, lint, unused code, unit tests, the production build, and the Chromium browser tests.
 
-`.github/dependabot.yml` opens grouped dependency PRs every week, and every month for the actions themselves, and CI has to pass on each one. Two majors are held back on purpose:
-
-- ESLint 10: `eslint-plugin-react@7.37.5` crashes on it (`contextOrFilename.getFilename is not a function`).
-- TypeScript 7: `typescript-eslint` [does not support the TS 7 compiler yet](https://github.com/typescript-eslint/typescript-eslint/issues/10940). `tsc` passes, but `pnpm lint` refuses to run.
+`.github/dependabot.yml` opens grouped dependency PRs every week, and every month for the actions themselves, and CI has to pass on each one. TypeScript 7 is held back on purpose: `typescript-eslint` [does not support the TS 7 compiler yet](https://github.com/typescript-eslint/typescript-eslint/issues/10940). `tsc` passes, but `pnpm lint` refuses to run.
 
 ## Deployment
 

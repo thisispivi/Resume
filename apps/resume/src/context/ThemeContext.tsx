@@ -26,11 +26,13 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     const toggle = () => setIsDark((prev) => !prev);
     // The default root crossfade is opacity only, so it stays under reduced motion.
     if (!("startViewTransition" in document)) return toggle();
+    // The view transition snapshots the DOM when its callback returns, so the update must be synchronous.
+    // eslint-disable-next-line @eslint-react/dom-no-flush-sync
     document.startViewTransition(() => flushSync(toggle));
   }, []);
 
   // Memoized so consumers only re-render when the theme actually changes.
   const value = useMemo(() => ({ isDark, toggleDark }), [isDark, toggleDark]);
 
-  return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
+  return <ThemeContext value={value}>{children}</ThemeContext>;
 }

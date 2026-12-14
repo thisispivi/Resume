@@ -29,7 +29,7 @@ function Dropdown({ hint, icon, label, options, value, onChange }: DropdownProps
   const [menuHost, setMenuHost] = useState<HTMLElement>();
   const triggerRef = useRef<HTMLButtonElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
-  const typeahead = useRef({ text: "", time: 0 });
+  const typeaheadRef = useRef({ text: "", time: 0 });
   const listboxId = useId();
   const labelId = useId();
   const hintId = useId();
@@ -59,7 +59,7 @@ function Dropdown({ hint, icon, label, options, value, onChange }: DropdownProps
 
   const close = () => {
     setActiveIndex(null);
-    typeahead.current.text = "";
+    typeaheadRef.current.text = "";
   };
 
   const select = (index: number) => {
@@ -124,11 +124,13 @@ function Dropdown({ hint, icon, label, options, value, onChange }: DropdownProps
     if (event.key.length !== 1) return;
     const letter = event.key.toLocaleLowerCase();
     const previous =
-      event.timeStamp - typeahead.current.time < TYPEAHEAD_DELAY ? typeahead.current.text : "";
+      event.timeStamp - typeaheadRef.current.time < TYPEAHEAD_DELAY
+        ? typeaheadRef.current.text
+        : "";
     const repeated =
       previous.length > 0 && [...previous].every((character) => character === letter);
     const query = repeated ? letter : previous + letter;
-    typeahead.current = { text: query, time: event.timeStamp };
+    typeaheadRef.current = { text: query, time: event.timeStamp };
     const start = (activeIndex ?? selectedIndex) + (repeated || !previous ? 1 : 0);
 
     for (let offset = 0; offset < options.length; offset += 1) {
