@@ -21,7 +21,7 @@ export interface PersistedBuilderState {
 const isTemplateId = (value: unknown): value is TemplateId =>
   typeof value === "string" && TEMPLATE_OPTIONS.some((template) => template.id === value);
 
-export const readPersistedState = (): PersistedBuilderState => {
+export function readPersistedState(): PersistedBuilderState {
   if (typeof window === "undefined") return {};
 
   try {
@@ -56,7 +56,7 @@ export const readPersistedState = (): PersistedBuilderState => {
     console.warn("Failed to restore saved resume builder state:", error);
     return {};
   }
-};
+}
 
 export function savePersistedState(state: PersistedBuilderState) {
   const { resumeLocale, isResumeDark, ...data } = state;

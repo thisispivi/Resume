@@ -40,6 +40,15 @@ export default defineConfig([
       },
     },
     rules: {
+      // Exported functions are declarations, like the components; local helpers may be arrows.
+      "no-restricted-syntax": [
+        "error",
+        {
+          selector:
+            "ExportNamedDeclaration > VariableDeclaration > VariableDeclarator > ArrowFunctionExpression.init",
+          message: "Export a function declaration instead of an arrow function.",
+        },
+      ],
       "react-hooks/rules-of-hooks": "error",
       "react-hooks/exhaustive-deps": "warn",
       "react/jsx-pascal-case": "error",

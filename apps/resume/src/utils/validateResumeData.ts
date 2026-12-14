@@ -29,8 +29,9 @@ import { readWebsite } from "@/utils/urls";
 const LEGACY_CONTACT_KEYS: ContactType[] = ["email", "phone", "linkedin", "github", "website"];
 
 /** True for a plain object, the only shape stored and imported data may take. */
-export const isRecord = (value: unknown): value is Record<string, unknown> =>
-  typeof value === "object" && value !== null && !Array.isArray(value);
+export function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
 
 /** Keeps non-empty strings as written and numbers as text; anything else is undefined. */
 const readString = (value: unknown): string | undefined => {
@@ -263,7 +264,7 @@ const readResumeData = (raw: Record<string, unknown>): ResumeData => ({
  * Keys starting with `_` (such as the `_comment` hints in the downloadable
  * starter template) are ignored so that annotated files import cleanly.
  */
-export const validateResumeDataMap = (payload: unknown): ValidationResult => {
+export function validateResumeDataMap(payload: unknown): ValidationResult {
   if (!isRecord(payload)) {
     return { errors: ["Payload must be an object keyed by locale."] };
   }
@@ -297,4 +298,4 @@ export const validateResumeDataMap = (payload: unknown): ValidationResult => {
   if (errors.length > 0) return { errors };
 
   return { data: dataMap, errors: [] };
-};
+}

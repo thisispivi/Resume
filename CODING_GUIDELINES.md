@@ -34,6 +34,8 @@ written. Existing deviations are not precedent.
 - Strict mode. No `any` and no casts on external data: validate imported JSON
   before it enters the resume state.
 - Import through the `@/` alias, never long relative paths.
+- Export functions as `function` declarations, like the components. Local
+  helpers and callbacks may be arrow functions (ESLint enforces the exports).
 
 ## Styles
 

@@ -268,7 +268,7 @@ function drawMargin(
  * Page boundaries avoid visible text and images when there is room to move the
  * break. Anchors are re-drawn as invisible link boxes over the captured pages.
  */
-export const generateResumePdf = async ({ elementId, fileName }: PdfOptions) => {
+export async function generateResumePdf({ elementId, fileName }: PdfOptions) {
   const element = document.getElementById(elementId);
   if (!element) {
     throw new Error("Resume element not found.");
@@ -405,4 +405,4 @@ export const generateResumePdf = async ({ elementId, fileName }: PdfOptions) => 
   }
 
   pdf.save(fileName);
-};
+}

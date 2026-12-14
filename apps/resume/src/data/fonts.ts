@@ -166,13 +166,16 @@ const FALLBACKS: Record<ResumeFont["category"], string> = {
   display: '"Segoe UI", Arial, sans-serif',
 };
 
-export const findFont = (family: unknown) => RESUME_FONTS.find((font) => font.family === family);
+export function findFont(family: unknown) {
+  return RESUME_FONTS.find((font) => font.family === family);
+}
 
 const cssFamily = (font: ResumeFont) => (font.isVariable ? `${font.family} Variable` : font.family);
 
 /** CSS font-family value with fallbacks for the given font. */
-export const buildFontStack = (font: ResumeFont) =>
-  `"${cssFamily(font)}", ${FALLBACKS[font.category]}`;
+export function buildFontStack(font: ResumeFont) {
+  return `"${cssFamily(font)}", ${FALLBACKS[font.category]}`;
+}
 
 const loadedFonts = new Map<string, Promise<void>>();
 
