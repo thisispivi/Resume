@@ -5,15 +5,12 @@ import { DEFAULT_LOCALE } from "@/i18n";
 import type { PersistedBuilderState } from "@/context/resumeBuilderStorage";
 import type { ResumeData, ResumeDataMap, ThemePalette } from "@/types";
 import { buildBlankResumeData, getFirstLocale } from "@/utils/resume";
-import { validateResumeDataMap } from "@/utils/validateResumeData";
+import { isRecord, validateResumeDataMap } from "@/utils/validateResumeData";
 import { readCustomPalettes } from "@/utils/validatePalettes";
 
 const bundledResume = validateResumeDataMap(rawData);
 if (!bundledResume.data) throw new Error("The bundled resume data is invalid.");
 const DEFAULT_DATA = bundledResume.data;
-
-const isRecordLike = (value: unknown): value is Record<string, unknown> =>
-  typeof value === "object" && value !== null && !Array.isArray(value);
 
 /**
  * The resume in each language, the one being edited, the start dialog, and
@@ -53,7 +50,7 @@ export function useResumeDocuments(
           return false;
         }
         setUploadErrorKey(null);
-        onImportPalettes(isRecordLike(parsed) ? readCustomPalettes(parsed._palettes) : []);
+        onImportPalettes(isRecord(parsed) ? readCustomPalettes(parsed._palettes) : []);
         setResumeDataMap(validation.data);
         setResumeLocale(getFirstLocale(validation.data, DEFAULT_LOCALE));
         return true;

@@ -2,7 +2,7 @@ import { findFont } from "@/data/fonts";
 import { THEME_PALETTES } from "@/data/palettes";
 import { TEMPLATE_OPTIONS } from "@/data/templates";
 import type { ResumeDataMap, TemplateId, ThemeColors, ThemePalette } from "@/types";
-import { validateResumeDataMap } from "@/utils/validateResumeData";
+import { isRecord, validateResumeDataMap } from "@/utils/validateResumeData";
 import { readCustomPalettes, readThemeColors } from "@/utils/validatePalettes";
 
 const STORAGE_KEY = "resume-builder-state-v3";
@@ -17,9 +17,6 @@ export interface PersistedBuilderState {
   isResumeDark?: boolean;
   fontOverride?: string | null;
 }
-
-const isRecord = (value: unknown): value is Record<string, unknown> =>
-  typeof value === "object" && value !== null && !Array.isArray(value);
 
 const isTemplateId = (value: unknown): value is TemplateId =>
   typeof value === "string" && TEMPLATE_OPTIONS.some((template) => template.id === value);
