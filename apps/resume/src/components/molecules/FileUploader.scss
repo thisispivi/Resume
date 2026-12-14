@@ -15,30 +15,29 @@
   &__dropzone {
     position: relative;
     padding: $space-4 $space-3;
-    border: 0.125rem dashed var(--border);
+    border: 0.125rem dashed var(--ui-border);
     border-radius: $radius-md;
-    background: var(--fill-subtle);
+    background: var(--ui-surface-hover);
     text-align: center;
     cursor: pointer;
     @include transition(border-color, background, box-shadow);
 
     &:hover {
-      border-color: var(--color-accent);
-      background: color-mix(in srgb, var(--color-accent), transparent 94%);
-      box-shadow: 0 0.125rem 0.75rem -0.25rem
-        color-mix(in srgb, var(--color-accent), transparent 70%);
+      border-color: var(--ui-accent);
+      background: var(--ui-accent-subtle);
+      box-shadow: 0 0.125rem 0.75rem -0.25rem var(--ui-focus-glow);
     }
 
     &--active {
-      border-color: var(--color-primary);
-      background: color-mix(in srgb, var(--color-primary), transparent 92%);
+      border-color: var(--ui-accent);
+      background: var(--ui-accent-subtle);
       border-style: solid;
     }
   }
 
   &__input {
     font-size: $fs-sm;
-    color: var(--color-text);
+    color: var(--ui-ink);
     cursor: pointer;
 
     &::file-selector-button {
@@ -47,28 +46,24 @@
       font-weight: $fw-medium;
       padding: $space-1 $space-3;
       margin-right: $space-2;
-      border: 0.0625rem solid var(--border);
+      border: 0.0625rem solid var(--ui-border);
       border-radius: $radius-sm;
-      background: linear-gradient(
-        180deg,
-        var(--color-surface) 0%,
-        color-mix(in srgb, var(--color-surface), var(--color-background) 40%) 100%
-      );
-      color: var(--color-text);
+      background: var(--ui-surface);
+      color: var(--ui-ink);
       cursor: pointer;
       @include transition(border-color, background, box-shadow);
 
       &:hover {
-        border-color: var(--border-ghost);
-        background: var(--color-surface);
-        box-shadow: 0 0.0625rem 0.25rem var(--black-alpha-6);
+        border-color: var(--ui-border);
+        background: var(--ui-surface);
+        box-shadow: var(--ui-shadow-sm);
       }
     }
   }
 
   &__hint {
     font-size: 0.6875rem;
-    color: var(--ink-hint);
+    color: var(--ui-ink-muted);
     line-height: 1.4;
   }
 
@@ -76,8 +71,8 @@
     @include flex-center;
     padding: $space-2;
     border-radius: $radius-sm;
-    background: var(--fill-subtle);
-    border: 0.0625rem solid var(--border-lighter);
+    background: var(--ui-surface-hover);
+    border: 0.0625rem solid var(--ui-border-subtle);
 
     img {
       max-width: 100%;

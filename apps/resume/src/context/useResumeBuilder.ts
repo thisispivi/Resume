@@ -139,14 +139,6 @@ export function useResumeBuilder() {
     templateId,
   ]);
 
-  // Set on :root (not .app) so portaled dropdowns/modals inherit the palette too
-  useEffect(() => {
-    const root = document.documentElement.style;
-    root.setProperty("--color-primary", colors.primary);
-    root.setProperty("--color-secondary", colors.secondary);
-    root.setProperty("--color-accent", colors.accent);
-  }, [colors]);
-
   const pdfThemeStyle = {
     "--color-primary": colors.primary,
     "--creative-tag-fill": primaryTagFill(colors.primary),

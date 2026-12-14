@@ -6,7 +6,7 @@
 
   &__body {
     font-size: $fs-base;
-    color: var(--ink-secondary);
+    color: var(--ui-ink-muted);
     line-height: 1.6;
   }
 
@@ -24,16 +24,16 @@
     @include flex-col($space-2);
     padding: $space-4;
     text-align: left;
-    border: 0.0625rem solid var(--border-light);
+    border: 0.0625rem solid var(--ui-border-subtle);
     border-radius: $radius-md;
-    background: var(--color-surface);
+    background: var(--ui-surface);
     cursor: pointer;
     @include transition(border-color, transform, box-shadow);
 
     &:hover {
-      border-color: var(--color-primary);
+      border-color: var(--ui-accent);
       transform: translateY(-0.125rem);
-      box-shadow: 0 0.5rem 1.25rem -0.5rem var(--shadow-light);
+      box-shadow: var(--ui-shadow-md);
     }
 
     &:focus-visible {
@@ -47,12 +47,12 @@
     gap: $space-2;
     font-size: $fs-lg;
     font-weight: $fw-semibold;
-    color: var(--ink);
+    color: var(--ui-ink);
   }
 
   &__option-body {
     font-size: $fs-sm;
-    color: var(--ink-muted);
+    color: var(--ui-ink-muted);
     line-height: 1.5;
   }
 }

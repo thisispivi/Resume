@@ -12,10 +12,10 @@
   flex-direction: column;
   padding: 0;
   border: 0;
-  color: var(--color-text);
-  background: var(--color-surface);
+  color: var(--ui-ink);
+  background: var(--ui-surface);
   border-radius: $radius-lg;
-  box-shadow: var(--shadow-elevated);
+  box-shadow: var(--ui-shadow-lg);
   overflow: hidden;
   opacity: 0;
   transform: translateY(1rem) scale(0.98);
@@ -39,7 +39,7 @@
   }
 
   &::backdrop {
-    background: var(--black-alpha-45);
+    background: var(--ui-scrim);
     backdrop-filter: blur(0.25rem);
     opacity: 0;
     transition:
@@ -65,14 +65,14 @@
   &__header {
     @include flex-between;
     padding: $space-5 $space-6;
-    border-bottom: 0.0625rem solid var(--border-lighter);
+    border-bottom: 0.0625rem solid var(--ui-border-subtle);
     flex-shrink: 0;
   }
 
   &__title {
     font-size: $fs-lg;
     font-weight: $fw-semibold;
-    color: var(--ink);
+    color: var(--ui-ink);
     margin: 0;
   }
 
@@ -83,13 +83,13 @@
     border: none;
     border-radius: $radius-sm;
     background: transparent;
-    color: var(--ink-muted);
+    color: var(--ui-ink-muted);
     cursor: pointer;
     @include transition(color, background);
 
     &:hover {
-      background: var(--fill-subtle);
-      color: var(--ink);
+      background: var(--ui-surface-hover);
+      color: var(--ui-ink);
     }
 
     &:focus-visible {
@@ -111,16 +111,16 @@
     }
 
     &::-webkit-scrollbar-thumb {
-      background: var(--border);
+      background: var(--ui-border);
       border-radius: $radius-full;
 
       &:hover {
-        background: var(--border-ghost);
+        background: var(--ui-border);
       }
     }
 
     scrollbar-width: thin;
-    scrollbar-color: var(--border) transparent;
+    scrollbar-color: var(--ui-border) transparent;
 
     @include below($bp-sm) {
       padding: $space-4;
@@ -130,7 +130,7 @@
   &__footer {
     @include flex-between;
     padding: $space-4 $space-6;
-    border-top: 0.0625rem solid var(--border-lighter);
+    border-top: 0.0625rem solid var(--ui-border-subtle);
     flex-shrink: 0;
     gap: $space-3;
     justify-content: flex-end;

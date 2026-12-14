@@ -25,15 +25,15 @@
 
   &__empty {
     font-size: $fs-sm;
-    color: var(--ink-hint);
+    color: var(--ui-ink-muted);
     font-style: italic;
   }
 
   &__item {
     position: relative;
-    border: 0.0625rem solid var(--border-lighter);
+    border: 0.0625rem solid var(--ui-border-subtle);
     border-radius: $radius-sm;
-    background: var(--fill-hover);
+    background: var(--ui-surface-hover);
     overflow: hidden;
   }
 
@@ -54,7 +54,7 @@
     }
 
     &:hover {
-      background: var(--fill-subtle);
+      background: var(--ui-surface-hover);
     }
 
     &:focus-visible {
@@ -65,7 +65,7 @@
 
   &__marker {
     flex-shrink: 0;
-    color: var(--ink-hint);
+    color: var(--ui-ink-muted);
     @include transition(transform);
   }
 
@@ -74,7 +74,7 @@
     min-width: 0;
     font-size: $fs-md;
     font-weight: $fw-medium;
-    color: var(--ink-secondary);
+    color: var(--ui-ink-muted);
     @include truncate;
   }
 
@@ -96,13 +96,13 @@
     border: none;
     border-radius: $radius-xs;
     background: transparent;
-    color: var(--ink-hint);
+    color: var(--ui-ink-muted);
     cursor: pointer;
     @include transition(background, color, opacity);
 
     &:hover:not(:disabled) {
-      background: var(--fill-tag);
-      color: var(--ink);
+      background: var(--ui-surface-active);
+      color: var(--ui-ink);
     }
 
     &:disabled {
@@ -115,20 +115,20 @@
     }
 
     &--danger:hover {
-      color: var(--danger);
-      background: color-mix(in srgb, var(--danger), transparent 90%);
+      color: var(--ui-danger);
+      background: var(--ui-danger-subtle);
     }
   }
 
   &__body {
     padding: $space-3;
-    border-top: 0.0625rem solid var(--border-lighter);
-    background: var(--color-surface);
+    border-top: 0.0625rem solid var(--ui-border-subtle);
+    background: var(--ui-surface);
   }
 
   &__undo {
     font-size: $fs-sm;
-    color: var(--ink-secondary);
+    color: var(--ui-ink-muted);
 
     &--empty {
       position: absolute;
@@ -141,19 +141,19 @@
     align-items: center;
     gap: $space-1;
     padding: $space-2 $space-3;
-    border: 0.0625rem dashed var(--border-ghost);
+    border: 0.0625rem dashed var(--ui-border);
     border-radius: $radius-sm;
     background: transparent;
     font-family: inherit;
     font-size: $fs-md;
     font-weight: $fw-medium;
-    color: var(--color-primary-ink);
+    color: var(--ui-accent-ink);
     cursor: pointer;
     @include transition(background, border-color);
 
     &:hover {
-      background: color-mix(in srgb, var(--color-primary), transparent 94%);
-      border-color: var(--color-primary);
+      background: var(--ui-accent-subtle);
+      border-color: var(--ui-accent);
     }
 
     &:focus-visible {

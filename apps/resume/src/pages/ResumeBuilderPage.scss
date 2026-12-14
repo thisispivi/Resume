@@ -4,14 +4,7 @@
 .app {
   min-height: 100vh;
   padding-top: $navbar-height;
-  background:
-    radial-gradient(ellipse at top left, var(--app-gradient-overlay), transparent 50%),
-    radial-gradient(
-      ellipse at bottom right,
-      color-mix(in srgb, var(--color-primary), transparent 95%),
-      transparent 50%
-    ),
-    linear-gradient(140deg, var(--color-background), var(--app-gradient-end) 65%);
+  background: var(--ui-canvas);
 
   // Editor on the left, preview on the right; each scrolls independently.
   &__body {
@@ -64,14 +57,14 @@
 
   &__storage-warning {
     padding: $space-2 $space-4;
-    background: var(--color-surface);
+    background: var(--ui-surface);
   }
 
   &__export-error {
     @include flex-between;
     gap: $space-3;
     padding: $space-2 $space-4;
-    background: var(--color-surface);
+    background: var(--ui-surface);
   }
 }
 
@@ -81,14 +74,14 @@
   @include flex-col($space-3);
   margin: auto;
   padding: $space-8 $space-6;
-  color: var(--ink-muted);
+  color: var(--ui-ink-muted);
   text-align: center;
 }
 
 // Shared helper text and error styling for the workspace panels
 .panel-hint {
   font-size: $fs-sm;
-  color: var(--ink-muted);
+  color: var(--ui-ink-muted);
   line-height: 1.5;
 }
 
@@ -96,9 +89,9 @@
   display: block;
   font-size: $fs-sm;
   font-weight: $fw-medium;
-  color: var(--error-text-light);
+  color: var(--ui-danger);
 
   [data-theme="dark"] & {
-    color: var(--error-text-dark);
+    color: var(--ui-danger);
   }
 }

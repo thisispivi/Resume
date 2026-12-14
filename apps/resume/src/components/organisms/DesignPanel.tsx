@@ -1,4 +1,5 @@
 import { LayoutTemplate, Palette, Pipette, SlidersHorizontal, Type } from "lucide-react";
+import type { CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
 import CollapsibleSection from "@/components/atoms/CollapsibleSection";
 import Toggle from "@/components/atoms/Toggle";
@@ -42,7 +43,17 @@ function DesignPanel({
   const { t } = useTranslation();
 
   return (
-    <div className="design-panel">
+    <div
+      className="design-panel"
+      // Template thumbnails preview the resume palette; the rest of the chrome ignores it.
+      style={
+        {
+          "--color-primary": colors.primary,
+          "--color-secondary": colors.secondary,
+          "--color-accent": colors.accent,
+        } as CSSProperties
+      }
+    >
       <CollapsibleSection icon={LayoutTemplate} isOpenByDefault title={t("templateLabel")}>
         <TemplateGallery onChange={onTemplateChange} templates={templates} value={templateId} />
       </CollapsibleSection>

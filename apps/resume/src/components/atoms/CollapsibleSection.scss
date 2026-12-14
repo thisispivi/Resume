@@ -2,15 +2,15 @@
 @use "../../styles/base/mixins" as *;
 
 .collapsible {
-  border: 0.0625rem solid var(--border-lighter);
+  border: 0.0625rem solid var(--ui-border-subtle);
   border-radius: $radius-md;
-  background: var(--color-surface);
+  background: var(--ui-surface);
   overflow: hidden;
   @include transition(border-color, box-shadow);
 
   &[open] {
-    border-color: var(--border-light);
-    box-shadow: 0 0.125rem 0.5rem -0.25rem var(--shadow-lighter);
+    border-color: var(--ui-border-subtle);
+    box-shadow: var(--ui-shadow-sm);
   }
 
   &__summary {
@@ -28,7 +28,7 @@
     }
 
     &:hover {
-      background: var(--fill-hover);
+      background: var(--ui-surface-hover);
     }
 
     &:focus-visible {
@@ -39,12 +39,12 @@
 
   &__marker {
     flex-shrink: 0;
-    color: var(--ink-hint);
+    color: var(--ui-ink-muted);
     @include transition(transform);
   }
 
   &__icon {
-    color: var(--ink-secondary);
+    color: var(--ui-ink-muted);
   }
 
   &__title {
@@ -52,7 +52,7 @@
     min-width: 0;
     font-size: $fs-base;
     font-weight: $fw-semibold;
-    color: var(--ink);
+    color: var(--ui-ink);
     @include truncate;
   }
 
@@ -61,8 +61,8 @@
     min-width: 1.25rem;
     padding: 0 $space-1;
     border-radius: $radius-full;
-    background: color-mix(in srgb, var(--color-primary), transparent 88%);
-    color: var(--color-primary-ink);
+    background: var(--ui-accent-subtle);
+    color: var(--ui-accent-ink);
     font-size: $fs-xs;
     font-weight: $fw-semibold;
     line-height: 1.25rem;
