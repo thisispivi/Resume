@@ -253,7 +253,7 @@ export interface ThemePalette {
   id: string;
   name: string;
   colors: ThemeColors;
-  group?: "bold";
+  group?: "bold" | "custom";
 }
 
 /** Page structure a template is built on; the template engine renders each one. */

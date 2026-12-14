@@ -1,8 +1,9 @@
 import { findFont } from "@/data/fonts";
 import { THEME_PALETTES } from "@/data/palettes";
 import { TEMPLATE_OPTIONS } from "@/data/templates";
-import type { ResumeDataMap, TemplateId, ThemeColors } from "@/types";
+import type { ResumeDataMap, TemplateId, ThemeColors, ThemePalette } from "@/types";
 import { validateResumeDataMap } from "@/utils/validateResumeData";
+import { readCustomPalettes, readThemeColors } from "@/utils/validatePalettes";
 
 const STORAGE_KEY = "resume-builder-state-v3";
 
@@ -12,24 +13,13 @@ export interface PersistedBuilderState {
   templateId?: TemplateId;
   paletteId?: string;
   colors?: ThemeColors;
+  customPalettes?: ThemePalette[];
   isResumeDark?: boolean;
   fontOverride?: string | null;
 }
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null && !Array.isArray(value);
-
-const COLOR_KEYS: (keyof ThemeColors)[] = [
-  "primary",
-  "secondary",
-  "accent",
-  "background",
-  "surface",
-  "text",
-];
-
-const isThemeColors = (value: unknown): value is ThemeColors =>
-  isRecord(value) && COLOR_KEYS.every((key) => typeof value[key] === "string");
 
 const isTemplateId = (value: unknown): value is TemplateId =>
   typeof value === "string" && TEMPLATE_OPTIONS.some((template) => template.id === value);
@@ -48,13 +38,16 @@ export const readPersistedState = (): PersistedBuilderState => {
     if (resumeValidation.data) state.resumeDataMap = resumeValidation.data;
     if (typeof parsed.pdfLocale === "string") state.resumeLocale = parsed.pdfLocale;
     if (isTemplateId(parsed.templateId)) state.templateId = parsed.templateId;
+    const customPalettes = readCustomPalettes(parsed.customPalettes);
+    if (customPalettes.length > 0) state.customPalettes = customPalettes;
     if (
       typeof parsed.paletteId === "string" &&
-      THEME_PALETTES.some((palette) => palette.id === parsed.paletteId)
+      [...THEME_PALETTES, ...customPalettes].some((palette) => palette.id === parsed.paletteId)
     ) {
       state.paletteId = parsed.paletteId;
     }
-    if (isThemeColors(parsed.colors)) state.colors = parsed.colors;
+    const colors = readThemeColors(parsed.colors);
+    if (colors) state.colors = colors;
     if (typeof parsed.isPdfDark === "boolean") state.isResumeDark = parsed.isPdfDark;
     // The old single `resumeFont` key is ignored on purpose: templates now ship their
     // own font pairings, so earlier saves start from the template's fonts.

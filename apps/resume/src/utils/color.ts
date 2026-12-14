@@ -1,3 +1,6 @@
+// Matches the light --ink token that resume body text uses.
+export const RESUME_INK = "#111827";
+
 type Rgb = [number, number, number];
 
 function toRgb(hex: string): Rgb {

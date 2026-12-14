@@ -10,12 +10,16 @@ import ThemeCustomizer from "@/components/molecules/ThemeCustomizer";
 import type { TemplateId, TemplateOption, ThemeColors, ThemePalette } from "@/types";
 
 interface DesignPanelProps {
+  activeCustomPalette: ThemePalette | null;
   colors: ThemeColors;
   fontOverride: string | null;
   isResumeDark: boolean;
   onColorsChange: (colors: ThemeColors) => void;
+  onDeletePalette: () => void;
   onFontChange: (family: string | null) => void;
   onPaletteChange: (palette: ThemePalette) => void;
+  onRenamePalette: (name: string) => void;
+  onSavePalette: (name: string) => void;
   onTemplateChange: (value: TemplateId) => void;
   onToggleResumeDark: () => void;
   paletteId: string;
@@ -27,12 +31,16 @@ interface DesignPanelProps {
 
 /** Design tab of the workspace: layout, colors, typography, and page options. */
 function DesignPanel({
+  activeCustomPalette,
   colors,
   fontOverride,
   isResumeDark,
   onColorsChange,
+  onDeletePalette,
   onFontChange,
   onPaletteChange,
+  onRenamePalette,
+  onSavePalette,
   onTemplateChange,
   onToggleResumeDark,
   paletteId,
@@ -70,7 +78,16 @@ function DesignPanel({
       </CollapsibleSection>
 
       <CollapsibleSection icon={Pipette} title={t("customColorsLabel")}>
-        <ThemeCustomizer colors={colors} onChange={onColorsChange} />
+        <ThemeCustomizer
+          // A fresh name field for each palette.
+          activePalette={activeCustomPalette}
+          colors={colors}
+          key={activeCustomPalette?.id ?? "unsaved"}
+          onChange={onColorsChange}
+          onDelete={onDeletePalette}
+          onRename={onRenamePalette}
+          onSave={onSavePalette}
+        />
       </CollapsibleSection>
 
       <CollapsibleSection icon={Type} isOpenByDefault title={t("fontLabel")}>

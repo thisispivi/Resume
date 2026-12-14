@@ -39,3 +39,61 @@ test("lists the palettes a template suggests first, without repeating them", asy
     await expect(page.getByRole("button", { name, exact: true })).toHaveCount(1);
   }
 });
+
+test("saves, edits, exports, imports and deletes a custom palette", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Edit the example" }).click();
+  await page.getByRole("tab", { name: "Design" }).click();
+  await page.locator("summary", { hasText: "Custom colors" }).click();
+
+  // A light primary under white header text is flagged.
+  await page.locator("#color-primary").fill("#f2d16b");
+  const warnings = page.locator(".theme-customizer__warning");
+  await expect(warnings).toHaveCount(1);
+  await expect(warnings).toContainText("White text on the primary color is hard to read");
+  await page.locator("#color-primary").fill("#203040");
+  await expect(warnings).toHaveCount(0);
+
+  const save = page.getByRole("button", { name: "Save palette" });
+  await expect(save).toBeDisabled();
+  await page.getByLabel("Palette name").fill("Harbor");
+  await save.click();
+  const custom = page.locator(".palette-picker__group").filter({ hasText: "Your palettes" });
+  const swatch = custom.getByRole("button", { name: "Harbor" });
+  await expect(swatch).toHaveAttribute("aria-pressed", "true");
+
+  // Edits go to the selected palette and survive a reload.
+  await page.getByLabel("Palette name").fill("Harbor night");
+  await page.locator("#color-accent").fill("#e0a030");
+  await page.waitForTimeout(600);
+  await page.reload();
+  await page.getByRole("tab", { name: "Design" }).click();
+  await page.locator("summary", { hasText: "Custom colors" }).click();
+  await expect(custom.getByRole("button", { name: "Harbor night" })).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  await expect(page.locator("#color-accent")).toHaveValue("#e0a030");
+
+  await page.getByRole("tab", { name: "Export", exact: true }).click();
+  const download = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Export JSON" }).click();
+  const exported: unknown = JSON.parse(await readFile(await (await download).path(), "utf8"));
+  expect(exported).toMatchObject({
+    _palettes: [{ name: "Harbor night", colors: { primary: "#203040", accent: "#e0a030" } }],
+  });
+
+  await page.getByRole("tab", { name: "Design" }).click();
+  await page.getByRole("button", { name: "Delete palette" }).click();
+  await expect(custom).toHaveCount(0);
+
+  // Importing the exported file brings the palette back.
+  await page.getByRole("tab", { name: "Export", exact: true }).click();
+  await page.locator('input[type="file"]:visible').setInputFiles({
+    name: "resume-data.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(JSON.stringify(exported)),
+  });
+  await page.getByRole("tab", { name: "Design" }).click();
+  await expect(custom.getByRole("button", { name: "Harbor night" })).toBeVisible();
+});

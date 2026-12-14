@@ -1,61 +1,109 @@
+import { Save, Trash2, TriangleAlert } from "lucide-react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import Button from "@/components/atoms/Button";
 import ColorInput from "@/components/atoms/ColorInput";
-import type { ThemeColors } from "@/types";
+import TextInput from "@/components/atoms/TextInput";
+import type { ThemeColors, ThemePalette } from "@/types";
+import { RESUME_INK, contrastRatio } from "@/utils/color";
 
 interface ThemeCustomizerProps {
+  activePalette: ThemePalette | null;
   colors: ThemeColors;
   onChange: (colors: ThemeColors) => void;
+  onDelete: () => void;
+  onRename: (name: string) => void;
+  onSave: (name: string) => void;
 }
 
-/** Grid of color inputs for fine-tuning individual theme color values. */
-function ThemeCustomizer({ colors, onChange }: ThemeCustomizerProps) {
-  const { t } = useTranslation();
+const COLOR_FIELDS = [
+  ["primary", "primaryColorLabel"],
+  ["secondary", "secondaryColorLabel"],
+  ["accent", "accentColorLabel"],
+  ["background", "backgroundColorLabel"],
+  ["surface", "surfaceColorLabel"],
+  ["text", "textColorLabel"],
+] as const;
 
-  const handleChange = (key: keyof ThemeColors, value: string) => {
-    onChange({ ...colors, [key]: value });
+const MIN_CONTRAST = 4.5;
+const MAX_NAME_LENGTH = 40;
+
+/** Color inputs for the resume palette, with contrast warnings and saving as a named palette. */
+function ThemeCustomizer({
+  activePalette,
+  colors,
+  onChange,
+  onDelete,
+  onRename,
+  onSave,
+}: ThemeCustomizerProps) {
+  const { t } = useTranslation();
+  const [name, setName] = useState(activePalette?.name ?? "");
+
+  // Pairs that carry text in the templates; secondary and accent text is adjusted automatically.
+  const warnings = [
+    { key: "contrastInkOnSurface", ratio: contrastRatio(RESUME_INK, colors.surface) },
+    { key: "contrastInkOnBackground", ratio: contrastRatio(RESUME_INK, colors.background) },
+    { key: "contrastWhiteOnPrimary", ratio: contrastRatio("#ffffff", colors.primary) },
+    { key: "contrastTextOnSurface", ratio: contrastRatio(colors.text, colors.surface) },
+  ].filter(({ ratio }) => ratio < MIN_CONTRAST);
+
+  const handleNameChange = (value: string) => {
+    setName(value);
+    if (activePalette && value.trim()) onRename(value.trim());
   };
 
   return (
     <div className="theme-customizer">
       <span className="theme-customizer__label">{t("customColorsLabel")}</span>
       <div className="theme-customizer__grid">
-        <ColorInput
-          id="color-primary"
-          label={t("primaryColorLabel")}
-          onChange={(value) => handleChange("primary", value)}
-          value={colors.primary}
-        />
-        <ColorInput
-          id="color-secondary"
-          label={t("secondaryColorLabel")}
-          onChange={(value) => handleChange("secondary", value)}
-          value={colors.secondary}
-        />
-        <ColorInput
-          id="color-accent"
-          label={t("accentColorLabel")}
-          onChange={(value) => handleChange("accent", value)}
-          value={colors.accent}
-        />
-        <ColorInput
-          id="color-background"
-          label={t("backgroundColorLabel")}
-          onChange={(value) => handleChange("background", value)}
-          value={colors.background}
-        />
-        <ColorInput
-          id="color-surface"
-          label={t("surfaceColorLabel")}
-          onChange={(value) => handleChange("surface", value)}
-          value={colors.surface}
-        />
-        <ColorInput
-          id="color-text"
-          label={t("textColorLabel")}
-          onChange={(value) => handleChange("text", value)}
-          value={colors.text}
-        />
+        {COLOR_FIELDS.map(([key, labelKey]) => (
+          <ColorInput
+            id={`color-${key}`}
+            key={key}
+            label={t(labelKey)}
+            onChange={(value) => onChange({ ...colors, [key]: value })}
+            value={colors[key]}
+          />
+        ))}
       </div>
+
+      <div aria-live="polite" className="theme-customizer__warnings">
+        {warnings.length > 0 ? (
+          <ul className="theme-customizer__warning-list">
+            {warnings.map(({ key, ratio }) => (
+              <li className="theme-customizer__warning" key={key}>
+                <TriangleAlert aria-hidden="true" className="icon icon--sm" />
+                {t("contrastWarning", { pair: t(key), ratio: ratio.toFixed(1) })}
+              </li>
+            ))}
+          </ul>
+        ) : null}
+      </div>
+
+      <div className="theme-customizer__save">
+        <TextInput
+          label={t("paletteNameLabel")}
+          maxLength={MAX_NAME_LENGTH}
+          onChange={(event) => handleNameChange(event.target.value)}
+          placeholder={t("paletteNamePlaceholder")}
+          value={name}
+        />
+        {activePalette ? (
+          <Button onClick={onDelete} size="sm" variant="ghost">
+            <Trash2 aria-hidden="true" className="icon icon--sm" />
+            {t("deletePaletteLabel")}
+          </Button>
+        ) : (
+          <Button disabled={!name.trim()} onClick={() => onSave(name)} size="sm">
+            <Save aria-hidden="true" className="icon icon--sm" />
+            {t("savePaletteLabel")}
+          </Button>
+        )}
+      </div>
+      <p className="theme-customizer__hint">
+        {activePalette ? t("paletteEditingHint") : t("paletteSaveHint")}
+      </p>
     </div>
   );
 }

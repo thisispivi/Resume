@@ -372,5 +372,17 @@
     "creative": "Creative",
     "formal": "Formal",
     "empty": "No template matches this filter."
-  }
+  },
+  "paletteGroupCustom": "Your palettes",
+  "paletteNameLabel": "Palette name",
+  "paletteNamePlaceholder": "My palette",
+  "savePaletteLabel": "Save palette",
+  "deletePaletteLabel": "Delete palette",
+  "paletteSaveHint": "Pick the colors, name them and save them to reuse with any template.",
+  "paletteEditingHint": "Changes to the colors and name are saved to this palette.",
+  "contrastWarning": "{{pair}} is hard to read ({{ratio}}:1, needs 4.5:1).",
+  "contrastInkOnSurface": "Text on the paper color",
+  "contrastInkOnBackground": "Text on the background color",
+  "contrastWhiteOnPrimary": "White text on the primary color",
+  "contrastTextOnSurface": "The text color on the paper color"
 }
