@@ -1,4 +1,4 @@
-import { startTransition, useCallback, useEffect, useMemo, useState } from "react";
+import { startTransition, useCallback, useEffect, useLayoutEffect, useMemo, useState } from "react";
 import type { CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
 import rawData from "@/assets/template/data.json";
@@ -92,7 +92,8 @@ export function useResumeBuilder() {
 
   const resumeData = resumeDataMap[activeResumeLocale] ?? resumeDataMap[availableLocales[0]];
 
-  useEffect(() => {
+  // Arm the save listeners as soon as the draft commits, before navigation can start.
+  useLayoutEffect(() => {
     const state: PersistedBuilderState = {
       resumeDataMap,
       resumeLocale: activeResumeLocale,
@@ -102,12 +103,41 @@ export function useResumeBuilder() {
       isResumeDark,
       resumeFont,
     };
-    const timer = window.setTimeout(() => {
-      setHasStorageError(!savePersistedState(state));
-    }, PERSIST_DELAY_MS);
+    let timer: number | undefined = window.setTimeout(savePendingDraft, PERSIST_DELAY_MS);
 
-    return () => window.clearTimeout(timer);
-  }, [activeResumeLocale, colors, isResumeDark, paletteId, resumeDataMap, resumeFont, templateId]);
+    function savePendingDraft() {
+      if (timer === undefined) return;
+      window.clearTimeout(timer);
+      timer = undefined;
+      setHasStorageError(!savePersistedState(state));
+    }
+
+    // Saving on hide covers mobile browsers that may terminate a backgrounded tab.
+    function saveBeforeLeaving() {
+      if (!isStartOpen) savePendingDraft();
+    }
+
+    function saveWhenHidden() {
+      if (document.visibilityState === "hidden") saveBeforeLeaving();
+    }
+
+    window.addEventListener("pagehide", saveBeforeLeaving);
+    document.addEventListener("visibilitychange", saveWhenHidden);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("pagehide", saveBeforeLeaving);
+      document.removeEventListener("visibilitychange", saveWhenHidden);
+    };
+  }, [
+    activeResumeLocale,
+    colors,
+    isResumeDark,
+    isStartOpen,
+    paletteId,
+    resumeDataMap,
+    resumeFont,
+    templateId,
+  ]);
 
   // Set on :root (not .app) so portaled dropdowns/modals inherit the palette too
   useEffect(() => {
