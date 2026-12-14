@@ -13,12 +13,15 @@ const data = {
       noticePeriod: "Example notice period",
       willingToRelocate: "Example relocation",
       desiredSalary: "Example salary",
+      shiftAvailability: "Weekend shifts",
+      travelAvailability: "Local travel",
     },
     experience: [
       {
         position: "Engineer",
         company: "Example Studio",
         website: "https://example.com/studio",
+        industry: "Hospitality services",
         startDate: "2020-03",
         technologies: ["Work technology"],
       },
@@ -40,6 +43,15 @@ const data = {
         organization: "Example Community",
         role: "Mentor",
         website: "https://example.com/community",
+      },
+    ],
+    licenses: [
+      {
+        name: "Food premises supervisor licence",
+        issuer: "Example Council",
+        expiryDate: "2028-04",
+        credentialId: "LIC-456",
+        link: "https://example.com/licence",
       },
     ],
     projects: [
@@ -104,6 +116,10 @@ test("renders the resume fields consistently in all 15 templates", async ({ page
     "Example Certification",
     "Apr 2028",
     "CERT-123",
+    "Hospitality services",
+    "Food premises supervisor licence",
+    "Example Council",
+    "LIC-456",
     "Work technology",
     ...Object.values(data["en-US"].personalDetails),
   ];
@@ -131,6 +147,7 @@ test("renders the resume fields consistently in all 15 templates", async ({ page
     expect(pdf, name).toMatch(/^%PDF-/);
     expect(pdf, name).toContain("/URI (https://example.com/portfolio)");
     expect(pdf, name).toContain("/URI (https://example.com/credential)");
+    expect(pdf, name).toContain("/URI (https://example.com/licence)");
     for (const [, href] of organizations) expect(pdf, name).toContain(`/URI (${href})`);
   }
   expect(keyWarnings).toEqual([]);
@@ -152,6 +169,7 @@ test("does not print headings for blank sections", async ({ page }) => {
             skills: [{ category: " ", items: [""] }],
             projects: [{ name: "" }],
             certifications: [{ name: "" }],
+            licenses: [{ name: " " }],
             volunteering: [{ organization: "" }],
             interests: [""],
             customSections: [{ title: "Blank section", entries: [{ title: "" }] }],
@@ -163,4 +181,30 @@ test("does not print headings for blank sections", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("#resume-preview h1")).toHaveText("Example");
   await expect(page.locator("#resume-preview h2")).toHaveCount(0);
+});
+
+test("imports the hospitality example and edits its licence and work details", async ({ page }) => {
+  await page.goto("/");
+  await page
+    .getByRole("dialog")
+    .locator('input[type="file"]')
+    .setInputFiles({
+      name: "hospitality.json",
+      mimeType: "application/json",
+      buffer: await readFile(new URL("../../../examples/hospitality.json", import.meta.url)),
+    });
+  const preview = page.locator("#resume-preview");
+  await expect(preview).toContainText("Point-of-sale terminal");
+  await expect(preview).toContainText("Evenings and weekends");
+  await expect(preview).toContainText("Personal licence");
+
+  await page.locator("summary:visible").filter({ hasText: "Licences and permits" }).click();
+  await page.locator("summary:visible").filter({ hasText: "Personal licence" }).click();
+  await page.getByRole("textbox", { name: "Licence or permit", exact: true }).fill("Venue licence");
+  await expect(preview).toContainText("Venue licence");
+
+  await page.locator("summary:visible").filter({ hasText: "Experience" }).click();
+  await page.locator("summary:visible").filter({ hasText: "Front-of-house Supervisor" }).click();
+  await page.getByRole("textbox", { name: "Industry", exact: true }).fill("Food service");
+  await expect(preview).toContainText("Food service");
 });

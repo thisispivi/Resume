@@ -26,6 +26,8 @@ export interface PersonalDetails {
   drivingLicense?: string;
   workAuthorization?: string;
   availability?: string;
+  shiftAvailability?: string;
+  travelAvailability?: string;
   noticePeriod?: string;
   willingToRelocate?: string;
   desiredSalary?: string;
@@ -50,6 +52,7 @@ export interface Experience extends DateRange {
   position: string;
   location?: string;
   employmentType?: string;
+  industry?: string;
   description?: string;
   highlights?: string[];
   technologies?: string[];
@@ -173,6 +176,7 @@ export interface ResumeData {
   languages?: Language[];
   projects?: Project[];
   certifications?: Certification[];
+  licenses?: Certification[];
   awards?: Award[];
   publications?: Publication[];
   courses?: Course[];

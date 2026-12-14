@@ -63,6 +63,7 @@ function visibleResume(data: ResumeData): ResumeData {
     languages: visibleEntries(data.languages),
     projects: visibleEntries(data.projects),
     certifications: visibleEntries(data.certifications),
+    licenses: visibleEntries(data.licenses),
     awards: visibleEntries(data.awards),
     publications: visibleEntries(data.publications),
     courses: visibleEntries(data.courses),

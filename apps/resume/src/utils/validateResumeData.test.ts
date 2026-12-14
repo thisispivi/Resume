@@ -11,6 +11,8 @@ describe("validateResumeDataMap", () => {
     expect(result.data?.["en-US"]).toMatchObject({
       name: "Jane Doe",
       certifications: [{ link: "https://www.credly.com/badges/example" }],
+      licenses: [{ name: "Forklift operator licence", expiryDate: "2029-06" }],
+      personalDetails: { shiftAvailability: "Weekends", travelAvailability: "Regional travel" },
       customSections: [{ title: "Speaking", entries: [{ title: "Talk title" }] }],
     });
     expect(result.data?.["en-US"]?.contact).toContainEqual({
@@ -42,6 +44,7 @@ describe("validateResumeDataMap", () => {
       education: [{ startDate: "2021-11" }],
     });
     expect(result.data?.["it-IT"].education?.[0].isCurrent).toBeUndefined();
+    expect(result.data?.["it-IT"].licenses).toBeUndefined();
   });
 
   it.each([null, [], 42, "not a resume", {}, { _comment: "annotation only" }, { en: [] }])(

@@ -43,6 +43,8 @@ export const buildResumeTemplate = (): Record<string, unknown> => ({
       drivingLicense: "B",
       workAuthorization: "EU citizen",
       availability: "Immediate",
+      shiftAvailability: "Weekends",
+      travelAvailability: "Regional travel",
       noticePeriod: "30 days",
       willingToRelocate: "Yes, within the EU",
       desiredSalary: "€70,000",
@@ -56,6 +58,7 @@ export const buildResumeTemplate = (): Record<string, unknown> => ({
         position: "Senior Developer",
         location: "Berlin, Germany",
         employmentType: "Full-time",
+        industry: "Software publishing",
         startDate: "2022-01",
         isCurrent: true,
         description: "One or two sentences framing the role and its scope.",
@@ -115,6 +118,16 @@ export const buildResumeTemplate = (): Record<string, unknown> => ({
         expiryDate: "2026-05",
         credentialId: "ABC-123456",
         link: "https://www.credly.com/badges/example",
+      },
+    ],
+    licenses: [
+      {
+        name: "Forklift operator licence",
+        issuer: "Example Training Centre",
+        date: "2024-06",
+        expiryDate: "2029-06",
+        credentialId: "EXAMPLE-001",
+        link: "https://example.com/credentials/forklift",
       },
     ],
     awards: [

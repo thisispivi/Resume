@@ -1,0 +1,48 @@
+{
+  "en-US": {
+    "name": "Jordan Example",
+    "jobTitle": "Hospitality Supervisor",
+    "contact": [{ "type": "email", "value": "jordan@example.com" }],
+    "personalDetails": {
+      "location": "Cardiff, Wales",
+      "shiftAvailability": "Evenings and weekends",
+      "travelAvailability": "Regional travel"
+    },
+    "summary": "Front-of-house supervisor with experience in shift handovers, staff training, and food-safety checks.",
+    "experience": [
+      {
+        "company": "Example Hotel",
+        "position": "Front-of-house Supervisor",
+        "industry": "Hospitality",
+        "startDate": "2022-05",
+        "isCurrent": true,
+        "highlights": [
+          "Trained six new staff members on opening, handover, and allergy procedures."
+        ],
+        "technologies": [
+          "Point-of-sale terminal",
+          "Reservation system",
+          "Temperature probe"
+        ]
+      }
+    ],
+    "certifications": [
+      { "name": "Food Safety Level 2", "issuer": "Example Training Centre" }
+    ],
+    "licenses": [
+      {
+        "name": "Personal licence",
+        "issuer": "Example Council",
+        "date": "2023-08",
+        "credentialId": "EXAMPLE-042"
+      }
+    ],
+    "skills": [
+      {
+        "category": "Service",
+        "items": ["Shift planning", "Guest complaints", "Stock counts"]
+      }
+    ],
+    "interests": ["Community cooking"]
+  }
+}

@@ -120,6 +120,7 @@ const readExperience = (raw: Record<string, unknown>): Experience => ({
   position: readRequiredString(raw.position),
   location: readString(raw.location),
   employmentType: readString(raw.employmentType),
+  industry: readString(raw.industry),
   description: readString(raw.description),
   highlights: readStringArray(raw.highlights),
   technologies: readStringArray(raw.technologies),
@@ -241,6 +242,10 @@ const readResumeData = (raw: Record<string, unknown>): ResumeData => ({
   languages: readEntries(raw.languages, readLanguage),
   projects: readEntries(raw.projects, readProject),
   certifications: readEntries(raw.certifications, readCertification),
+  licenses: readEntries(raw.licenses, (credential) => ({
+    ...readCertification(credential),
+    link: readWebsite(credential.link),
+  })),
   awards: readEntries(raw.awards, readAward),
   publications: readEntries(raw.publications, readPublication),
   courses: readEntries(raw.courses, readCourse),

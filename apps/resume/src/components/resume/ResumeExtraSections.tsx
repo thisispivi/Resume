@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
+import CertificationsSection from "@/components/resume/CertificationsSection";
 import { formatAffiliation } from "@/components/resume/formatAffiliation";
 import ResumeLink from "@/components/resume/ResumeLink";
 import ResumeTags from "@/components/resume/ResumeTags";
@@ -7,6 +8,7 @@ import ResumeHighlights from "@/components/resume/ResumeHighlights";
 import type { ResumeData } from "@/types";
 import { formatDateValue } from "@/utils/dates";
 import { formatPeriod, joinMeta } from "@/utils/resumeFormat";
+import { readWebsite } from "@/utils/urls";
 
 interface ResumeExtraSectionsProps {
   data: ResumeData;
@@ -62,6 +64,19 @@ function ResumeExtraSections({
   );
 
   const sections: ReactNode[] = [];
+
+  if (data.licenses?.length) {
+    sections.push(
+      renderSection(
+        t("sectionTitles.licenses"),
+        "licenses",
+        <CertificationsSection
+          entries={data.licenses.map((entry) => ({ ...entry, link: readWebsite(entry.link) }))}
+          resumeLocale={resumeLocale}
+        />,
+      ),
+    );
+  }
 
   if (data.volunteering && data.volunteering.length > 0) {
     sections.push(
