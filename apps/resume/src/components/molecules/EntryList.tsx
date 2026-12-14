@@ -4,9 +4,8 @@ import { useTranslation } from "react-i18next";
 import Button from "@/components/atoms/Button";
 import ChevronDownIcon from "@/assets/icons/chevron-down.svg?react";
 import TrashIcon from "@/assets/icons/trash.svg?react";
-import type { EditableEntry } from "@/components/molecules/EntryFields";
 
-interface EntryListProps<T extends EditableEntry> {
+interface EntryListProps<T extends object> {
   entries: T[];
   onChange: (entries: T[]) => void;
   /** Blank entry appended by the add button. */
@@ -27,7 +26,7 @@ interface EntryListProps<T extends EditableEntry> {
  * leaving `<details>` to manage its own state would expand the wrong row after
  * a reorder. One entry is open at a time, which also keeps long lists readable.
  */
-function EntryList<T extends EditableEntry>({
+function EntryList<T extends object>({
   addLabel,
   emptyEntry,
   emptyMessage,
@@ -99,81 +98,69 @@ function EntryList<T extends EditableEntry>({
       {entries.length === 0 ? <p className="entry-list__empty">{emptyMessage}</p> : null}
 
       {entries.map((entry, index) => (
-        <details
-          className="entry-list__item"
-          key={`entry-${String(index)}`}
-          open={openIndex === index}
-        >
-          <summary
-            className="entry-list__summary"
-            onClick={(event) => {
-              // React drives `open`, so suppress the browser's own toggle.
-              event.preventDefault();
-              setOpenIndex((current) => (current === index ? null : index));
-            }}
-          >
-            <ChevronDownIcon
-              aria-hidden="true"
-              className="entry-list__marker"
-              height={6}
-              width={10}
-            />
-            <span className="entry-list__title">
-              {getHeader(entry) || `${addLabel} ${String(index + 1)}`}
-            </span>
-            <span className="entry-list__actions">
-              <button
-                aria-label={t("editor.moveUp")}
-                className="entry-list__action"
-                disabled={index === 0}
-                onClick={(event) => {
-                  event.stopPropagation();
-                  handleMove(index, -1);
-                }}
-                type="button"
-              >
-                <ChevronDownIcon
-                  aria-hidden="true"
-                  className="entry-list__action-icon entry-list__action-icon--up"
-                  height={6}
-                  width={10}
-                />
-              </button>
-              <button
-                aria-label={t("editor.moveDown")}
-                className="entry-list__action"
-                disabled={index === entries.length - 1}
-                onClick={(event) => {
-                  event.stopPropagation();
-                  handleMove(index, 1);
-                }}
-                type="button"
-              >
-                <ChevronDownIcon
-                  aria-hidden="true"
-                  className="entry-list__action-icon"
-                  height={6}
-                  width={10}
-                />
-              </button>
-              <button
-                aria-label={t("editor.remove")}
-                className="entry-list__action entry-list__action--danger"
-                onClick={(event) => {
-                  event.stopPropagation();
-                  handleRemove(index);
-                }}
-                type="button"
-              >
-                <TrashIcon aria-hidden="true" height={13} width={13} />
-              </button>
-            </span>
-          </summary>
-
-          <div className="entry-list__body">
-            {renderFields(entry, (key, value) => handleFieldChange(index, key, value))}
-          </div>
-        </details>
+        <div className="entry-list__item" key={`entry-${String(index)}`}>
+          <details className="entry-list__details" open={openIndex === index}>
+            <summary
+              className="entry-list__summary"
+              onClick={(event) => {
+                // React drives `open`, so suppress the browser's own toggle.
+                event.preventDefault();
+                setOpenIndex((current) => (current === index ? null : index));
+              }}
+            >
+              <ChevronDownIcon
+                aria-hidden="true"
+                className="entry-list__marker"
+                height={6}
+                width={10}
+              />
+              <span className="entry-list__title">
+                {getHeader(entry) || `${addLabel} ${String(index + 1)}`}
+              </span>
+            </summary>
+            <div className="entry-list__body">
+              {renderFields(entry, (key, value) => handleFieldChange(index, key, value))}
+            </div>
+          </details>
+          <span className="entry-list__actions">
+            <button
+              aria-label={t("editor.moveUp")}
+              className="entry-list__action"
+              disabled={index === 0}
+              onClick={() => handleMove(index, -1)}
+              type="button"
+            >
+              <ChevronDownIcon
+                aria-hidden="true"
+                className="entry-list__action-icon entry-list__action-icon--up"
+                height={6}
+                width={10}
+              />
+            </button>
+            <button
+              aria-label={t("editor.moveDown")}
+              className="entry-list__action"
+              disabled={index === entries.length - 1}
+              onClick={() => handleMove(index, 1)}
+              type="button"
+            >
+              <ChevronDownIcon
+                aria-hidden="true"
+                className="entry-list__action-icon"
+                height={6}
+                width={10}
+              />
+            </button>
+            <button
+              aria-label={t("editor.remove")}
+              className="entry-list__action entry-list__action--danger"
+              onClick={() => handleRemove(index)}
+              type="button"
+            >
+              <TrashIcon aria-hidden="true" height={13} width={13} />
+            </button>
+          </span>
+        </div>
       ))}
 
       <div

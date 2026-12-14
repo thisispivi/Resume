@@ -63,12 +63,23 @@
         bottom: 0;
         height: 0.125rem;
         border-radius: $radius-full;
-        background: var(--color-primary);
+        background: var(--color-primary-ink);
       }
     }
   }
 
+  &__panels {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+  }
+
   &__content {
+    &[hidden] {
+      display: none;
+    }
+
     flex: 1;
     min-height: 0;
     overflow-y: auto;

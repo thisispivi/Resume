@@ -1,12 +1,15 @@
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import ResumeHighlights from "@/components/molecules/ResumeHighlights";
+import ResumeLink from "@/components/resume/ResumeLink";
+import ResumeTags from "@/components/resume/ResumeTags";
+import ResumeHighlights from "@/components/resume/ResumeHighlights";
 import type { ResumeData } from "@/types";
-import { formatPeriod, formatSingleDate } from "@/utils/resumeFormat";
+import { formatDateValue } from "@/utils/dates";
+import { formatPeriod, joinMeta } from "@/utils/resumeFormat";
 
 interface ResumeExtraSectionsProps {
   data: ResumeData;
-  pdfLocale: string;
+  resumeLocale: string;
   /** Lets a template pass its own section-heading class instead of the shared one. */
   titleClassName?: string;
 }
@@ -21,9 +24,6 @@ interface GenericEntry {
   link?: string;
 }
 
-/** Joins the non-empty parts of a subtitle line, e.g. "Issuer · Location". */
-const joinParts = (...parts: (string | undefined)[]) => parts.filter(Boolean).join(" · ");
-
 /** Renders a run of generic entries; shared by every section below. */
 const renderEntries = (entries: GenericEntry[]) =>
   entries.map((entry) => (
@@ -35,11 +35,7 @@ const renderEntries = (entries: GenericEntry[]) =>
       {entry.subtitle ? <p className="resume-entry__subtitle">{entry.subtitle}</p> : null}
       {entry.description ? <p className="resume-entry__body">{entry.description}</p> : null}
       <ResumeHighlights items={entry.highlights} />
-      {entry.link ? (
-        <a className="resume-entry__link" href={entry.link} rel="noreferrer" target="_blank">
-          {entry.link}
-        </a>
-      ) : null}
+      <ResumeLink href={entry.link} />
     </div>
   ));
 
@@ -51,11 +47,11 @@ const renderEntries = (entries: GenericEntry[]) =>
  */
 function ResumeExtraSections({
   data,
-  pdfLocale,
+  resumeLocale,
   titleClassName = "resume-section__title",
 }: ResumeExtraSectionsProps) {
   const { i18n } = useTranslation();
-  const t = i18n.getFixedT(pdfLocale);
+  const t = i18n.getFixedT(resumeLocale);
 
   const renderSection = (title: string, key: string, children: ReactNode) => (
     <section className="resume-section" key={key}>
@@ -75,8 +71,8 @@ function ResumeExtraSections({
           data.volunteering.map((entry, index) => ({
             key: `volunteering-${String(index)}`,
             title: entry.role,
-            subtitle: joinParts(entry.organization, entry.location),
-            date: formatPeriod(entry, pdfLocale, t),
+            subtitle: joinMeta(entry.organization, entry.location),
+            date: formatPeriod(entry, resumeLocale, t),
             description: entry.description,
             highlights: entry.highlights,
           })),
@@ -95,7 +91,7 @@ function ResumeExtraSections({
             key: `award-${String(index)}`,
             title: entry.title,
             subtitle: entry.issuer,
-            date: formatSingleDate(entry.date, pdfLocale),
+            date: formatDateValue(entry.date, resumeLocale),
             description: entry.description,
           })),
         ),
@@ -113,7 +109,7 @@ function ResumeExtraSections({
             key: `publication-${String(index)}`,
             title: entry.title,
             subtitle: entry.publisher,
-            date: formatSingleDate(entry.date, pdfLocale),
+            date: formatDateValue(entry.date, resumeLocale),
             description: entry.description,
             link: entry.link,
           })),
@@ -132,7 +128,7 @@ function ResumeExtraSections({
             key: `course-${String(index)}`,
             title: entry.name,
             subtitle: entry.institution,
-            date: formatSingleDate(entry.date, pdfLocale),
+            date: formatDateValue(entry.date, resumeLocale),
             description: entry.description,
           })),
         ),
@@ -167,13 +163,7 @@ function ResumeExtraSections({
       renderSection(
         t("sectionTitles.interests"),
         "interests",
-        <div className="resume-tags">
-          {data.interests.map((interest) => (
-            <span className="resume-tag" key={interest}>
-              {interest}
-            </span>
-          ))}
-        </div>,
+        <ResumeTags items={data.interests} />,
       ),
     );
   }
@@ -191,7 +181,7 @@ function ResumeExtraSections({
             (data.references ?? []).map((entry, index) => ({
               key: `reference-${String(index)}`,
               title: entry.name,
-              subtitle: joinParts(entry.role, entry.organization),
+              subtitle: joinMeta(entry.role, entry.organization),
               date: entry.contact,
               description: entry.note,
             })),

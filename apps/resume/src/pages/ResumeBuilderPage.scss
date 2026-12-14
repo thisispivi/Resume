@@ -52,10 +52,19 @@
         padding: 0;
       }
 
-      .preview-wrapper {
-        animation: none;
+      .preview-stage__sizer {
+        display: contents;
+      }
+
+      .preview-stage__scaler {
+        position: static;
       }
     }
+  }
+
+  &__storage-warning {
+    padding: $space-2 $space-4;
+    background: var(--color-surface);
   }
 
   &__export-error {
@@ -87,9 +96,9 @@
   display: block;
   font-size: $fs-sm;
   font-weight: $fw-medium;
-  color: #b91c1c;
+  color: var(--error-text-light);
 
   [data-theme="dark"] & {
-    color: #fca5a5;
+    color: var(--error-text-dark);
   }
 }

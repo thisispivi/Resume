@@ -64,7 +64,7 @@ test("announces an export failure and lets the user dismiss it", async ({ page }
   await page.locator("#resume-preview").evaluate((preview) => preview.removeAttribute("id"));
   await page.getByRole("button", { name: "Download PDF" }).click();
 
-  const alert = page.getByRole("alert");
+  const alert = page.locator(".app__export-error").getByRole("alert");
   await expect(alert).toBeVisible();
   await expect(alert).toHaveText("Could not export the PDF. Please try again.");
   const results = await new AxeBuilder({ page }).include('[role="alert"]').analyze();
@@ -73,7 +73,7 @@ test("announces an export failure and lets the user dismiss it", async ({ page }
   await page.getByRole("button", { name: "Dismiss" }).click();
   await expect(alert).toBeHidden();
 
-  await page.getByRole("button", { name: "App language" }).click();
+  await page.getByRole("combobox", { name: "App language" }).click();
   await page.getByRole("option", { name: "Italiano" }).click();
   await page.getByRole("button", { name: "Scarica PDF" }).click();
   await expect(alert).toHaveText("Impossibile esportare il PDF. Riprova.");

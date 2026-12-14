@@ -9,7 +9,7 @@
   height: 100%;
 
   .resume-tag {
-    background: rgba(var(--color-primary-rgb, 99, 102, 241), 0.12);
+    background: var(--creative-tag-fill);
     color: var(--color-primary);
     font-weight: $fw-medium;
   }
@@ -23,7 +23,7 @@
   // ── Banner ──
   &__banner {
     background: var(--color-primary);
-    color: #ffffff;
+    color: var(--white);
     padding: 28px $space-7;
     display: flex;
     align-items: center;
@@ -31,7 +31,7 @@
 
     .contact-list,
     .contact-link {
-      color: #ffffff;
+      color: var(--white);
     }
   }
 

@@ -16,18 +16,18 @@
 .template-neo {
   &__hero {
     background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
-    color: #ffffff;
+    color: var(--white);
     padding: 32px $space-7;
     @include flex-col($space-2);
 
     .contact-list,
     .contact-link,
     .personal-details {
-      color: #ffffff;
+      color: var(--white);
     }
 
     .personal-details__label {
-      color: rgba(255, 255, 255, 0.62);
+      color: var(--white-alpha-62);
     }
 
     .contact-list {
@@ -68,7 +68,7 @@
     background: var(--color-surface);
     border-radius: $radius-md;
     border: 1px solid var(--border-light);
-    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    box-shadow: 0 4px 16px var(--slate-900-alpha-6);
     padding: $space-3 $space-5;
   }
 

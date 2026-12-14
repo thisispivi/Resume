@@ -8,7 +8,6 @@ $font-mono: "JetBrains Mono", "Fira Code", "Courier New", monospace;
 
 // Font weights
 $fw-light: 300;
-$fw-regular: 400;
 $fw-medium: 500;
 $fw-semibold: 600;
 $fw-bold: 700;
@@ -28,7 +27,6 @@ $fs-resume-sm: 9px;
 $fs-resume-md: 10px;
 $fs-resume-base: 11px;
 $fs-resume-lg: 12px;
-$fs-resume-xl: 14px;
 $fs-resume-name: 20px;
 $fs-resume-name-lg: 24px;
 
@@ -61,11 +59,10 @@ $resume-height: 1123px;
 $bp-sm: 40rem;
 $bp-md: 48rem;
 $bp-lg: 64rem;
-$bp-xl: 80rem;
 
 // Transitions
 $ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-$ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+$ease-in: cubic-bezier(0.4, 0, 1, 1);
 $duration-fast: 0.15s;
 $duration-normal: 0.25s;
 $duration-slow: 0.35s;
@@ -73,5 +70,4 @@ $duration-slow: 0.35s;
 // Z-index scale
 $z-workspace: 20;
 $z-mobile-nav: 25;
-$z-dropdown: 30;
 $z-navbar: 40;

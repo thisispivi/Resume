@@ -20,30 +20,12 @@ import type {
   ValidationResult,
   Volunteering,
 } from "@/types";
-import { CONTACT_TYPES } from "@/data/contactTypes";
+import { isContactType } from "@/data/contactKinds";
+import { PERSONAL_DETAIL_FIELDS } from "@/data/resumeSections";
 import { parseDurationString } from "@/utils/dates";
-
-const CONTACT_TYPE_VALUES = new Set<string>(CONTACT_TYPES.map((config) => config.type));
 
 /** Legacy fixed-object contact keys (pre-v3), kept only to migrate old data on load. */
 const LEGACY_CONTACT_KEYS: ContactType[] = ["email", "phone", "linkedin", "github", "website"];
-
-const PERSONAL_DETAIL_KEYS: (keyof PersonalDetails)[] = [
-  "location",
-  "birthDate",
-  "birthPlace",
-  "age",
-  "nationality",
-  "gender",
-  "maritalStatus",
-  "drivingLicense",
-  "workAuthorization",
-  "availability",
-  "noticePeriod",
-  "willingToRelocate",
-  "desiredSalary",
-  "pronouns",
-];
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null && !Array.isArray(value);
@@ -54,6 +36,9 @@ const readString = (value: unknown): string | undefined => {
   if (typeof value !== "string") return undefined;
   return value.length > 0 ? value : undefined;
 };
+
+const readPhoto = (value: unknown): string | undefined =>
+  typeof value === "string" && /^data:image\//i.test(value) ? value : undefined;
 
 /** Returns a required string field, defaulting to "" so a partial resume still loads. */
 const readRequiredString = (value: unknown): string => readString(value) ?? "";
@@ -102,9 +87,9 @@ const readContact = (value: unknown): ContactLink[] => {
     return value.filter(isRecord).flatMap((raw) => {
       const type = readString(raw.type);
       const linkValue = readString(raw.value);
-      if (!type || !linkValue || !CONTACT_TYPE_VALUES.has(type)) return [];
+      if (!type || !linkValue || !isContactType(type)) return [];
       const label = readString(raw.label);
-      return [{ type: type as ContactType, value: linkValue, ...(label ? { label } : {}) }];
+      return [{ type, value: linkValue, ...(label ? { label } : {}) }];
     });
   }
 
@@ -120,7 +105,7 @@ const readPersonalDetails = (value: unknown): PersonalDetails | undefined => {
   if (!isRecord(value)) return undefined;
 
   const details: PersonalDetails = {};
-  PERSONAL_DETAIL_KEYS.forEach((key) => {
+  PERSONAL_DETAIL_FIELDS.forEach(({ key }) => {
     const fieldValue = readString(value[key]);
     if (fieldValue) details[key] = fieldValue;
   });
@@ -242,7 +227,7 @@ const readCustomSection = (raw: Record<string, unknown>): CustomSection => ({
 const readResumeData = (raw: Record<string, unknown>): ResumeData => ({
   name: readRequiredString(raw.name),
   jobTitle: readRequiredString(raw.jobTitle),
-  photo: readString(raw.photo),
+  photo: readPhoto(raw.photo),
   contact: readContact(raw.contact),
   personalDetails: readPersonalDetails(raw.personalDetails),
   summary: readString(raw.summary),

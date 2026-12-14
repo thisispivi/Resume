@@ -3,10 +3,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import Spinner from "@/components/atoms/Spinner";
 
-/** A4 page width in px — must match $resume-width in _variables.scss */
-const A4_WIDTH = 794;
-/** A4 page height in px — must match $resume-height in _variables.scss */
-const A4_HEIGHT = 1123;
+import { A4_HEIGHT_PX, A4_WIDTH_PX } from "@/data/resumePage";
 
 const ZOOM_STEPS = [0.5, 0.75, 1, 1.25, 1.5];
 
@@ -14,7 +11,7 @@ interface PreviewStageProps {
   children: ReactNode;
   /** CSS custom properties describing the resume palette and font. */
   themeStyle: CSSProperties;
-  isPdfDark: boolean;
+  isResumeDark: boolean;
   isFontLoading: boolean;
 }
 
@@ -25,20 +22,20 @@ interface PreviewStageProps {
  * the user. Dashed guides mark where each PDF page will break; they live
  * outside the captured element so they never reach the export.
  */
-function PreviewStage({ children, isFontLoading, isPdfDark, themeStyle }: PreviewStageProps) {
+function PreviewStage({ children, isFontLoading, isResumeDark, themeStyle }: PreviewStageProps) {
   const { t } = useTranslation();
   const containerRef = useRef<HTMLDivElement>(null);
   const pageRef = useRef<HTMLDivElement>(null);
   const [fitScale, setFitScale] = useState(1);
   const [zoomIndex, setZoomIndex] = useState(2);
-  const [pageHeight, setPageHeight] = useState(A4_HEIGHT);
+  const [pageHeight, setPageHeight] = useState(A4_HEIGHT_PX);
 
   useEffect(() => {
     const container = containerRef.current;
     if (!container) return;
 
     const observer = new ResizeObserver(([entry]) => {
-      setFitScale(Math.min(1, entry.contentRect.width / A4_WIDTH));
+      setFitScale(Math.min(1, entry.contentRect.width / A4_WIDTH_PX));
     });
     observer.observe(container);
     return () => observer.disconnect();
@@ -49,14 +46,14 @@ function PreviewStage({ children, isFontLoading, isPdfDark, themeStyle }: Previe
     if (!page) return;
 
     const observer = new ResizeObserver(([entry]) => {
-      setPageHeight(Math.max(A4_HEIGHT, entry.contentRect.height));
+      setPageHeight(Math.max(A4_HEIGHT_PX, entry.contentRect.height));
     });
     observer.observe(page);
     return () => observer.disconnect();
   }, []);
 
   const scale = fitScale * ZOOM_STEPS[zoomIndex];
-  const pageCount = Math.max(1, Math.ceil(pageHeight / A4_HEIGHT));
+  const pageCount = Math.max(1, Math.ceil(pageHeight / A4_HEIGHT_PX));
   const breakCount = pageCount - 1;
 
   return (
@@ -88,40 +85,41 @@ function PreviewStage({ children, isFontLoading, isPdfDark, themeStyle }: Previe
 
       <div className="preview-stage__scroll" ref={containerRef}>
         <div
-          className="preview-stage__scaler"
-          style={{
-            transform: `scale(${String(scale)})`,
-            width: A4_WIDTH,
-            height: pageHeight * scale,
-          }}
+          className="preview-stage__sizer"
+          style={{ width: A4_WIDTH_PX * scale, height: pageHeight * scale }}
         >
           <div
-            className="preview-wrapper"
-            data-theme={isPdfDark ? "dark" : "light"}
-            ref={pageRef}
-            style={themeStyle}
+            className="preview-stage__scaler"
+            style={{ transform: `scale(${String(scale)})`, width: A4_WIDTH_PX }}
           >
-            {children}
-            {breakCount > 0 ? (
-              <div aria-hidden="true" className="preview-stage__guides">
-                {Array.from({ length: breakCount }, (_, index) => (
-                  <span
-                    className="preview-stage__guide"
-                    key={index}
-                    style={{ top: A4_HEIGHT * (index + 1) }}
-                  >
-                    <span className="preview-stage__guide-label">
-                      {t("preview.pageBreak", { page: index + 2 })}
+            <div
+              className="preview-wrapper"
+              data-theme={isResumeDark ? "dark" : "light"}
+              ref={pageRef}
+              style={themeStyle}
+            >
+              {children}
+              {breakCount > 0 ? (
+                <div aria-hidden="true" className="preview-stage__guides">
+                  {Array.from({ length: breakCount }, (_, index) => (
+                    <span
+                      className="preview-stage__guide"
+                      key={index}
+                      style={{ top: A4_HEIGHT_PX * (index + 1) }}
+                    >
+                      <span className="preview-stage__guide-label">
+                        {t("preview.pageBreak", { page: index + 2 })}
+                      </span>
                     </span>
-                  </span>
-                ))}
-              </div>
-            ) : null}
-            {isFontLoading ? (
-              <div className="preview-stage__loading">
-                <Spinner size={40} />
-              </div>
-            ) : null}
+                  ))}
+                </div>
+              ) : null}
+              {isFontLoading ? (
+                <div className="preview-stage__loading">
+                  <Spinner size={40} />
+                </div>
+              ) : null}
+            </div>
           </div>
         </div>
       </div>

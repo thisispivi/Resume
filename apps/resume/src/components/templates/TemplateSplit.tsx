@@ -1,23 +1,26 @@
 import { useTranslation } from "react-i18next";
+import CertificationsSection from "@/components/resume/CertificationsSection";
+import EducationSection from "@/components/resume/EducationSection";
+import ExperienceSection from "@/components/resume/ExperienceSection";
+import LanguagesSection from "@/components/resume/LanguagesSection";
+import ProjectsSection from "@/components/resume/ProjectsSection";
+import SkillsSection from "@/components/resume/SkillsSection";
 import Avatar from "@/components/molecules/Avatar";
-import ContactList from "@/components/molecules/ContactList";
-import PersonalDetailsList from "@/components/molecules/PersonalDetailsList";
-import ResumeHighlights from "@/components/molecules/ResumeHighlights";
-import EducationDetails from "@/components/molecules/EducationDetails";
-import ResumeExtraSections from "@/components/molecules/ResumeExtraSections";
-import { formatCertificationPeriod, formatPeriod, joinMeta } from "@/utils/resumeFormat";
+import ContactList from "@/components/resume/ContactList";
+import PersonalDetailsList from "@/components/resume/PersonalDetailsList";
+import ResumeExtraSections from "@/components/resume/ResumeExtraSections";
 import { hasPersonalDetails } from "@/utils/resume";
 import type { ResumeData } from "@/types";
 
 interface TemplateSplitProps {
   data: ResumeData;
-  pdfLocale: string;
+  resumeLocale: string;
 }
 
 /** Split resume layout with a side panel for profile and skills alongside a main content area. */
-function TemplateSplit({ data, pdfLocale }: TemplateSplitProps) {
+function TemplateSplit({ data, resumeLocale }: TemplateSplitProps) {
   const { i18n } = useTranslation();
-  const t = i18n.getFixedT(pdfLocale);
+  const t = i18n.getFixedT(resumeLocale);
 
   return (
     <div className="template template--split">
@@ -30,7 +33,7 @@ function TemplateSplit({ data, pdfLocale }: TemplateSplitProps) {
         {hasPersonalDetails(data.personalDetails) ? (
           <section className="template-split__section">
             <h2 className="template-split__section-title">{t("sectionTitles.details")}</h2>
-            <PersonalDetailsList details={data.personalDetails} pdfLocale={pdfLocale} />
+            <PersonalDetailsList details={data.personalDetails} resumeLocale={resumeLocale} />
           </section>
         ) : null}
 
@@ -45,12 +48,11 @@ function TemplateSplit({ data, pdfLocale }: TemplateSplitProps) {
           <section className="template-split__section">
             <h2 className="template-split__section-title">{t("sectionTitles.skills")}</h2>
             <div className="template-split__skills">
-              {data.skills.map((category) => (
-                <div key={category.category}>
-                  <h3 className="template-split__skill-name">{category.category}</h3>
-                  <p className="template-split__skill-items">{category.items.join(", ")}</p>
-                </div>
-              ))}
+              <SkillsSection
+                entries={data.skills}
+                itemsClassName="template-split__skill-items"
+                nameClassName="template-split__skill-name"
+              />
             </div>
           </section>
         ) : null}
@@ -60,92 +62,28 @@ function TemplateSplit({ data, pdfLocale }: TemplateSplitProps) {
         {data.experience && data.experience.length > 0 ? (
           <section className="resume-section">
             <h2 className="resume-section__title">{t("sectionTitles.experience")}</h2>
-            {data.experience.map((experience, index) => (
-              <div className="resume-entry" key={`${experience.company}-${index}`}>
-                <div className="resume-entry__header">
-                  <h3 className="resume-entry__title">{experience.position}</h3>
-                  <span className="resume-entry__date">
-                    {formatPeriod(experience, pdfLocale, t)}
-                  </span>
-                </div>
-                <p className="resume-entry__subtitle">
-                  {joinMeta(experience.company, experience.location, experience.employmentType)}
-                </p>
-                {experience.description ? (
-                  <p className="resume-entry__body">{experience.description}</p>
-                ) : null}
-                <ResumeHighlights items={experience.highlights} />
-              </div>
-            ))}
+            <ExperienceSection entries={data.experience} resumeLocale={resumeLocale} />
           </section>
         ) : null}
 
         {data.education && data.education.length > 0 ? (
           <section className="resume-section">
             <h2 className="resume-section__title">{t("sectionTitles.education")}</h2>
-            {data.education.map((education, index) => (
-              <div className="resume-entry" key={`${education.institution}-${index}`}>
-                <div className="resume-entry__header">
-                  <h3 className="resume-entry__title">{education.degree}</h3>
-                  <span className="resume-entry__date">
-                    {formatPeriod(education, pdfLocale, t)}
-                  </span>
-                </div>
-                <p className="resume-entry__subtitle">
-                  {joinMeta(education.institution, education.location)}
-                </p>
-                <EducationDetails education={education} pdfLocale={pdfLocale} />
-              </div>
-            ))}
+            <EducationSection entries={data.education} resumeLocale={resumeLocale} />
           </section>
         ) : null}
 
         {data.projects && data.projects.length > 0 ? (
           <section className="resume-section">
             <h2 className="resume-section__title">{t("sectionTitles.projects")}</h2>
-            {data.projects.map((project, index) => (
-              <div className="resume-entry" key={`${project.name}-${index}`}>
-                <div className="resume-entry__header">
-                  <h3 className="resume-entry__title">{project.name}</h3>
-                  <span className="resume-entry__date">{formatPeriod(project, pdfLocale, t)}</span>
-                </div>
-                {project.role ? <p className="resume-entry__subtitle">{project.role}</p> : null}
-                {project.description ? (
-                  <p className="resume-entry__body">{project.description}</p>
-                ) : null}
-                <ResumeHighlights items={project.highlights} />
-                {project.technologies && project.technologies.length > 0 ? (
-                  <div className="resume-tags">
-                    {project.technologies.map((tech) => (
-                      <span className="resume-tag" key={tech}>
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                ) : null}
-              </div>
-            ))}
+            <ProjectsSection entries={data.projects} resumeLocale={resumeLocale} />
           </section>
         ) : null}
 
         {data.certifications && data.certifications.length > 0 ? (
           <section className="resume-section">
             <h2 className="resume-section__title">{t("sectionTitles.certifications")}</h2>
-            {data.certifications.map((certification, index) => (
-              <div className="resume-entry" key={`${certification.name}-${index}`}>
-                <div className="resume-entry__header">
-                  <h3 className="resume-entry__title">{certification.name}</h3>
-                  {certification.date ? (
-                    <span className="resume-entry__date">
-                      {formatCertificationPeriod(certification, pdfLocale)}
-                    </span>
-                  ) : null}
-                </div>
-                <p className="resume-entry__subtitle">
-                  {joinMeta(certification.issuer, certification.credentialId)}
-                </p>
-              </div>
-            ))}
+            <CertificationsSection entries={data.certifications} resumeLocale={resumeLocale} />
           </section>
         ) : null}
 
@@ -153,15 +91,11 @@ function TemplateSplit({ data, pdfLocale }: TemplateSplitProps) {
           <section className="resume-section">
             <h2 className="resume-section__title">{t("sectionTitles.languages")}</h2>
             <ul className="template-split__languages">
-              {data.languages.map((language) => (
-                <li key={language.language}>
-                  {language.language} - {joinMeta(language.proficiency, language.certificate)}
-                </li>
-              ))}
+              <LanguagesSection entries={data.languages} separator=" - " />
             </ul>
           </section>
         ) : null}
-        <ResumeExtraSections data={data} pdfLocale={pdfLocale} />
+        <ResumeExtraSections data={data} resumeLocale={resumeLocale} />
       </main>
     </div>
   );

@@ -14,7 +14,8 @@ copy rules into them.
 - `apps/resume/src/components/` follows Atomic Design: `atoms`, `molecules`,
   `organisms`, and the resume `templates`.
 - `apps/resume/src/data/` holds palettes, fonts, templates, and section metadata;
-  `apps/resume/src/context/` the resume state.
+  `apps/resume/src/context/` owns the app theme, resume state, and persistence.
+  `apps/resume/src/pages/` contains the page that composes the editor and preview.
 - `mine.json` at the root is your personal resume data. It is gitignored and
   never committed.
 
@@ -23,13 +24,18 @@ copy rules into them.
 From the repository root, every change must pass:
 
 ```bash
-pnpm lint && pnpm format:check && pnpm knip && pnpm selfcheck && pnpm build && pnpm audit && pnpm test:e2e
+pnpm lint && pnpm format:check && pnpm knip && pnpm selfcheck && pnpm test && pnpm build && pnpm audit && pnpm peers check && pnpm test:e2e
 ```
 
 Install the browser for `pnpm test:e2e` with
 `pnpm --filter resume exec playwright install chromium --only-shell`.
 
 ## Repository rules
+
+- Use CSS custom properties defined in the shared tokens. Use PDF-compatible colors in the resume preview.
+
+- Render resume sections with shared components in `apps/resume/src/components/resume/`. Templates arrange and style those sections.
+- Add each resume data field to the type, validator, editor, and resume component in the same change.
 
 - Never commit personal resume data, photos, or exported PDFs.
 

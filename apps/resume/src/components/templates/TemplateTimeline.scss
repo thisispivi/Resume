@@ -18,7 +18,7 @@
   &__name {
     font-size: 22px;
     font-weight: $fw-bold;
-    color: var(--ink-primary);
+    color: var(--ink);
   }
 
   &__title {
@@ -71,7 +71,7 @@
   &__entry-title {
     font-size: $fs-resume-lg;
     font-weight: $fw-semibold;
-    color: var(--ink-primary);
+    color: var(--ink);
   }
 
   &__entry-date {

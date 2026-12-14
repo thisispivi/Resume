@@ -18,7 +18,7 @@ import type { ResumeData, TemplateId } from "@/types";
 interface ResumePreviewProps {
   data: ResumeData;
   templateId: TemplateId;
-  pdfLocale: string;
+  resumeLocale: string;
 }
 
 const templateMap = {
@@ -39,8 +39,42 @@ const templateMap = {
   neo: TemplateNeo,
 };
 
+function hasVisibleValue(value: unknown): boolean {
+  if (typeof value === "string") return Boolean(value.trim());
+  if (Array.isArray(value)) return value.some(hasVisibleValue);
+  return value === true;
+}
+
+function visibleEntries<T extends object>(entries?: T[]) {
+  return entries?.filter((entry) => Object.values(entry).some(hasVisibleValue));
+}
+
+function visibleResume(data: ResumeData): ResumeData {
+  return {
+    ...data,
+    summary: data.summary?.trim() ? data.summary : undefined,
+    contact: data.contact.filter(({ value }) => value.trim()),
+    experience: visibleEntries(data.experience),
+    education: visibleEntries(data.education),
+    skills: visibleEntries(data.skills),
+    languages: visibleEntries(data.languages),
+    projects: visibleEntries(data.projects),
+    certifications: visibleEntries(data.certifications),
+    awards: visibleEntries(data.awards),
+    publications: visibleEntries(data.publications),
+    courses: visibleEntries(data.courses),
+    volunteering: visibleEntries(data.volunteering),
+    interests: data.interests?.filter((interest) => interest.trim()),
+    references: visibleEntries(data.references),
+    customSections: data.customSections?.map((section) => ({
+      ...section,
+      entries: visibleEntries(section.entries) ?? [],
+    })),
+  };
+}
+
 /** Renders the selected resume template inside a preview container. */
-function ResumePreview({ data, templateId, pdfLocale }: ResumePreviewProps) {
+function ResumePreview({ data, templateId, resumeLocale }: ResumePreviewProps) {
   const Template = templateMap[templateId] ?? TemplateModern;
 
   return (
@@ -48,8 +82,9 @@ function ResumePreview({ data, templateId, pdfLocale }: ResumePreviewProps) {
       <div
         className={`resume-preview__page resume-preview__page--${templateId}`}
         id="resume-preview"
+        lang={resumeLocale}
       >
-        <Template data={data} pdfLocale={pdfLocale} />
+        <Template data={visibleResume(data)} resumeLocale={resumeLocale} />
       </div>
     </div>
   );

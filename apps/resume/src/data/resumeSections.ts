@@ -1,3 +1,5 @@
+import type { PersonalDetails, ResumeData } from "@/types";
+
 /**
  * How a single entry field is rendered by the content editor.
  *
@@ -20,28 +22,27 @@ export interface FieldDef {
   isWide?: boolean;
 }
 
-/** Keys of ResumeData that hold a repeatable list of entries. */
-export type ListSectionId =
-  | "experience"
-  | "education"
-  | "skills"
-  | "languages"
-  | "projects"
-  | "certifications"
-  | "awards"
-  | "publications"
-  | "courses"
-  | "volunteering"
-  | "references";
+const SECTION_IDS = [
+  "experience",
+  "education",
+  "skills",
+  "languages",
+  "projects",
+  "certifications",
+  "awards",
+  "publications",
+  "courses",
+  "volunteering",
+  "references",
+] as const;
 
-/** Declarative description of one repeatable resume section. */
-export interface ListSectionDef {
-  id: ListSectionId;
+export type ListSectionId = (typeof SECTION_IDS)[number];
+export type SectionEntry<K extends ListSectionId> = NonNullable<ResumeData[K]>[number];
+
+interface ListSectionDef<K extends ListSectionId> {
   titleKey: string;
   fields: FieldDef[];
-  /** Blank entry inserted by the "add" action. */
-  emptyEntry: Record<string, unknown>;
-  /** Fields used, in order, to build the collapsed entry header. */
+  emptyEntry: SectionEntry<K>;
   headerFields: string[];
 }
 
@@ -56,9 +57,9 @@ const DATE_FIELDS: FieldDef[] = [
  * appear in the sidebar. Adding a section here wires up its editor, its blank
  * entry, and its collapsed header without touching any component.
  */
-export const LIST_SECTIONS: ListSectionDef[] = [
-  {
-    id: "experience",
+export const LIST_SECTION_IDS = SECTION_IDS;
+export const LIST_SECTIONS: { [K in ListSectionId]: ListSectionDef<K> } = {
+  experience: {
     titleKey: "sectionTitles.experience",
     headerFields: ["position", "company"],
     emptyEntry: { company: "", position: "" },
@@ -90,8 +91,7 @@ export const LIST_SECTIONS: ListSectionDef[] = [
       },
     ],
   },
-  {
-    id: "education",
+  education: {
     titleKey: "sectionTitles.education",
     headerFields: ["degree", "institution"],
     emptyEntry: { institution: "", degree: "" },
@@ -112,8 +112,7 @@ export const LIST_SECTIONS: ListSectionDef[] = [
       },
     ],
   },
-  {
-    id: "skills",
+  skills: {
     titleKey: "sectionTitles.skills",
     headerFields: ["category"],
     emptyEntry: { category: "", items: [] },
@@ -128,8 +127,7 @@ export const LIST_SECTIONS: ListSectionDef[] = [
       },
     ],
   },
-  {
-    id: "languages",
+  languages: {
     titleKey: "sectionTitles.languages",
     headerFields: ["language", "proficiency"],
     emptyEntry: { language: "", proficiency: "" },
@@ -144,8 +142,7 @@ export const LIST_SECTIONS: ListSectionDef[] = [
       { key: "certificate", kind: "text", labelKey: "editor.certificate", isWide: true },
     ],
   },
-  {
-    id: "projects",
+  projects: {
     titleKey: "sectionTitles.projects",
     headerFields: ["name", "role"],
     emptyEntry: { name: "" },
@@ -171,8 +168,7 @@ export const LIST_SECTIONS: ListSectionDef[] = [
       { key: "link", kind: "text", labelKey: "editor.link", isWide: true },
     ],
   },
-  {
-    id: "certifications",
+  certifications: {
     titleKey: "sectionTitles.certifications",
     headerFields: ["name", "issuer"],
     emptyEntry: { name: "", issuer: "" },
@@ -185,8 +181,7 @@ export const LIST_SECTIONS: ListSectionDef[] = [
       { key: "link", kind: "text", labelKey: "editor.link" },
     ],
   },
-  {
-    id: "awards",
+  awards: {
     titleKey: "sectionTitles.awards",
     headerFields: ["title", "issuer"],
     emptyEntry: { title: "" },
@@ -197,8 +192,7 @@ export const LIST_SECTIONS: ListSectionDef[] = [
       { key: "description", kind: "textarea", labelKey: "editor.description", isWide: true },
     ],
   },
-  {
-    id: "publications",
+  publications: {
     titleKey: "sectionTitles.publications",
     headerFields: ["title", "publisher"],
     emptyEntry: { title: "" },
@@ -210,8 +204,7 @@ export const LIST_SECTIONS: ListSectionDef[] = [
       { key: "description", kind: "textarea", labelKey: "editor.description", isWide: true },
     ],
   },
-  {
-    id: "courses",
+  courses: {
     titleKey: "sectionTitles.courses",
     headerFields: ["name", "institution"],
     emptyEntry: { name: "" },
@@ -222,8 +215,7 @@ export const LIST_SECTIONS: ListSectionDef[] = [
       { key: "description", kind: "textarea", labelKey: "editor.description", isWide: true },
     ],
   },
-  {
-    id: "volunteering",
+  volunteering: {
     titleKey: "sectionTitles.volunteering",
     headerFields: ["role", "organization"],
     emptyEntry: { organization: "", role: "" },
@@ -242,8 +234,7 @@ export const LIST_SECTIONS: ListSectionDef[] = [
       },
     ],
   },
-  {
-    id: "references",
+  references: {
     titleKey: "sectionTitles.references",
     headerFields: ["name", "organization"],
     emptyEntry: { name: "" },
@@ -255,7 +246,7 @@ export const LIST_SECTIONS: ListSectionDef[] = [
       { key: "note", kind: "textarea", labelKey: "editor.note", isWide: true },
     ],
   },
-];
+};
 
 /** Fields of a user-defined section entry, shared by every custom section. */
 export const CUSTOM_ENTRY_FIELDS: FieldDef[] = [
@@ -273,7 +264,7 @@ export const CUSTOM_ENTRY_FIELDS: FieldDef[] = [
 ];
 
 /** Personal-details fields, in the order Europass-style resumes list them. */
-export const PERSONAL_DETAIL_FIELDS: FieldDef[] = [
+export const PERSONAL_DETAIL_FIELDS: (FieldDef & { key: keyof PersonalDetails })[] = [
   { key: "location", kind: "text", labelKey: "fieldLabels.location" },
   { key: "birthDate", kind: "text", labelKey: "fieldLabels.birthDate" },
   { key: "birthPlace", kind: "text", labelKey: "fieldLabels.birthPlace" },

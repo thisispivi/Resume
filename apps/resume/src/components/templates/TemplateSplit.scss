@@ -9,18 +9,18 @@
   .contact-list,
   .contact-link,
   .personal-details {
-    color: #ffffff;
+    color: var(--white);
   }
 
   .personal-details__label {
-    color: rgba(255, 255, 255, 0.62);
+    color: var(--white-alpha-62);
   }
 }
 
 .template-split {
   &__side {
     background: linear-gradient(160deg, var(--color-primary), var(--color-secondary));
-    color: #ffffff;
+    color: var(--white);
     padding: 28px 22px;
     @include flex-col(18px);
   }

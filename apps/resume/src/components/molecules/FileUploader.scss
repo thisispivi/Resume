@@ -58,7 +58,7 @@
       &:hover {
         border-color: var(--border-ghost);
         background: var(--color-surface);
-        box-shadow: 0 0.0625rem 0.25rem rgba(0, 0, 0, 0.06);
+        box-shadow: 0 0.0625rem 0.25rem var(--black-alpha-6);
       }
     }
   }

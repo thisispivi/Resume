@@ -9,14 +9,18 @@ import TextInput from "@/components/atoms/TextInput";
 import Toggle from "@/components/atoms/Toggle";
 import Avatar from "@/components/molecules/Avatar";
 import EntryFields from "@/components/molecules/EntryFields";
-import type { EditableEntry } from "@/components/molecules/EntryFields";
 import EntryList from "@/components/molecules/EntryList";
 import PhotoEditorModal from "@/components/molecules/PhotoEditorModal";
 import { CONTACT_TYPES } from "@/data/contactTypes";
-import { CUSTOM_ENTRY_FIELDS, LIST_SECTIONS, PERSONAL_DETAIL_FIELDS } from "@/data/resumeSections";
-import type { ListSectionId } from "@/data/resumeSections";
-import type { ContactLink, CustomSection, ResumeData } from "@/types";
-import { getCompleteness } from "@/utils/resume";
+import {
+  CUSTOM_ENTRY_FIELDS,
+  LIST_SECTION_IDS,
+  LIST_SECTIONS,
+  PERSONAL_DETAIL_FIELDS,
+} from "@/data/resumeSections";
+import type { ListSectionId, SectionEntry } from "@/data/resumeSections";
+import type { ContactLink, CustomEntry, CustomSection, ResumeData } from "@/types";
+import { getCompleteness, readEntryField } from "@/utils/resume";
 
 interface ContentPanelProps {
   data: ResumeData;
@@ -27,9 +31,9 @@ const EMPTY_CONTACT: ContactLink = { type: "email", value: "" };
 const EMPTY_CUSTOM_SECTION: CustomSection = { title: "", entries: [] };
 
 /** Joins an entry's header fields into the label shown while it is collapsed. */
-const buildHeader = (entry: EditableEntry, keys: string[]) =>
+const buildHeader = (entry: object, keys: string[]) =>
   keys
-    .map((key) => entry[key])
+    .map((key) => readEntryField(entry, key))
     .filter((value): value is string => typeof value === "string" && value.length > 0)
     .join(" · ");
 
@@ -41,17 +45,13 @@ const buildHeader = (entry: EditableEntry, keys: string[]) =>
  */
 function ContentPanel({ data, onChange }: ContentPanelProps) {
   const { t } = useTranslation();
-  const [pendingPhoto, setPendingPhoto] = useState<File | null>(null);
+  const [photo, setPhoto] = useState<{ file: File; id: number; isOpen: boolean } | null>(null);
   const photoInputRef = useRef<HTMLInputElement>(null);
 
   const completeness = getCompleteness(data);
 
   const updateField = <K extends keyof ResumeData>(key: K, value: ResumeData[K]) => {
     onChange({ ...data, [key]: value });
-  };
-
-  const updateSection = (id: ListSectionId, entries: EditableEntry[]) => {
-    onChange({ ...data, [id]: entries } as ResumeData);
   };
 
   const updatePersonalDetail = (key: string, value: unknown) => {
@@ -64,13 +64,47 @@ function ContentPanel({ data, onChange }: ContentPanelProps) {
   const handlePhotoSelect = (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0] ?? null;
     event.target.value = "";
-    if (file) setPendingPhoto(file);
+    if (file) setPhoto((current) => ({ file, id: (current?.id ?? 0) + 1, isOpen: true }));
   };
 
   const contactOptions = CONTACT_TYPES.map((config) => ({
     value: config.type,
     label: t(config.labelKey, config.fallbackLabel),
   }));
+
+  const sectionLabel = (kind: "add" | "empty", id: ListSectionId) => t(`editor.${kind}.${id}`);
+
+  const renderListSection = <K extends ListSectionId>(id: K) => {
+    const section = LIST_SECTIONS[id];
+    const sectionData: { [Key in ListSectionId]?: SectionEntry<Key>[] } = data;
+    const entries = sectionData[id] ?? [];
+
+    return (
+      <CollapsibleSection badge={entries.length} key={id} title={t(section.titleKey)}>
+        {id === "references" ? (
+          <div className="content-panel__inline-toggle">
+            <Toggle
+              isChecked={data.referencesOnRequest ?? false}
+              label={t("editor.referencesOnRequest")}
+              onChange={() => updateField("referencesOnRequest", !data.referencesOnRequest)}
+            />
+          </div>
+        ) : null}
+
+        <EntryList<SectionEntry<K>>
+          addLabel={sectionLabel("add", id)}
+          emptyEntry={section.emptyEntry}
+          emptyMessage={sectionLabel("empty", id)}
+          entries={entries}
+          getHeader={(entry) => buildHeader(entry, section.headerFields)}
+          onChange={(next) => onChange({ ...data, [id]: next })}
+          renderFields={(entry, onFieldChange) => (
+            <EntryFields entry={entry} fields={section.fields} onChange={onFieldChange} />
+          )}
+        />
+      </CollapsibleSection>
+    );
+  };
 
   return (
     <div className="content-panel">
@@ -82,7 +116,7 @@ function ContentPanel({ data, onChange }: ContentPanelProps) {
         <div className="content-panel__progress-track">
           <div
             className="content-panel__progress-bar"
-            style={{ width: `${String(completeness)}%` }}
+            style={{ transform: `scaleX(${String(completeness / 100)})` }}
           />
         </div>
       </div>
@@ -141,13 +175,13 @@ function ContentPanel({ data, onChange }: ContentPanelProps) {
       </CollapsibleSection>
 
       <CollapsibleSection badge={data.contact.length} title={t("sectionTitles.contact")}>
-        <EntryList<EditableEntry>
+        <EntryList<ContactLink>
           addLabel={t("editor.addContact")}
-          emptyEntry={EMPTY_CONTACT as unknown as EditableEntry}
+          emptyEntry={EMPTY_CONTACT}
           emptyMessage={t("editor.emptyContact")}
-          entries={data.contact as unknown as EditableEntry[]}
+          entries={data.contact}
           getHeader={(entry) => buildHeader(entry, ["value", "label"])}
-          onChange={(entries) => updateField("contact", entries as unknown as ContactLink[])}
+          onChange={(entries) => updateField("contact", entries)}
           renderFields={(entry, onFieldChange) => (
             <div className="entry-fields">
               <div className="entry-fields__field">
@@ -155,14 +189,14 @@ function ContentPanel({ data, onChange }: ContentPanelProps) {
                   label={t("editor.contactType")}
                   onChange={(value) => onFieldChange("type", value)}
                   options={contactOptions}
-                  value={typeof entry.type === "string" ? entry.type : "email"}
+                  value={entry.type}
                 />
               </div>
               <div className="entry-fields__field">
                 <TextInput
                   label={t("editor.contactValue")}
                   onChange={(event) => onFieldChange("value", event.target.value)}
-                  value={typeof entry.value === "string" ? entry.value : ""}
+                  value={entry.value}
                 />
               </div>
               {entry.type === "custom" ? (
@@ -171,7 +205,7 @@ function ContentPanel({ data, onChange }: ContentPanelProps) {
                     label={t("editor.contactLabel")}
                     onChange={(event) => onFieldChange("label", event.target.value)}
                     placeholder={t("editor.contactLabelPlaceholder")}
-                    value={typeof entry.label === "string" ? entry.label : ""}
+                    value={entry.label ?? ""}
                   />
                 </div>
               ) : null}
@@ -182,41 +216,13 @@ function ContentPanel({ data, onChange }: ContentPanelProps) {
 
       <CollapsibleSection title={t("editor.details")}>
         <EntryFields
-          entry={(data.personalDetails ?? {}) as EditableEntry}
+          entry={data.personalDetails ?? {}}
           fields={PERSONAL_DETAIL_FIELDS}
           onChange={updatePersonalDetail}
         />
       </CollapsibleSection>
 
-      {LIST_SECTIONS.map((section) => {
-        const entries = (data[section.id] ?? []) as unknown as EditableEntry[];
-
-        return (
-          <CollapsibleSection badge={entries.length} key={section.id} title={t(section.titleKey)}>
-            {section.id === "references" ? (
-              <div className="content-panel__inline-toggle">
-                <Toggle
-                  isChecked={data.referencesOnRequest ?? false}
-                  label={t("editor.referencesOnRequest")}
-                  onChange={() => updateField("referencesOnRequest", !data.referencesOnRequest)}
-                />
-              </div>
-            ) : null}
-
-            <EntryList<EditableEntry>
-              addLabel={t(`editor.add.${section.id}`)}
-              emptyEntry={section.emptyEntry}
-              emptyMessage={t(`editor.empty.${section.id}`)}
-              entries={entries}
-              getHeader={(entry) => buildHeader(entry, section.headerFields)}
-              onChange={(next) => updateSection(section.id, next)}
-              renderFields={(entry, onFieldChange) => (
-                <EntryFields entry={entry} fields={section.fields} onChange={onFieldChange} />
-              )}
-            />
-          </CollapsibleSection>
-        );
-      })}
+      {LIST_SECTION_IDS.map(renderListSection)}
 
       <CollapsibleSection badge={data.interests?.length ?? 0} title={t("sectionTitles.interests")}>
         <div className="entry-fields">
@@ -236,15 +242,13 @@ function ContentPanel({ data, onChange }: ContentPanelProps) {
         badge={data.customSections?.length ?? 0}
         title={t("editor.customSections")}
       >
-        <EntryList<EditableEntry>
+        <EntryList<CustomSection>
           addLabel={t("editor.addCustomSection")}
-          emptyEntry={EMPTY_CUSTOM_SECTION as unknown as EditableEntry}
+          emptyEntry={EMPTY_CUSTOM_SECTION}
           emptyMessage={t("editor.emptyCustomSections")}
-          entries={(data.customSections ?? []) as unknown as EditableEntry[]}
+          entries={data.customSections ?? []}
           getHeader={(entry) => buildHeader(entry, ["title"])}
-          onChange={(entries) =>
-            updateField("customSections", entries as unknown as CustomSection[])
-          }
+          onChange={(entries) => updateField("customSections", entries)}
           renderFields={(entry, onFieldChange) => (
             <div className="entry-fields">
               <div className="entry-fields__field entry-fields__field--wide">
@@ -252,15 +256,15 @@ function ContentPanel({ data, onChange }: ContentPanelProps) {
                   label={t("editor.sectionTitle")}
                   onChange={(event) => onFieldChange("title", event.target.value)}
                   placeholder={t("editor.sectionTitlePlaceholder")}
-                  value={typeof entry.title === "string" ? entry.title : ""}
+                  value={entry.title}
                 />
               </div>
               <div className="entry-fields__field entry-fields__field--wide">
-                <EntryList<EditableEntry>
+                <EntryList<CustomEntry>
                   addLabel={t("editor.addEntry")}
                   emptyEntry={{ title: "" }}
                   emptyMessage={t("editor.emptyCustomEntries")}
-                  entries={Array.isArray(entry.entries) ? (entry.entries as EditableEntry[]) : []}
+                  entries={entry.entries}
                   getHeader={(nested) => buildHeader(nested, ["title", "subtitle"])}
                   onChange={(nested) => onFieldChange("entries", nested)}
                   renderFields={(nested, onNestedChange) => (
@@ -277,14 +281,15 @@ function ContentPanel({ data, onChange }: ContentPanelProps) {
         />
       </CollapsibleSection>
 
-      {pendingPhoto ? (
+      {photo ? (
         <PhotoEditorModal
-          image={pendingPhoto}
-          isOpen
-          onCancel={() => setPendingPhoto(null)}
+          image={photo.file}
+          isOpen={photo.isOpen}
+          key={photo.id}
+          onCancel={() => setPhoto({ ...photo, isOpen: false })}
           onSave={(dataUrl) => {
             updateField("photo", dataUrl);
-            setPendingPhoto(null);
+            setPhoto({ ...photo, isOpen: false });
           }}
         />
       ) : null}

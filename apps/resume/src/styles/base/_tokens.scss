@@ -2,23 +2,6 @@
 
 :root {
   --font-sans: #{$font-sans};
-  --font-mono: #{$font-mono};
-
-  --space-1: #{$space-1};
-  --space-2: #{$space-2};
-  --space-3: #{$space-3};
-  --space-4: #{$space-4};
-  --space-5: #{$space-5};
-  --space-6: #{$space-6};
-  --space-7: #{$space-7};
-  --space-8: #{$space-8};
-
-  --radius-xs: #{$radius-xs};
-  --radius-sm: #{$radius-sm};
-  --radius-md: #{$radius-md};
-  --radius-lg: #{$radius-lg};
-  --radius-xl: #{$radius-xl};
-  --radius-full: #{$radius-full};
 
   --color-primary: #0f4c5c;
   --color-secondary: #2f6690;
@@ -27,17 +10,60 @@
   --color-surface: #ffffff;
   --color-text: #1f2937;
 
+  // Fixed colors and alpha variants used in either theme.
+  --black: #000;
+  --black-alpha-10: rgba(0, 0, 0, 0.1);
+  --black-alpha-12: rgba(0, 0, 0, 0.12);
+  --black-alpha-15: rgba(0, 0, 0, 0.15);
+  --black-alpha-18: rgba(0, 0, 0, 0.18);
+  --black-alpha-20: rgba(0, 0, 0, 0.2);
+  --black-alpha-22: rgba(0, 0, 0, 0.22);
+  --black-alpha-35: rgba(0, 0, 0, 0.35);
+  --black-alpha-45: rgba(0, 0, 0, 0.45);
+  --black-alpha-6: rgba(0, 0, 0, 0.06);
+  --black-alpha-8: rgba(0, 0, 0, 0.08);
+  --danger: #dc2626;
+  --error-text-dark: #fca5a5;
+  --error-text-light: #b91c1c;
+  --slate-200: #e2e8f0;
+  --slate-900-alpha-22: rgba(15, 23, 42, 0.22);
+  --slate-900-alpha-6: rgba(15, 23, 42, 0.06);
+  --white: #fff;
+  --white-alpha-10: rgba(255, 255, 255, 0.1);
+  --white-alpha-15: rgba(255, 255, 255, 0.15);
+  --white-alpha-25: rgba(255, 255, 255, 0.25);
+  --white-alpha-30: rgba(255, 255, 255, 0.3);
+  --white-alpha-50: rgba(255, 255, 255, 0.5);
+  --white-alpha-60: rgba(255, 255, 255, 0.6);
+  --white-alpha-62: rgba(255, 255, 255, 0.62);
+  --white-alpha-76: rgba(255, 255, 255, 0.76);
+  --white-alpha-84: rgba(255, 255, 255, 0.84);
+  --white-alpha-86: rgba(255, 255, 255, 0.86);
+
   // Fixed app brand color (matches the logo) — independent of the selected resume palette
   --brand-primary: #0f4c5c;
 
   // Palette primary, adjusted to stay readable as UI text (see dark override below)
   --color-primary-ink: var(--color-primary);
 
+  // Shadows
+  --shadow-soft: 0 0.25rem 1.5rem rgba(15, 23, 42, 0.08);
+  --shadow-light: rgba(15, 23, 42, 0.06);
+  --shadow-lighter: rgba(15, 23, 42, 0.04);
+  --shadow-elevated: 0 0.75rem 2.5rem rgba(15, 23, 42, 0.15);
+
+  // App background
+  --app-gradient-end: #e7ecf3;
+  --app-gradient-overlay: rgba(255, 255, 255, 0.85);
+}
+
+:root,
+[data-theme="light"] {
   // Ink – text variants
   --ink: #111827;
   --ink-secondary: rgba(15, 23, 42, 0.72);
-  --ink-muted: rgba(15, 23, 42, 0.56);
-  --ink-hint: rgba(15, 23, 42, 0.48);
+  --ink-muted: rgba(15, 23, 42, 0.74);
+  --ink-hint: rgba(15, 23, 42, 0.7);
   --ink-tag: rgba(15, 23, 42, 0.8);
 
   // Borders
@@ -46,37 +72,26 @@
   --border-lighter: rgba(15, 23, 42, 0.05);
   --border-ghost: rgba(15, 23, 42, 0.16);
 
-  // Shadows
-  --shadow-soft: 0 0.25rem 1.5rem rgba(15, 23, 42, 0.08);
-  --shadow-medium: 0 0.5rem 2rem rgba(15, 23, 42, 0.12);
-  --shadow-strong: rgba(15, 23, 42, 0.18);
-  --shadow-light: rgba(15, 23, 42, 0.06);
-  --shadow-lighter: rgba(15, 23, 42, 0.04);
-  --shadow-elevated: 0 0.75rem 2.5rem rgba(15, 23, 42, 0.15);
-
   // Fills
   --fill-subtle: rgba(15, 23, 42, 0.04);
   --fill-tag: rgba(15, 23, 42, 0.06);
+  --creative-tag-fill: var(--fill-tag);
   --fill-ring: rgba(15, 23, 42, 0.4);
   --fill-hover: rgba(15, 23, 42, 0.03);
-
-  // App background
-  --app-gradient-end: #e7ecf3;
-  --app-gradient-overlay: rgba(255, 255, 255, 0.85);
 }
 
 [data-theme="dark"] {
   --color-background: #0f172a;
   --color-surface: #1e293b;
-  --color-text: #e2e8f0;
+  --color-text: var(--slate-200);
 
   // Lightened so even a near-black bold-palette primary clears WCAG AA here
   --color-primary-ink: color-mix(in srgb, var(--color-primary), #fff 55%);
 
-  --ink: #e2e8f0;
+  --ink: var(--slate-200);
   --ink-secondary: rgba(226, 232, 240, 0.8);
-  --ink-muted: rgba(226, 232, 240, 0.62);
-  --ink-hint: rgba(226, 232, 240, 0.52);
+  --ink-muted: rgba(226, 232, 240, 0.76);
+  --ink-hint: rgba(226, 232, 240, 0.7);
   --ink-tag: rgba(226, 232, 240, 0.85);
 
   --border: rgba(226, 232, 240, 0.1);
@@ -85,8 +100,6 @@
   --border-ghost: rgba(226, 232, 240, 0.16);
 
   --shadow-soft: 0 0.25rem 1.5rem rgba(0, 0, 0, 0.25);
-  --shadow-medium: 0 0.5rem 2rem rgba(0, 0, 0, 0.35);
-  --shadow-strong: rgba(0, 0, 0, 0.4);
   --shadow-light: rgba(0, 0, 0, 0.2);
   --shadow-lighter: rgba(0, 0, 0, 0.15);
   --shadow-elevated: 0 0.75rem 2.5rem rgba(0, 0, 0, 0.4);

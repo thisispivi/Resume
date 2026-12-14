@@ -34,33 +34,23 @@
     &:hover {
       background: linear-gradient(
         180deg,
-        color-mix(in srgb, var(--border-ghost), #000 5%) 0%,
-        color-mix(in srgb, var(--border-ghost), #000 8%) 100%
+        color-mix(in srgb, var(--border-ghost), var(--black) 5%) 0%,
+        color-mix(in srgb, var(--border-ghost), var(--black) 8%) 100%
       );
     }
 
     &--on {
-      background: linear-gradient(
-        180deg,
-        color-mix(in srgb, var(--color-primary), #fff 12%) 0%,
-        var(--color-primary) 100%
-      );
-      box-shadow: 0 0.125rem 0.5rem -0.0625rem
-        color-mix(in srgb, var(--color-primary), transparent 50%);
-
+      &,
       &:hover {
-        background: linear-gradient(
-          180deg,
-          color-mix(in srgb, var(--color-primary), #fff 18%) 0%,
-          color-mix(in srgb, var(--color-primary), #000 5%) 100%
-        );
+        background: var(--color-primary-ink);
       }
 
       .toggle__thumb {
+        background: var(--color-surface);
         transform: translateX(1.125rem);
         box-shadow:
-          0 0.0625rem 0.25rem rgba(0, 0, 0, 0.2),
-          0 0.0625rem 0.0625rem rgba(0, 0, 0, 0.08);
+          0 0.0625rem 0.25rem var(--black-alpha-20),
+          0 0.0625rem 0.0625rem var(--black-alpha-8);
       }
     }
   }
@@ -72,10 +62,10 @@
     width: 1.125rem;
     height: 1.125rem;
     border-radius: 50%;
-    background: #ffffff;
+    background: var(--white);
     box-shadow:
-      0 0.0625rem 0.1875rem rgba(0, 0, 0, 0.15),
-      0 0.0625rem 0.0625rem rgba(0, 0, 0, 0.06);
+      0 0.0625rem 0.1875rem var(--black-alpha-15),
+      0 0.0625rem 0.0625rem var(--black-alpha-6);
     transition:
       transform $duration-normal $ease-out,
       box-shadow $duration-normal $ease-out;

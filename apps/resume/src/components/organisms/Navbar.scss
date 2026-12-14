@@ -70,7 +70,7 @@
     display: flex;
     gap: $space-2;
     font-size: $fs-xs;
-    color: var(--color-text-muted);
+    color: var(--ink-muted);
 
     a {
       color: inherit;
@@ -146,7 +146,7 @@
     border: none;
     border-radius: $radius-sm;
     background: var(--brand-primary);
-    color: #ffffff;
+    color: var(--white);
     font-family: inherit;
     font-size: $fs-base;
     font-weight: $fw-semibold;
@@ -172,52 +172,5 @@
       padding: 0 $space-3;
       font-size: $fs-sm;
     }
-  }
-}
-
-// ── Language dropdown menu ──
-.navbar-lang-menu {
-  z-index: $z-navbar + 10;
-  padding: $space-1 0;
-  background: var(--color-surface);
-  border: 0.0625rem solid var(--border-light);
-  border-radius: $radius-md;
-  box-shadow:
-    0 0.5rem 1.5rem -0.25rem rgba(0, 0, 0, 0.12),
-    0 0.25rem 0.5rem -0.125rem rgba(0, 0, 0, 0.06);
-  list-style: none;
-  margin: 0;
-  min-width: 10rem;
-  animation: slide-down $duration-normal $ease-out both;
-
-  &__item {
-    display: flex;
-    align-items: center;
-    gap: $space-2;
-    padding: $space-2 $space-3;
-    font-size: $fs-md;
-    color: var(--color-text);
-    cursor: pointer;
-    @include transition(background, color);
-
-    &:hover {
-      background: var(--fill-subtle);
-      color: var(--ink);
-    }
-
-    &--active {
-      color: var(--color-primary-ink);
-      font-weight: $fw-medium;
-      background: color-mix(in srgb, var(--color-primary), transparent 94%);
-
-      &:hover {
-        background: color-mix(in srgb, var(--color-primary), transparent 90%);
-      }
-    }
-  }
-
-  &__flag {
-    font-size: $fs-lg;
-    line-height: 1;
   }
 }

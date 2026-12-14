@@ -1,0 +1,310 @@
+import { startTransition, useCallback, useEffect, useMemo, useState } from "react";
+import type { CSSProperties } from "react";
+import { useTranslation } from "react-i18next";
+import rawData from "@/assets/template/data.json";
+import type { WorkspaceTab } from "@/data/workspaceTabs";
+import { THEME_PALETTES } from "@/data/palettes";
+import { TEMPLATE_OPTIONS } from "@/data/templates";
+import { GOOGLE_FONTS, loadGoogleFont, buildFontFamily } from "@/data/fonts";
+import type { GoogleFont } from "@/data/fonts";
+import { DEFAULT_LOCALE } from "@/i18n";
+import {
+  clearPersistedState,
+  readPersistedState,
+  savePersistedState,
+} from "@/context/resumeBuilderStorage";
+import type { PersistedBuilderState } from "@/context/resumeBuilderStorage";
+import { useTheme } from "@/context/useTheme";
+import type { ResumeData, ResumeDataMap, TemplateId, ThemeColors, ThemePalette } from "@/types";
+import {
+  buildBlankResumeData,
+  buildPdfFileName,
+  buildResumeTemplate,
+  downloadJsonFile,
+  getFirstLocale,
+} from "@/utils/resume";
+import { validateResumeDataMap } from "@/utils/validateResumeData";
+
+const bundledResume = validateResumeDataMap(rawData);
+if (!bundledResume.data) throw new Error("The bundled resume data is invalid.");
+const DEFAULT_DATA = bundledResume.data;
+
+/** Delay before persisting to localStorage, so typing does not write on every keystroke. */
+const PERSIST_DELAY_MS = 400;
+
+function primaryTagFill(primary: string) {
+  const match = /^#([\da-f]{2})([\da-f]{2})([\da-f]{2})$/i.exec(primary);
+  if (!match) return undefined;
+  const channels = match.slice(1).map((hex) => Number.parseInt(hex, 16));
+  return `rgba(${channels.join(", ")}, 0.12)`;
+}
+
+const DEFAULT_FONT = GOOGLE_FONTS[0];
+
+export function useResumeBuilder() {
+  const { t, i18n } = useTranslation();
+  const [initialState] = useState(readPersistedState);
+  const initialDataMap = initialState.resumeDataMap ?? DEFAULT_DATA;
+
+  const [resumeDataMap, setResumeDataMap] = useState<ResumeDataMap>(initialDataMap);
+  const [resumeLocale, setResumeLocale] = useState<string>(
+    initialState.resumeLocale ?? getFirstLocale(initialDataMap, DEFAULT_LOCALE),
+  );
+  const [templateId, setTemplateId] = useState<TemplateId>(initialState.templateId ?? "modern");
+  const [paletteId, setPaletteId] = useState(initialState.paletteId ?? THEME_PALETTES[0].id);
+  const [colors, setColors] = useState<ThemeColors>(
+    initialState.colors ?? THEME_PALETTES[0].colors,
+  );
+  const [resumeFont, setResumeFont] = useState<GoogleFont>(initialState.resumeFont ?? DEFAULT_FONT);
+  const [isResumeDark, setIsResumeDark] = useState(initialState.isResumeDark ?? false);
+
+  const [workspaceTab, setWorkspaceTab] = useState<WorkspaceTab>("content");
+  const [isPreviewVisible, setIsPreviewVisible] = useState(false);
+  const [uploadErrorKey, setUploadErrorKey] = useState<
+    "uploadErrorInvalid" | "uploadErrorInvalidLocale" | null
+  >(null);
+  const uploadError = uploadErrorKey ? t(uploadErrorKey) : null;
+  const [hasStorageError, setHasStorageError] = useState(false);
+  const [hasPdfExportError, setHasPdfExportError] = useState(false);
+  const [isDownloading, setIsDownloading] = useState(false);
+  const [isFontLoading, setIsFontLoading] = useState(false);
+  const [prevFont, setPrevFont] = useState<GoogleFont | null>(null);
+  const [isStartOpen, setIsStartOpen] = useState(() => !initialState.resumeDataMap);
+
+  const { isDark, toggleDark } = useTheme();
+  const appLocale = i18n.language;
+
+  // Flag loading as soon as the font changes, before the async load effect below runs.
+  if (resumeFont !== prevFont) {
+    setPrevFont(resumeFont);
+    setIsFontLoading(true);
+  }
+
+  useEffect(() => {
+    void loadGoogleFont(resumeFont).then(() => setIsFontLoading(false));
+  }, [resumeFont]);
+
+  const availableLocales = useMemo(() => Object.keys(resumeDataMap), [resumeDataMap]);
+
+  const activeResumeLocale = availableLocales.includes(resumeLocale)
+    ? resumeLocale
+    : getFirstLocale(resumeDataMap, DEFAULT_LOCALE);
+
+  const resumeData = resumeDataMap[activeResumeLocale] ?? resumeDataMap[availableLocales[0]];
+
+  useEffect(() => {
+    const state: PersistedBuilderState = {
+      resumeDataMap,
+      resumeLocale: activeResumeLocale,
+      templateId,
+      paletteId,
+      colors,
+      isResumeDark,
+      resumeFont,
+    };
+    const timer = window.setTimeout(() => {
+      setHasStorageError(!savePersistedState(state));
+    }, PERSIST_DELAY_MS);
+
+    return () => window.clearTimeout(timer);
+  }, [activeResumeLocale, colors, isResumeDark, paletteId, resumeDataMap, resumeFont, templateId]);
+
+  // Set on :root (not .app) so portaled dropdowns/modals inherit the palette too
+  useEffect(() => {
+    const root = document.documentElement.style;
+    root.setProperty("--color-primary", colors.primary);
+    root.setProperty("--color-secondary", colors.secondary);
+    root.setProperty("--color-accent", colors.accent);
+  }, [colors]);
+
+  const pdfThemeStyle = {
+    "--color-primary": colors.primary,
+    "--creative-tag-fill": primaryTagFill(colors.primary),
+    "--color-secondary": colors.secondary,
+    "--color-accent": colors.accent,
+    "--color-background": isResumeDark ? undefined : colors.background,
+    "--color-surface": isResumeDark ? undefined : colors.surface,
+    "--color-text": isResumeDark ? undefined : colors.text,
+    "--font-sans": buildFontFamily(resumeFont),
+  } as CSSProperties;
+
+  const importJson = useCallback(async (file: File | null) => {
+    if (!file) return false;
+    try {
+      const parsed: unknown = JSON.parse(await file.text());
+      const validation = validateResumeDataMap(parsed);
+      if (validation.errors.length > 0 || !validation.data) {
+        setUploadErrorKey(
+          validation.hasInvalidLocale ? "uploadErrorInvalidLocale" : "uploadErrorInvalid",
+        );
+        return false;
+      }
+      setUploadErrorKey(null);
+      setResumeDataMap(validation.data);
+      setResumeLocale(getFirstLocale(validation.data, DEFAULT_LOCALE));
+      return true;
+    } catch (error) {
+      console.error("Failed to parse uploaded JSON:", error);
+      setUploadErrorKey("uploadErrorInvalid");
+      return false;
+    }
+  }, []);
+
+  const handleResumeChange = useCallback(
+    (updated: ResumeData) => {
+      setResumeDataMap((prev) => ({ ...prev, [activeResumeLocale]: updated }));
+    },
+    [activeResumeLocale],
+  );
+
+  const handlePaletteChange = useCallback((palette: ThemePalette) => {
+    setPaletteId(palette.id);
+    setColors(palette.colors);
+  }, []);
+
+  const handleColorsChange = useCallback((nextColors: ThemeColors) => {
+    setPaletteId("custom");
+    setColors(nextColors);
+  }, []);
+
+  const handleAddLocale = useCallback(
+    (locale: string) => {
+      if (!locale || resumeDataMap[locale]) return;
+      setResumeDataMap((prev) => ({
+        ...prev,
+        [locale]: structuredClone(prev[activeResumeLocale] ?? buildBlankResumeData()),
+      }));
+      setResumeLocale(locale);
+    },
+    [activeResumeLocale, resumeDataMap],
+  );
+
+  const handleRemoveLocale = useCallback(
+    (locale: string) => {
+      if (Object.keys(resumeDataMap).length <= 1) return;
+
+      const next = { ...resumeDataMap };
+      delete next[locale];
+      setResumeDataMap(next);
+      setResumeLocale(getFirstLocale(next, DEFAULT_LOCALE));
+    },
+    [resumeDataMap],
+  );
+
+  const handleReset = useCallback(() => {
+    setHasStorageError(!clearPersistedState());
+    setUploadErrorKey(null);
+    setResumeDataMap(DEFAULT_DATA);
+    setResumeLocale(getFirstLocale(DEFAULT_DATA, DEFAULT_LOCALE));
+    setIsStartOpen(true);
+  }, []);
+
+  const handleStartBlank = useCallback(() => {
+    const blankLocale = getFirstLocale(resumeDataMap, DEFAULT_LOCALE);
+    setResumeDataMap({ [blankLocale]: buildBlankResumeData() });
+    setResumeLocale(blankLocale);
+    setUploadErrorKey(null);
+    setIsStartOpen(false);
+    setWorkspaceTab("content");
+  }, [resumeDataMap]);
+
+  const handleUseExample = useCallback(() => {
+    setUploadErrorKey(null);
+    setIsStartOpen(false);
+  }, []);
+
+  const handleStartImport = useCallback(
+    async (file: File | null) => {
+      if (await importJson(file)) setIsStartOpen(false);
+    },
+    [importJson],
+  );
+
+  const handleDownloadPdf = useCallback(async () => {
+    setHasPdfExportError(false);
+    setIsDownloading(true);
+    try {
+      const { generateResumePdf } = await import("@/utils/pdf");
+      await generateResumePdf({
+        elementId: "resume-preview",
+        fileName: buildPdfFileName(resumeData?.name ?? ""),
+      });
+    } catch (error) {
+      console.error("PDF generation failed:", error);
+      setHasPdfExportError(true);
+    } finally {
+      setIsDownloading(false);
+    }
+  }, [resumeData]);
+
+  const handleSelectTab = useCallback((tab: WorkspaceTab) => {
+    startTransition(() => {
+      setWorkspaceTab(tab);
+      setIsPreviewVisible(false);
+    });
+  }, []);
+
+  return {
+    activeResumeLocale,
+    dismissPdfExportError: () => setHasPdfExportError(false),
+    hasPdfExportError,
+    hasStorageError,
+    isPreviewVisible,
+    resumeData,
+    onResumeChange: handleResumeChange,
+    templateId,
+    navbar: {
+      appLocale,
+      isDark,
+      isDownloading,
+      onAppLocaleChange: (locale: string) => void i18n.changeLanguage(locale),
+      onDownloadPdf: () => void handleDownloadPdf(),
+      onToggleDark: toggleDark,
+    },
+    designPanel: {
+      colors,
+      fontFamily: resumeFont.family,
+      isResumeDark,
+      onColorsChange: handleColorsChange,
+      onFontChange: setResumeFont,
+      onPaletteChange: handlePaletteChange,
+      onTemplateChange: setTemplateId,
+      onToggleResumeDark: () => setIsResumeDark((prev) => !prev),
+      paletteId,
+      palettes: THEME_PALETTES,
+      templateId,
+      templates: TEMPLATE_OPTIONS,
+    },
+    exportPanel: {
+      availableLocales,
+      onAddLocale: handleAddLocale,
+      onDownloadData: () => downloadJsonFile(resumeDataMap, "resume-data.json"),
+      onDownloadTemplate: () => downloadJsonFile(buildResumeTemplate(), "resume-template.json"),
+      onResumeLocaleChange: setResumeLocale,
+      onRemoveLocale: handleRemoveLocale,
+      onReset: handleReset,
+      onUploadData: (file: File | null) => void importJson(file),
+      resumeLocale: activeResumeLocale,
+      uploadError,
+    },
+    workspace: {
+      activeTab: workspaceTab,
+      isHiddenOnMobile: isPreviewVisible,
+      onTabChange: handleSelectTab,
+    },
+    previewStage: { isFontLoading, isResumeDark, themeStyle: pdfThemeStyle },
+    mobileNav: {
+      activeTab: workspaceTab,
+      isPreviewVisible,
+      onSelectPreview: () => setIsPreviewVisible(true),
+      onSelectTab: handleSelectTab,
+    },
+    startModal: {
+      isOpen: isStartOpen,
+      onImport: (file: File | null) => void handleStartImport(file),
+      onStartBlank: handleStartBlank,
+      onUseExample: handleUseExample,
+      uploadError,
+    },
+  };
+}

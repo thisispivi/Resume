@@ -73,10 +73,12 @@ You need [Node.js](https://nodejs.org/) 24 (the version CI uses) and [pnpm](http
 
 ```bash
 git clone https://github.com/thisispivi/Resume.git
-cd Resume/resume
-pnpm install
+cd Resume
+pnpm install --frozen-lockfile
 pnpm dev
 ```
+
+The development server listens on localhost by default. Run `pnpm dev:lan` from the repository root when testing on a phone on your local network.
 
 To build and preview the production version:
 
@@ -89,10 +91,11 @@ pnpm preview
 
 ## Development checks
 
-Run the full quality gate from the repository root before pushing:
+Install the Chromium browser used by the end-to-end tests, then run the checks from the repository root.
 
 ```bash
-pnpm lint && pnpm format:check && pnpm knip && pnpm selfcheck && pnpm build && pnpm audit
+pnpm --filter resume exec playwright install chromium --only-shell
+pnpm lint && pnpm format:check && pnpm knip && pnpm selfcheck && pnpm test && pnpm build && pnpm audit && pnpm peers check && pnpm test:e2e
 ```
 
 | Script              | Description                                |
@@ -105,21 +108,17 @@ pnpm lint && pnpm format:check && pnpm knip && pnpm selfcheck && pnpm build && p
 | `pnpm format`       | Format code with Prettier                  |
 | `pnpm format:check` | Verify formatting without writing          |
 | `pnpm selfcheck`    | Run the date parsing/formatting assertions |
+| `pnpm test`         | Run the Vitest unit tests                  |
+| `pnpm test:e2e`     | Run the Playwright browser tests           |
 
 ### Continuous integration
 
-`.github/workflows/ci.yml` runs on every push to `main`, on every pull request, and on demand. It runs the dependency audit, the peer dependency check, the format check, lint, Knip, the date self-check, and finally the type-check and build.
+When enabled, `.github/workflows/ci.yml` runs on pushes to `main`, on pull requests, and on demand. It audits dependencies and checks peer dependencies, formatting, lint, unused code, date parsing, unit tests, the production build, and the Chromium browser tests.
 
 `.github/dependabot.yml` opens grouped dependency PRs every week, and every month for the actions themselves, and CI has to pass on each one. Two majors are held back on purpose:
 
 - ESLint 10: `eslint-plugin-react@7.37.5` crashes on it (`contextOrFilename.getFilename is not a function`).
 - TypeScript 7: `typescript-eslint` [does not support the TS 7 compiler yet](https://github.com/typescript-eslint/typescript-eslint/issues/10940). `tsc` passes, but `pnpm lint` refuses to run.
-
-### Accepted advisory
-
-`pnpm audit` reports one high-severity finding it cannot fix, so `pnpm-workspace.yaml` ignores it under `auditConfig.ignoreGhsas`, with the reasoning inline.
-
-[GHSA-mh99-v99m-4gvg](https://github.com/advisories/GHSA-mh99-v99m-4gvg) is a DoS in `brace-expansion`. The vulnerable 1.x copy arrives only through `minimatch@3`, which both `eslint@9` and `eslint-plugin-react@7.37.5` hard-depend on. No patched 1.x exists (`1.1.16` is the head of `maintenance-v1`), and `brace-expansion@5` changed its CommonJS export from a function to an object, so forcing it with an override makes `minimatch@3` throw. The package is dev-only: `pnpm audit --prod` is clean and the package never reaches `dist/`. The ignore can go once `eslint-plugin-react` supports ESLint 10, which pulls in `minimatch@10` and the patched `brace-expansion@5` with it.
 
 ## Deployment
 
@@ -190,8 +189,9 @@ triages them.
 │       │   │   └── template/data.json    # Bundled example resume
 │       │   ├── components/
 │       │   │   ├── atoms/       # Button, CollapsibleSection, MonthInput, StringListInput, …
-│       │   │   ├── molecules/   # EntryList, EntryFields, TemplateGallery, ResumeExtraSections, …
+│       │   │   ├── molecules/   # EntryList, EntryFields, TemplateGallery, …
 │       │   │   ├── organisms/   # Navbar, Workspace, ContentPanel, DesignPanel, ExportPanel, PreviewStage
+│       │   │   ├── resume/      # Shared resume sections
 │       │   │   └── templates/   # 15 resume templates
 │       │   ├── context/         # Theme context (dark mode)
 │       │   ├── data/            # Palettes, fonts, templates, contact types, section registry

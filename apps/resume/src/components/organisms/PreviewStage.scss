@@ -69,7 +69,7 @@
     min-height: 0;
     overflow: auto;
     display: flex;
-    justify-content: center;
+    justify-content: safe center;
     padding: $space-6 $space-4 $space-8;
 
     @include below($bp-md) {
@@ -77,10 +77,16 @@
     }
   }
 
-  // Scaled down to fit; height is pre-multiplied so no dead space is left below.
-  &__scaler {
-    transform-origin: top center;
+  &__sizer {
+    position: relative;
     flex-shrink: 0;
+    overflow: clip;
+  }
+
+  &__scaler {
+    position: absolute;
+    inset: 0 auto auto 0;
+    transform-origin: top left;
   }
 
   &__guides {
@@ -100,10 +106,10 @@
     position: absolute;
     top: 0.25rem;
     right: 0.5rem;
-    padding: 0.125rem 0.5rem;
+    padding: 0.125rem $space-2;
     border-radius: $radius-full;
-    background: var(--color-accent);
-    color: #ffffff;
+    background: var(--brand-primary);
+    color: var(--white);
     font-size: 9px;
     font-weight: $fw-semibold;
     letter-spacing: 0.03em;
@@ -121,5 +127,4 @@
 
 .preview-wrapper {
   position: relative;
-  animation: rise-in $duration-slow $ease-out both;
 }

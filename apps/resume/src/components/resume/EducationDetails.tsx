@@ -1,16 +1,16 @@
 import { useTranslation } from "react-i18next";
-import ResumeHighlights from "@/components/molecules/ResumeHighlights";
+import ResumeHighlights from "@/components/resume/ResumeHighlights";
 import type { Education } from "@/types";
 
 interface EducationDetailsProps {
   education: Education;
-  pdfLocale: string;
+  resumeLocale: string;
 }
 
 /** Grade, thesis, and achievement bullets shown under an education entry. */
-function EducationDetails({ education, pdfLocale }: EducationDetailsProps) {
+function EducationDetails({ education, resumeLocale }: EducationDetailsProps) {
   const { i18n } = useTranslation();
-  const t = i18n.getFixedT(pdfLocale);
+  const t = i18n.getFixedT(resumeLocale);
 
   return (
     <>

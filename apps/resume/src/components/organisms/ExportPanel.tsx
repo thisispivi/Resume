@@ -13,11 +13,11 @@ interface ExportPanelProps {
   onAddLocale: (locale: string) => void;
   onDownloadData: () => void;
   onDownloadTemplate: () => void;
-  onPdfLocaleChange: (value: string) => void;
+  onResumeLocaleChange: (value: string) => void;
   onRemoveLocale: (locale: string) => void;
   onReset: () => void;
   onUploadData: (file: File | null) => void;
-  pdfLocale: string;
+  resumeLocale: string;
   uploadError: string | null;
 }
 
@@ -30,27 +30,30 @@ function ExportPanel({
   onAddLocale,
   onDownloadData,
   onDownloadTemplate,
-  onPdfLocaleChange,
+  onResumeLocaleChange,
   onRemoveLocale,
   onReset,
   onUploadData,
-  pdfLocale,
+  resumeLocale,
   uploadError,
 }: ExportPanelProps) {
   const { t } = useTranslation();
-  const [confirmAction, setConfirmAction] = useState<"reset" | "removeLocale" | null>(null);
+  const [confirmation, setConfirmation] = useState<{
+    action: "reset" | "removeLocale";
+    isOpen: boolean;
+  } | null>(null);
 
   const addableLocales = SUPPORTED_LOCALES.filter((locale) => !availableLocales.includes(locale));
 
   return (
     <div className="export-panel">
-      <CollapsibleSection isOpenByDefault title={t("pdfLanguageLabel")}>
+      <CollapsibleSection isOpenByDefault title={t("resumeLanguageLabel")}>
         <p className="panel-hint">{t("localesHint")}</p>
         <LocalePicker
-          label={t("pdfLanguageLabel")}
+          label={t("resumeLanguageLabel")}
           locales={availableLocales}
-          onChange={onPdfLocaleChange}
-          value={pdfLocale}
+          onChange={onResumeLocaleChange}
+          value={resumeLocale}
         />
 
         {addableLocales.length > 0 ? (
@@ -69,7 +72,11 @@ function ExportPanel({
         ) : null}
 
         {availableLocales.length > 1 ? (
-          <Button onClick={() => setConfirmAction("removeLocale")} size="sm" variant="ghost">
+          <Button
+            onClick={() => setConfirmation({ action: "removeLocale", isOpen: true })}
+            size="sm"
+            variant="ghost"
+          >
             {t("removeLocaleLabel")}
           </Button>
         ) : null}
@@ -93,26 +100,27 @@ function ExportPanel({
 
       <CollapsibleSection title={t("dangerZoneLabel")}>
         <p className="panel-hint">{t("resetHint")}</p>
-        <Button onClick={() => setConfirmAction("reset")} variant="ghost">
+        <Button onClick={() => setConfirmation({ action: "reset", isOpen: true })} variant="ghost">
           {t("resetLabel")}
         </Button>
       </CollapsibleSection>
 
-      {confirmAction ? (
+      {confirmation ? (
         <ConfirmModal
-          actionLabel={t(confirmAction === "reset" ? "resetLabel" : "removeLocaleLabel")}
+          actionLabel={t(confirmation.action === "reset" ? "resetLabel" : "removeLocaleLabel")}
+          isOpen={confirmation.isOpen}
           message={
-            confirmAction === "reset"
+            confirmation.action === "reset"
               ? t("confirmResetMessage")
               : t("confirmRemoveLocaleMessage", {
-                  language: t(`localeNames.${pdfLocale}`, { defaultValue: pdfLocale }),
+                  language: t(`localeNames.${resumeLocale}`, { defaultValue: resumeLocale }),
                 })
           }
-          onCancel={() => setConfirmAction(null)}
+          onCancel={() => setConfirmation({ ...confirmation, isOpen: false })}
           onConfirm={() => {
-            setConfirmAction(null);
-            if (confirmAction === "reset") onReset();
-            else onRemoveLocale(pdfLocale);
+            setConfirmation({ ...confirmation, isOpen: false });
+            if (confirmation.action === "reset") onReset();
+            else onRemoveLocale(resumeLocale);
           }}
         />
       ) : null}

@@ -7,10 +7,27 @@ import autoprefixer from "autoprefixer";
 import { version } from "./package.json";
 
 export default defineConfig({
-  plugins: [react(), svgr(), qrcode()],
+  plugins: [
+    react(),
+    svgr(),
+    qrcode(),
+    {
+      name: "dev-content-security-policy",
+      apply: "serve",
+      transformIndexHtml(html) {
+        // Vite uses an inline React refresh preamble and a WebSocket in development.
+        return html
+          .replace("script-src 'self';", "script-src 'self' 'unsafe-inline';")
+          .replace("connect-src 'self';", "connect-src 'self' ws: wss:;");
+      },
+    },
+  ],
   base: "./",
   define: { __APP_VERSION__: JSON.stringify(version) },
-  server: { watch: { usePolling: true }, host: true },
+  server: {
+    watch: { usePolling: true },
+    fs: { allow: [import.meta.dirname, resolve(import.meta.dirname, "../../node_modules")] },
+  },
   css: { postcss: { plugins: [autoprefixer({})] } },
   resolve: {
     alias: [{ find: "@", replacement: resolve(import.meta.dirname, "./src") }],
@@ -24,9 +41,6 @@ export default defineConfig({
           }
           if (id.includes("node_modules/i18next") || id.includes("node_modules/react-i18next")) {
             return "vendor-i18n";
-          }
-          if (id.includes("node_modules/jspdf") || id.includes("node_modules/html2canvas")) {
-            return "vendor-pdf";
           }
         },
       },

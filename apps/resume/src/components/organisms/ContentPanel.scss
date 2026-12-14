@@ -38,8 +38,9 @@
   &__progress-bar {
     height: 100%;
     border-radius: $radius-full;
-    background: var(--color-primary);
-    @include transition(width);
+    background: var(--color-primary-ink);
+    transform-origin: left center;
+    @include transition(transform);
   }
 
   &__photo {

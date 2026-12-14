@@ -42,6 +42,22 @@
       @include focus-ring;
     }
 
+    &--icon {
+      @include flex-center;
+      min-width: 0;
+      width: 2.25rem;
+      height: 2.25rem;
+      padding: 0;
+      border-color: transparent;
+      background: transparent;
+      color: var(--ink-secondary);
+
+      &:hover {
+        background: var(--fill-subtle);
+        color: var(--ink);
+      }
+    }
+
     .dropdown--open & {
       border-color: var(--color-accent);
       box-shadow: 0 0 0 0.1875rem color-mix(in srgb, var(--color-accent), transparent 80%);
@@ -65,11 +81,36 @@
     border: 0.0625rem solid var(--border-light);
     border-radius: $radius-md;
     box-shadow:
-      0 0.5rem 1.5rem -0.25rem rgba(0, 0, 0, 0.12),
-      0 0.25rem 0.5rem -0.125rem rgba(0, 0, 0, 0.06);
+      0 0.5rem 1.5rem -0.25rem var(--black-alpha-12),
+      0 0.25rem 0.5rem -0.125rem var(--black-alpha-6);
+    list-style: none;
+    margin: 0;
     max-height: 15rem;
     overflow-y: auto;
-    animation: slide-down $duration-normal $ease-out both;
+    display: none;
+    opacity: 0;
+    transform: translateY(-0.25rem) scale(0.98);
+    transition:
+      opacity $duration-fast $ease-in,
+      transform $duration-fast $ease-in,
+      display $duration-fast allow-discrete;
+
+    &[data-open="true"] {
+      display: block;
+      opacity: 1;
+      transform: none;
+      transition-duration: $duration-normal;
+      transition-timing-function: $ease-out;
+
+      @starting-style {
+        opacity: 0;
+        transform: translateY(-0.25rem) scale(0.98);
+      }
+    }
+
+    &--icon {
+      min-width: 10rem;
+    }
 
     &::-webkit-scrollbar {
       width: 0.25rem;
@@ -115,6 +156,11 @@
 
     &:active {
       background: var(--fill-tag);
+    }
+
+    &--highlighted {
+      outline: 0.125rem solid var(--color-primary-ink);
+      outline-offset: -0.125rem;
     }
 
     &--active {

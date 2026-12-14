@@ -9,10 +9,6 @@ import { formatDateRange, formatDateValue } from "@/utils/dates";
 export const formatPeriod = (range: DateRange, locale: string, t: TFunction): string =>
   formatDateRange(range, locale, t("fieldLabels.present"));
 
-/** Formats a single date field (award, publication, course) for display. */
-export const formatSingleDate = (value: string | undefined, locale: string): string =>
-  formatDateValue(value, locale);
-
 /** Formats a certification's issue date, extended with its expiry when present. */
 export const formatCertificationPeriod = (certification: Certification, locale: string): string => {
   const issued = formatDateValue(certification.date, locale);

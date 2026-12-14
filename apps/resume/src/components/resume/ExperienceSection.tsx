@@ -1,0 +1,38 @@
+import { useTranslation } from "react-i18next";
+import ResumeEntry from "@/components/resume/ResumeEntry";
+import ResumeHighlights from "@/components/resume/ResumeHighlights";
+import ResumeTags from "@/components/resume/ResumeTags";
+import type { Experience } from "@/types";
+import { formatPeriod, joinMeta } from "@/utils/resumeFormat";
+
+interface ExperienceSectionProps {
+  entries: Experience[];
+  resumeLocale: string;
+  layout?: "timeline";
+}
+
+function ExperienceSection({ entries, layout, resumeLocale }: ExperienceSectionProps) {
+  const { i18n } = useTranslation();
+  const t = i18n.getFixedT(resumeLocale);
+
+  return entries.map((entry, index) => (
+    <ResumeEntry
+      date={formatPeriod(entry, resumeLocale, t)}
+      description={entry.description}
+      key={index}
+      layout={layout}
+      subtitle={joinMeta(entry.company, entry.location, entry.employmentType)}
+      title={entry.position}
+    >
+      <ResumeHighlights items={entry.highlights} />
+      {entry.technologies?.some((technology) => technology.trim()) ? (
+        <div>
+          <p className="resume-entry__detail">{t("fieldLabels.technologies")}</p>
+          <ResumeTags items={entry.technologies} />
+        </div>
+      ) : null}
+    </ResumeEntry>
+  ));
+}
+
+export default ExperienceSection;

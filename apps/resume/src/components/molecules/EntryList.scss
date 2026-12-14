@@ -30,6 +30,7 @@
   }
 
   &__item {
+    position: relative;
     border: 0.0625rem solid var(--border-lighter);
     border-radius: $radius-sm;
     background: var(--fill-hover);
@@ -41,6 +42,8 @@
     align-items: center;
     gap: $space-2;
     padding: $space-2 $space-3;
+    padding-inline-end: calc(4.75rem + #{$space-3} + #{$space-2});
+    min-height: calc(1.5rem + 2 * #{$space-2});
     cursor: pointer;
     list-style: none;
     user-select: none;
@@ -76,6 +79,9 @@
   }
 
   &__actions {
+    position: absolute;
+    inset-block-start: $space-2;
+    inset-inline-end: $space-3;
     display: flex;
     align-items: center;
     gap: 0.125rem;
@@ -109,8 +115,8 @@
     }
 
     &--danger:hover {
-      color: #dc2626;
-      background: color-mix(in srgb, #dc2626, transparent 90%);
+      color: var(--danger);
+      background: color-mix(in srgb, var(--danger), transparent 90%);
     }
   }
 
@@ -122,7 +128,6 @@
     padding: $space-3;
     border-top: 0.0625rem solid var(--border-lighter);
     background: var(--color-surface);
-    animation: fade-in $duration-fast $ease-out both;
   }
 
   &__undo {
@@ -158,6 +163,6 @@
   }
 }
 
-.entry-list__item[open] > .entry-list__summary > .entry-list__marker {
+.entry-list__details[open] > .entry-list__summary > .entry-list__marker {
   transform: rotate(180deg);
 }

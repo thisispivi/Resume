@@ -12,7 +12,7 @@
 .template-banner {
   &__header {
     background: var(--color-primary);
-    color: #ffffff;
+    color: var(--white);
     padding: 28px $space-7;
     display: flex;
     align-items: center;
@@ -22,11 +22,11 @@
     .contact-list,
     .contact-link,
     .personal-details {
-      color: #ffffff;
+      color: var(--white);
     }
 
     .personal-details__label {
-      color: rgba(255, 255, 255, 0.62);
+      color: var(--white-alpha-62);
     }
   }
 

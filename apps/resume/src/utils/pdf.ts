@@ -1,10 +1,10 @@
 import html2canvas from "html2canvas";
 import { jsPDF } from "jspdf";
+import { A4_HEIGHT_PX, A4_WIDTH_PX } from "@/data/resumePage";
 
 interface PdfOptions {
   elementId: string;
   fileName: string;
-  backgroundColor?: string;
 }
 
 interface PdfLinkBox {
@@ -15,9 +15,38 @@ interface PdfLinkBox {
   url: string;
 }
 
-/** A4 aspect ratio (height / width), used to slice the capture into pages. */
-const A4_RATIO = 297 / 210;
 const CAPTURE_SCALE = 2;
+
+const CAPTURE_COLOR_PROPERTIES = [
+  "background-color",
+  "background-image",
+  "border-top-color",
+  "border-right-color",
+  "border-bottom-color",
+  "border-left-color",
+  "color",
+] as const;
+
+const SRGB_COLOR = /color\(srgb ([\d.+-]+) ([\d.+-]+) ([\d.+-]+)(?: \/ ([\d.+-]+))?\)/g;
+
+function normalizeCaptureColors(root: HTMLElement) {
+  const view = root.ownerDocument.defaultView;
+  if (!view) return;
+
+  // Browsers serialize color-mix() as color(srgb ...), which html2canvas cannot parse.
+  for (const element of [root, ...root.querySelectorAll<HTMLElement>("*")]) {
+    const styles = view.getComputedStyle(element);
+    for (const property of CAPTURE_COLOR_PROPERTIES) {
+      const current = styles.getPropertyValue(property);
+      if (!current.includes("color(srgb ")) continue;
+      const compatible = current.replace(SRGB_COLOR, (_, red, green, blue, alpha = "1") => {
+        const channels = [red, green, blue].map((value) => Math.round(Number(value) * 255));
+        return `rgba(${channels.join(", ")}, ${alpha})`;
+      });
+      element.style.setProperty(property, compatible);
+    }
+  }
+}
 
 /**
  * Captures a DOM element as an image and saves it as an A4 PDF.
@@ -26,33 +55,31 @@ const CAPTURE_SCALE = 2;
  * long resume is never silently cropped. Anchors are re-drawn as invisible link
  * boxes on whichever page they land on, keeping URLs clickable in the export.
  */
-export const generateResumePdf = async ({
-  elementId,
-  fileName,
-  backgroundColor = "#ffffff",
-}: PdfOptions) => {
+export const generateResumePdf = async ({ elementId, fileName }: PdfOptions) => {
   const element = document.getElementById(elementId);
   if (!element) {
     throw new Error("Resume element not found.");
   }
 
+  const backgroundColor = getComputedStyle(element).backgroundColor;
   let linkBoxes: PdfLinkBox[] = [];
-  const canvas = await html2canvas(element, {
+  const captureOptions = {
     scale: CAPTURE_SCALE,
     scrollX: 0,
     scrollY: 0,
     useCORS: true,
     logging: false,
     backgroundColor,
-    onclone: async (clonedDocument, clonedElement) => {
+    // html2canvas awaits the clone callback even though its public type returns void.
+    onclone: async (clonedDocument: Document, clonedElement: HTMLElement) => {
       clonedElement.closest(".app__preview")?.classList.add("app__preview--capturing");
       const scaler = clonedElement.closest<HTMLElement>(".preview-stage__scaler");
       scaler?.style.removeProperty("transform");
-      scaler?.style.removeProperty("height");
 
       // Lay out the revealed preview so its fonts are requested before we measure it.
       clonedElement.getBoundingClientRect();
       await clonedDocument.fonts.ready;
+      normalizeCaptureColors(clonedElement);
 
       const { left, top } = clonedElement.getBoundingClientRect();
       linkBoxes = Array.from(
@@ -69,7 +96,8 @@ export const generateResumePdf = async ({
         },
       );
     },
-  });
+  };
+  const canvas = await html2canvas(element, captureOptions);
 
   if (canvas.width === 0 || canvas.height === 0) {
     throw new Error("Resume capture is empty.");
@@ -79,7 +107,7 @@ export const generateResumePdf = async ({
   const pageWidth = pdf.internal.pageSize.getWidth();
   const pageHeight = pdf.internal.pageSize.getHeight();
 
-  const sliceHeight = Math.round(canvas.width * A4_RATIO);
+  const sliceHeight = Math.round((canvas.width * A4_HEIGHT_PX) / A4_WIDTH_PX);
   const pageCount = Math.max(1, Math.ceil(canvas.height / sliceHeight));
   const mmPerCanvasPx = pageWidth / canvas.width;
 

@@ -1,22 +1,7 @@
+import type { CONTACT_TYPE_VALUES } from "@/data/contactKinds";
+
 /** Identifier for a contact link's platform/kind. */
-export type ContactType =
-  | "email"
-  | "phone"
-  | "location"
-  | "website"
-  | "linkedin"
-  | "github"
-  | "x"
-  | "instagram"
-  | "telegram"
-  | "whatsapp"
-  | "youtube"
-  | "behance"
-  | "dribbble"
-  | "stackoverflow"
-  | "medium"
-  | "mastodon"
-  | "custom";
+export type ContactType = (typeof CONTACT_TYPE_VALUES)[number];
 
 /** A single contact entry: a platform/kind, its value, and an optional display label. */
 export interface ContactLink {
@@ -240,7 +225,6 @@ export type TemplateLayout = "sidebar-left" | "sidebar-right" | "columns" | "sin
 /** Metadata for a selectable resume template option. */
 export interface TemplateOption {
   id: TemplateId;
-  labelKey: string;
   fallbackLabel: string;
   layout: TemplateLayout;
 }
