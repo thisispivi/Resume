@@ -64,6 +64,12 @@
     }
   }
 
+  &__value {
+    display: inline-flex;
+    align-items: center;
+    gap: $space-2;
+  }
+
   &__chevron {
     flex-shrink: 0;
     color: var(--ink-muted);

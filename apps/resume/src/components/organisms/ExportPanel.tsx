@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import Button from "@/components/atoms/Button";
 import CollapsibleSection from "@/components/atoms/CollapsibleSection";
 import Dropdown from "@/components/atoms/Dropdown";
+import Flag from "@/components/atoms/Flag";
 import ConfirmModal from "@/components/molecules/ConfirmModal";
 import FileUploader from "@/components/molecules/FileUploader";
 import LocalePicker from "@/components/molecules/LocalePicker";
@@ -65,6 +66,7 @@ function ExportPanel({
               ...addableLocales.map((locale) => ({
                 value: locale,
                 label: t(`localeNames.${locale}`, { defaultValue: locale }),
+                decoration: <Flag locale={locale} />,
               })),
             ]}
             value=""

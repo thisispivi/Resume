@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import Dropdown from "@/components/atoms/Dropdown";
+import Flag from "@/components/atoms/Flag";
 
 interface LocalePickerProps {
   label?: string;
@@ -18,6 +19,7 @@ function LocalePicker({ label, locales, onChange, value }: LocalePickerProps) {
       locales.map((locale) => ({
         value: locale,
         label: t(`localeNames.${locale}`, { defaultValue: locale }),
+        decoration: <Flag locale={locale} />,
       })),
     [locales, t],
   );
