@@ -24,6 +24,11 @@ written. Existing deviations are not precedent.
   sorted (ESLint enforces it).
 - Keep state in `src/context/`; components receive data and callbacks.
 
+## Data and trust boundaries
+
+- Normalize imported and locally stored resume data through the shared validator at the boundary. Preserve compatibility with previously exported documents.
+- Keep resume data, photos, and PDF generation in the browser. Consult the [data model](./docs/data-model.md) and [PDF export guide](./docs/pdf-export.md) when changing either path.
+
 ## TypeScript
 
 - Strict mode. No `any` and no casts on external data: validate imported JSON
@@ -40,3 +45,8 @@ written. Existing deviations are not precedent.
 
 ESLint, Prettier, TypeScript, and Knip enforce most of this. `pnpm selfcheck`
 runs the assert-based date checks.
+
+## Testing
+
+- Use Vitest for parsing and formatting, and Playwright for editing, preview, export, and accessibility behavior.
+- Run the repository checks in [AGENTS.md](./AGENTS.md) from the root. When changing a template or visible field, exercise both sparse and populated data in the preview and downloadable PDF.
