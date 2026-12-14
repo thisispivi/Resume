@@ -1,0 +1,27 @@
+# First-time use
+
+The builder must work for someone who has never written a resume and is not used to web apps. These are the patterns it follows, and why.
+
+## A clear start
+
+The start dialog offers three choices: edit a filled-in example, start blank, or open a backup file. Each choice says in one line what happens next. Starting from an example shows what a finished resume looks like; starting blank keeps it short for people who know what they want.
+
+## A guided order you can leave
+
+The guide card above the workspace tabs shows the next step (name and job title, contact details, experience, education, skills, style, download), how many are done, and one button that goes there. **All steps** lists every step, and any of them can be opened at any time. This follows the wizard guidance from Nielsen Norman Group: show progress and the next action, but let people move freely when the steps do not depend on each other ([Wizards: definition and design recommendations](https://www.nngroup.com/articles/wizards/)). The guide does not lock the editor into pages, because people fill in resumes in their own order and come back to edit.
+
+A step counts as done only when it has real content. Style is done once the Design tab has been opened, and download once a PDF has been saved in this session.
+
+## Help on every field
+
+Each field has a label, a one-line hint under it, and an example as its placeholder. The hint tells people what to write and, where it matters, what employers look for. It is linked with `aria-describedby`, so screen readers read it with the field. Hints and examples live in the locale files under `help.<section>.<field>`; dates and other shared fields fall back to `help.common`. [A unit test](../apps/resume/src/data/fieldHelp.test.ts) fails when a field has no hint, or a free-text field no example, in any locale.
+
+Labels stay outside the box and placeholders only hold examples, because text that disappears on typing cannot carry instructions ([Placeholders in form fields are harmful](https://www.nngroup.com/articles/form-design-placeholders/)).
+
+## Plain language
+
+Copy uses everyday words and speaks to the reader: "Save a backup file" rather than "Export JSON". File formats and raw data tools sit in the collapsed **Advanced: backup files** section of the Export tab, which follows progressive disclosure ([Progressive disclosure](https://www.nngroup.com/articles/progressive-disclosure/)). Every empty section says what to add next, for example "Add your most recent job first".
+
+## Checking a change
+
+When a change touches the editor flow, walk through it from a blank start on desktop and on a phone-sized screen, in every locale, with the keyboard only.

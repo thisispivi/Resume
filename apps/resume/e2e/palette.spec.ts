@@ -76,8 +76,9 @@ test("saves, edits, exports, imports and deletes a custom palette", async ({ pag
   await expect(page.locator("#color-accent")).toHaveValue("#e0a030");
 
   await page.getByRole("tab", { name: "Export", exact: true }).click();
+  await page.locator("summary:visible").filter({ hasText: "Advanced" }).click();
   const download = page.waitForEvent("download");
-  await page.getByRole("button", { name: "Export JSON" }).click();
+  await page.getByRole("button", { name: "Save a backup file" }).click();
   const exported: unknown = JSON.parse(await readFile(await (await download).path(), "utf8"));
   expect(exported).toMatchObject({
     _palettes: [{ name: "Harbor night", colors: { primary: "#203040", accent: "#e0a030" } }],

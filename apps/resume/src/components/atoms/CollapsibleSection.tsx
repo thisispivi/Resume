@@ -9,6 +9,8 @@ interface CollapsibleSectionProps {
   badge?: number;
   /** Icon that hints at what the section holds. */
   icon: LucideIcon;
+  /** Lets the guide open and scroll to this section. */
+  id?: string;
   isOpenByDefault?: boolean;
 }
 
@@ -21,11 +23,12 @@ function CollapsibleSection({
   badge,
   children,
   icon: Icon,
+  id,
   isOpenByDefault = false,
   title,
 }: CollapsibleSectionProps) {
   return (
-    <details className="collapsible" open={isOpenByDefault}>
+    <details className="collapsible" id={id} open={isOpenByDefault}>
       <summary className="collapsible__summary">
         <ChevronDown aria-hidden="true" className="collapsible__marker icon icon--sm" />
         <Icon aria-hidden="true" className="collapsible__icon icon" />

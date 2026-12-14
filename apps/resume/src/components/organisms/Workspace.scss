@@ -73,6 +73,14 @@
     min-height: 0;
   }
 
+  &__guide {
+    flex-shrink: 0;
+    // Long step lists scroll inside the card instead of squeezing the panel.
+    max-height: 45%;
+    overflow-y: auto;
+    padding: $space-3 $space-4 0;
+  }
+
   &__content {
     &[hidden] {
       display: none;

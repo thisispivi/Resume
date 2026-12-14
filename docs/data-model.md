@@ -3,7 +3,7 @@
 A JSON resume is a `ResumeDataMap` keyed by locale. [The validator](../apps/resume/src/utils/validateResumeData.ts) checks locale keys, normalizes known fields, and skips top-level annotation keys beginning with `_`. The JSON export uses one of them, `_palettes`, for the user's saved palettes; [the palette reader](../apps/resume/src/utils/validatePalettes.ts) checks it on import and in local storage, so older app versions still import the file. It also reads older fixed-object contacts and legacy date ranges. [The hospitality example](../examples/hospitality.json) is a complete importable fixture.
 
 1. Add the field to [types.ts](../apps/resume/src/types.ts) and wire it into the relevant section reader in the validator. Keep additions optional so existing documents load.
-2. Add the editor entry in [resumeSections.ts](../apps/resume/src/data/resumeSections.ts), with labels and any meaningful hints in both [locale dictionaries](../apps/resume/src/i18n/locales).
+2. Add the editor entry in [resumeSections.ts](../apps/resume/src/data/resumeSections.ts), with its label in both [locale dictionaries](../apps/resume/src/i18n/locales), plus a hint and an example under `help.<section>.<field>` ([field help](./ux.md#help-on-every-field)).
 3. Render the field in its [shared resume section](../apps/resume/src/components/resume). Update the preview's empty-section handling if needed.
 4. Update `buildResumeTemplate` in [resume.ts](../apps/resume/src/utils/resume.ts) with an example. Check the [validator tests](../apps/resume/src/utils/validateResumeData.test.ts) and [template tests](../apps/resume/e2e/templates.spec.ts) for import compatibility and rendering.
 

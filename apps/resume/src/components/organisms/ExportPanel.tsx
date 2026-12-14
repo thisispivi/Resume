@@ -94,7 +94,7 @@ function ExportPanel({
         ) : null}
       </CollapsibleSection>
 
-      <CollapsibleSection icon={FileJson} isOpenByDefault title={t("dataLabel")}>
+      <CollapsibleSection icon={FileJson} title={t("dataLabel")}>
         <FileUploader hint={t("uploadHint")} label={t("uploadLabel")} onFileSelect={onUploadData} />
         <div className="panel-error" role="alert">
           {uploadError}

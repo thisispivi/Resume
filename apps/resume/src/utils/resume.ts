@@ -237,23 +237,3 @@ export const getFirstLocale = (resumeDataMap: ResumeDataMap, fallback: string) =
 /** Builds a safe PDF file name from the resume owner's name. */
 export const buildPdfFileName = (name: string) =>
   name.trim() ? `${name.trim().replace(/\s+/g, "_")}_Resume.pdf` : "Resume.pdf";
-
-/**
- * Rough completeness score (0-100) used by the editor's progress meter.
- * Weighted towards the sections recruiters expect on every resume.
- */
-export const getCompleteness = (data: ResumeData): number => {
-  const checks: boolean[] = [
-    Boolean(data.name),
-    Boolean(data.jobTitle),
-    data.contact.length > 0,
-    Boolean(data.summary),
-    (data.experience?.length ?? 0) > 0,
-    (data.education?.length ?? 0) > 0,
-    (data.skills?.length ?? 0) > 0,
-    (data.languages?.length ?? 0) > 0,
-  ];
-
-  const met = checks.filter(Boolean).length;
-  return Math.round((met / checks.length) * 100);
-};

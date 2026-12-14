@@ -2,6 +2,8 @@ import { useId } from "react";
 
 interface MonthInputProps {
   label: string;
+  /** Short help shown under the label and read with the field. */
+  hint?: string;
   value: string;
   onChange: (value: string) => void;
 }
@@ -16,8 +18,9 @@ const MONTH_PATTERN = /^\d{4}-(0[1-9]|1[0-2])$/;
  * — imported resumes often carry free text like "Summer 2019", and a native
  * month input would silently discard it.
  */
-function MonthInput({ label, value, onChange }: MonthInputProps) {
+function MonthInput({ hint, label, value, onChange }: MonthInputProps) {
   const id = useId();
+  const hintId = `${id}-hint`;
   const isFreeText = value.length > 0 && !MONTH_PATTERN.test(value);
 
   return (
@@ -25,7 +28,13 @@ function MonthInput({ label, value, onChange }: MonthInputProps) {
       <label className="text-input__label" htmlFor={id}>
         {label}
       </label>
+      {hint ? (
+        <p className="text-input__hint" id={hintId}>
+          {hint}
+        </p>
+      ) : null}
       <input
+        aria-describedby={hint ? hintId : undefined}
         className="text-input__field"
         id={id}
         onChange={(event) => onChange(event.target.value)}

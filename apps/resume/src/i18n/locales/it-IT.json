@@ -13,10 +13,10 @@
   "textColorLabel": "Testo",
   "fontLabel": "Font",
   "pageOptionsLabel": "Pagina",
-  "dataLabel": "Dati del CV",
+  "dataLabel": "Avanzate: file di backup",
   "confirmResetMessage": "Tutti i dati e tutte le versioni linguistiche del CV saranno sostituiti con quelli di esempio.",
   "confirmRemoveLocaleMessage": "La versione in {{language}} e tutte le sue modifiche saranno rimosse.",
-  "dangerZoneLabel": "Zona pericolosa",
+  "dangerZoneLabel": "Ricomincia da capo",
   "resetLabel": "Reimposta tutto",
   "resetHint": "Cancella il CV salvato in questo browser e ricarica l'esempio incluso.",
   "localeLabel": "Lingua",
@@ -26,11 +26,11 @@
   "removeLocaleLabel": "Rimuovi questa lingua",
   "appLanguageLabel": "Lingua dell'app",
   "resumeLanguageLabel": "Lingua del CV",
-  "uploadLabel": "Importa JSON",
-  "uploadHint": "Carica un file di dati esportato da questa app.",
+  "uploadLabel": "Apri un file di backup",
+  "uploadHint": "Scegli un backup .json salvato da questa app. Sostituisce il curriculum che stai modificando.",
   "downloadLabel": "Scarica PDF",
-  "downloadDataLabel": "Esporta JSON",
-  "downloadTemplateLabel": "JSON di esempio",
+  "downloadDataLabel": "Salva un file di backup",
+  "downloadTemplateLabel": "File vuoto da compilare a mano",
   "darkModeLabel": "Modalità scura",
   "resumeDarkModeLabel": "CV scuro",
   "generatingLabel": "Generazione…",
@@ -185,78 +185,63 @@
   },
   "welcome": {
     "title": "Creiamo il tuo CV",
-    "body": "Scegli da dove partire. Tutto viene salvato in questo browser e puoi esportarlo in JSON quando vuoi.",
+    "body": "Scegli da dove partire. Il lavoro viene salvato in questo browser mentre scrivi e puoi scaricare un PDF in qualsiasi momento.",
     "useExample": "Modifica l'esempio",
     "useExampleBody": "Parti da un CV già compilato e sostituiscilo con i tuoi dati.",
     "startBlank": "Parti da zero",
     "startBlankBody": "Inizia con un CV vuoto e aggiungi solo le sezioni che ti servono.",
-    "import": "Importa JSON",
-    "importBody": "Carica un file di dati che hai esportato in precedenza."
+    "import": "Apri un file di backup",
+    "importBody": "Riprendi da un file di backup salvato in precedenza da questa app."
   },
   "editor": {
     "basics": "Dati principali",
     "details": "Dati personali",
-    "completeness": "Completezza del CV",
     "save": "Salva",
     "cancel": "Annulla",
     "remove": "Rimuovi",
     "moveUp": "Sposta su",
     "moveDown": "Sposta giù",
     "name": "Nome completo",
-    "namePlaceholder": "es. Mario Rossi",
     "jobTitle": "Ruolo",
-    "jobTitlePlaceholder": "es. Sviluppatore Full-Stack",
     "photo": "Foto",
     "uploadPhoto": "Carica foto",
     "removePhoto": "Rimuovi",
     "positionPhoto": "Posiziona la foto",
     "zoom": "Zoom",
     "summary": "Profilo",
-    "summaryPlaceholder": "Due o tre righe su chi sei e cosa cerchi.",
     "contactType": "Tipo",
     "contactValue": "Valore",
     "contactLabel": "Etichetta",
-    "contactLabelPlaceholder": "es. Il mio blog",
     "addContact": "Contatto",
-    "emptyContact": "Nessun contatto inserito.",
+    "emptyContact": "Nessun contatto. Aggiungi almeno un'email o un numero di telefono.",
     "position": "Ruolo",
     "company": "Azienda",
     "industry": "Settore",
-    "industryPlaceholder": "es. Ristorazione, logistica",
-    "shiftAvailabilityPlaceholder": "es. Notti e fine settimana",
-    "travelAvailabilityPlaceholder": "es. Trasferte regionali",
     "website": "Sito web",
     "invalidWebsite": "Inserisci un indirizzo web valido che inizi con https:// o http://.",
     "organization": "Organizzazione",
     "entryLocation": "Luogo",
     "employmentType": "Tipo di contratto",
-    "employmentTypePlaceholder": "es. Tempo pieno, Freelance",
     "startDate": "Inizio",
     "endDate": "Fine",
     "isCurrent": "Sono ancora qui",
     "description": "Descrizione",
     "highlights": "Risultati",
-    "highlightsPlaceholder": "Un risultato per riga",
     "technologies": "Tecnologie",
-    "technologiesPlaceholder": "Separate da virgola, es. React, Node.js",
     "workTools": "Strumenti e attrezzature",
-    "workToolsPlaceholder": "Separati da virgola, es. POS, lettore di codici a barre",
     "link": "Link",
     "institution": "Istituto",
     "degree": "Titolo di studio",
     "fieldOfStudy": "Ambito di studio",
     "category": "Categoria",
     "skillItems": "Competenze",
-    "skillItemsPlaceholder": "Separate da virgola, es. React, TypeScript, Node.js",
     "language": "Lingua",
     "proficiency": "Livello",
-    "proficiencyPlaceholder": "es. Madrelingua, C1, Intermedio",
     "certificate": "Certificazione",
     "projectName": "Nome del progetto",
     "role": "Ruolo",
     "certName": "Nome della certificazione",
     "licenseName": "Licenza o abilitazione",
-    "licenseNamePlaceholder": "es. Patentino per carrelli elevatori",
     "issuer": "Ente",
     "date": "Data",
     "expiryDate": "Scadenza",
@@ -268,17 +253,15 @@
     "referenceContact": "Contatto",
     "note": "Nota",
     "referencesOnRequest": "Mostra \"disponibili su richiesta\"",
-    "interestsPlaceholder": "Separati da virgola, es. Fotografia, Corsa",
     "customSections": "Sezioni personalizzate",
     "addCustomSection": "Sezione",
-    "emptyCustomSections": "Nessuna sezione personalizzata.",
+    "emptyCustomSections": "Nessuna sezione extra. Aggiungine una per ciò che le sezioni sopra non coprono.",
     "sectionTitle": "Titolo della sezione",
-    "sectionTitlePlaceholder": "es. Talk, Brevetti, Associazioni",
     "addEntry": "Voce",
     "entryRemoved": "Voce rimossa.",
     "undo": "Annulla",
     "addItem": "Aggiungi {{item}}",
-    "emptyCustomEntries": "Nessuna voce in questa sezione.",
+    "emptyCustomEntries": "Nessuna voce. Aggiungi la prima qui sotto.",
     "entryTitle": "Titolo",
     "entrySubtitle": "Sottotitolo",
     "add": {
@@ -296,18 +279,18 @@
       "references": "Referenza"
     },
     "empty": {
-      "experience": "Nessuna esperienza inserita.",
-      "education": "Nessun titolo di studio inserito.",
-      "skills": "Nessun gruppo di competenze.",
-      "languages": "Nessuna lingua inserita.",
-      "projects": "Nessun progetto inserito.",
-      "certifications": "Nessuna certificazione inserita.",
-      "licenses": "Nessuna licenza o abilitazione inserita.",
-      "awards": "Nessun premio inserito.",
-      "publications": "Nessuna pubblicazione inserita.",
-      "courses": "Nessun corso inserito.",
-      "volunteering": "Nessuna esperienza di volontariato.",
-      "references": "Nessuna referenza inserita."
+      "experience": "Nessun lavoro. Aggiungi prima il più recente; contano anche tirocini e part-time.",
+      "education": "Nessuna formazione. Aggiungi prima il titolo più alto.",
+      "skills": "Nessuna competenza. Raggruppa quelle simili, come lingue o strumenti che usi.",
+      "languages": "Nessuna lingua. Aggiungi ogni lingua che parli e il tuo livello.",
+      "projects": "Nessun progetto. Aggiungi lavori di cui sei fiera o fiero, pagati o no.",
+      "certifications": "Nessuna certificazione. Aggiungi quelle utili per il lavoro che cerchi.",
+      "licenses": "Nessuna licenza o patente. Aggiungi quelle richieste dal lavoro, come la patente di guida.",
+      "awards": "Nessun premio. Aggiungi premi o riconoscimenti, se ne hai.",
+      "publications": "Nessuna pubblicazione. Aggiungi articoli, studi o libri che hai scritto, se ce ne sono.",
+      "courses": "Nessun corso. Aggiungi la formazione utile per il lavoro che cerchi.",
+      "volunteering": "Nessun volontariato. Anche il lavoro non pagato mostra competenze.",
+      "references": "Nessuna referenza. Aggiungi persone che hanno accettato di parlare di te, oppure attiva \"Referenze su richiesta\"."
     }
   },
   "templateDescriptions": {
@@ -384,5 +367,416 @@
   "contrastInkOnSurface": "Testo sul colore del foglio",
   "contrastInkOnBackground": "Testo sul colore di sfondo",
   "contrastWhiteOnPrimary": "Testo bianco sul colore primario",
-  "contrastTextOnSurface": "Colore del testo sul colore del foglio"
+  "contrastTextOnSurface": "Colore del testo sul colore del foglio",
+  "help": {
+    "common": {
+      "website": {
+        "hint": "Facoltativo. Aggiungi un link solo se aiuta chi legge.",
+        "example": "es. esempio.it"
+      },
+      "location": {
+        "hint": "Bastano città e paese.",
+        "example": "es. Milano, Italia"
+      },
+      "startDate": {
+        "hint": "Il mese in cui hai iniziato. Bastano mese e anno."
+      },
+      "endDate": {
+        "hint": "Il mese in cui hai finito. Lascialo vuoto se ci sei ancora."
+      },
+      "isCurrent": {
+        "hint": "Seleziona se lo fai ancora: la data di fine diventa In corso."
+      },
+      "date": {
+        "hint": "Il mese in cui l'hai ottenuto."
+      },
+      "expiryDate": {
+        "hint": "Lascialo vuoto se non scade."
+      },
+      "credentialId": {
+        "hint": "Facoltativo. Permette di verificarlo.",
+        "example": "es. AWS-123456"
+      },
+      "link": {
+        "hint": "Facoltativo. Una pagina dove vederlo o verificarlo.",
+        "example": "es. https://esempio.it/lavoro"
+      },
+      "issuer": {
+        "hint": "L'ente che te l'ha rilasciato.",
+        "example": "es. Amazon Web Services"
+      },
+      "highlights": {
+        "hint": "Un risultato per riga. Inizia con un verbo e aggiungi un numero quando puoi.",
+        "example": "es. Ridotto i tempi di attesa del 20%"
+      },
+      "description": {
+        "hint": "Una o due frasi brevi.",
+        "example": "es. Di cosa si trattava e cosa hai fatto"
+      }
+    },
+    "basics": {
+      "name": {
+        "hint": "Il tuo nome completo, come vuoi che lo vedano i datori di lavoro.",
+        "example": "es. Maria Rossi"
+      },
+      "jobTitle": {
+        "hint": "Il lavoro che fai o che cerchi. Usa le parole degli annunci a cui rispondi.",
+        "example": "es. Sviluppatrice full-stack"
+      },
+      "summary": {
+        "hint": "Due o tre righe: chi sei, in cosa sei brava e cosa cerchi.",
+        "example": "es. Cuoca con otto anni in cucine affollate, cerco un ruolo da capo cuoca."
+      },
+      "photo": {
+        "hint": "Facoltativa. In molti paesi non si mette: controlla cosa è normale dove ti candidi."
+      }
+    },
+    "contact": {
+      "type": {
+        "hint": "Scegli cos'è: email, telefono, un profilo o il tuo sito."
+      },
+      "value": {
+        "hint": "Indirizzo, numero o link. Usa un'email che controlli spesso.",
+        "example": "es. maria.rossi@esempio.it"
+      },
+      "label": {
+        "hint": "Il nome mostrato accanto al link.",
+        "example": "es. Il mio blog"
+      }
+    },
+    "details": {
+      "location": {
+        "hint": "Dove vivi. Bastano città e paese.",
+        "example": "es. Berlino, Germania"
+      },
+      "birthDate": {
+        "hint": "Facoltativa. Aggiungila solo dove è richiesta.",
+        "example": "es. 12 aprile 1995"
+      },
+      "birthPlace": {
+        "hint": "Facoltativo. Si usa solo in alcuni paesi.",
+        "example": "es. Napoli, Italia"
+      },
+      "age": {
+        "hint": "Facoltativa. Di solito si omette.",
+        "example": "es. 30"
+      },
+      "nationality": {
+        "hint": "Facoltativa. Utile quando contano i permessi di lavoro.",
+        "example": "es. Italiana"
+      },
+      "gender": {
+        "hint": "Facoltativo. Di solito si omette.",
+        "example": "es. Donna"
+      },
+      "maritalStatus": {
+        "hint": "Facoltativo. Di solito si omette.",
+        "example": "es. Sposata"
+      },
+      "drivingLicense": {
+        "hint": "Aggiungila se il lavoro richiede di guidare.",
+        "example": "es. B, C1"
+      },
+      "workAuthorization": {
+        "hint": "Indica se puoi lavorare lì senza sponsorizzazione.",
+        "example": "es. Cittadina UE"
+      },
+      "availability": {
+        "hint": "Quando potresti iniziare.",
+        "example": "es. Da settembre"
+      },
+      "shiftAvailability": {
+        "hint": "Quali turni puoi fare.",
+        "example": "es. Notti e fine settimana"
+      },
+      "travelAvailability": {
+        "hint": "Quanto puoi viaggiare per lavoro.",
+        "example": "es. Trasferte regionali"
+      },
+      "noticePeriod": {
+        "hint": "Quanto preavviso devi dare al lavoro attuale.",
+        "example": "es. 30 giorni"
+      },
+      "willingToRelocate": {
+        "hint": "Se ti trasferiresti per il lavoro.",
+        "example": "es. Sì, nell'UE"
+      },
+      "desiredSalary": {
+        "hint": "Facoltativa. Molti la lasciano al colloquio.",
+        "example": "es. 45.000 € l'anno"
+      },
+      "pronouns": {
+        "hint": "Facoltativi. Come preferisci essere chiamata o chiamato.",
+        "example": "es. lei"
+      }
+    },
+    "experience": {
+      "position": {
+        "hint": "Il tuo ruolo in quel lavoro.",
+        "example": "es. Responsabile di turno"
+      },
+      "company": {
+        "hint": "Il nome del datore di lavoro.",
+        "example": "es. Hotel Aurora"
+      },
+      "industry": {
+        "hint": "Facoltativo. Utile se l'azienda è poco conosciuta.",
+        "example": "es. Ospitalità"
+      },
+      "employmentType": {
+        "hint": "Facoltativo. Tempo pieno, part-time, a progetto o simili.",
+        "example": "es. Tempo pieno"
+      },
+      "description": {
+        "hint": "Una o due frasi su cosa comprendeva il ruolo.",
+        "example": "es. Gestione della reception di un hotel da 120 camere."
+      },
+      "highlights": {
+        "hint": "Un risultato per riga. Inizia con un verbo e aggiungi un numero quando puoi.",
+        "example": "es. Formato 6 nuovi colleghi nel primo mese"
+      },
+      "technologies": {
+        "hint": "Strumenti, macchinari o programmi usati, separati da virgole.",
+        "example": "es. Cassa POS, Excel, muletto"
+      }
+    },
+    "education": {
+      "degree": {
+        "hint": "Il titolo di studio o diploma.",
+        "example": "es. Laurea triennale in Economia"
+      },
+      "institution": {
+        "hint": "La scuola, l'università o il centro di formazione.",
+        "example": "es. Università di Bologna"
+      },
+      "field": {
+        "hint": "La materia principale.",
+        "example": "es. Economia aziendale"
+      },
+      "grades": {
+        "hint": "Facoltativo. Aggiungilo se è buono o richiesto.",
+        "example": "es. 110/110"
+      },
+      "thesis": {
+        "hint": "Facoltativo. Il titolo del lavoro finale.",
+        "example": "es. I prezzi nei piccoli hotel"
+      },
+      "highlights": {
+        "hint": "Facoltativo. Premi, scambi o progetti, uno per riga.",
+        "example": "es. Semestre Erasmus a Lisbona"
+      }
+    },
+    "skills": {
+      "category": {
+        "hint": "Un nome per un gruppo di competenze simili.",
+        "example": "es. Servizio clienti"
+      },
+      "items": {
+        "hint": "Le competenze del gruppo, separate da virgole.",
+        "example": "es. Gestione reclami, vendita aggiuntiva, prenotazioni"
+      }
+    },
+    "languages": {
+      "language": {
+        "hint": "Una lingua per voce.",
+        "example": "es. Spagnolo"
+      },
+      "proficiency": {
+        "hint": "Il tuo livello, a parole o come livello QCER (da A1 a C2).",
+        "example": "es. Madrelingua, C1, Intermedio"
+      },
+      "certificate": {
+        "hint": "Facoltativo. Un esame che attesta il livello.",
+        "example": "es. IELTS 7.5"
+      }
+    },
+    "projects": {
+      "name": {
+        "hint": "Il nome del progetto.",
+        "example": "es. Sito dell'orto condiviso"
+      },
+      "role": {
+        "hint": "Cosa hai fatto.",
+        "example": "es. Organizzatrice"
+      },
+      "description": {
+        "hint": "Una o due frasi su cos'è.",
+        "example": "es. Un sito di prenotazioni per l'orto del quartiere."
+      },
+      "technologies": {
+        "hint": "Strumenti o metodi usati, separati da virgole.",
+        "example": "es. WordPress, Canva"
+      }
+    },
+    "certifications": {
+      "name": {
+        "hint": "Il nome completo della certificazione.",
+        "example": "es. Primo soccorso aziendale"
+      }
+    },
+    "licenses": {
+      "name": {
+        "hint": "La licenza o il patentino.",
+        "example": "es. Patentino per carrello elevatore"
+      },
+      "issuer": {
+        "hint": "Chi l'ha rilasciato.",
+        "example": "es. Comune di Torino"
+      }
+    },
+    "awards": {
+      "title": {
+        "hint": "Il nome del premio.",
+        "example": "es. Dipendente dell'anno"
+      },
+      "issuer": {
+        "hint": "Chi te l'ha dato.",
+        "example": "es. Hotel Aurora"
+      },
+      "description": {
+        "hint": "Facoltativa. Perché l'hai ricevuto.",
+        "example": "es. Le migliori valutazioni degli ospiti nel 2023."
+      }
+    },
+    "publications": {
+      "title": {
+        "hint": "Il titolo dell'opera.",
+        "example": "es. Menu stagionali per piccole cucine"
+      },
+      "publisher": {
+        "hint": "Dove è stata pubblicata.",
+        "example": "es. Rivista della ristorazione"
+      },
+      "description": {
+        "hint": "Facoltativa. Una frase sul contenuto.",
+        "example": "es. Una guida ai menu con prodotti locali."
+      }
+    },
+    "courses": {
+      "name": {
+        "hint": "Il nome del corso.",
+        "example": "es. HACCP livello 2"
+      },
+      "institution": {
+        "hint": "Chi l'ha organizzato.",
+        "example": "es. Coursera"
+      },
+      "description": {
+        "hint": "Facoltativa. Cosa hai imparato.",
+        "example": "es. Basi HACCP e gestione degli allergeni."
+      }
+    },
+    "volunteering": {
+      "role": {
+        "hint": "Cosa hai fatto.",
+        "example": "es. Allenatrice volontaria"
+      },
+      "organization": {
+        "hint": "Il gruppo o l'associazione.",
+        "example": "es. Croce Rossa"
+      },
+      "description": {
+        "hint": "Una o due frasi su cosa hai fatto.",
+        "example": "es. Allenavo una squadra giovanile ogni sabato."
+      }
+    },
+    "references": {
+      "name": {
+        "hint": "Una persona che può parlare del tuo lavoro. Chiediglielo prima.",
+        "example": "es. Marco Rossi"
+      },
+      "role": {
+        "hint": "Il suo ruolo.",
+        "example": "es. Direttore del ristorante"
+      },
+      "organization": {
+        "hint": "Dove lavora.",
+        "example": "es. Trattoria Da Marco"
+      },
+      "contact": {
+        "hint": "Un'email o un numero di telefono.",
+        "example": "es. marco@esempio.it"
+      },
+      "note": {
+        "hint": "Facoltativa. Come vi conoscete.",
+        "example": "es. Il mio responsabile dal 2019 al 2022."
+      }
+    },
+    "custom": {
+      "title": {
+        "hint": "La riga principale della voce.",
+        "example": "es. Relatrice al Food Expo"
+      },
+      "subtitle": {
+        "hint": "Facoltativa. Una seconda riga, come il luogo.",
+        "example": "es. Milano"
+      },
+      "date": {
+        "hint": "Quando è successo, in qualsiasi formato.",
+        "example": "es. Maggio 2024"
+      },
+      "description": {
+        "hint": "Facoltativa. Una o due frasi.",
+        "example": "es. Intervento sulla riduzione degli sprechi in cucina."
+      }
+    },
+    "customSection": {
+      "title": {
+        "hint": "Un titolo per ciò che le altre sezioni non coprono.",
+        "example": "es. Conferenze, Brevetti, Associazioni"
+      }
+    },
+    "interests": {
+      "items": {
+        "hint": "Facoltativi. Qualche interesse, separato da virgole. Può aprire una conversazione.",
+        "example": "es. Fotografia, corsa, cucina"
+      }
+    }
+  },
+  "guide": {
+    "stepCount": "Passo {{current}} di {{total}}",
+    "doneCount": "{{done}} di {{total}} fatti",
+    "doneTitle": "Il tuo curriculum è pronto",
+    "doneBody": "Puoi continuare a modificarlo quando vuoi: le modifiche restano salvate in questo browser.",
+    "allSteps": "Tutti i passi",
+    "stepDone": "Fatto",
+    "stepTodo": "Da fare",
+    "steps": {
+      "basics": {
+        "label": "Nome e ruolo",
+        "action": "Inizia dal tuo nome e dal lavoro che cerchi.",
+        "button": "Compila i dati di base"
+      },
+      "contact": {
+        "label": "Contatti",
+        "action": "Aggiungi come i datori di lavoro possono contattarti.",
+        "button": "Aggiungi i contatti"
+      },
+      "experience": {
+        "label": "Esperienza",
+        "action": "Aggiungi i tuoi lavori, dal più recente.",
+        "button": "Aggiungi l'esperienza"
+      },
+      "education": {
+        "label": "Formazione",
+        "action": "Aggiungi studi e titoli.",
+        "button": "Aggiungi la formazione"
+      },
+      "skills": {
+        "label": "Competenze",
+        "action": "Elenca ciò in cui sei brava o bravo, per gruppi.",
+        "button": "Aggiungi le competenze"
+      },
+      "style": {
+        "label": "Stile",
+        "action": "Scegli modello, colori e caratteri adatti al lavoro.",
+        "button": "Scegli lo stile"
+      },
+      "download": {
+        "label": "Download",
+        "action": "Scarica il curriculum in PDF da inviare o stampare.",
+        "button": "Scarica il mio curriculum"
+      }
+    }
+  }
 }

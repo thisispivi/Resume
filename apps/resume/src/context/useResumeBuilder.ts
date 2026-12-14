@@ -11,6 +11,8 @@ import type { CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
 import rawData from "@/assets/template/data.json";
 import type { WorkspaceTab } from "@/data/workspaceTabs";
+import { GUIDE_STEPS } from "@/data/guideSteps";
+import type { GuideStepId } from "@/data/guideSteps";
 import { THEME_PALETTES } from "@/data/palettes";
 import { TEMPLATE_OPTIONS } from "@/data/templates";
 import { RESUME_FONTS, buildFontStack, findFont, loadFont } from "@/data/fonts";
@@ -46,6 +48,21 @@ const DEFAULT_DATA = bundledResume.data;
 const isRecordLike = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null && !Array.isArray(value);
 
+/**
+ * Opens and focuses an editor section once its tab panel is visible; the tab
+ * switch runs in a transition, so the panel can take a few frames to show.
+ */
+function revealSection(id: string, attempt = 0) {
+  const section = document.getElementById(id);
+  if (section instanceof HTMLDetailsElement && section.offsetParent !== null) {
+    section.open = true;
+    section.scrollIntoView({ block: "start" });
+    section.querySelector("summary")?.focus();
+  } else if (attempt < 30) {
+    requestAnimationFrame(() => revealSection(id, attempt + 1));
+  }
+}
+
 /** Delay before persisting to localStorage, so typing does not write on every keystroke. */
 const PERSIST_DELAY_MS = 400;
 
@@ -73,6 +90,8 @@ export function useResumeBuilder() {
   const [isResumeDark, setIsResumeDark] = useState(initialState.isResumeDark ?? false);
 
   const [workspaceTab, setWorkspaceTab] = useState<WorkspaceTab>("content");
+  const [hasVisitedDesign, setHasVisitedDesign] = useState(false);
+  const [hasDownloaded, setHasDownloaded] = useState(false);
   const [isPreviewVisible, setIsPreviewVisible] = useState(false);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const [uploadErrorKey, setUploadErrorKey] = useState<
@@ -355,6 +374,7 @@ export function useResumeBuilder() {
         elementId: "resume-preview",
         fileName: buildPdfFileName(resumeData?.name ?? ""),
       });
+      setHasDownloaded(true);
     } catch (error) {
       console.error("PDF generation failed:", error);
       setHasPdfExportError(true);
@@ -364,6 +384,7 @@ export function useResumeBuilder() {
   }, [resumeData]);
 
   const handleSelectTab = useCallback((tab: WorkspaceTab) => {
+    if (tab === "design") setHasVisitedDesign(true);
     startTransition(() => {
       addTransitionType("workspace-tab");
       setWorkspaceTab(tab);
@@ -371,8 +392,32 @@ export function useResumeBuilder() {
     });
   }, []);
 
+  const handleGuideSelect = useCallback(
+    (id: GuideStepId) => {
+      if (id === "download") {
+        void handleDownloadPdf();
+      } else if (id === "style") {
+        handleSelectTab("design");
+      } else {
+        handleSelectTab("content");
+        revealSection(`section-${id}`);
+      }
+    },
+    [handleDownloadPdf, handleSelectTab],
+  );
+
+  const guideProgress = { hasVisitedDesign, hasDownloaded };
+
   return {
     activeResumeLocale,
+    guide: {
+      doneIds: resumeData
+        ? GUIDE_STEPS.filter((step) => step.isDone(resumeData, guideProgress)).map(
+            (step) => step.id,
+          )
+        : [],
+      onSelect: handleGuideSelect,
+    },
     dismissPdfExportError: () => setHasPdfExportError(false),
     hasPdfExportError,
     hasStorageError,

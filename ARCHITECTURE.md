@@ -19,3 +19,4 @@ The [CI workflow](.github/workflows/ci.yml) verifies pull requests and pushes to
 - [Add a resume field or section](docs/data-model.md)
 - [Add a locale](docs/i18n.md)
 - [PDF export](docs/pdf-export.md)
+- [First-time use and field help](docs/ux.md)

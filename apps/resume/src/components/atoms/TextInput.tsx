@@ -3,19 +3,35 @@ import type { InputHTMLAttributes } from "react";
 
 interface TextInputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "type"> {
   label: string;
+  /** Short help shown under the label and read with the field. */
+  hint?: string;
   type?: "text" | "url";
 }
 
 /** Labeled text input field styled consistently with the app theme. */
-function TextInput({ label, type = "text", ...props }: TextInputProps) {
+function TextInput({ hint, label, type = "text", ...props }: TextInputProps) {
   const id = useId();
+  const hintId = `${id}-hint`;
+  const describedBy =
+    [hint ? hintId : "", props["aria-describedby"] ?? ""].filter(Boolean).join(" ") || undefined;
 
   return (
     <div className="text-input">
       <label className="text-input__label" htmlFor={id}>
         {label}
       </label>
-      <input {...props} className="text-input__field" id={id} type={type} />
+      {hint ? (
+        <p className="text-input__hint" id={hintId}>
+          {hint}
+        </p>
+      ) : null}
+      <input
+        {...props}
+        aria-describedby={describedBy}
+        className="text-input__field"
+        id={id}
+        type={type}
+      />
     </div>
   );
 }

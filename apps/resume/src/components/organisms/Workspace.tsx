@@ -6,12 +6,14 @@ import type { WorkspaceTab } from "@/data/workspaceTabs";
 
 interface WorkspaceProps {
   activeTab: WorkspaceTab;
+  /** Shown above every tab, so the next step is always in view. */
+  guide: ReactNode;
   onTabChange: (tab: WorkspaceTab) => void;
   panels: Record<WorkspaceTab, ReactNode>;
   isHiddenOnMobile: boolean;
 }
 
-function Workspace({ activeTab, panels, isHiddenOnMobile, onTabChange }: WorkspaceProps) {
+function Workspace({ activeTab, guide, panels, isHiddenOnMobile, onTabChange }: WorkspaceProps) {
   const { t } = useTranslation();
   const id = useId();
   const tabsRef = useRef<HTMLDivElement>(null);
@@ -63,6 +65,7 @@ function Workspace({ activeTab, panels, isHiddenOnMobile, onTabChange }: Workspa
         update={{ default: "none", "workspace-tab": "workspace-panel" }}
       >
         <div className="workspace__panels">
+          <div className="workspace__guide">{guide}</div>
           {WORKSPACE_TABS.map((tab) => (
             <div
               aria-labelledby={`${id}-${tab.id}`}

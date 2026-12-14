@@ -17,6 +17,7 @@ test("rejects an invalid locale without replacing the current resume", async ({ 
   const originalResume = await preview.innerText();
 
   await page.getByRole("tab", { name: "Export", exact: true }).click();
+  await page.locator("summary:visible").filter({ hasText: "Advanced" }).click();
   await page.locator('input[type="file"]:visible').setInputFiles(invalidLocaleFile);
 
   await expect(page.getByRole("tabpanel", { name: "Export" }).getByRole("alert")).toContainText(
@@ -47,7 +48,8 @@ test("keeps the editor usable when the preview cannot render", async ({ page }) 
   await page.getByRole("button", { name: "Edit the example" }).click();
   await expect(page.getByText("The resume preview could not be displayed.")).toBeVisible();
   await page.getByRole("tab", { name: "Export", exact: true }).click();
+  await page.locator("summary:visible").filter({ hasText: "Advanced" }).click();
   await expect(
-    page.getByRole("tabpanel", { name: "Export" }).getByText("Import JSON", { exact: true }),
+    page.getByRole("tabpanel", { name: "Export" }).getByText("Open a backup file", { exact: true }),
   ).toBeVisible();
 });

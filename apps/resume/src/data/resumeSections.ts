@@ -30,7 +30,6 @@ export interface FieldDef {
   key: string;
   kind: FieldKind;
   labelKey: string;
-  placeholderKey?: string;
   /** Hidden while the named sibling boolean field is true (e.g. "still working here"). */
   hiddenWhenTrue?: string;
   /** Renders across both columns of the two-column field grid. */
@@ -96,14 +95,12 @@ export const LIST_SECTIONS: { [K in ListSectionId]: ListSectionDef<K> } = {
         key: "industry",
         kind: "text",
         labelKey: "editor.industry",
-        placeholderKey: "editor.industryPlaceholder",
       },
       { key: "location", kind: "text", labelKey: "editor.entryLocation" },
       {
         key: "employmentType",
         kind: "text",
         labelKey: "editor.employmentType",
-        placeholderKey: "editor.employmentTypePlaceholder",
       },
       ...DATE_FIELDS,
       { key: "description", kind: "textarea", labelKey: "editor.description", isWide: true },
@@ -111,14 +108,12 @@ export const LIST_SECTIONS: { [K in ListSectionId]: ListSectionDef<K> } = {
         key: "highlights",
         kind: "bullets",
         labelKey: "editor.highlights",
-        placeholderKey: "editor.highlightsPlaceholder",
         isWide: true,
       },
       {
         key: "technologies",
         kind: "tags",
         labelKey: "editor.workTools",
-        placeholderKey: "editor.workToolsPlaceholder",
         isWide: true,
       },
     ],
@@ -141,7 +136,6 @@ export const LIST_SECTIONS: { [K in ListSectionId]: ListSectionDef<K> } = {
         key: "highlights",
         kind: "bullets",
         labelKey: "editor.highlights",
-        placeholderKey: "editor.highlightsPlaceholder",
         isWide: true,
       },
     ],
@@ -157,7 +151,6 @@ export const LIST_SECTIONS: { [K in ListSectionId]: ListSectionDef<K> } = {
         key: "items",
         kind: "tags",
         labelKey: "editor.skillItems",
-        placeholderKey: "editor.skillItemsPlaceholder",
         isWide: true,
       },
     ],
@@ -173,7 +166,6 @@ export const LIST_SECTIONS: { [K in ListSectionId]: ListSectionDef<K> } = {
         key: "proficiency",
         kind: "text",
         labelKey: "editor.proficiency",
-        placeholderKey: "editor.proficiencyPlaceholder",
       },
       { key: "certificate", kind: "text", labelKey: "editor.certificate", isWide: true },
     ],
@@ -192,14 +184,12 @@ export const LIST_SECTIONS: { [K in ListSectionId]: ListSectionDef<K> } = {
         key: "highlights",
         kind: "bullets",
         labelKey: "editor.highlights",
-        placeholderKey: "editor.highlightsPlaceholder",
         isWide: true,
       },
       {
         key: "technologies",
         kind: "tags",
         labelKey: "editor.technologies",
-        placeholderKey: "editor.technologiesPlaceholder",
         isWide: true,
       },
       { key: "link", kind: "text", labelKey: "editor.link", isWide: true },
@@ -226,7 +216,6 @@ export const LIST_SECTIONS: { [K in ListSectionId]: ListSectionDef<K> } = {
         key: "name",
         kind: "text",
         labelKey: "editor.licenseName",
-        placeholderKey: "editor.licenseNamePlaceholder",
       },
       ...CREDENTIAL_FIELDS,
       { key: "link", kind: "url", labelKey: "editor.link" },
@@ -285,7 +274,6 @@ export const LIST_SECTIONS: { [K in ListSectionId]: ListSectionDef<K> } = {
         key: "highlights",
         kind: "bullets",
         labelKey: "editor.highlights",
-        placeholderKey: "editor.highlightsPlaceholder",
         isWide: true,
       },
     ],
@@ -315,7 +303,6 @@ export const CUSTOM_ENTRY_FIELDS: FieldDef[] = [
     key: "highlights",
     kind: "bullets",
     labelKey: "editor.highlights",
-    placeholderKey: "editor.highlightsPlaceholder",
     isWide: true,
   },
 ];
@@ -336,13 +323,11 @@ export const PERSONAL_DETAIL_FIELDS: (FieldDef & { key: keyof PersonalDetails })
     key: "shiftAvailability",
     kind: "text",
     labelKey: "fieldLabels.shiftAvailability",
-    placeholderKey: "editor.shiftAvailabilityPlaceholder",
   },
   {
     key: "travelAvailability",
     kind: "text",
     labelKey: "fieldLabels.travelAvailability",
-    placeholderKey: "editor.travelAvailabilityPlaceholder",
   },
   { key: "noticePeriod", kind: "text", labelKey: "fieldLabels.noticePeriod" },
   { key: "willingToRelocate", kind: "text", labelKey: "fieldLabels.willingToRelocate" },

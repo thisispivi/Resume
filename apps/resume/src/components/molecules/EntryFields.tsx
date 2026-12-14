@@ -11,6 +11,8 @@ import type { FieldDef } from "@/data/resumeSections";
 
 interface EntryFieldsProps {
   fields: FieldDef[];
+  /** Where the fields' hints and examples live under `help` in the locale files. */
+  helpScope: string;
   entry: object;
   onChange: (key: string, value: unknown) => void;
 }
@@ -23,9 +25,13 @@ const readList = (value: unknown) =>
  * Renders the editable fields of a single entry from its declarative FieldDef
  * list, so every resume section shares one form implementation.
  */
-function EntryFields({ entry, fields, onChange }: EntryFieldsProps) {
+function EntryFields({ entry, fields, helpScope, onChange }: EntryFieldsProps) {
   const { t } = useTranslation();
   const fieldId = useId();
+  // Section-specific help wins; shared fields such as dates fall back to `help.common`.
+  const help = (key: string, part: "hint" | "example") =>
+    t([`help.${helpScope}.${key}.${part}`, `help.common.${key}.${part}`], { defaultValue: "" }) ||
+    undefined;
 
   return (
     <div className="entry-fields">
@@ -35,7 +41,8 @@ function EntryFields({ entry, fields, onChange }: EntryFieldsProps) {
         const value = readEntryField(entry, field.key);
 
         const label = t(field.labelKey);
-        const placeholder = field.placeholderKey ? t(field.placeholderKey) : undefined;
+        const hint = help(field.key, "hint");
+        const placeholder = help(field.key, "example");
         const className = `entry-fields__field${field.isWide ? " entry-fields__field--wide" : ""}`;
         const text = readText(value);
         const invalidWebsite = field.kind === "url" && Boolean(text.trim()) && !readWebsite(text);
@@ -47,6 +54,7 @@ function EntryFields({ entry, fields, onChange }: EntryFieldsProps) {
               <TextInput
                 aria-describedby={invalidWebsite ? errorId : undefined}
                 aria-invalid={invalidWebsite || undefined}
+                hint={hint}
                 label={label}
                 onChange={(event) => onChange(field.key, event.target.value)}
                 placeholder={placeholder}
@@ -62,6 +70,7 @@ function EntryFields({ entry, fields, onChange }: EntryFieldsProps) {
 
             {field.kind === "textarea" ? (
               <TextArea
+                hint={hint}
                 label={label}
                 onChange={(event) => onChange(field.key, event.target.value)}
                 placeholder={placeholder}
@@ -72,6 +81,7 @@ function EntryFields({ entry, fields, onChange }: EntryFieldsProps) {
 
             {field.kind === "month" ? (
               <MonthInput
+                hint={hint}
                 label={label}
                 onChange={(value) => onChange(field.key, value)}
                 value={readText(value)}
@@ -80,6 +90,7 @@ function EntryFields({ entry, fields, onChange }: EntryFieldsProps) {
 
             {field.kind === "tags" || field.kind === "bullets" ? (
               <StringListInput
+                hint={hint}
                 label={label}
                 onChange={(value) => onChange(field.key, value)}
                 placeholder={placeholder}
@@ -90,6 +101,7 @@ function EntryFields({ entry, fields, onChange }: EntryFieldsProps) {
 
             {field.kind === "checkbox" ? (
               <Checkbox
+                hint={hint}
                 isChecked={value === true}
                 label={label}
                 onChange={(isChecked) => onChange(field.key, isChecked)}

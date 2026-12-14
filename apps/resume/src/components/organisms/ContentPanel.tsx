@@ -21,7 +21,7 @@ import {
 } from "@/data/resumeSections";
 import type { ListSectionId, SectionEntry } from "@/data/resumeSections";
 import type { ContactLink, CustomEntry, CustomSection, ResumeData } from "@/types";
-import { getCompleteness, readEntryField } from "@/utils/resume";
+import { readEntryField } from "@/utils/resume";
 
 interface ContentPanelProps {
   data: ResumeData;
@@ -48,8 +48,6 @@ function ContentPanel({ data, onChange }: ContentPanelProps) {
   const { t } = useTranslation();
   const [photo, setPhoto] = useState<{ file: File; id: number; isOpen: boolean } | null>(null);
   const photoInputRef = useRef<HTMLInputElement>(null);
-
-  const completeness = getCompleteness(data);
 
   const updateField = <K extends keyof ResumeData>(key: K, value: ResumeData[K]) => {
     onChange({ ...data, [key]: value });
@@ -84,6 +82,7 @@ function ContentPanel({ data, onChange }: ContentPanelProps) {
       <CollapsibleSection
         badge={entries.length}
         icon={section.icon}
+        id={`section-${id}`}
         key={id}
         title={t(section.titleKey)}
       >
@@ -105,7 +104,12 @@ function ContentPanel({ data, onChange }: ContentPanelProps) {
           getHeader={(entry) => buildHeader(entry, section.headerFields)}
           onChange={(next) => onChange({ ...data, [id]: next })}
           renderFields={(entry, onFieldChange) => (
-            <EntryFields entry={entry} fields={section.fields} onChange={onFieldChange} />
+            <EntryFields
+              entry={entry}
+              fields={section.fields}
+              helpScope={id}
+              onChange={onFieldChange}
+            />
           )}
         />
       </CollapsibleSection>
@@ -114,48 +118,44 @@ function ContentPanel({ data, onChange }: ContentPanelProps) {
 
   return (
     <div className="content-panel">
-      <div className="content-panel__progress">
-        <div className="content-panel__progress-head">
-          <span>{t("editor.completeness")}</span>
-          <span className="content-panel__progress-value">{completeness}%</span>
-        </div>
-        <div className="content-panel__progress-track">
-          <div
-            className="content-panel__progress-bar"
-            style={{ transform: `scaleX(${String(completeness / 100)})` }}
-          />
-        </div>
-      </div>
-
-      <CollapsibleSection icon={User} isOpenByDefault title={t("editor.basics")}>
+      <CollapsibleSection
+        icon={User}
+        id="section-basics"
+        isOpenByDefault
+        title={t("editor.basics")}
+      >
         <div className="entry-fields">
           <div className="entry-fields__field">
             <TextInput
+              hint={t("help.basics.name.hint")}
               label={t("editor.name")}
               onChange={(event) => updateField("name", event.target.value)}
-              placeholder={t("editor.namePlaceholder")}
+              placeholder={t("help.basics.name.example")}
               value={data.name}
             />
           </div>
           <div className="entry-fields__field">
             <TextInput
+              hint={t("help.basics.jobTitle.hint")}
               label={t("editor.jobTitle")}
               onChange={(event) => updateField("jobTitle", event.target.value)}
-              placeholder={t("editor.jobTitlePlaceholder")}
+              placeholder={t("help.basics.jobTitle.example")}
               value={data.jobTitle}
             />
           </div>
           <div className="entry-fields__field entry-fields__field--wide">
             <TextArea
+              hint={t("help.basics.summary.hint")}
               label={t("editor.summary")}
               onChange={(event) => updateField("summary", event.target.value)}
-              placeholder={t("editor.summaryPlaceholder")}
+              placeholder={t("help.basics.summary.example")}
               rows={4}
               value={data.summary ?? ""}
             />
           </div>
           <div className="entry-fields__field entry-fields__field--wide">
             <span className="text-input__label">{t("editor.photo")}</span>
+            <p className="text-input__hint">{t("help.basics.photo.hint")}</p>
             <div className="content-panel__photo">
               <Avatar name={data.name} photo={data.photo} />
               <div className="content-panel__photo-actions">
@@ -185,6 +185,7 @@ function ContentPanel({ data, onChange }: ContentPanelProps) {
       <CollapsibleSection
         badge={data.contact.length}
         icon={Contact}
+        id="section-contact"
         title={t("sectionTitles.contact")}
       >
         <EntryList<ContactLink>
@@ -198,6 +199,7 @@ function ContentPanel({ data, onChange }: ContentPanelProps) {
             <div className="entry-fields">
               <div className="entry-fields__field">
                 <Dropdown
+                  hint={t("help.contact.type.hint")}
                   label={t("editor.contactType")}
                   onChange={(value) => onFieldChange("type", value)}
                   options={contactOptions}
@@ -206,17 +208,20 @@ function ContentPanel({ data, onChange }: ContentPanelProps) {
               </div>
               <div className="entry-fields__field">
                 <TextInput
+                  hint={t("help.contact.value.hint")}
                   label={t("editor.contactValue")}
                   onChange={(event) => onFieldChange("value", event.target.value)}
+                  placeholder={t("help.contact.value.example")}
                   value={entry.value}
                 />
               </div>
               {entry.type === "custom" ? (
                 <div className="entry-fields__field entry-fields__field--wide">
                   <TextInput
+                    hint={t("help.contact.label.hint")}
                     label={t("editor.contactLabel")}
                     onChange={(event) => onFieldChange("label", event.target.value)}
-                    placeholder={t("editor.contactLabelPlaceholder")}
+                    placeholder={t("help.contact.label.example")}
                     value={entry.label ?? ""}
                   />
                 </div>
@@ -230,6 +235,7 @@ function ContentPanel({ data, onChange }: ContentPanelProps) {
         <EntryFields
           entry={data.personalDetails ?? {}}
           fields={PERSONAL_DETAIL_FIELDS}
+          helpScope="details"
           onChange={updatePersonalDetail}
         />
       </CollapsibleSection>
@@ -244,9 +250,10 @@ function ContentPanel({ data, onChange }: ContentPanelProps) {
         <div className="entry-fields">
           <div className="entry-fields__field entry-fields__field--wide">
             <StringListInput
+              hint={t("help.interests.items.hint")}
               label={t("sectionTitles.interests")}
               onChange={(value) => updateField("interests", value)}
-              placeholder={t("editor.interestsPlaceholder")}
+              placeholder={t("help.interests.items.example")}
               value={data.interests ?? []}
               variant="comma"
             />
@@ -270,9 +277,10 @@ function ContentPanel({ data, onChange }: ContentPanelProps) {
             <div className="entry-fields">
               <div className="entry-fields__field entry-fields__field--wide">
                 <TextInput
+                  hint={t("help.customSection.title.hint")}
                   label={t("editor.sectionTitle")}
                   onChange={(event) => onFieldChange("title", event.target.value)}
-                  placeholder={t("editor.sectionTitlePlaceholder")}
+                  placeholder={t("help.customSection.title.example")}
                   value={entry.title}
                 />
               </div>
@@ -288,6 +296,7 @@ function ContentPanel({ data, onChange }: ContentPanelProps) {
                     <EntryFields
                       entry={nested}
                       fields={CUSTOM_ENTRY_FIELDS}
+                      helpScope="custom"
                       onChange={onNestedChange}
                     />
                   )}
