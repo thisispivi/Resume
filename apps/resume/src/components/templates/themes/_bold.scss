@@ -2,18 +2,36 @@
 
 .tpl--bold {
   .tpl__header {
+    position: relative;
     padding-top: 54px;
     padding-right: 240px;
     padding-bottom: 44px;
-    background:
-      radial-gradient(
-        circle at calc(100% - 130px) 50%,
-        var(--color-accent) 0 56px,
-        transparent 57px
-      ),
-      linear-gradient(var(--color-secondary), var(--color-secondary)) right 40px top 26px / 72px
-        72px no-repeat,
-      var(--color-primary);
+    background: var(--color-primary);
+
+    // Real boxes rather than gradients: html2canvas misplaces offset gradient shapes.
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+    }
+
+    &::before {
+      top: 26px;
+      right: 40px;
+      width: 72px;
+      height: 72px;
+      background: var(--color-secondary);
+    }
+
+    &::after {
+      top: 50%;
+      right: 74px;
+      width: 112px;
+      height: 112px;
+      margin-top: -56px;
+      border-radius: 50%;
+      background: var(--color-accent);
+    }
   }
 
   .tpl__name {

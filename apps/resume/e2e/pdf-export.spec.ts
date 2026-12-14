@@ -47,6 +47,8 @@ test("keeps the same PDF pages and link boxes across zoom levels", async ({ page
 });
 
 test("exports the same PDF from every mobile editing tab", async ({ page }) => {
+  // Five full exports; on main it already ran close to the default timeout.
+  test.slow();
   const baseline = await downloadPdf(page);
   await page.setViewportSize({ width: 375, height: 812 });
 
@@ -86,11 +88,17 @@ test("breaks before a line crossing the A4 boundary and keeps its link intact", 
 
   const pdf = await downloadPdf(page);
   expect(pdf.pageCount).toBe(2);
-  expect(pdf.imageHeights).toHaveLength(2);
-  expect(pdf.imageHeights[0]).toBeLessThanOrEqual(Math.floor(line.top * 2));
-  expect(
-    pdf.links.filter((link) => link.includes("https://example.com/pdf-page-break")),
-  ).toHaveLength(1);
+  // Every page is a full A4 image.
+  expect(pdf.imageHeights).toEqual([2246, 2246]);
+  const links = pdf.links.filter((link) => link.includes("https://example.com/pdf-page-break"));
+  expect(links).toHaveLength(1);
+  const [, top, , bottom] = (/\/Rect \[([^\]]+)\]/.exec(links[0])?.[1] ?? "")
+    .split(/\s+/)
+    .map(Number);
+  const pointsPerPixel = 595.28 / 794;
+  // The whole line moved to the continued page, below its top margin.
+  expect(top - bottom).toBeCloseTo(24 * pointsPerPixel, 0);
+  expect(top).toBeLessThanOrEqual(841.89 - 36 * pointsPerPixel + 0.5);
 });
 
 test("announces an export failure and lets the user dismiss it", async ({ page }) => {

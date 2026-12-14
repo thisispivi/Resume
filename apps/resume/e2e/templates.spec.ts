@@ -199,6 +199,83 @@ test("filters the gallery by tag and keeps Bold styles in their own group", asyn
   await expect(cards).toHaveCount(45);
 });
 
+test("keeps every template's text readable in its suggested palettes", async ({ page }) => {
+  test.setTimeout(180_000);
+  await page.goto("/");
+  await page.getByRole("button", { name: "Edit the example" }).click();
+  await page.getByRole("tab", { name: "Design" }).click();
+  const cards = page.locator(".template-gallery__card");
+  const failures: string[] = [];
+
+  for (const card of await cards.all()) {
+    await card.click();
+    await expect(card).toHaveAttribute("aria-pressed", "true");
+    const suggested = page.locator(".palette-picker__group").first();
+    await expect(suggested.locator(".palette-picker__group-label")).toHaveText(
+      "Suggested for this template",
+    );
+    for (const swatch of await suggested.locator(".swatch").all()) {
+      await swatch.click();
+      await expect(swatch).toHaveAttribute("aria-pressed", "true");
+      const low = await page.locator("#resume-preview").evaluate((root) => {
+        const probe = document.createElement("canvas").getContext("2d");
+        const parse = (value: string) => {
+          const srgb = /^color\(srgb ([\d.e-]+) ([\d.e-]+) ([\d.e-]+)(?: \/ ([\d.]+))?\)/.exec(
+            value,
+          );
+          if (srgb) return [1, 2, 3].map((i) => Number(srgb[i]) * 255).concat(Number(srgb[4] ?? 1));
+          if (!probe) return [0, 0, 0, 1];
+          probe.fillStyle = value;
+          const color = probe.fillStyle;
+          if (color.startsWith("#"))
+            return [1, 3, 5].map((i) => Number.parseInt(color.slice(i, i + 2), 16)).concat(1);
+          const [r, g, b, a = 1] = (color.match(/[\d.]+/g) ?? []).map(Number);
+          return [r, g, b, a];
+        };
+        const over = (top: number[], bottom: number[]) =>
+          [0, 1, 2].map((i) => top[i] * top[3] + bottom[i] * (1 - top[3])).concat(1);
+        const backdrop = (element: Element | null) => {
+          const layers: number[][] = [];
+          for (let node = element; node; node = node.parentElement) {
+            const color = parse(getComputedStyle(node).backgroundColor);
+            if (color[3] > 0) layers.push(color);
+            if (color[3] >= 1) break;
+          }
+          return layers.reverse().reduce((under, layer) => over(layer, under), [255, 255, 255, 1]);
+        };
+        const luminance = (rgb: number[]) =>
+          [0.2126, 0.7152, 0.0722].reduce((sum, weight, i) => {
+            const value = rgb[i] / 255;
+            return (
+              sum + weight * (value <= 0.03928 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4)
+            );
+          }, 0);
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+        const found: string[] = [];
+        for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+          const element = node.parentElement;
+          if (!element || !node.textContent?.trim()) continue;
+          const style = getComputedStyle(element);
+          const background = backdrop(element);
+          const [light, dark] = [
+            luminance(over(parse(style.color), background)),
+            luminance(background),
+          ].sort((a, b) => b - a);
+          const size = Number.parseFloat(style.fontSize);
+          const isLarge = size >= 24 || (size >= 18.66 && Number(style.fontWeight) >= 700);
+          if ((light + 0.05) / (dark + 0.05) < (isLarge ? 3 : 4.5)) found.push(element.className);
+        }
+        return found;
+      });
+      if (low.length > 0)
+        failures.push(
+          `${await card.innerText()} / ${await swatch.getAttribute("aria-label")}: ${low[0]}`,
+        );
+    }
+  }
+  expect(failures).toEqual([]);
+});
+
 test("uses each template's fonts until the user overrides them", async ({ page }) => {
   // A font saved by an older version is dropped once so the template pairing shows.
   await page.addInitScript((resumeDataMap) => {

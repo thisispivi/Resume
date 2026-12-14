@@ -2,6 +2,8 @@
 @use "../mixins" as *;
 
 .tpl--blueprint {
+  // Lets the PDF export tile the background pattern into page margins.
+  --pdf-fill-period: 20px;
   @include on-primary;
 
   background:
@@ -25,7 +27,7 @@
     border: 1px solid currentcolor;
     font-size: 11px;
     letter-spacing: 3px;
-    color: var(--color-accent);
+    color: var(--accent-ink);
   }
 
   .tpl__main .resume-entry {

@@ -27,10 +27,8 @@
   }
 
   .tpl__avatar {
-    border: 2px solid var(--color-accent);
-    box-shadow:
-      0 0 0 5px var(--color-primary),
-      0 0 0 6px var(--color-accent);
+    border: 6px double var(--color-accent);
+    background-clip: padding-box;
   }
 
   .tpl__name {
@@ -38,7 +36,7 @@
     font-weight: 400;
     letter-spacing: 6px;
     text-transform: uppercase;
-    color: var(--color-accent);
+    color: var(--accent-ink);
   }
 
   .tpl__title {
@@ -58,7 +56,7 @@
     font-size: 17px;
     font-weight: 400;
     letter-spacing: 5px;
-    color: var(--color-accent);
+    color: var(--accent-ink);
 
     &::before,
     &::after {

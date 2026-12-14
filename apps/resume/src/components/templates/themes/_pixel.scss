@@ -24,7 +24,7 @@
     font-size: 22px;
     font-weight: 400;
     line-height: 1.4;
-    color: var(--color-accent);
+    color: var(--accent-ink);
     text-shadow: 3px 3px 0 var(--color-secondary);
   }
 
@@ -37,7 +37,7 @@
     font-weight: 400;
     letter-spacing: 0;
     line-height: 1.6;
-    color: var(--color-accent);
+    color: var(--accent-ink);
 
     &::before {
       content: "> ";

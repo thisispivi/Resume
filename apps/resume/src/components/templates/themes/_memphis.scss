@@ -1,4 +1,5 @@
 // Memphis Group: dot grid, ring and offset-shadow name, pill headings.
+@use "../mixins" as *;
 
 .tpl--memphis {
   .tpl__header {
@@ -17,8 +18,7 @@
       right: 40px;
       width: 170px;
       height: 100px;
-      background: radial-gradient(circle, var(--color-accent) 0 2.5px, transparent 3px) 0 0 / 16px
-        16px;
+      @include halftone(var(--color-accent), var(--color-surface), 16px, 5px);
     }
 
     &::after {
@@ -49,8 +49,8 @@
     padding: 2px 14px;
     border: 2px solid var(--ink);
     border-radius: 999px;
-    background: var(--color-surface);
-    box-shadow: 3px 3px 0 var(--color-secondary);
+    border-bottom-width: 4px;
+    background: color-mix(in srgb, var(--color-secondary) 22%, var(--color-surface));
     font-size: 15px;
     font-weight: 400;
     letter-spacing: 1px;
