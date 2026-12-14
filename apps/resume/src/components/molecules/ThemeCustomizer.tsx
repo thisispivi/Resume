@@ -5,7 +5,7 @@ import Button from "@/components/atoms/Button";
 import ColorInput from "@/components/atoms/ColorInput";
 import TextInput from "@/components/atoms/TextInput";
 import type { ThemeColors, ThemePalette } from "@/types";
-import { RESUME_INK, contrastRatio } from "@/utils/color";
+import { RESUME_INK, WHITE, contrastRatio } from "@/utils/color";
 
 interface ThemeCustomizerProps {
   activePalette: ThemePalette | null;
@@ -44,7 +44,7 @@ function ThemeCustomizer({
   const warnings = [
     { key: "contrastInkOnSurface", ratio: contrastRatio(RESUME_INK, colors.surface) },
     { key: "contrastInkOnBackground", ratio: contrastRatio(RESUME_INK, colors.background) },
-    { key: "contrastWhiteOnPrimary", ratio: contrastRatio("#ffffff", colors.primary) },
+    { key: "contrastWhiteOnPrimary", ratio: contrastRatio(WHITE, colors.primary) },
     { key: "contrastTextOnSurface", ratio: contrastRatio(colors.text, colors.surface) },
   ].filter(({ ratio }) => ratio < MIN_CONTRAST);
 

@@ -11,7 +11,7 @@ import { TEMPLATE_OPTIONS } from "@/data/templates";
 import { RESUME_FONTS, buildFontStack, findFont, loadFont } from "@/data/fonts";
 import type { PersistedBuilderState } from "@/context/resumeBuilderStorage";
 import type { TemplateId, ThemeColors, ThemePalette } from "@/types";
-import { RESUME_INK, contrastRatio, readableOn } from "@/utils/color";
+import { readableOn, textOn } from "@/utils/color";
 
 // Above the 4.5:1 minimum so text keeps it on tinted panels too.
 const TEXT_CONTRAST = 5;
@@ -69,11 +69,7 @@ export function useResumeStyle(initialState: PersistedBuilderState) {
     "--secondary-ink-on-primary": readableOn(colors.secondary, colors.primary, TEXT_CONTRAST),
     "--accent-ink": readableOn(colors.accent, resumeSurface, TEXT_CONTRAST),
     "--accent-ink-on-primary": readableOn(colors.accent, colors.primary, TEXT_CONTRAST),
-    // Labels on the accent pick dark ink or white, whichever reads better.
-    "--on-accent":
-      contrastRatio("#ffffff", colors.accent) > contrastRatio(RESUME_INK, colors.accent)
-        ? "#ffffff"
-        : RESUME_INK,
+    "--on-accent": textOn(colors.accent),
     "--font-heading": buildFontStack(headingFont),
     "--font-body": buildFontStack(bodyFont),
   } as CSSProperties;

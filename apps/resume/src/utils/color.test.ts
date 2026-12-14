@@ -1,6 +1,13 @@
 import { describe, expect, it } from "vitest";
 import { THEME_PALETTES } from "@/data/palettes";
-import { contrastRatio, readableOn } from "@/utils/color";
+import { RESUME_INK, WHITE, contrastRatio, readableOn, textOn } from "@/utils/color";
+
+describe("textOn", () => {
+  it("picks white on dark colors and the resume ink on light ones", () => {
+    expect(textOn("#1e293b")).toBe(WHITE);
+    expect(textOn("#ffe600")).toBe(RESUME_INK);
+  });
+});
 
 describe("readableOn", () => {
   it("keeps colors that already read and darkens light ones on white", () => {

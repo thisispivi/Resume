@@ -1,5 +1,6 @@
 // Matches the light --ink token that resume body text uses.
 export const RESUME_INK = "#111827";
+export const WHITE = "#ffffff";
 
 type Rgb = [number, number, number];
 
@@ -24,6 +25,13 @@ function luminance(rgb: Rgb) {
 export function contrastRatio(first: string, second: string) {
   const [light, dark] = [luminance(toRgb(first)), luminance(toRgb(second))].sort((a, b) => b - a);
   return (light + 0.05) / (dark + 0.05);
+}
+
+/** White or the resume ink, whichever reads better as text on `background`. */
+export function textOn(background: string) {
+  return contrastRatio(WHITE, background) > contrastRatio(RESUME_INK, background)
+    ? WHITE
+    : RESUME_INK;
 }
 
 /**
