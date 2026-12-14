@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 import {
   buildBlankResumeData,
   buildPdfFileName,
-  getCompleteness,
   getFirstLocale,
   getInitials,
   hasPersonalDetails,
@@ -24,12 +23,10 @@ describe("resume helpers", () => {
     expect(getInitials("")).toBe("");
   });
 
-  it("returns an independent blank document and scores completeness", () => {
+  it("returns an independent blank document", () => {
     const blank = buildBlankResumeData();
-    expect(getCompleteness(blank)).toBe(0);
     blank.contact.push({ type: "email", value: "resume@example.com" });
     expect(buildBlankResumeData().contact).toEqual([]);
-    expect(getCompleteness({ ...blank, name: "Example" })).toBe(25);
   });
 
   it("detects nonblank personal details", () => {

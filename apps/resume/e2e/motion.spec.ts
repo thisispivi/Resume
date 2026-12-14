@@ -8,7 +8,7 @@ test.beforeEach(async ({ page }) => {
 
 test("dialogs close by Escape and backdrop while restoring focus and scroll", async ({ page }) => {
   await page.getByRole("tab", { name: "Export" }).click();
-  await page.locator("summary:visible").filter({ hasText: "Danger zone" }).click();
+  await page.locator("summary:visible").filter({ hasText: "Start over" }).click();
   const trigger = page.getByRole("button", { name: "Reset everything", exact: true });
   await trigger.press("Enter");
   const modal = page.locator("dialog.modal:modal");
@@ -40,7 +40,7 @@ test("finishes native dialog and dropdown exits without leaving a focusable surf
   browserName,
 }) => {
   await page.getByRole("tab", { name: "Export" }).click();
-  await page.locator("summary:visible").filter({ hasText: "Danger zone" }).click();
+  await page.locator("summary:visible").filter({ hasText: "Start over" }).click();
   await page.getByRole("button", { name: "Reset everything", exact: true }).press("Enter");
   const modal = page.locator("dialog.modal:modal");
   await expect(modal).toBeVisible();
@@ -70,7 +70,7 @@ test("finishes native dialog and dropdown exits without leaving a focusable surf
 test("reduced motion keeps dialogs and dropdowns stationary", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.getByRole("tab", { name: "Export" }).click();
-  await page.locator("summary:visible").filter({ hasText: "Danger zone" }).click();
+  await page.locator("summary:visible").filter({ hasText: "Start over" }).click();
   await page.getByRole("button", { name: "Reset everything", exact: true }).press("Enter");
   const modal = page.locator("dialog.modal:modal");
   await expect(modal).toBeVisible();

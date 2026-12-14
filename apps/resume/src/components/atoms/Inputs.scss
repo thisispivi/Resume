@@ -67,6 +67,13 @@
     color: var(--ui-ink-muted);
   }
 
+  &__hint {
+    margin: 0;
+    font-size: $fs-sm;
+    line-height: 1.4;
+    color: var(--ui-ink-muted);
+  }
+
   &__field {
     padding: $space-2 $space-3;
     border-radius: $radius-sm;

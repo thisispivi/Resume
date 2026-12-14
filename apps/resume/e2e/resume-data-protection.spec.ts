@@ -9,7 +9,7 @@ test("cancel keeps the resume and all languages", async ({ page }) => {
   const name = page.getByRole("textbox", { name: "Full name" });
   await name.fill("Keep these changes");
   await page.getByRole("tab", { name: "Export" }).press("Enter");
-  await page.locator("summary:visible").filter({ hasText: "Danger zone" }).press("Enter");
+  await page.locator("summary:visible").filter({ hasText: "Start over" }).press("Enter");
   const reset = page.getByRole("button", { name: "Reset everything" });
   await reset.press("Enter");
   const dialog = page.getByRole("dialog");
@@ -56,6 +56,7 @@ test("undo restores a nested entry to its original position", async ({ page }) =
   };
 
   await page.getByRole("tab", { name: "Export" }).press("Enter");
+  await page.locator("summary:visible").filter({ hasText: "Advanced" }).click();
   await page.locator('input[type="file"]:visible').setInputFiles(file);
   await expect(page.locator("#resume-preview")).toContainText("Morning class");
   await page.getByRole("tab", { name: "Content" }).press("Enter");
@@ -84,7 +85,7 @@ test("announces an invalid file in the welcome dialog and clears the error on cl
   page,
 }) => {
   await page.getByRole("tab", { name: "Export" }).press("Enter");
-  await page.locator("summary:visible").filter({ hasText: "Danger zone" }).press("Enter");
+  await page.locator("summary:visible").filter({ hasText: "Start over" }).press("Enter");
   const reset = page.getByRole("button", { name: "Reset everything" });
   await reset.press("Enter");
   const resetDialog = page.getByRole("dialog", { name: "Reset everything" });
@@ -92,7 +93,7 @@ test("announces an invalid file in the welcome dialog and clears the error on cl
 
   const welcome = page.getByRole("dialog", { name: "Let's build your resume" });
   const picker = page.waitForEvent("filechooser");
-  await welcome.getByRole("button", { name: /Import/ }).press("Enter");
+  await welcome.getByRole("button", { name: /Open a backup file/ }).press("Enter");
   await (
     await picker
   ).setFiles({

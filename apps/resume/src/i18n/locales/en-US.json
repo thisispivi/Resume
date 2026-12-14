@@ -13,10 +13,10 @@
   "textColorLabel": "Text",
   "fontLabel": "Font",
   "pageOptionsLabel": "Page",
-  "dataLabel": "Resume data",
+  "dataLabel": "Advanced: backup files",
   "confirmResetMessage": "This will replace all your resume data and language versions with the example.",
   "confirmRemoveLocaleMessage": "The {{language}} version and all edits to it will be removed.",
-  "dangerZoneLabel": "Danger zone",
+  "dangerZoneLabel": "Start over",
   "resetLabel": "Reset everything",
   "resetHint": "Clears the saved resume from this browser and reloads the bundled example.",
   "localeLabel": "Language",
@@ -26,11 +26,11 @@
   "removeLocaleLabel": "Remove this language",
   "appLanguageLabel": "App language",
   "resumeLanguageLabel": "Resume language",
-  "uploadLabel": "Import JSON",
-  "uploadHint": "Upload a resume data file exported from this app.",
+  "uploadLabel": "Open a backup file",
+  "uploadHint": "Pick a .json backup saved from this app. It replaces the resume you are editing.",
   "downloadLabel": "Download PDF",
-  "downloadDataLabel": "Export JSON",
-  "downloadTemplateLabel": "Starter JSON",
+  "downloadDataLabel": "Save a backup file",
+  "downloadTemplateLabel": "Blank file to fill in by hand",
   "darkModeLabel": "Dark mode",
   "resumeDarkModeLabel": "Dark resume",
   "generatingLabel": "Generating…",
@@ -185,78 +185,63 @@
   },
   "welcome": {
     "title": "Let's build your resume",
-    "body": "Pick where you want to start. Everything you do is saved in this browser and can be exported as JSON at any time.",
+    "body": "Pick where to start. Your work is saved in this browser as you type, and you can download a PDF at any time.",
     "useExample": "Edit the example",
     "useExampleBody": "Explore a filled-in resume and replace it with your own details.",
     "startBlank": "Start blank",
     "startBlankBody": "Begin with an empty resume and add only the sections you need.",
-    "import": "Import JSON",
-    "importBody": "Load a resume data file you exported earlier."
+    "import": "Open a backup file",
+    "importBody": "Carry on from a backup file you saved from this app earlier."
   },
   "editor": {
     "basics": "Basics",
     "details": "Personal details",
-    "completeness": "Resume completeness",
     "save": "Save",
     "cancel": "Cancel",
     "remove": "Remove",
     "moveUp": "Move up",
     "moveDown": "Move down",
     "name": "Full name",
-    "namePlaceholder": "e.g. Jane Doe",
     "jobTitle": "Job title",
-    "jobTitlePlaceholder": "e.g. Full-Stack Developer",
     "photo": "Photo",
     "uploadPhoto": "Upload photo",
     "removePhoto": "Remove",
     "positionPhoto": "Position photo",
     "zoom": "Zoom",
     "summary": "Summary",
-    "summaryPlaceholder": "Two or three lines on who you are and what you are looking for.",
     "contactType": "Type",
     "contactValue": "Value",
     "contactLabel": "Display label",
-    "contactLabelPlaceholder": "e.g. My Blog",
     "addContact": "Contact",
-    "emptyContact": "No contact details yet.",
+    "emptyContact": "No contact details yet. Add at least an email or a phone number.",
     "position": "Position",
     "company": "Company",
     "industry": "Industry",
-    "industryPlaceholder": "e.g. Hospitality, logistics",
-    "shiftAvailabilityPlaceholder": "e.g. Nights and weekends",
-    "travelAvailabilityPlaceholder": "e.g. Regional travel",
     "website": "Website",
     "invalidWebsite": "Enter a valid website address starting with https:// or http://.",
     "organization": "Organization",
     "entryLocation": "Location",
     "employmentType": "Employment type",
-    "employmentTypePlaceholder": "e.g. Full-time, Contract",
     "startDate": "Start",
     "endDate": "End",
     "isCurrent": "I am still here",
     "description": "Description",
     "highlights": "Achievements",
-    "highlightsPlaceholder": "One achievement per line",
     "technologies": "Technologies",
-    "technologiesPlaceholder": "Comma-separated, e.g. React, Node.js",
     "workTools": "Tools and equipment",
-    "workToolsPlaceholder": "Comma-separated, e.g. POS system, inventory scanner",
     "link": "Link",
     "institution": "Institution",
     "degree": "Degree",
     "fieldOfStudy": "Field of study",
     "category": "Category",
     "skillItems": "Skills",
-    "skillItemsPlaceholder": "Comma-separated, e.g. React, TypeScript, Node.js",
     "language": "Language",
     "proficiency": "Proficiency",
-    "proficiencyPlaceholder": "e.g. Native, C1, Intermediate",
     "certificate": "Certificate",
     "projectName": "Project name",
     "role": "Role",
     "certName": "Certification name",
     "licenseName": "Licence or permit",
-    "licenseNamePlaceholder": "e.g. Forklift operator licence",
     "issuer": "Issuer",
     "date": "Date",
     "expiryDate": "Expires",
@@ -268,17 +253,15 @@
     "referenceContact": "Contact",
     "note": "Note",
     "referencesOnRequest": "Show \"available on request\" instead",
-    "interestsPlaceholder": "Comma-separated, e.g. Photography, Running",
     "customSections": "Custom sections",
     "addCustomSection": "Section",
-    "emptyCustomSections": "No custom sections yet.",
+    "emptyCustomSections": "No extra sections yet. Add one for anything the sections above do not cover.",
     "sectionTitle": "Section title",
-    "sectionTitlePlaceholder": "e.g. Speaking, Patents, Memberships",
     "addEntry": "Entry",
     "entryRemoved": "Entry removed.",
     "undo": "Undo",
     "addItem": "Add {{item}}",
-    "emptyCustomEntries": "No entries in this section yet.",
+    "emptyCustomEntries": "No entries yet. Add the first one below.",
     "entryTitle": "Title",
     "entrySubtitle": "Subtitle",
     "add": {
@@ -296,18 +279,18 @@
       "references": "Reference"
     },
     "empty": {
-      "experience": "No work experience yet.",
-      "education": "No education entries yet.",
-      "skills": "No skill groups yet.",
-      "languages": "No languages yet.",
-      "projects": "No projects yet.",
-      "certifications": "No certifications yet.",
-      "licenses": "No licences or permits yet.",
-      "awards": "No awards yet.",
-      "publications": "No publications yet.",
-      "courses": "No courses yet.",
-      "volunteering": "No volunteering yet.",
-      "references": "No references yet."
+      "experience": "No jobs yet. Add your most recent job first; internships and part-time work count too.",
+      "education": "No education yet. Add your highest qualification first.",
+      "skills": "No skills yet. Group related skills, such as languages or tools you use.",
+      "languages": "No languages yet. Add each language you speak and your level.",
+      "projects": "No projects yet. Add work you are proud of, paid or not.",
+      "certifications": "No certifications yet. Add the ones that matter for the job you want.",
+      "licenses": "No licences or permits yet. Add any the job requires, such as a driving licence.",
+      "awards": "No awards yet. Add prizes or recognition, if you have any.",
+      "publications": "No publications yet. Add articles, papers or books you wrote, if any.",
+      "courses": "No courses yet. Add training that helps for the job you want.",
+      "volunteering": "No volunteering yet. Unpaid work shows skills too.",
+      "references": "No references yet. Add people who agreed to vouch for you, or switch on \"References on request\"."
     }
   },
   "templateDescriptions": {
@@ -384,5 +367,416 @@
   "contrastInkOnSurface": "Text on the paper color",
   "contrastInkOnBackground": "Text on the background color",
   "contrastWhiteOnPrimary": "White text on the primary color",
-  "contrastTextOnSurface": "The text color on the paper color"
+  "contrastTextOnSurface": "The text color on the paper color",
+  "help": {
+    "common": {
+      "website": {
+        "hint": "Optional. Add a link only if it helps the reader.",
+        "example": "e.g. example.com"
+      },
+      "location": {
+        "hint": "City and country are enough.",
+        "example": "e.g. Milan, Italy"
+      },
+      "startDate": {
+        "hint": "The month you started. Month and year are enough."
+      },
+      "endDate": {
+        "hint": "The month you finished. Leave it empty if you are still there."
+      },
+      "isCurrent": {
+        "hint": "Tick this if you are still doing it; the end date then shows as Present."
+      },
+      "date": {
+        "hint": "The month you received it."
+      },
+      "expiryDate": {
+        "hint": "Leave it empty if it does not expire."
+      },
+      "credentialId": {
+        "hint": "Optional. Lets an employer check it.",
+        "example": "e.g. AWS-123456"
+      },
+      "link": {
+        "hint": "Optional. A page where someone can see or check it.",
+        "example": "e.g. https://example.com/my-work"
+      },
+      "issuer": {
+        "hint": "The organization that gave it to you.",
+        "example": "e.g. Amazon Web Services"
+      },
+      "highlights": {
+        "hint": "One result per line. Start with a verb and add a number when you can.",
+        "example": "e.g. Cut waiting times by 20%"
+      },
+      "description": {
+        "hint": "One or two short sentences.",
+        "example": "e.g. What it was and what you did"
+      }
+    },
+    "basics": {
+      "name": {
+        "hint": "Your full name as you want employers to see it.",
+        "example": "e.g. Jane Doe"
+      },
+      "jobTitle": {
+        "hint": "The job you do or want. Match the wording of the jobs you apply for.",
+        "example": "e.g. Full-Stack Developer"
+      },
+      "summary": {
+        "hint": "Two or three lines: who you are, what you are good at and what you are looking for.",
+        "example": "e.g. Chef with eight years in busy kitchens, looking for a head chef role."
+      },
+      "photo": {
+        "hint": "Optional. Many countries expect no photo; check what is usual where you apply."
+      }
+    },
+    "contact": {
+      "type": {
+        "hint": "Pick what this is: email, phone, a profile or your own website."
+      },
+      "value": {
+        "hint": "Your address, number or link. Use an email you check often.",
+        "example": "e.g. jane.doe@example.com"
+      },
+      "label": {
+        "hint": "The name shown next to the link.",
+        "example": "e.g. My blog"
+      }
+    },
+    "details": {
+      "location": {
+        "hint": "Where you live. City and country are enough.",
+        "example": "e.g. Berlin, Germany"
+      },
+      "birthDate": {
+        "hint": "Optional. Add it only where employers expect it.",
+        "example": "e.g. 12 April 1995"
+      },
+      "birthPlace": {
+        "hint": "Optional. Usual only in some countries.",
+        "example": "e.g. Naples, Italy"
+      },
+      "age": {
+        "hint": "Optional. Usually left out.",
+        "example": "e.g. 30"
+      },
+      "nationality": {
+        "hint": "Optional. Useful when work permits matter.",
+        "example": "e.g. Italian"
+      },
+      "gender": {
+        "hint": "Optional. Usually left out.",
+        "example": "e.g. Female"
+      },
+      "maritalStatus": {
+        "hint": "Optional. Usually left out.",
+        "example": "e.g. Married"
+      },
+      "drivingLicense": {
+        "hint": "Add it if the job involves driving.",
+        "example": "e.g. B, C1"
+      },
+      "workAuthorization": {
+        "hint": "Say whether you can work there without sponsorship.",
+        "example": "e.g. EU citizen"
+      },
+      "availability": {
+        "hint": "When you could start.",
+        "example": "e.g. From September"
+      },
+      "shiftAvailability": {
+        "hint": "Which shifts you can work.",
+        "example": "e.g. Nights and weekends"
+      },
+      "travelAvailability": {
+        "hint": "How much you can travel for work.",
+        "example": "e.g. Regional travel"
+      },
+      "noticePeriod": {
+        "hint": "How long you must stay at your current job before leaving.",
+        "example": "e.g. 30 days"
+      },
+      "willingToRelocate": {
+        "hint": "Whether you would move for the job.",
+        "example": "e.g. Yes, within the EU"
+      },
+      "desiredSalary": {
+        "hint": "Optional. Many people leave it for the interview.",
+        "example": "e.g. 45,000 € a year"
+      },
+      "pronouns": {
+        "hint": "Optional. How you would like to be addressed.",
+        "example": "e.g. she/her"
+      }
+    },
+    "experience": {
+      "position": {
+        "hint": "Your job title in that role.",
+        "example": "e.g. Shift Supervisor"
+      },
+      "company": {
+        "hint": "The employer's name.",
+        "example": "e.g. Hotel Aurora"
+      },
+      "industry": {
+        "hint": "Optional. Helps when the company name is not well known.",
+        "example": "e.g. Hospitality"
+      },
+      "employmentType": {
+        "hint": "Optional. Full-time, part-time, contract or similar.",
+        "example": "e.g. Full-time"
+      },
+      "description": {
+        "hint": "One or two sentences on what the role covered.",
+        "example": "e.g. Ran the front desk for a 120-room hotel."
+      },
+      "highlights": {
+        "hint": "One result per line. Start with a verb and add a number when you can.",
+        "example": "e.g. Trained 6 new staff in their first month"
+      },
+      "technologies": {
+        "hint": "Tools, machines or software you used, separated by commas.",
+        "example": "e.g. POS system, Excel, forklift"
+      }
+    },
+    "education": {
+      "degree": {
+        "hint": "The qualification or diploma.",
+        "example": "e.g. Bachelor's in Economics"
+      },
+      "institution": {
+        "hint": "The school, university or training center.",
+        "example": "e.g. University of Bologna"
+      },
+      "field": {
+        "hint": "Your main subject.",
+        "example": "e.g. Business administration"
+      },
+      "grades": {
+        "hint": "Optional. Add it when it is good or asked for.",
+        "example": "e.g. 110/110"
+      },
+      "thesis": {
+        "hint": "Optional. The title of your final project.",
+        "example": "e.g. Pricing in small hotels"
+      },
+      "highlights": {
+        "hint": "Optional. Awards, exchanges or projects, one per line.",
+        "example": "e.g. Erasmus semester in Lisbon"
+      }
+    },
+    "skills": {
+      "category": {
+        "hint": "A name for a group of related skills.",
+        "example": "e.g. Customer service"
+      },
+      "items": {
+        "hint": "The skills in this group, separated by commas.",
+        "example": "e.g. Complaints handling, upselling, bookings"
+      }
+    },
+    "languages": {
+      "language": {
+        "hint": "One language per entry.",
+        "example": "e.g. Spanish"
+      },
+      "proficiency": {
+        "hint": "Your level, as a word or a CEFR level (A1 to C2).",
+        "example": "e.g. Native, C1, Intermediate"
+      },
+      "certificate": {
+        "hint": "Optional. A test that proves your level.",
+        "example": "e.g. IELTS 7.5"
+      }
+    },
+    "projects": {
+      "name": {
+        "hint": "The project's name.",
+        "example": "e.g. Community garden website"
+      },
+      "role": {
+        "hint": "What you did in it.",
+        "example": "e.g. Organizer"
+      },
+      "description": {
+        "hint": "One or two sentences on what it is.",
+        "example": "e.g. A booking site for the local garden."
+      },
+      "technologies": {
+        "hint": "Tools or methods you used, separated by commas.",
+        "example": "e.g. WordPress, Canva"
+      }
+    },
+    "certifications": {
+      "name": {
+        "hint": "The certificate's full name.",
+        "example": "e.g. First Aid at Work"
+      }
+    },
+    "licenses": {
+      "name": {
+        "hint": "The licence or permit.",
+        "example": "e.g. Forklift operator licence"
+      },
+      "issuer": {
+        "hint": "Who issued it.",
+        "example": "e.g. City of Turin"
+      }
+    },
+    "awards": {
+      "title": {
+        "hint": "The award's name.",
+        "example": "e.g. Employee of the Year"
+      },
+      "issuer": {
+        "hint": "Who gave it to you.",
+        "example": "e.g. Hotel Aurora"
+      },
+      "description": {
+        "hint": "Optional. Why you received it.",
+        "example": "e.g. Highest guest ratings in 2023."
+      }
+    },
+    "publications": {
+      "title": {
+        "hint": "The title of the work.",
+        "example": "e.g. Seasonal menus for small kitchens"
+      },
+      "publisher": {
+        "hint": "Where it was published.",
+        "example": "e.g. Food Trade Magazine"
+      },
+      "description": {
+        "hint": "Optional. One sentence on what it covers.",
+        "example": "e.g. A guide to planning menus around local produce."
+      }
+    },
+    "courses": {
+      "name": {
+        "hint": "The course name.",
+        "example": "e.g. Food Safety Level 2"
+      },
+      "institution": {
+        "hint": "Who ran it.",
+        "example": "e.g. Coursera"
+      },
+      "description": {
+        "hint": "Optional. What you learned.",
+        "example": "e.g. HACCP basics and allergen handling."
+      }
+    },
+    "volunteering": {
+      "role": {
+        "hint": "What you did.",
+        "example": "e.g. Volunteer coach"
+      },
+      "organization": {
+        "hint": "The group or charity.",
+        "example": "e.g. Red Cross"
+      },
+      "description": {
+        "hint": "One or two sentences on what you did.",
+        "example": "e.g. Coached a youth football team every Saturday."
+      }
+    },
+    "references": {
+      "name": {
+        "hint": "Someone who can speak about your work. Ask them first.",
+        "example": "e.g. Marco Rossi"
+      },
+      "role": {
+        "hint": "Their job title.",
+        "example": "e.g. Restaurant Manager"
+      },
+      "organization": {
+        "hint": "Where they work.",
+        "example": "e.g. Trattoria Da Marco"
+      },
+      "contact": {
+        "hint": "An email or phone number for them.",
+        "example": "e.g. marco@example.com"
+      },
+      "note": {
+        "hint": "Optional. How you know them.",
+        "example": "e.g. My manager from 2019 to 2022."
+      }
+    },
+    "custom": {
+      "title": {
+        "hint": "The entry's main line.",
+        "example": "e.g. Speaker at Food Expo"
+      },
+      "subtitle": {
+        "hint": "Optional. A second line, such as the place.",
+        "example": "e.g. Milan"
+      },
+      "date": {
+        "hint": "When it happened, in any format.",
+        "example": "e.g. May 2024"
+      },
+      "description": {
+        "hint": "Optional. One or two sentences.",
+        "example": "e.g. Talk on reducing kitchen waste."
+      }
+    },
+    "customSection": {
+      "title": {
+        "hint": "A heading for anything the other sections do not cover.",
+        "example": "e.g. Speaking, Patents, Memberships"
+      }
+    },
+    "interests": {
+      "items": {
+        "hint": "Optional. A few interests, separated by commas. They can start a conversation.",
+        "example": "e.g. Photography, running, cooking"
+      }
+    }
+  },
+  "guide": {
+    "stepCount": "Step {{current}} of {{total}}",
+    "doneCount": "{{done}} of {{total}} done",
+    "doneTitle": "Your resume is ready",
+    "doneBody": "Keep editing any time; your changes are saved in this browser.",
+    "allSteps": "All steps",
+    "stepDone": "Done",
+    "stepTodo": "To do",
+    "steps": {
+      "basics": {
+        "label": "Name and job title",
+        "action": "Start with your name and the job you want.",
+        "button": "Fill in basics"
+      },
+      "contact": {
+        "label": "Contact details",
+        "action": "Add how employers can reach you.",
+        "button": "Add contact details"
+      },
+      "experience": {
+        "label": "Work experience",
+        "action": "Add your jobs, most recent first.",
+        "button": "Add experience"
+      },
+      "education": {
+        "label": "Education",
+        "action": "Add your studies and qualifications.",
+        "button": "Add education"
+      },
+      "skills": {
+        "label": "Skills",
+        "action": "List what you are good at, in groups.",
+        "button": "Add skills"
+      },
+      "style": {
+        "label": "Style",
+        "action": "Pick a template, colors and fonts that suit the job.",
+        "button": "Choose a style"
+      },
+      "download": {
+        "label": "Download",
+        "action": "Download your resume as a PDF to send or print.",
+        "button": "Download my resume"
+      }
+    }
+  }
 }

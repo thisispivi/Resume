@@ -3,8 +3,9 @@
 
 .checkbox {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: $space-2;
+  gap: 0 $space-2;
   min-height: 2.5rem;
 
   &__input {
@@ -23,5 +24,14 @@
     font-size: $fs-md;
     color: var(--ui-ink-muted);
     cursor: pointer;
+  }
+
+  // The hint sits on its own line under the box and label.
+  &__hint {
+    flex-basis: 100%;
+    margin: 0 0 0 calc(1rem + #{$space-2});
+    font-size: $fs-sm;
+    line-height: 1.4;
+    color: var(--ui-ink-muted);
   }
 }

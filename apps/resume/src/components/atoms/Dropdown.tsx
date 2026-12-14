@@ -15,11 +15,13 @@ interface DropdownProps {
   value: string;
   onChange: (value: string) => void;
   icon?: ReactNode;
+  /** Short help shown under the label and read with the control. */
+  hint?: string;
 }
 
 const TYPEAHEAD_DELAY = 700;
 
-function Dropdown({ icon, label, options, value, onChange }: DropdownProps) {
+function Dropdown({ hint, icon, label, options, value, onChange }: DropdownProps) {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const [menuStyle, setMenuStyle] = useState<CSSProperties>();
   // A modal dialog sits in the top layer and makes the rest of the page inert,
@@ -30,6 +32,7 @@ function Dropdown({ icon, label, options, value, onChange }: DropdownProps) {
   const typeahead = useRef({ text: "", time: 0 });
   const listboxId = useId();
   const labelId = useId();
+  const hintId = useId();
   const isOpen = activeIndex !== null;
   const isIconTrigger = Boolean(icon);
   const selectedIndex = options.findIndex((option) => option.value === value);
@@ -145,9 +148,15 @@ function Dropdown({ icon, label, options, value, onChange }: DropdownProps) {
           {label}
         </span>
       )}
+      {hint ? (
+        <p className="text-input__hint" id={hintId}>
+          {hint}
+        </p>
+      ) : null}
       <button
         aria-activedescendant={activeIndex === null ? undefined : optionId(activeIndex)}
         aria-controls={isOpen ? listboxId : undefined}
+        aria-describedby={hint ? hintId : undefined}
         aria-expanded={isOpen}
         aria-haspopup="listbox"
         aria-label={isIconTrigger ? label : undefined}
