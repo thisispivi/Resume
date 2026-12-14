@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 
 interface ResumeEntryProps {
   title: string;
-  subtitle?: string;
+  subtitle?: ReactNode;
   date?: string;
   description?: string;
   children?: ReactNode;

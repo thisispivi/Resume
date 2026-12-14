@@ -1,9 +1,10 @@
 import { useTranslation } from "react-i18next";
+import { formatAffiliation } from "@/components/resume/formatAffiliation";
 import ResumeEntry from "@/components/resume/ResumeEntry";
 import ResumeHighlights from "@/components/resume/ResumeHighlights";
 import ResumeTags from "@/components/resume/ResumeTags";
 import type { Experience } from "@/types";
-import { formatPeriod, joinMeta } from "@/utils/resumeFormat";
+import { formatPeriod } from "@/utils/resumeFormat";
 
 interface ExperienceSectionProps {
   entries: Experience[];
@@ -21,7 +22,12 @@ function ExperienceSection({ entries, layout, resumeLocale }: ExperienceSectionP
       description={entry.description}
       key={index}
       layout={layout}
-      subtitle={joinMeta(entry.company, entry.location, entry.employmentType)}
+      subtitle={formatAffiliation(
+        entry.company,
+        entry.website,
+        entry.location,
+        entry.employmentType,
+      )}
       title={entry.position}
     >
       <ResumeHighlights items={entry.highlights} />

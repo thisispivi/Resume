@@ -8,3 +8,9 @@ export function normalizeUrl(value: string) {
   if (URL_SCHEME.test(url) && !BARE_DOMAIN_WITH_PORT.test(url)) return url;
   return `https://${url}`;
 }
+
+export function readWebsite(value: unknown): string | undefined {
+  if (typeof value !== "string") return undefined;
+  const url = value.trim();
+  if (/^https?:\/\//i.test(url) && URL.canParse(url)) return url;
+}

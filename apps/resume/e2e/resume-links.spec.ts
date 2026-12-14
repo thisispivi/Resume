@@ -44,3 +44,56 @@ test("normalizes bare resume links in the preview and exported PDF", async ({ pa
   const pdf = await readFile(await (await pdfPromise).path(), "latin1");
   for (const url of expectedUrls) expect(pdf).toContain(`/URI (${url})`);
 });
+
+test("edits an imported organization's website and only links valid HTTP addresses", async ({
+  page,
+}) => {
+  const outboundRequests: string[] = [];
+  await page.route("https://example.com/**", (route) => {
+    outboundRequests.push(route.request().url());
+    return route.abort();
+  });
+  await page.goto("/");
+  await page
+    .getByRole("dialog")
+    .locator('input[type="file"]')
+    .setInputFiles({
+      name: "resume.json",
+      mimeType: "application/json",
+      buffer: Buffer.from(
+        JSON.stringify({
+          en: {
+            name: "Link fixture",
+            contact: [],
+            experience: [
+              {
+                company: "Example Studio",
+                position: "Engineer",
+                website: "https://example.com/old",
+              },
+            ],
+          },
+        }),
+      ),
+    });
+  const preview = page.locator("#resume-preview");
+  const company = preview.getByRole("link", { name: "Example Studio" });
+  await expect(company).toHaveAttribute("href", "https://example.com/old");
+  await page.locator("summary:visible").filter({ hasText: "Experience" }).click();
+  await page.locator("summary:visible").filter({ hasText: "Engineer" }).click();
+
+  const website = page.getByRole("textbox", { name: "Website", exact: true });
+  await expect(website).toHaveValue("https://example.com/old");
+  await website.fill("ftp://example.com/invalid");
+  await expect(website).toHaveAttribute("aria-invalid", "true");
+  await expect(company).toHaveCount(0);
+  await expect(preview.getByText("Example Studio", { exact: true })).toBeVisible();
+
+  await website.fill("https://example.com/new");
+  await expect(website).not.toHaveAttribute("aria-invalid", "true");
+  await expect(company).toHaveAttribute("href", "https://example.com/new");
+  await website.clear();
+  await expect(website).not.toHaveAttribute("aria-invalid", "true");
+  await expect(company).toHaveCount(0);
+  expect(outboundRequests).toEqual([]);
+});

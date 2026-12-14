@@ -46,6 +46,7 @@ export interface DateRange {
 /** A single work experience entry. */
 export interface Experience extends DateRange {
   company: string;
+  website?: string;
   position: string;
   location?: string;
   employmentType?: string;
@@ -57,6 +58,7 @@ export interface Experience extends DateRange {
 /** A single education entry with optional field of study, grades, and thesis. */
 export interface Education extends DateRange {
   institution: string;
+  website?: string;
   degree: string;
   field?: string;
   location?: string;
@@ -126,6 +128,7 @@ export interface Course {
 /** An unpaid or community role. */
 export interface Volunteering extends DateRange {
   organization: string;
+  website?: string;
   role: string;
   location?: string;
   description?: string;

@@ -23,6 +23,7 @@ import type {
 import { isContactType } from "@/data/contactKinds";
 import { PERSONAL_DETAIL_FIELDS } from "@/data/resumeSections";
 import { parseDurationString } from "@/utils/dates";
+import { readWebsite } from "@/utils/urls";
 
 /** Legacy fixed-object contact keys (pre-v3), kept only to migrate old data on load. */
 const LEGACY_CONTACT_KEYS: ContactType[] = ["email", "phone", "linkedin", "github", "website"];
@@ -115,6 +116,7 @@ const readPersonalDetails = (value: unknown): PersonalDetails | undefined => {
 
 const readExperience = (raw: Record<string, unknown>): Experience => ({
   company: readRequiredString(raw.company),
+  website: readWebsite(raw.website),
   position: readRequiredString(raw.position),
   location: readString(raw.location),
   employmentType: readString(raw.employmentType),
@@ -126,6 +128,7 @@ const readExperience = (raw: Record<string, unknown>): Experience => ({
 
 const readEducation = (raw: Record<string, unknown>): Education => ({
   institution: readRequiredString(raw.institution),
+  website: readWebsite(raw.website),
   degree: readRequiredString(raw.degree),
   field: readString(raw.field),
   location: readString(raw.location),
@@ -189,6 +192,7 @@ const readCourse = (raw: Record<string, unknown>): Course => ({
 
 const readVolunteering = (raw: Record<string, unknown>): Volunteering => ({
   organization: readRequiredString(raw.organization),
+  website: readWebsite(raw.website),
   role: readRequiredString(raw.role),
   location: readString(raw.location),
   description: readString(raw.description),

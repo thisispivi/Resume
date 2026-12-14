@@ -103,6 +103,11 @@
     color: var(--ink-secondary);
     text-decoration: underline;
   }
+
+  &__inline-link {
+    color: inherit;
+    text-decoration: underline;
+  }
 }
 
 // ── Achievement bullets ──

@@ -8,7 +8,7 @@ import type { PersonalDetails, ResumeData } from "@/types";
  * - `tags` edits a `string[]` as a comma-separated line.
  * - `bullets` edits a `string[]` as one line per bullet.
  */
-type FieldKind = "text" | "textarea" | "month" | "tags" | "bullets" | "checkbox";
+type FieldKind = "text" | "url" | "textarea" | "month" | "tags" | "bullets" | "checkbox";
 
 /** Declarative description of one editable field inside a list entry. */
 export interface FieldDef {
@@ -51,6 +51,7 @@ const DATE_FIELDS: FieldDef[] = [
   { key: "endDate", kind: "month", labelKey: "editor.endDate", hiddenWhenTrue: "isCurrent" },
   { key: "isCurrent", kind: "checkbox", labelKey: "editor.isCurrent" },
 ];
+const WEBSITE_FIELD: FieldDef = { key: "website", kind: "url", labelKey: "editor.website" };
 
 /**
  * Every repeatable section the editor knows how to render, in the order they
@@ -66,6 +67,7 @@ export const LIST_SECTIONS: { [K in ListSectionId]: ListSectionDef<K> } = {
     fields: [
       { key: "position", kind: "text", labelKey: "editor.position" },
       { key: "company", kind: "text", labelKey: "editor.company" },
+      WEBSITE_FIELD,
       { key: "location", kind: "text", labelKey: "editor.entryLocation" },
       {
         key: "employmentType",
@@ -98,6 +100,7 @@ export const LIST_SECTIONS: { [K in ListSectionId]: ListSectionDef<K> } = {
     fields: [
       { key: "degree", kind: "text", labelKey: "editor.degree" },
       { key: "institution", kind: "text", labelKey: "editor.institution" },
+      WEBSITE_FIELD,
       { key: "field", kind: "text", labelKey: "editor.fieldOfStudy" },
       { key: "location", kind: "text", labelKey: "editor.entryLocation" },
       ...DATE_FIELDS,
@@ -222,6 +225,7 @@ export const LIST_SECTIONS: { [K in ListSectionId]: ListSectionDef<K> } = {
     fields: [
       { key: "role", kind: "text", labelKey: "editor.role" },
       { key: "organization", kind: "text", labelKey: "editor.organization" },
+      WEBSITE_FIELD,
       { key: "location", kind: "text", labelKey: "editor.entryLocation" },
       ...DATE_FIELDS,
       { key: "description", kind: "textarea", labelKey: "editor.description", isWide: true },
