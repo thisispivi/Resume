@@ -253,7 +253,7 @@
         "role": "Autore e manutentore",
         "startDate": "2024-01",
         "isCurrent": true,
-        "description": "Generatore di CV open source con quindici modelli, anteprima live ed esportazione in PDF.",
+        "description": "Generatore di CV open source con 45 modelli, anteprima live ed esportazione in PDF.",
         "highlights": ["Utilizzato da oltre 5.000 persone nel primo anno."],
         "technologies": ["React", "TypeScript", "Vite", "SCSS"],
         "link": "https://github.com/lucaferri/resume"
