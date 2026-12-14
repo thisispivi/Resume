@@ -52,10 +52,21 @@ migration.
 
 - **PDF capture.** Export goes through html2canvas. Avoid `clip-path`,
   `mix-blend-mode`, `filter`, CSS columns and text in `writing-mode`. Use
-  `color-mix()` only in background and border colors; the exporter converts those.
-  Gradients, shadows, transforms and pseudo-elements export correctly.
+  `color-mix()` only in background, border and shadow colors; the exporter converts those.
+  html2canvas also has these limits:
+  - Box shadows export only on square, untransformed boxes. On a rounded or
+    rotated element the exporter drops them, so draw rings with a `double`
+    border and offset shadows on straight boxes.
+  - A repeated `radial-gradient` paints once, and gradient positions with
+    `calc()` or four values land in the wrong place. Draw shapes with
+    absolutely positioned pseudo-elements, and dot patterns with the
+    `halftone` mixin in `_mixins.scss`.
+  - A template with a full-page background pattern sets `--pdf-fill-period` to
+    the pattern's tile size, so page margins continue the pattern.
 - **Text.** Body text stays on `--ink*` tokens so it meets WCAG AA in every
-  palette. Accent colors are for rules, shapes and display text.
+  palette. Secondary and accent text uses `--secondary-ink` and `--accent-ink`,
+  which the builder darkens or lightens per palette until they reach 5:1. Raw
+  palette colors are for rules, shapes and display text.
 - **Fonts.** Display-only faces (single-weight fonts such as Bangers or VT323) are
   for names and headings. Keep entry titles and body text in a legible face.
 - **Decoration.** Pseudo-element content holds symbols only, never words, because

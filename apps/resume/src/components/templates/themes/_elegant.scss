@@ -17,10 +17,8 @@
   .tpl__avatar {
     width: 96px;
     height: 96px;
-    border: 0;
-    box-shadow:
-      0 0 0 4px var(--color-surface),
-      0 0 0 5px var(--color-secondary);
+    border: 6px double var(--color-secondary);
+    background-clip: padding-box;
   }
 
   .tpl__name {

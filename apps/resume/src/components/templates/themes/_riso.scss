@@ -1,9 +1,43 @@
 // Risograph: two inks printed slightly out of register, tinted labels and bars.
+@use "../mixins" as *;
 
 .tpl--riso {
   .tpl__header {
+    position: relative;
     padding-top: 52px;
+    padding-right: 230px;
     padding-bottom: 32px;
+
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+    }
+
+    // First ink: a halftone square.
+    &::before {
+      top: 34px;
+      right: 44px;
+      width: 120px;
+      height: 120px;
+
+      @include halftone(var(--color-accent), var(--color-surface), 8px, 4px);
+    }
+
+    // Second ink: a translucent disc overprinted a little off register.
+    &::after {
+      top: 58px;
+      right: 92px;
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      background: color-mix(in srgb, var(--color-secondary) 72%, transparent);
+    }
+  }
+
+  .tpl__identity {
+    position: relative;
+    z-index: 1;
   }
 
   .tpl__name {

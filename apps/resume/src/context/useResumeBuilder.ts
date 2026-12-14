@@ -30,7 +30,15 @@ import {
   downloadJsonFile,
   getFirstLocale,
 } from "@/utils/resume";
+import { contrastRatio, readableOn } from "@/utils/color";
 import { validateResumeDataMap } from "@/utils/validateResumeData";
+
+// Matches --color-surface under [data-theme="dark"] in the shared tokens.
+const DARK_RESUME_SURFACE = "#1e293b";
+// Above the 4.5:1 minimum so text keeps it on tinted panels too.
+const TEXT_CONTRAST = 5;
+// Matches the light --ink token; labels on the accent pick it or white.
+const DARK_INK = "#111827";
 
 const bundledResume = validateResumeDataMap(rawData);
 if (!bundledResume.data) throw new Error("The bundled resume data is invalid.");
@@ -154,6 +162,7 @@ export function useResumeBuilder() {
     templateId,
   ]);
 
+  const resumeSurface = isResumeDark ? DARK_RESUME_SURFACE : colors.surface;
   const pdfThemeStyle = {
     "--color-primary": colors.primary,
     "--color-secondary": colors.secondary,
@@ -161,6 +170,14 @@ export function useResumeBuilder() {
     "--color-background": isResumeDark ? undefined : colors.background,
     "--color-surface": isResumeDark ? undefined : colors.surface,
     "--color-text": isResumeDark ? undefined : colors.text,
+    "--secondary-ink": readableOn(colors.secondary, resumeSurface, TEXT_CONTRAST),
+    "--secondary-ink-on-primary": readableOn(colors.secondary, colors.primary, TEXT_CONTRAST),
+    "--accent-ink": readableOn(colors.accent, resumeSurface, TEXT_CONTRAST),
+    "--accent-ink-on-primary": readableOn(colors.accent, colors.primary, TEXT_CONTRAST),
+    "--on-accent":
+      contrastRatio("#ffffff", colors.accent) > contrastRatio(DARK_INK, colors.accent)
+        ? "#ffffff"
+        : DARK_INK,
     "--font-heading": buildFontStack(headingFont),
     "--font-body": buildFontStack(bodyFont),
   } as CSSProperties;

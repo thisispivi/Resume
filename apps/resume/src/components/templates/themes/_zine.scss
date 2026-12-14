@@ -37,8 +37,9 @@
   .tpl__main .resume-section {
     margin-bottom: 0;
     padding: 16px 18px;
+    border-right: 2px solid var(--border-ghost);
+    border-bottom: 3px solid var(--border-ghost);
     background: var(--color-surface);
-    box-shadow: 2px 3px 0 var(--border-ghost);
 
     &:nth-child(odd) {
       transform: rotate(-0.4deg);

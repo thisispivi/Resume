@@ -48,13 +48,15 @@
   &__title {
     font-family: var(--font-heading);
     font-size: 13px;
-    color: var(--color-secondary);
+    color: var(--secondary-ink);
   }
 
   &__avatar {
     width: 84px;
     height: 84px;
     background: var(--color-primary);
+    // html2canvas fills a rounded element with its own shadow; rings use borders instead.
+    box-shadow: none;
   }
 
   &__contact .contact-list {
@@ -81,6 +83,13 @@
     width: var(--tpl-aside);
     background: var(--tpl-aside-bg);
     color: var(--tpl-aside-ink);
+  }
+
+  // A sidebar is too narrow for a title and date side by side; stack them.
+  &__aside .resume-entry__header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
   }
 
   .resume-section {

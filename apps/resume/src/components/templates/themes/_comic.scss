@@ -1,17 +1,16 @@
 // Comic page: halftone gutters, outlined panels with caption-box headings.
+@use "../mixins" as *;
 
 .tpl--comic {
+  // Lets the PDF export tile the background pattern into page margins.
+  --pdf-fill-period: 10px;
   --tpl-pad: 30px;
   --tpl-gap: 16px;
 
-  background:
-    radial-gradient(
-        circle,
-        color-mix(in srgb, var(--color-accent) 35%, transparent) 0 1.5px,
-        transparent 2px
-      )
-      0 0 / 10px 10px,
-    var(--color-surface);
+  @include halftone(
+    color-mix(in srgb, var(--color-accent) 40%, var(--color-surface)),
+    var(--color-surface)
+  );
 
   .tpl__header {
     margin: 30px 30px 18px;
@@ -19,7 +18,6 @@
     border: 3px solid var(--ink);
     background: var(--color-surface);
     box-shadow: 5px 5px 0 var(--ink);
-    transform: rotate(-0.6deg);
   }
 
   .tpl__name {
@@ -56,6 +54,6 @@
     font-size: 15px;
     font-weight: 400;
     letter-spacing: 1.5px;
-    color: var(--ink);
+    color: var(--on-accent);
   }
 }

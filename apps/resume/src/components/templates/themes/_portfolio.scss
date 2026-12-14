@@ -17,6 +17,11 @@
     color: var(--color-primary);
   }
 
+  // The tinted panel costs a little contrast; lean the title toward the ink.
+  .tpl__aside .tpl__title {
+    color: color-mix(in srgb, var(--secondary-ink) 75%, var(--ink));
+  }
+
   .tpl__section-title {
     font-size: 15px;
     font-weight: 600;

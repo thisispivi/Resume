@@ -12,7 +12,7 @@
     font-size: 48px;
     font-weight: 400;
     line-height: 1;
-    color: var(--color-accent);
+    color: var(--accent-ink);
     text-shadow: 0 0 8px var(--color-accent);
 
     &::before {
@@ -42,7 +42,7 @@
     font-weight: 400;
     letter-spacing: 1px;
     text-transform: lowercase;
-    color: var(--color-accent);
+    color: var(--accent-ink);
 
     &::before {
       content: "# ";
