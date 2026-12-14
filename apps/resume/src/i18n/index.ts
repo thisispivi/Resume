@@ -29,7 +29,7 @@ i18n.on("languageChanged", (language) => {
 });
 
 /** Initialized i18next instance configured with react-i18next and bundled translations. */
-i18n.use(initReactI18next).init({
+void i18n.use(initReactI18next).init({
   resources: {
     "en-US": { translation: enUS },
     "it-IT": { translation: itIT },

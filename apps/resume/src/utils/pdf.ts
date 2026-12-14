@@ -63,14 +63,15 @@ export const generateResumePdf = async ({ elementId, fileName }: PdfOptions) => 
 
   const backgroundColor = getComputedStyle(element).backgroundColor;
   let linkBoxes: PdfLinkBox[] = [];
-  const canvas = await html2canvas(element, {
+  const captureOptions = {
     scale: CAPTURE_SCALE,
     scrollX: 0,
     scrollY: 0,
     useCORS: true,
     logging: false,
     backgroundColor,
-    onclone: async (clonedDocument, clonedElement) => {
+    // html2canvas awaits the clone callback even though its public type returns void.
+    onclone: async (clonedDocument: Document, clonedElement: HTMLElement) => {
       clonedElement.closest(".app__preview")?.classList.add("app__preview--capturing");
       const scaler = clonedElement.closest<HTMLElement>(".preview-stage__scaler");
       scaler?.style.removeProperty("transform");
@@ -95,7 +96,8 @@ export const generateResumePdf = async ({ elementId, fileName }: PdfOptions) => 
         },
       );
     },
-  });
+  };
+  const canvas = await html2canvas(element, captureOptions);
 
   if (canvas.width === 0 || canvas.height === 0) {
     throw new Error("Resume capture is empty.");

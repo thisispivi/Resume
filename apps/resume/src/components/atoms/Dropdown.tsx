@@ -192,17 +192,22 @@ function Dropdown({ icon, label, options, value, onChange }: DropdownProps) {
                 if (isHighlighted) optionClass += " dropdown__option--highlighted";
 
                 return (
-                  <li
-                    aria-selected={isSelected}
-                    className={optionClass}
-                    id={optionId(index)}
-                    key={option.value}
-                    onClick={() => select(index)}
-                    onMouseDown={(event) => event.preventDefault()}
-                    role="option"
-                  >
-                    {option.decoration ? <span aria-hidden="true">{option.decoration}</span> : null}
-                    {option.label}
+                  <li key={option.value} role="presentation">
+                    <button
+                      aria-selected={isSelected}
+                      className={optionClass}
+                      id={optionId(index)}
+                      onClick={() => select(index)}
+                      onMouseDown={(event) => event.preventDefault()}
+                      role="option"
+                      tabIndex={-1}
+                      type="button"
+                    >
+                      {option.decoration ? (
+                        <span aria-hidden="true">{option.decoration}</span>
+                      ) : null}
+                      {option.label}
+                    </button>
                   </li>
                 );
               })}

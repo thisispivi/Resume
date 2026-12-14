@@ -46,7 +46,7 @@ export function loadGoogleFont(font: GoogleFont): Promise<void> {
     link.rel = "stylesheet";
     link.href = url;
     link.onload = () => {
-      document.fonts.ready.then(() => resolve());
+      void document.fonts.ready.then(() => resolve());
     };
     link.onerror = () => resolve();
     document.head.appendChild(link);

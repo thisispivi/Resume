@@ -1,5 +1,5 @@
 import { useId, useLayoutEffect, useRef } from "react";
-import type { ReactNode, RefObject } from "react";
+import type { PointerEvent, ReactNode, RefObject } from "react";
 import { useTranslation } from "react-i18next";
 import { createPortal } from "react-dom";
 import CloseIcon from "@/assets/icons/close.svg?react";
@@ -12,10 +12,19 @@ interface ModalProps {
   title: string;
 }
 
+function clickedBackdrop(event: PointerEvent<HTMLDialogElement>) {
+  if (event.button !== 0 || event.target !== event.currentTarget) return false;
+  const { left, right, top, bottom } = event.currentTarget.getBoundingClientRect();
+  return (
+    event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom
+  );
+}
+
 function Modal({ children, initialFocusRef, isOpen, onClose, title }: ModalProps) {
   const { t } = useTranslation();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleId = useId();
+  const pressedBackdrop = useRef(false);
 
   useLayoutEffect(() => {
     const dialog = dialogRef.current;
@@ -36,21 +45,17 @@ function Modal({ children, initialFocusRef, isOpen, onClose, title }: ModalProps
     <dialog
       aria-labelledby={titleId}
       className="modal"
+      inert={!isOpen}
       onCancel={(event) => {
         event.preventDefault();
         onClose();
       }}
-      onClick={(event) => {
-        if (event.target !== event.currentTarget) return;
-        const { left, right, top, bottom } = event.currentTarget.getBoundingClientRect();
-        if (
-          event.clientX < left ||
-          event.clientX > right ||
-          event.clientY < top ||
-          event.clientY > bottom
-        ) {
-          onClose();
-        }
+      onPointerDown={(event) => {
+        pressedBackdrop.current = clickedBackdrop(event);
+      }}
+      onPointerUp={(event) => {
+        if (pressedBackdrop.current && clickedBackdrop(event)) onClose();
+        pressedBackdrop.current = false;
       }}
       ref={dialogRef}
     >

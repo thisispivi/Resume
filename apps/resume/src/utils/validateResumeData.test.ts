@@ -10,11 +10,12 @@ describe("validateResumeDataMap", () => {
     expect(Object.keys(result.data ?? {})).toEqual(["en-US"]);
     expect(result.data?.["en-US"]).toMatchObject({
       name: "Jane Doe",
-      contact: expect.arrayContaining([{ type: "email", value: "jane.doe@example.com" }]),
-      certifications: [expect.objectContaining({ link: "https://www.credly.com/badges/example" })],
-      customSections: [
-        { title: "Speaking", entries: [expect.objectContaining({ title: "Talk title" })] },
-      ],
+      certifications: [{ link: "https://www.credly.com/badges/example" }],
+      customSections: [{ title: "Speaking", entries: [{ title: "Talk title" }] }],
+    });
+    expect(result.data?.["en-US"]?.contact).toContainEqual({
+      type: "email",
+      value: "jane.doe@example.com",
     });
     expect(result.data?.["en-US"]).not.toHaveProperty("_comment");
   });

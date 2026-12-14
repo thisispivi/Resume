@@ -2,12 +2,12 @@ import { expect, test } from "@playwright/test";
 
 test("announces a failed resume save and keeps the editor usable", async ({ page }) => {
   await page.addInitScript(() => {
-    const setItem = Storage.prototype.setItem;
+    const setItem = window.localStorage.setItem.bind(window.localStorage);
     Storage.prototype.setItem = function (key, value) {
       if (key === "resume-builder-state-v3") {
         throw new DOMException("Test quota exceeded", "QuotaExceededError");
       }
-      return setItem.call(this, key, value);
+      return setItem(key, value);
     };
   });
   await page.goto("/");
@@ -65,7 +65,10 @@ test("keeps the existing storage keys for resume language and dark mode", async 
   await mode.click();
   await expect
     .poll(() =>
-      page.evaluate(() => JSON.parse(localStorage.getItem("resume-builder-state-v3") ?? "{}")),
+      page.evaluate(() => {
+        const saved: unknown = JSON.parse(localStorage.getItem("resume-builder-state-v3") ?? "{}");
+        return saved;
+      }),
     )
     .toMatchObject({ pdfLocale: "it-IT", isPdfDark: false });
 });

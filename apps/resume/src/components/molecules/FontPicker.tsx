@@ -23,13 +23,13 @@ function FontPicker({ value, onChange }: FontPickerProps) {
 
   useEffect(() => {
     const font = GOOGLE_FONTS.find((f) => f.family === value);
-    if (font) loadGoogleFont(font);
+    if (font) void loadGoogleFont(font);
   }, [value]);
 
   const handleChange = (family: string) => {
     const font = GOOGLE_FONTS.find((f) => f.family === family);
     if (font) {
-      loadGoogleFont(font);
+      void loadGoogleFont(font);
       onChange(font);
     }
   };

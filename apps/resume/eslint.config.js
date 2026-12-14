@@ -1,39 +1,26 @@
-import { fixupConfigRules, fixupPluginRules } from "@eslint/compat";
+import js from "@eslint/js";
 import typescriptEslint from "@typescript-eslint/eslint-plugin";
+import tsParser from "@typescript-eslint/parser";
+import { defineConfig } from "eslint/config";
+import eslintConfigPrettier from "eslint-config-prettier";
+import jsxA11y from "eslint-plugin-jsx-a11y";
 import react from "eslint-plugin-react";
 import reactHooks from "eslint-plugin-react-hooks";
 import reactRefresh from "eslint-plugin-react-refresh";
 import globals from "globals";
-import tsParser from "@typescript-eslint/parser";
-import path from "node:path";
-import { fileURLToPath } from "node:url";
-import js from "@eslint/js";
-import { FlatCompat } from "@eslint/eslintrc";
-import eslintConfigPrettier from "eslint-config-prettier";
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const compat = new FlatCompat({
-  baseDirectory: __dirname,
-  recommendedConfig: js.configs.recommended,
-  allConfig: js.configs.all,
-});
-
-export default [
-  { ignores: ["dist", "node_modules"] },
-  ...fixupConfigRules(
-    compat.extends(
-      "eslint:recommended",
-      "plugin:react-hooks/recommended",
-      "plugin:@typescript-eslint/recommended",
-    ),
-  ),
+export default defineConfig([
+  { ignores: ["dist", "node_modules", "playwright-report", "test-results"] },
+  js.configs.recommended,
   {
     files: ["**/*.{ts,tsx}"],
+    extends: [
+      typescriptEslint.configs["flat/recommended-type-checked"],
+      reactHooks.configs.flat.recommended,
+      jsxA11y.flatConfigs.recommended,
+    ],
     plugins: {
-      "@typescript-eslint": fixupPluginRules(typescriptEslint),
       react,
-      "react-hooks": fixupPluginRules(reactHooks),
       "react-refresh": reactRefresh,
     },
     languageOptions: {
@@ -43,6 +30,7 @@ export default [
         __APP_VERSION__: "readonly",
       },
       parser: tsParser,
+      parserOptions: { projectService: true, tsconfigRootDir: import.meta.dirname },
       ecmaVersion: "latest",
       sourceType: "module",
     },
@@ -106,4 +94,4 @@ export default [
     },
   },
   eslintConfigPrettier,
-];
+]);

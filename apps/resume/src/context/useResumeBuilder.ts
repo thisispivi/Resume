@@ -81,7 +81,7 @@ export function useResumeBuilder() {
   }
 
   useEffect(() => {
-    loadGoogleFont(resumeFont).then(() => setIsFontLoading(false));
+    void loadGoogleFont(resumeFont).then(() => setIsFontLoading(false));
   }, [resumeFont]);
 
   const availableLocales = useMemo(() => Object.keys(resumeDataMap), [resumeDataMap]);
