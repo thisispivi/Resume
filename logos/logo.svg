@@ -1,33 +1,14 @@
-<?xml version="1.0" encoding="utf-8"?>
-<svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px"
-	y="0px" viewBox="0 0 64 64" style="enable-background:new 0 0 64 64;" xml:space="preserve">
-	<style type="text/css">
-		.st0 {
-			fill: #0F4C5C;
-		}
-
-		.st1 {
-			fill: #FFFFFF;
-		}
-	</style>
-	<path class="st0"
-		d="M12,0h40c6.6,0,12,5.4,12,12v40c0,6.6-5.4,12-12,12H12C5.4,64,0,58.6,0,52V12C0,5.4,5.4,0,12,0z" />
-	<g>
-		<g>
-			<path class="st1" d="M17.1,12.8h19.2c2.6,0,4.8,2.1,4.8,4.8v28.8c0,2.6-2.1,4.8-4.8,4.8H17.1c-2.6,0-4.8-2.1-4.8-4.8V17.6
-			C12.3,15,14.4,12.8,17.1,12.8z" />
-			<circle class="st0" cx="26.7" cy="24" r="4" />
-			<path class="st0" d="M20.3,33.6c0-4,12.8-4,12.8,0v3.2H20.3V33.6z" />
-			<path class="st0" d="M19.9,40h15.2c0.7,0,1.2,0.5,1.2,1.2l0,0c0,0.7-0.5,1.2-1.2,1.2H19.9c-0.7,0-1.2-0.5-1.2-1.2l0,0
-			C18.7,40.5,19.2,40,19.9,40z" />
-			<path class="st0" d="M19.9,44.8h12c0.7,0,1.2,0.5,1.2,1.2l0,0c0,0.7-0.5,1.2-1.2,1.2h-12c-0.7,0-1.2-0.5-1.2-1.2l0,0
-			C18.7,45.3,19.2,44.8,19.9,44.8z" />
-		</g>
-		<g>
-			<path d="M44.1,24.6c0.1-0.5,0.3-1,0.6-1.4s0.7-0.8,1.1-1.1c0.4-0.3,0.9-0.5,1.4-0.6s1-0.1,1.5,0c0.5,0.1,1,0.3,1.4,0.6
-			s0.8,0.7,1.1,1.1c0.3,0.4,0.5,0.9,0.6,1.4l0.2,0.8l-7.8,1.5l-0.2-0.8C44,25.6,44,25.1,44.1,24.6z" class="st1" />
-			<path d="M44.7,29.1l3,15.9c0,0.2,0.1,0.4,0.2,0.5l3.7,4.4c0.3,0.3,0.7,0.4,1.1,0.4c0.4-0.1,0.7-0.4,0.8-0.7l1.9-5.4
-			c0.1-0.2,0.1-0.4,0-0.6l-3-15.9L44.7,29.1z" class="st1" />
-		</g>
-	</g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#0e6a7b"/>
+  <path d="M19 10h19l9 9v33a2 2 0 0 1-2 2H19a2 2 0 0 1-2-2V12a2 2 0 0 1 2-2z" fill="#fff"/>
+  <path d="M38 10v7a2 2 0 0 0 2 2h7z" fill="#9fd3dc"/>
+  <rect x="21" y="15" width="8" height="35" rx="1.5" fill="#0e6a7b"/>
+  <circle cx="25" cy="20.5" r="2.5" fill="#fff"/>
+  <rect x="22.5" y="26" width="5" height="1.5" rx=".75" fill="#9fd3dc"/>
+  <rect x="22.5" y="29.5" width="4" height="1.5" rx=".75" fill="#9fd3dc"/>
+  <rect x="32" y="23" width="11" height="2.5" rx="1.25" fill="#0e6a7b"/>
+  <rect x="32" y="29" width="11" height="2" rx="1" fill="#c3c9d2"/>
+  <rect x="32" y="33" width="9" height="2" rx="1" fill="#c3c9d2"/>
+  <rect x="32" y="39" width="11" height="2.5" rx="1.25" fill="#0e6a7b"/>
+  <rect x="32" y="45" width="11" height="2" rx="1" fill="#c3c9d2"/>
 </svg>
