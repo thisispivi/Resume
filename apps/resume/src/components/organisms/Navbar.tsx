@@ -1,8 +1,11 @@
-import { Download, Languages, Moon, Sun } from "lucide-react";
+import { Download, Languages, Moon, Settings, Sun } from "lucide-react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import Dropdown from "@/components/atoms/Dropdown";
 import Flag from "@/components/atoms/Flag";
 import Spinner from "@/components/atoms/Spinner";
+import SettingsModal from "@/components/organisms/SettingsModal";
+import { AUTHOR_URL, REPOSITORY_URL } from "@/data/about";
 import { SUPPORTED_LOCALES } from "@/i18n";
 import Logo from "@/assets/icons/logo.svg?react";
 
@@ -16,8 +19,6 @@ interface NavbarProps {
 }
 
 const APP_VERSION = __APP_VERSION__;
-const REPOSITORY_URL = "https://github.com/thisispivi/Resume";
-const AUTHOR_URL = "https://linktree.pivi.dev/";
 
 /** Top bar with branding, app language, dark mode, and the primary export action. */
 function Navbar({
@@ -29,6 +30,7 @@ function Navbar({
   onToggleDark,
 }: NavbarProps) {
   const { t } = useTranslation();
+  const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   return (
     <header className="navbar">
       <div className="navbar__brand">
@@ -91,6 +93,16 @@ function Navbar({
         </button>
 
         <button
+          aria-label={t("settings.title")}
+          className="navbar__icon-btn"
+          onClick={() => setIsSettingsOpen(true)}
+          title={t("settings.title")}
+          type="button"
+        >
+          <Settings aria-hidden="true" className="icon icon--lg" />
+        </button>
+
+        <button
           className="navbar__download"
           disabled={isDownloading}
           onClick={onDownloadPdf}
@@ -104,6 +116,15 @@ function Navbar({
           <span>{isDownloading ? t("generatingLabel") : t("downloadLabel")}</span>
         </button>
       </nav>
+
+      <SettingsModal
+        appLocale={appLocale}
+        isDark={isDark}
+        isOpen={isSettingsOpen}
+        onAppLocaleChange={onAppLocaleChange}
+        onClose={() => setIsSettingsOpen(false)}
+        onToggleDark={onToggleDark}
+      />
     </header>
   );
 }

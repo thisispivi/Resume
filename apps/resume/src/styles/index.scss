@@ -15,6 +15,7 @@
 @use "../components/atoms/Toggle";
 @use "../components/atoms/Spinner";
 @use "../components/atoms/Modal";
+@use "../components/atoms/ExternalLink";
 
 // Molecules
 @use "../components/molecules/ColorPalettePicker";
@@ -25,6 +26,7 @@
 @use "../components/molecules/TemplateGallery";
 @use "../components/molecules/StartModal";
 @use "../components/molecules/PhotoEditorModal";
+@use "../components/molecules/AboutSection";
 
 // Organisms
 @use "../components/organisms/Navbar";
@@ -32,6 +34,7 @@
 @use "../components/organisms/ContentPanel";
 @use "../components/organisms/PreviewStage";
 @use "../components/organisms/MobileNav";
+@use "../components/organisms/SettingsModal";
 @use "../components/organisms/ResumePreview";
 
 // Templates

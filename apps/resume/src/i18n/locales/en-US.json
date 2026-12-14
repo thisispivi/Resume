@@ -37,6 +37,17 @@
   "generatingLabel": "Generating…",
   "resumeStorageError": "Could not save your resume in this browser. Export your resume data from the Export tab to keep a copy.",
   "pdfExportError": "Could not export the PDF. Please try again.",
+  "settings": {
+    "title": "Settings",
+    "preferences": "Preferences",
+    "about": "About",
+    "madeBy": "Made by",
+    "source": "Source code",
+    "version": "Version",
+    "credits": "Credits",
+    "allLicenses": "All third-party licences",
+    "opensInNewTab": "{{name}} (opens in a new tab)"
+  },
   "closeDialogLabel": "Close dialog",
   "loadingLabel": "Loading",
   "dismissLabel": "Dismiss",

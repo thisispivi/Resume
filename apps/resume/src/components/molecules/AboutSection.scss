@@ -1,0 +1,56 @@
+@use "../../styles/base/variables" as *;
+@use "../../styles/base/mixins" as *;
+
+.about {
+  @include flex-col($space-4);
+
+  &__heading {
+    margin: 0;
+    font-size: $fs-base;
+    font-weight: $fw-semibold;
+    color: var(--ink);
+  }
+
+  &__facts {
+    @include flex-col($space-4);
+    margin: 0;
+  }
+
+  &__fact {
+    @include flex-col($space-1);
+  }
+
+  &__label {
+    @include section-label;
+  }
+
+  &__value {
+    @include flex-col($space-1);
+    align-items: flex-start;
+    margin: 0;
+    font-size: $fs-md;
+  }
+
+  &__name {
+    font-weight: $fw-semibold;
+    color: var(--ink);
+  }
+
+  &__credits {
+    @include flex-col($space-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: $space-2;
+    }
+  }
+
+  &__license {
+    font-size: $fs-sm;
+    color: var(--ink-muted);
+  }
+}

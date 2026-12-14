@@ -1,0 +1,52 @@
+import { useTranslation } from "react-i18next";
+import Dropdown from "@/components/atoms/Dropdown";
+import Flag from "@/components/atoms/Flag";
+import Modal from "@/components/atoms/Modal";
+import Toggle from "@/components/atoms/Toggle";
+import AboutSection from "@/components/molecules/AboutSection";
+import { SUPPORTED_LOCALES } from "@/i18n";
+
+interface SettingsModalProps {
+  appLocale: string;
+  isDark: boolean;
+  isOpen: boolean;
+  onAppLocaleChange: (value: string) => void;
+  onClose: () => void;
+  onToggleDark: () => void;
+}
+
+/** App preferences (language, theme) and the About section. */
+function SettingsModal({
+  appLocale,
+  isDark,
+  isOpen,
+  onAppLocaleChange,
+  onClose,
+  onToggleDark,
+}: SettingsModalProps) {
+  const { t } = useTranslation();
+
+  return (
+    <Modal isOpen={isOpen} onClose={onClose} title={t("settings.title")}>
+      <div className="settings">
+        <section className="settings__preferences">
+          <h3 className="settings__heading">{t("settings.preferences")}</h3>
+          <Dropdown
+            label={t("appLanguageLabel")}
+            onChange={onAppLocaleChange}
+            options={SUPPORTED_LOCALES.map((locale) => ({
+              value: locale,
+              label: t(`localeNames.${locale}`),
+              decoration: <Flag locale={locale} />,
+            }))}
+            value={appLocale}
+          />
+          <Toggle isChecked={isDark} label={t("darkModeLabel")} onChange={onToggleDark} />
+        </section>
+        <AboutSection />
+      </div>
+    </Modal>
+  );
+}
+
+export default SettingsModal;
