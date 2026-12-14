@@ -87,9 +87,10 @@ test("announces an invalid file in the welcome dialog and clears the error on cl
   await page.locator("summary:visible").filter({ hasText: "Danger zone" }).press("Enter");
   const reset = page.getByRole("button", { name: "Reset everything" });
   await reset.press("Enter");
-  await page.getByRole("dialog").getByRole("button", { name: "Reset everything" }).press("Enter");
+  const resetDialog = page.getByRole("dialog", { name: "Reset everything" });
+  await resetDialog.getByRole("button", { name: "Reset everything" }).press("Enter");
 
-  const welcome = page.getByRole("dialog");
+  const welcome = page.getByRole("dialog", { name: "Let's build your resume" });
   const picker = page.waitForEvent("filechooser");
   await welcome.getByRole("button", { name: /Import/ }).press("Enter");
   await (
