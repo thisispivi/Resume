@@ -32,7 +32,7 @@ const LEGACY_CONTACT_KEYS: ContactType[] = ["email", "phone", "linkedin", "githu
 export const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null && !Array.isArray(value);
 
-/** Returns a trimmed string, or undefined for anything that is not a usable string. */
+/** Keeps non-empty strings as written and numbers as text; anything else is undefined. */
 const readString = (value: unknown): string | undefined => {
   if (typeof value === "number") return String(value);
   if (typeof value !== "string") return undefined;
