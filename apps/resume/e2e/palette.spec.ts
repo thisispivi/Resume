@@ -65,7 +65,6 @@ test("saves, edits, exports, imports and deletes a custom palette", async ({ pag
   // Edits go to the selected palette and survive a reload.
   await page.getByLabel("Palette name").fill("Harbor night");
   await page.locator("#color-accent").fill("#e0a030");
-  await page.waitForTimeout(600);
   await page.reload();
   await page.getByRole("tab", { name: "Design" }).click();
   await page.locator("summary", { hasText: "Custom colors" }).click();
