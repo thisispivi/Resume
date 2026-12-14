@@ -36,6 +36,10 @@
       box-shadow: var(--ui-shadow-md);
     }
 
+    &:active {
+      transform: scale(0.98);
+    }
+
     &:focus-visible {
       @include focus-ring;
     }

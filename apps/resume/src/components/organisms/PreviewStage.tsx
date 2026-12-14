@@ -1,5 +1,5 @@
 import { Minus, Plus } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, ViewTransition } from "react";
 import type { CSSProperties, ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import Spinner from "@/components/atoms/Spinner";
@@ -86,46 +86,49 @@ function PreviewStage({ children, isFontLoading, isResumeDark, themeStyle }: Pre
         <span className="preview-stage__pages">{t("preview.pageCount", { count: pageCount })}</span>
       </div>
 
-      <div className="preview-stage__scroll" ref={containerRef}>
-        <div
-          className="preview-stage__sizer"
-          style={{ width: A4_WIDTH_PX * scale, height: pageHeight * scale }}
-        >
+      {/* Wraps the scroll box, not the page, so the snapshot stays clipped to the stage. */}
+      <ViewTransition default="none" update={{ default: "none", "resume-switch": "resume-switch" }}>
+        <div className="preview-stage__scroll" ref={containerRef}>
           <div
-            className="preview-stage__scaler"
-            style={{ transform: `scale(${String(scale)})`, width: A4_WIDTH_PX }}
+            className="preview-stage__sizer"
+            style={{ width: A4_WIDTH_PX * scale, height: pageHeight * scale }}
           >
             <div
-              className="preview-wrapper"
-              data-theme={isResumeDark ? "dark" : "light"}
-              ref={pageRef}
-              style={themeStyle}
+              className="preview-stage__scaler"
+              style={{ transform: `scale(${String(scale)})`, width: A4_WIDTH_PX }}
             >
-              {children}
-              {breakCount > 0 ? (
-                <div aria-hidden="true" className="preview-stage__guides">
-                  {Array.from({ length: breakCount }, (_, index) => (
-                    <span
-                      className="preview-stage__guide"
-                      key={index}
-                      style={{ top: A4_HEIGHT_PX * (index + 1) }}
-                    >
-                      <span className="preview-stage__guide-label">
-                        {t("preview.pageBreak", { page: index + 2 })}
+              <div
+                className="preview-wrapper"
+                data-theme={isResumeDark ? "dark" : "light"}
+                ref={pageRef}
+                style={themeStyle}
+              >
+                {children}
+                {breakCount > 0 ? (
+                  <div aria-hidden="true" className="preview-stage__guides">
+                    {Array.from({ length: breakCount }, (_, index) => (
+                      <span
+                        className="preview-stage__guide"
+                        key={index}
+                        style={{ top: A4_HEIGHT_PX * (index + 1) }}
+                      >
+                        <span className="preview-stage__guide-label">
+                          {t("preview.pageBreak", { page: index + 2 })}
+                        </span>
                       </span>
-                    </span>
-                  ))}
-                </div>
-              ) : null}
-              {isFontLoading ? (
-                <div className="preview-stage__loading">
-                  <Spinner size={40} />
-                </div>
-              ) : null}
+                    ))}
+                  </div>
+                ) : null}
+                {isFontLoading ? (
+                  <div className="preview-stage__loading">
+                    <Spinner size={40} />
+                  </div>
+                ) : null}
+              </div>
             </div>
           </div>
         </div>
-      </div>
+      </ViewTransition>
     </div>
   );
 }

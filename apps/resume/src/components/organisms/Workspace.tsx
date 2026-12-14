@@ -58,7 +58,10 @@ function Workspace({ activeTab, panels, isHiddenOnMobile, onTabChange }: Workspa
           </button>
         ))}
       </div>
-      <ViewTransition default="none" update="workspace-panel">
+      <ViewTransition
+        default="none"
+        update={{ default: "none", "workspace-tab": "workspace-panel" }}
+      >
         <div className="workspace__panels">
           {WORKSPACE_TABS.map((tab) => (
             <div

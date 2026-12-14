@@ -1,4 +1,12 @@
-import { startTransition, useCallback, useEffect, useLayoutEffect, useMemo, useState } from "react";
+import {
+  addTransitionType,
+  startTransition,
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useState,
+} from "react";
 import type { CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
 import rawData from "@/assets/template/data.json";
@@ -180,8 +188,18 @@ export function useResumeBuilder() {
   );
 
   const handlePaletteChange = useCallback((palette: ThemePalette) => {
-    setPaletteId(palette.id);
-    setColors(palette.colors);
+    startTransition(() => {
+      addTransitionType("resume-switch");
+      setPaletteId(palette.id);
+      setColors(palette.colors);
+    });
+  }, []);
+
+  const handleTemplateChange = useCallback((id: TemplateId) => {
+    startTransition(() => {
+      addTransitionType("resume-switch");
+      setTemplateId(id);
+    });
   }, []);
 
   const handleColorsChange = useCallback((nextColors: ThemeColors) => {
@@ -261,6 +279,7 @@ export function useResumeBuilder() {
 
   const handleSelectTab = useCallback((tab: WorkspaceTab) => {
     startTransition(() => {
+      addTransitionType("workspace-tab");
       setWorkspaceTab(tab);
       setIsPreviewVisible(false);
     });
@@ -290,7 +309,7 @@ export function useResumeBuilder() {
       onColorsChange: handleColorsChange,
       onFontChange: setResumeFont,
       onPaletteChange: handlePaletteChange,
-      onTemplateChange: setTemplateId,
+      onTemplateChange: handleTemplateChange,
       onToggleResumeDark: () => setIsResumeDark((prev) => !prev),
       paletteId,
       palettes: THEME_PALETTES,
