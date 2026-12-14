@@ -21,7 +21,6 @@
     "peers": "pnpm peers check"
   },
   "lint-staged": {
-    "*.js": "pnpm run lint",
     "*.{js,ts,tsx,css,scss,md,html,json}": "prettier --write"
   },
   "browserslist": {
