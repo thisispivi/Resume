@@ -1,5 +1,7 @@
 # Agent instructions
 
+## Mandatory coding standard
+
 Read [CODING_GUIDELINES.md](./CODING_GUIDELINES.md) completely before editing
 code. It is the canonical coding standard for this repository and applies to
 every file in the change. Existing deviations are not precedent for new code.
@@ -15,6 +17,7 @@ copy rules into them.
   `organisms`, and the resume `templates`.
 - `apps/resume/src/data/` holds palettes, fonts, templates, and section metadata;
   `apps/resume/src/context/` owns the app theme, resume state, and persistence.
+- [ARCHITECTURE.md](./ARCHITECTURE.md) maps the app and links to the maintenance guides in `docs/`.
   `apps/resume/src/pages/` contains the page that composes the editor and preview.
 - `mine.json` at the root is your personal resume data. It is gitignored and
   never committed.
@@ -36,6 +39,7 @@ Install the browser for `pnpm test:e2e` with
 
 - Render resume sections with shared components in `apps/resume/src/components/resume/`. Templates arrange and style those sections.
 - Add each resume data field to the type, validator, editor, and resume component in the same change.
+- Follow the guides for [templates](./docs/templates.md), [resume fields](./docs/data-model.md), and [locales](./docs/i18n.md).
 
 - Never commit personal resume data, photos, or exported PDFs.
 

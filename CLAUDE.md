@@ -1,4 +1,4 @@
 @AGENTS.md
 @CODING_GUIDELINES.md
 
-Claude-specific notes only. Shared rules live in the two files imported above.
+Start with [ARCHITECTURE.md](./ARCHITECTURE.md) when a task spans the editor, rendering, and storage.

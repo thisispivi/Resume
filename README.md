@@ -169,11 +169,12 @@ triages them.
 
 ## Documentation
 
-| Document                                    | Covers                                                   |
-| ------------------------------------------- | -------------------------------------------------------- |
-| [AGENTS.md](./AGENTS.md)                    | Workflow, quality gate, versioning, and commit rules     |
-| [Coding guidelines](./CODING_GUIDELINES.md) | The coding standard for components, TypeScript, and SCSS |
-| [App README](./apps/resume/README.md)       | Short setup notes for the React app in `apps/resume/`    |
+| Document                                    | Covers                                                                   |
+| ------------------------------------------- | ------------------------------------------------------------------------ |
+| [AGENTS.md](./AGENTS.md)                    | Workflow, quality gate, versioning, and commit rules                     |
+| [Coding guidelines](./CODING_GUIDELINES.md) | The coding standard for components, TypeScript, and SCSS                 |
+| [Architecture](./ARCHITECTURE.md)           | The app structure and guides for changing templates, fields, and locales |
+| [App README](./apps/resume/README.md)       | Short setup notes for the React app in `apps/resume/`                    |
 
 ## Project Structure
 

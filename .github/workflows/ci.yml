@@ -22,9 +22,6 @@ jobs:
   verify:
     name: Lint, type-check and build
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: apps/resume
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -68,7 +65,7 @@ jobs:
         run: pnpm build
 
       - name: Install Chromium for browser tests
-        run: pnpm exec playwright install --with-deps chromium --only-shell
+        run: pnpm --filter resume exec playwright install --with-deps chromium --only-shell
 
       - name: Browser tests
         run: pnpm test:e2e

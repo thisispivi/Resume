@@ -141,4 +141,4 @@ tmp*
 .claude/*
 !.claude/skills/
 mine.json
-Lucas_Ferris_Resume.pdf
+/*.pdf
