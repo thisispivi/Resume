@@ -161,7 +161,10 @@ function Dropdown({ icon, label, options, value, onChange }: DropdownProps) {
       >
         {icon ?? (
           <>
-            <span>{options[selectedIndex]?.label}</span>
+            <span className="dropdown__value">
+              {options[selectedIndex]?.decoration}
+              {options[selectedIndex]?.label}
+            </span>
             <ChevronDownIcon
               aria-hidden="true"
               className="dropdown__chevron"

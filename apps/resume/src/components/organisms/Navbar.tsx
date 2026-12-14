@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 import Dropdown from "@/components/atoms/Dropdown";
+import Flag from "@/components/atoms/Flag";
 import Spinner from "@/components/atoms/Spinner";
 import { SUPPORTED_LOCALES } from "@/i18n";
 import Logo from "@/assets/icons/logo.svg?react";
@@ -19,11 +20,6 @@ interface NavbarProps {
 const APP_VERSION = __APP_VERSION__;
 const REPOSITORY_URL = "https://github.com/thisispivi/Resume";
 const AUTHOR_URL = "https://linktree.pivi.dev/";
-
-const FLAG_MAP: Record<string, string> = {
-  "en-US": "🇺🇸",
-  "it-IT": "🇮🇹",
-};
 
 /** Top bar with branding, app language, dark mode, and the primary export action. */
 function Navbar({
@@ -77,7 +73,7 @@ function Navbar({
           options={SUPPORTED_LOCALES.map((locale) => ({
             value: locale,
             label: t(`localeNames.${locale}`),
-            decoration: FLAG_MAP[locale],
+            decoration: <Flag locale={locale} />,
           }))}
           value={appLocale}
         />
