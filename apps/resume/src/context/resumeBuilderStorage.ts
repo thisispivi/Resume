@@ -40,14 +40,16 @@ export const readPersistedState = (): PersistedBuilderState => {
     if (isTemplateId(parsed.templateId)) state.templateId = parsed.templateId;
     const customPalettes = readCustomPalettes(parsed.customPalettes);
     if (customPalettes.length > 0) state.customPalettes = customPalettes;
+    const colors = readThemeColors(parsed.colors);
+    if (colors) state.colors = colors;
+    // "custom" marks unsaved edited colors, valid only when those colors came back too.
     if (
       typeof parsed.paletteId === "string" &&
-      [...THEME_PALETTES, ...customPalettes].some((palette) => palette.id === parsed.paletteId)
+      ((parsed.paletteId === "custom" && colors) ||
+        [...THEME_PALETTES, ...customPalettes].some((palette) => palette.id === parsed.paletteId))
     ) {
       state.paletteId = parsed.paletteId;
     }
-    const colors = readThemeColors(parsed.colors);
-    if (colors) state.colors = colors;
     if (typeof parsed.isPdfDark === "boolean") state.isResumeDark = parsed.isPdfDark;
     // The old single `resumeFont` key is ignored on purpose: templates now ship their
     // own font pairings, so earlier saves start from the template's fonts.
