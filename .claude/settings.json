@@ -1,0 +1,13 @@
+{
+  "extraKnownMarketplaces": {
+    "thisispivi": {
+      "source": {
+        "source": "github",
+        "repo": "thisispivi/Skills"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "dev-skills@thisispivi": true
+  }
+}

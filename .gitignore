@@ -139,6 +139,7 @@ dist
 
 tmp*
 .claude/*
+!.claude/settings.json
 !.claude/skills/
 mine.json
 /*.pdf
