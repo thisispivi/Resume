@@ -38,3 +38,33 @@ test("settings hold the preferences and credit the author, build and third parti
     italian.getByRole("link", { name: /\(si apre in una nuova scheda\)$/ }),
   ).not.toHaveCount(0);
 });
+
+test("the language menu works inside the settings dialog by mouse and keyboard", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Edit the example" }).click();
+  await page.getByRole("button", { name: "Settings" }).click();
+  const dialog = page.getByRole("dialog", { name: "Settings" });
+
+  await dialog.getByRole("combobox", { name: "App language" }).click();
+  await page.getByRole("option", { name: "Italiano" }).click();
+  const italian = page.getByRole("dialog", { name: "Impostazioni" });
+  await expect(italian).toBeVisible();
+
+  const picker = italian.getByRole("combobox", { name: "Lingua dell'app" });
+  await picker.press("ArrowDown");
+  await expect(page.getByRole("listbox", { name: "Lingua dell'app" })).toBeVisible();
+  await picker.press("Escape");
+  await expect(page.getByRole("listbox", { name: "Lingua dell'app" })).toHaveCount(0);
+  await expect(italian).toBeVisible();
+  await expect(picker).toBeFocused();
+
+  await picker.press("Enter");
+  await picker.press("Home");
+  await picker.press("Enter");
+  await expect(page.getByRole("dialog", { name: "Settings" })).toBeVisible();
+
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog", { name: "Settings" })).toHaveCount(0);
+});

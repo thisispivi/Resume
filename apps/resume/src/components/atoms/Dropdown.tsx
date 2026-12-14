@@ -22,6 +22,9 @@ const TYPEAHEAD_DELAY = 700;
 function Dropdown({ icon, label, options, value, onChange }: DropdownProps) {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const [menuStyle, setMenuStyle] = useState<CSSProperties>();
+  // A modal dialog sits in the top layer and makes the rest of the page inert,
+  // so a menu opened from inside one must render inside that dialog.
+  const [menuHost, setMenuHost] = useState<HTMLElement>();
   const triggerRef = useRef<HTMLButtonElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
   const typeahead = useRef({ text: "", time: 0 });
@@ -46,6 +49,7 @@ function Dropdown({ icon, label, options, value, onChange }: DropdownProps) {
 
   const open = (index = Math.max(0, selectedIndex)) => {
     if (options.length === 0) return;
+    setMenuHost(triggerRef.current?.closest("dialog") ?? document.body);
     updatePosition();
     setActiveIndex(index);
   };
@@ -169,7 +173,7 @@ function Dropdown({ icon, label, options, value, onChange }: DropdownProps) {
           </>
         )}
       </button>
-      {menuStyle
+      {menuStyle && menuHost
         ? createPortal(
             <ul
               aria-label={isIconTrigger ? label : undefined}
@@ -210,7 +214,7 @@ function Dropdown({ icon, label, options, value, onChange }: DropdownProps) {
                 );
               })}
             </ul>,
-            document.body,
+            menuHost,
           )
         : null}
     </div>
