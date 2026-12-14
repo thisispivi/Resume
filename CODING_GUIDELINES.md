@@ -43,8 +43,7 @@ written. Existing deviations are not precedent.
 
 ## Tooling
 
-ESLint, Prettier, TypeScript, and Knip enforce most of this. `pnpm selfcheck`
-runs the assert-based date checks.
+ESLint, Prettier, TypeScript, and Knip enforce most of this.
 
 ## Testing
 
