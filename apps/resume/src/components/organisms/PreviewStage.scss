@@ -12,8 +12,8 @@
     flex-shrink: 0;
     gap: $space-3;
     padding: $space-2 $space-5;
-    border-bottom: 0.0625rem solid var(--border-lighter);
-    background: color-mix(in srgb, var(--color-surface), transparent 35%);
+    border-bottom: 0.0625rem solid var(--ui-border-subtle);
+    background: color-mix(in srgb, var(--ui-surface), transparent 35%);
     backdrop-filter: blur(0.5rem);
   }
 
@@ -27,18 +27,18 @@
     @include flex-center;
     width: 1.75rem;
     height: 1.75rem;
-    border: 0.0625rem solid var(--border-light);
+    border: 0.0625rem solid var(--ui-border-subtle);
     border-radius: $radius-sm;
-    background: var(--color-surface);
-    color: var(--ink-secondary);
+    background: var(--ui-surface);
+    color: var(--ui-ink-muted);
     font-size: $fs-lg;
     line-height: 1;
     cursor: pointer;
     @include transition(background, color, border-color);
 
     &:hover:not(:disabled) {
-      background: var(--fill-subtle);
-      color: var(--ink);
+      background: var(--ui-surface-hover);
+      color: var(--ui-ink);
     }
 
     &:disabled {
@@ -56,12 +56,12 @@
     text-align: center;
     font-size: $fs-sm;
     font-variant-numeric: tabular-nums;
-    color: var(--ink-muted);
+    color: var(--ui-ink-muted);
   }
 
   &__pages {
     font-size: $fs-sm;
-    color: var(--ink-muted);
+    color: var(--ui-ink-muted);
   }
 
   &__scroll {
@@ -99,7 +99,7 @@
     position: absolute;
     left: 0;
     right: 0;
-    border-top: 0.125rem dashed color-mix(in srgb, var(--color-accent), transparent 45%);
+    border-top: 0.125rem dashed color-mix(in srgb, var(--ui-accent), transparent 45%);
   }
 
   &__guide-label {
@@ -108,8 +108,8 @@
     right: 0.5rem;
     padding: 0.125rem $space-2;
     border-radius: $radius-full;
-    background: var(--brand-primary);
-    color: var(--white);
+    background: var(--ui-accent);
+    color: var(--ui-on-accent);
     font-size: 9px;
     font-weight: $fw-semibold;
     letter-spacing: 0.03em;
@@ -120,7 +120,7 @@
     position: absolute;
     inset: 0;
     @include flex-center;
-    background: color-mix(in srgb, var(--color-surface), transparent 25%);
+    background: color-mix(in srgb, var(--ui-surface), transparent 25%);
     backdrop-filter: blur(0.125rem);
   }
 }

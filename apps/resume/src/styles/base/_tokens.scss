@@ -1,5 +1,8 @@
 @use "variables" as *;
 
+// ── Resume tokens ──
+// Templates and the PDF read these; the palette overrides --color-* on the
+// resume page, and [data-theme] on that page picks its light or dark ink.
 :root {
   --font-sans: #{$font-sans};
 
@@ -12,19 +15,9 @@
 
   // Fixed colors and alpha variants used in either theme.
   --black: #000;
-  --black-alpha-10: rgba(0, 0, 0, 0.1);
-  --black-alpha-12: rgba(0, 0, 0, 0.12);
   --black-alpha-15: rgba(0, 0, 0, 0.15);
-  --black-alpha-18: rgba(0, 0, 0, 0.18);
   --black-alpha-20: rgba(0, 0, 0, 0.2);
-  --black-alpha-22: rgba(0, 0, 0, 0.22);
   --black-alpha-35: rgba(0, 0, 0, 0.35);
-  --black-alpha-45: rgba(0, 0, 0, 0.45);
-  --black-alpha-6: rgba(0, 0, 0, 0.06);
-  --black-alpha-8: rgba(0, 0, 0, 0.08);
-  --danger: #dc2626;
-  --error-text-dark: #fca5a5;
-  --error-text-light: #b91c1c;
   --slate-200: #e2e8f0;
   --slate-900-alpha-22: rgba(15, 23, 42, 0.22);
   --slate-900-alpha-6: rgba(15, 23, 42, 0.06);
@@ -40,21 +33,8 @@
   --white-alpha-84: rgba(255, 255, 255, 0.84);
   --white-alpha-86: rgba(255, 255, 255, 0.86);
 
-  // Fixed app brand color (matches the logo) — independent of the selected resume palette
-  --brand-primary: #0f4c5c;
-
-  // Palette primary, adjusted to stay readable as UI text (see dark override below)
-  --color-primary-ink: var(--color-primary);
-
   // Shadows
   --shadow-soft: 0 0.25rem 1.5rem rgba(15, 23, 42, 0.08);
-  --shadow-light: rgba(15, 23, 42, 0.06);
-  --shadow-lighter: rgba(15, 23, 42, 0.04);
-  --shadow-elevated: 0 0.75rem 2.5rem rgba(15, 23, 42, 0.15);
-
-  // App background
-  --app-gradient-end: #e7ecf3;
-  --app-gradient-overlay: rgba(255, 255, 255, 0.85);
 }
 
 :root,
@@ -69,24 +49,18 @@
   // Borders
   --border: rgba(15, 23, 42, 0.1);
   --border-light: rgba(15, 23, 42, 0.08);
-  --border-lighter: rgba(15, 23, 42, 0.05);
   --border-ghost: rgba(15, 23, 42, 0.16);
 
   // Fills
   --fill-subtle: rgba(15, 23, 42, 0.04);
   --fill-tag: rgba(15, 23, 42, 0.06);
   --creative-tag-fill: var(--fill-tag);
-  --fill-ring: rgba(15, 23, 42, 0.4);
-  --fill-hover: rgba(15, 23, 42, 0.03);
 }
 
 [data-theme="dark"] {
   --color-background: #0f172a;
   --color-surface: #1e293b;
   --color-text: var(--slate-200);
-
-  // Lightened so even a near-black bold-palette primary clears WCAG AA here
-  --color-primary-ink: color-mix(in srgb, var(--color-primary), #fff 55%);
 
   --ink: var(--slate-200);
   --ink-secondary: rgba(226, 232, 240, 0.8);
@@ -96,27 +70,78 @@
 
   --border: rgba(226, 232, 240, 0.1);
   --border-light: rgba(226, 232, 240, 0.08);
-  --border-lighter: rgba(226, 232, 240, 0.05);
   --border-ghost: rgba(226, 232, 240, 0.16);
 
   --shadow-soft: 0 0.25rem 1.5rem rgba(0, 0, 0, 0.25);
-  --shadow-light: rgba(0, 0, 0, 0.2);
-  --shadow-lighter: rgba(0, 0, 0, 0.15);
-  --shadow-elevated: 0 0.75rem 2.5rem rgba(0, 0, 0, 0.4);
 
   --fill-subtle: rgba(226, 232, 240, 0.05);
   --fill-tag: rgba(226, 232, 240, 0.08);
-  --fill-ring: rgba(226, 232, 240, 0.5);
-  --fill-hover: rgba(226, 232, 240, 0.04);
+}
 
-  --app-gradient-end: #0c1220;
-  --app-gradient-overlay: rgba(0, 0, 0, 0.3);
+// ── Builder interface (docs/design.md) ──
+// The editor chrome has its own neutral scale and one teal accent, so it stays
+// the same whatever palette the resume uses. The tokens above belong to the
+// resume templates and the PDF. Every text pair here passes WCAG 2.2 AA.
+:root,
+:root[data-theme="light"] {
+  --ui-canvas: #f3f4f6;
+  --ui-surface: #ffffff;
+  --ui-surface-sunken: #eef0f3;
+  --ui-surface-hover: #e6e9ee;
+  --ui-surface-active: #dde1e7;
+  --ui-border-subtle: #e1e4e9;
+  --ui-border: #cdd2da;
+  --ui-border-strong: #7e8694;
+  --ui-ink: #14171c;
+  --ui-ink-muted: #555d6b;
+  --ui-accent: #0e6a7b;
+  --ui-accent-hover: #0a5866;
+  --ui-accent-ink: #0c6474;
+  --ui-accent-subtle: #e2f1f3;
+  --ui-accent-subtle-hover: #d2e9ed;
+  --ui-on-accent: #ffffff;
+  --ui-focus: #0e6a7b;
+  --ui-focus-glow: rgba(14, 106, 123, 0.22);
+  --ui-danger: #b4261a;
+  --ui-danger-subtle: #fbe9e7;
+  --ui-scrim: rgba(20, 23, 28, 0.45);
+  --ui-shadow-sm: 0 0.0625rem 0.125rem rgba(20, 23, 28, 0.06);
+  --ui-shadow-md: 0 0.25rem 0.75rem rgba(20, 23, 28, 0.08);
+  --ui-shadow-lg: 0 0.75rem 2rem rgba(20, 23, 28, 0.16);
+}
+
+// Dark: elevation by surface tone (canvas < surface < sunken/raised), no pure black.
+:root[data-theme="dark"] {
+  --ui-canvas: #0f1115;
+  --ui-surface: #171a1f;
+  --ui-surface-sunken: #1d2026;
+  --ui-surface-hover: #252930;
+  --ui-surface-active: #2d323a;
+  --ui-border-subtle: #262a31;
+  --ui-border: #353a43;
+  --ui-border-strong: #737b88;
+  --ui-ink: #e7e9ed;
+  --ui-ink-muted: #a2a9b5;
+  --ui-accent: #4cc0d1;
+  --ui-accent-hover: #6dcfdd;
+  --ui-accent-ink: #6fd0de;
+  --ui-accent-subtle: #13303a;
+  --ui-accent-subtle-hover: #183c48;
+  --ui-on-accent: #071316;
+  --ui-focus: #6fd0de;
+  --ui-focus-glow: rgba(111, 208, 222, 0.25);
+  --ui-danger: #f2786d;
+  --ui-danger-subtle: #3a1a18;
+  --ui-scrim: rgba(0, 0, 0, 0.6);
+  --ui-shadow-sm: 0 0.0625rem 0.125rem rgba(0, 0, 0, 0.3);
+  --ui-shadow-md: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.35);
+  --ui-shadow-lg: 0 0.75rem 2rem rgba(0, 0, 0, 0.5);
 }
 
 body {
   font-family: var(--font-sans);
-  color: var(--color-text);
-  background: var(--color-background);
+  color: var(--ui-ink);
+  background: var(--ui-canvas);
   line-height: 1.5;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;

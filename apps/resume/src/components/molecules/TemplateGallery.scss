@@ -13,14 +13,14 @@
   &__card {
     @include flex-col($space-2);
     padding: $space-2;
-    border: 0.0625rem solid var(--border-light);
+    border: 0.0625rem solid var(--ui-border-subtle);
     border-radius: $radius-sm;
-    background: var(--color-surface);
+    background: var(--ui-surface);
     cursor: pointer;
     @include transition(border-color, box-shadow, transform);
 
     &:hover {
-      border-color: var(--border-ghost);
+      border-color: var(--ui-border);
       transform: translateY(-0.0625rem);
     }
 
@@ -29,15 +29,15 @@
     }
 
     &--active {
-      border-color: var(--color-primary-ink);
-      box-shadow: 0 0 0 0.0625rem var(--color-primary-ink);
+      border-color: var(--ui-accent-ink);
+      box-shadow: 0 0 0 0.0625rem var(--ui-accent-ink);
     }
   }
 
   &__label {
     font-size: $fs-sm;
     font-weight: $fw-medium;
-    color: var(--ink-secondary);
+    color: var(--ui-ink-muted);
     text-align: center;
     @include truncate;
   }

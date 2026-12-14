@@ -11,13 +11,13 @@
 
   &__label {
     font-weight: $fw-semibold;
-    color: var(--ink-muted);
+    color: var(--ui-ink-muted);
   }
 
   &__field {
     width: 2.25rem;
     height: 2.25rem;
-    border: 0.125rem solid var(--border-light);
+    border: 0.125rem solid var(--ui-border-subtle);
     border-radius: $radius-sm;
     background: transparent;
     padding: 0.125rem;
@@ -39,9 +39,9 @@
     }
 
     &:hover {
-      border-color: var(--border-ghost);
+      border-color: var(--ui-border);
       transform: scale(1.05);
-      box-shadow: 0 0.125rem 0.5rem var(--black-alpha-10);
+      box-shadow: var(--ui-shadow-sm);
     }
 
     &:focus-visible {
@@ -52,7 +52,7 @@
   &__value {
     font-family: $font-mono;
     font-size: 0.6875rem;
-    color: var(--ink-muted);
+    color: var(--ui-ink-muted);
     letter-spacing: 0.02em;
   }
 }
@@ -64,32 +64,32 @@
   &__label {
     font-size: $fs-sm;
     font-weight: $fw-medium;
-    color: var(--ink-secondary);
+    color: var(--ui-ink-muted);
   }
 
   &__field {
     padding: $space-2 $space-3;
     border-radius: $radius-sm;
-    border: 0.0625rem solid var(--border);
-    background: var(--color-surface);
-    color: var(--ink);
+    border: 0.0625rem solid var(--ui-border);
+    background: var(--ui-surface);
+    color: var(--ui-ink);
     font-size: $fs-md;
     font-family: inherit;
     line-height: 1.5;
     @include transition(border-color, box-shadow);
 
     &::placeholder {
-      color: var(--ink-hint);
+      color: var(--ui-ink-muted);
     }
 
     &:hover {
-      border-color: var(--border-ghost);
+      border-color: var(--ui-border);
     }
 
     &:focus {
       outline: none;
-      border-color: var(--color-accent);
-      box-shadow: 0 0 0 0.1875rem color-mix(in srgb, var(--color-accent), transparent 80%);
+      border-color: var(--ui-accent);
+      box-shadow: 0 0 0 0.1875rem var(--ui-focus-glow);
     }
 
     &--textarea {

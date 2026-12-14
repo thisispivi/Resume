@@ -29,7 +29,7 @@
   font-weight: $fw-semibold;
   text-transform: uppercase;
   letter-spacing: 0.025rem;
-  color: var(--ink-muted);
+  color: var(--ui-ink-muted);
 }
 
 // Smooth transition
@@ -41,7 +41,7 @@
 
 // Focus ring for accessibility
 @mixin focus-ring {
-  outline: 0.125rem solid var(--color-accent);
+  outline: 0.125rem solid var(--ui-focus);
   outline-offset: 0.125rem;
 }
 
@@ -76,9 +76,9 @@
 
 // Card / elevated surface
 @mixin card {
-  background: var(--color-surface);
+  background: var(--ui-surface);
   border-radius: $radius-md;
-  box-shadow: var(--shadow-soft);
+  box-shadow: var(--ui-shadow-md);
 }
 
 // Responsive breakpoint helpers

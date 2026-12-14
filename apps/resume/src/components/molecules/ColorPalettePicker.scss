@@ -16,7 +16,7 @@
   &__selected {
     font-size: $fs-sm;
     font-weight: $fw-medium;
-    color: var(--ink-muted);
+    color: var(--ui-ink-muted);
     @include truncate;
     max-width: 55%;
   }
@@ -30,7 +30,7 @@
     font-weight: $fw-medium;
     text-transform: uppercase;
     letter-spacing: 0.04rem;
-    color: var(--ink-hint);
+    color: var(--ui-ink-muted);
   }
 
   &__swatches {
@@ -44,7 +44,7 @@
   width: 2.125rem;
   height: 2.125rem;
   border-radius: $radius-md;
-  border: 0.125rem solid var(--border-lighter);
+  border: 0.125rem solid var(--ui-border-subtle);
   cursor: pointer;
   position: relative;
   padding: 0;
@@ -53,7 +53,7 @@
 
   &:hover {
     transform: scale(1.08);
-    box-shadow: var(--shadow-soft);
+    box-shadow: var(--ui-shadow-md);
   }
 
   &:focus-visible {
@@ -65,10 +65,10 @@
   }
 
   &--active {
-    border-color: var(--color-surface);
+    border-color: var(--ui-surface);
     box-shadow:
-      0 0 0 0.125rem var(--fill-ring),
-      var(--shadow-soft);
+      0 0 0 0.125rem var(--ui-border-strong),
+      var(--ui-shadow-md);
 
     &:hover {
       transform: scale(1.08);

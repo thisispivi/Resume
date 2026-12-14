@@ -6,14 +6,8 @@
   display: flex;
   flex-direction: column;
   min-height: 0;
-  background: linear-gradient(
-    180deg,
-    var(--color-surface) 0%,
-    color-mix(in srgb, var(--color-surface), var(--color-background) 5%) 100%
-  );
-  box-shadow:
-    0.0625rem 0 0 0 var(--border-lighter),
-    0.25rem 0 1.25rem -0.25rem var(--shadow-light);
+  background: var(--ui-surface);
+  border-right: 0.0625rem solid var(--ui-border-subtle);
 
   @include below($bp-lg) {
     &--hidden-mobile {
@@ -25,8 +19,8 @@
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     flex-shrink: 0;
-    border-bottom: 0.0625rem solid var(--border-lighter);
-    background: var(--color-surface);
+    border-bottom: 0.0625rem solid var(--ui-border-subtle);
+    background: var(--ui-surface);
   }
 
   &__tab {
@@ -41,13 +35,13 @@
     font-family: inherit;
     font-size: $fs-base;
     font-weight: $fw-medium;
-    color: var(--ink-muted);
+    color: var(--ui-ink-muted);
     cursor: pointer;
     @include transition(color, background);
 
     &:hover {
-      color: var(--ink);
-      background: var(--fill-hover);
+      color: var(--ui-ink);
+      background: var(--ui-surface-hover);
     }
 
     &:focus-visible {
@@ -56,7 +50,7 @@
     }
 
     &--active {
-      color: var(--color-primary-ink);
+      color: var(--ui-accent-ink);
       font-weight: $fw-semibold;
 
       &::after {
@@ -67,7 +61,7 @@
         bottom: 0;
         height: 0.125rem;
         border-radius: $radius-full;
-        background: var(--color-primary-ink);
+        background: var(--ui-accent-ink);
       }
     }
   }
@@ -90,14 +84,14 @@
     padding: $space-4 $space-4 $space-8;
     @include flex-col($space-2);
     scrollbar-width: thin;
-    scrollbar-color: var(--border) transparent;
+    scrollbar-color: var(--ui-border) transparent;
 
     &::-webkit-scrollbar {
       width: 0.375rem;
     }
 
     &::-webkit-scrollbar-thumb {
-      background: var(--border);
+      background: var(--ui-border);
       border-radius: $radius-full;
     }
   }
