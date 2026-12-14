@@ -28,7 +28,8 @@ import { readWebsite } from "@/utils/urls";
 /** Legacy fixed-object contact keys (pre-v3), kept only to migrate old data on load. */
 const LEGACY_CONTACT_KEYS: ContactType[] = ["email", "phone", "linkedin", "github", "website"];
 
-const isRecord = (value: unknown): value is Record<string, unknown> =>
+/** True for a plain object, the only shape stored and imported data may take. */
+export const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null && !Array.isArray(value);
 
 /** Returns a trimmed string, or undefined for anything that is not a usable string. */

@@ -1,4 +1,5 @@
 import type { ThemeColors, ThemePalette } from "@/types";
+import { isRecord } from "@/utils/validateResumeData";
 
 const COLOR_KEYS: (keyof ThemeColors)[] = [
   "primary",
@@ -11,9 +12,6 @@ const COLOR_KEYS: (keyof ThemeColors)[] = [
 // The color picker reads and writes only six-digit hex values.
 const HEX_COLOR = /^#[\da-f]{6}$/i;
 const MAX_NAME_LENGTH = 40;
-
-const isRecord = (value: unknown): value is Record<string, unknown> =>
-  typeof value === "object" && value !== null && !Array.isArray(value);
 
 /** Returns the six theme colors, lowercased, or null when any is missing or not hex. */
 export const readThemeColors = (value: unknown): ThemeColors | null => {
