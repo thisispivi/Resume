@@ -1,34 +1,120 @@
+// Printing is the PDF export: only the resume reaches the paper, at full A4 size.
+@mixin paper {
+  background-color: var(--print-background-color, #fff);
+  background-image: var(--print-background-image, none);
+  background-size: var(--print-background-size, auto);
+}
+
+// A one-page resume prints edge to edge like the preview. A longer one keeps
+// PAGE_MARGIN_PX (utils/print.ts) above and below the text of every page,
+// except above the first. The page box paints the margins with the paper.
 @page {
   size: A4;
   margin: 0;
+
+  @include paper;
+}
+
+@page multipage {
+  margin: 36px 0;
+}
+
+@page multipage:first {
+  margin-top: 0;
+}
+
+// The export reveals a preview hidden by a mobile editing tab while it measures it.
+[data-print-measure] .app__preview {
+  display: block !important;
 }
 
 @media print {
-  // Force light theme for printing
-  :root {
-    --color-background: #ffffff;
-    --color-surface: #ffffff;
-    --color-text: #1f2937;
-    --ink: #111827;
-    --ink-secondary: rgba(15, 23, 42, 0.72);
-    --ink-muted: rgba(15, 23, 42, 0.7);
-    --ink-hint: rgba(15, 23, 42, 0.6);
+  html {
+    @include paper;
+    print-color-adjust: exact;
   }
 
   body {
     background: none;
   }
 
-  #root {
-    margin: 0;
-    padding: 0;
-  }
-
-  .navbar {
+  .navbar,
+  .app > :not(.app__body),
+  .app__body > :not(.app__preview),
+  .preview-stage__toolbar,
+  .preview-stage__guides,
+  .preview-stage__loading {
     display: none !important;
   }
 
   .app {
+    min-height: 0;
     padding-top: 0;
+    background: none;
+  }
+
+  [data-print-multipage] .app {
+    page: multipage;
+  }
+
+  .app__body {
+    display: block;
+    height: auto;
+  }
+
+  // The resume prints even while a mobile editing tab hides the preview.
+  .app__preview {
+    display: block !important;
+    overflow: visible;
+  }
+
+  .preview-stage__scroll {
+    display: block;
+    overflow: visible;
+    padding: 0;
+  }
+
+  // Drops the fitted size and the zoom so the page prints at its real width.
+  .preview-stage__sizer {
+    display: contents;
+  }
+
+  .preview-stage__scaler {
+    position: static;
+    transform: none !important;
+  }
+
+  // The paper above carries these backgrounds onto every page; a sidebar's
+  // becomes its stripe.
+  .resume-preview__page,
+  .tpl,
+  [data-print-sidebar] .tpl__aside {
+    background: none;
+  }
+
+  // A 1123px minimum overshoots A4 by half a pixel and would add a blank page.
+  // Hidden overflow would stop the resume from flowing onto further pages.
+  .resume-preview__page {
+    min-height: 0;
+    overflow: visible;
+    box-shadow: none;
+  }
+
+  .resume-entry,
+  .resume-tag,
+  .resume-highlights__item,
+  .contact-item {
+    break-inside: avoid;
+  }
+
+  .tpl__section-title,
+  .resume-entry__header {
+    break-after: avoid;
+  }
+
+  // A text shadow prints as a second copy of the text, which text extraction
+  // reads twice; this soft one is not worth that.
+  .avatar__initials {
+    text-shadow: none;
   }
 }

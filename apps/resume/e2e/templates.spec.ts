@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { expect, test } from "@playwright/test";
+import { printPdf } from "./printPdf";
 
 const data = {
   "en-US": {
@@ -122,7 +123,7 @@ test("renders the resume fields consistently in all 45 templates", async ({ page
     "Work technology",
     ...Object.values(data["en-US"].personalDetails),
   ];
-  // Every template shares one engine, so one PDF per page structure covers the capture paths.
+  // Every template shares one engine, so one PDF per page structure covers the print paths.
   const exportedLayouts = new Set<string>();
   for (const template of await templates.all()) {
     const name = await template.innerText();
@@ -150,10 +151,7 @@ test("renders the resume fields consistently in all 45 templates", async ({ page
       );
     if (exportedLayouts.has(layout)) continue;
     exportedLayouts.add(layout);
-    const pdfPromise = page.waitForEvent("download", { timeout: 10_000 });
-    await page.getByRole("button", { name: "Download PDF" }).click();
-    const pdf = await readFile(await (await pdfPromise).path(), "latin1");
-    expect(pdf, name).toMatch(/^%PDF-/);
+    const { pdf } = await printPdf(page);
     expect(pdf, name).toContain("/URI (https://example.com/portfolio)");
     expect(pdf, name).toContain("/URI (https://example.com/credential)");
     expect(pdf, name).toContain("/URI (https://example.com/licence)");

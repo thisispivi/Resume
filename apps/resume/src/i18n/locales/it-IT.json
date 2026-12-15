@@ -29,6 +29,7 @@
   "uploadLabel": "Apri un file di backup",
   "uploadHint": "Scegli un backup .json salvato da questa app. Sostituisce il curriculum che stai modificando.",
   "downloadLabel": "Scarica PDF",
+  "downloadPdfHint": "Apre la finestra di stampa. Scegli Salva come PDF.",
   "downloadDataLabel": "Salva un file di backup",
   "downloadTemplateLabel": "File vuoto da compilare a mano",
   "darkModeLabel": "Modalità scura",
@@ -774,7 +775,7 @@
       },
       "download": {
         "label": "Download",
-        "action": "Scarica il curriculum in PDF da inviare o stampare.",
+        "action": "Nella finestra di stampa scegli Salva come PDF per avere un file da inviare o stampare.",
         "button": "Scarica il mio curriculum"
       }
     }

@@ -1,6 +1,6 @@
-import { readFile } from "node:fs/promises";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+import { printPdf } from "./printPdf";
 
 test.beforeEach(async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
@@ -69,9 +69,7 @@ test("passes axe text contrast and exports light and dark resumes", async ({ pag
       ),
     ).toEqual([]);
 
-    const download = page.waitForEvent("download", { timeout: 10_000 });
-    await page.getByRole("button", { name: "Download PDF" }).click();
-    expect(await readFile(await (await download).path(), "latin1")).toMatch(/^%PDF-/);
+    await printPdf(page);
   }
 });
 

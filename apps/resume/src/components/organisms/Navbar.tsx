@@ -36,6 +36,7 @@ function Navbar({ isDownloading, onDownloadPdf, onOpenSettings }: NavbarProps) {
           className="navbar__download"
           disabled={isDownloading}
           onClick={onDownloadPdf}
+          title={t("downloadPdfHint")}
           type="button"
         >
           {isDownloading ? (

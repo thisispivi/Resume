@@ -1,5 +1,5 @@
-import { readFile } from "node:fs/promises";
 import { expect, test } from "@playwright/test";
+import { printPdf } from "./printPdf";
 
 const png = Buffer.from(
   "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZsAAAAASUVORK5CYII=",
@@ -64,9 +64,7 @@ test("drops remote photos and permits uploaded photos, fonts, and PDF export", a
   await font.press("Enter");
   await expect(resume.locator("h1")).toHaveCSS("font-family", /Permanent Marker/);
 
-  const download = page.waitForEvent("download", { timeout: 10_000 });
-  await page.getByRole("button", { name: "Download PDF" }).click();
-  expect(await readFile(await (await download).path(), "latin1")).toMatch(/^%PDF-/);
+  await printPdf(page);
   expect(await page.locator("html").getAttribute("data-violations")).toBeNull();
   expect(externalRequests.filter((url) => !url.startsWith("https://images.example.test"))).toEqual(
     [],

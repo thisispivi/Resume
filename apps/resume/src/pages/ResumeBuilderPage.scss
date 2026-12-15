@@ -31,28 +31,6 @@
         display: flex;
       }
     }
-
-    // Applied only to html2canvas's clone, where the preview needs its full page layout.
-    &--capturing {
-      position: absolute;
-      inset: 0 auto auto 0;
-      display: block;
-      width: max-content;
-      overflow: visible;
-
-      .preview-stage__scroll {
-        overflow: visible;
-        padding: 0;
-      }
-
-      .preview-stage__sizer {
-        display: contents;
-      }
-
-      .preview-stage__scaler {
-        position: static;
-      }
-    }
   }
 
   &__storage-warning {

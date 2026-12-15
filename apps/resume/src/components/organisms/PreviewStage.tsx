@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import Spinner from "@/components/atoms/Spinner";
 
 import { A4_HEIGHT_PX, A4_WIDTH_PX } from "@/data/resumePage";
+import { pageBreaks } from "@/utils/print";
 
 const ZOOM_STEPS = [0.5, 0.75, 1, 1.25, 1.5];
 
@@ -21,7 +22,7 @@ interface PreviewStageProps {
  *
  * The page is scaled to fit the available width and can be zoomed further by
  * the user. Dashed guides mark where each PDF page will break; they live
- * outside the captured element so they never reach the export.
+ * outside the printed element and are hidden in print.
  */
 function PreviewStage({ children, isFontLoading, isResumeDark, themeStyle }: PreviewStageProps) {
   const { t } = useTranslation();
@@ -54,8 +55,8 @@ function PreviewStage({ children, isFontLoading, isResumeDark, themeStyle }: Pre
   }, []);
 
   const scale = fitScale * ZOOM_STEPS[zoomIndex];
-  const pageCount = Math.max(1, Math.ceil(pageHeight / A4_HEIGHT_PX));
-  const breakCount = pageCount - 1;
+  const breaks = pageBreaks(pageHeight);
+  const pageCount = breaks.length + 1;
 
   return (
     <div className="preview-stage">
@@ -104,14 +105,10 @@ function PreviewStage({ children, isFontLoading, isResumeDark, themeStyle }: Pre
                 style={themeStyle}
               >
                 {children}
-                {breakCount > 0 ? (
+                {breaks.length > 0 ? (
                   <div aria-hidden="true" className="preview-stage__guides">
-                    {Array.from({ length: breakCount }, (_, index) => (
-                      <span
-                        className="preview-stage__guide"
-                        key={index}
-                        style={{ top: A4_HEIGHT_PX * (index + 1) }}
-                      >
+                    {breaks.map((top, index) => (
+                      <span className="preview-stage__guide" key={top} style={{ top }}>
                         <span className="preview-stage__guide-label">
                           {t("preview.pageBreak", { page: index + 2 })}
                         </span>

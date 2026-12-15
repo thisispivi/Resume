@@ -1,21 +1,19 @@
-import { readFile } from "node:fs/promises";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import type { Page } from "@playwright/test";
+import { printPdf } from "./printPdf";
 
-async function downloadPdf(page: Page) {
-  const [download] = await Promise.all([
-    page.waitForEvent("download", { timeout: 10_000 }),
-    page.getByRole("button", { name: "Download PDF" }).click(),
-  ]);
-  const pdf = await readFile(await download.path(), "latin1");
-  expect(pdf).toMatch(/^%PDF-/);
+const POINTS_PER_PIXEL = 0.75;
+const A4_HEIGHT_PT = 841.92;
+
+/** Page count and every link with its box, read from the printed PDF. */
+async function printedLayout(page: Page) {
+  const { pdf } = await printPdf(page);
   return {
     pageCount: [...pdf.matchAll(/\/Type \/Page\b/g)].length,
-    links: [...pdf.matchAll(/\/Subtype \/Link\b[^\r\n]*/g)].map(([link]) => link),
-    imageHeights: [...pdf.matchAll(/\/Subtype \/Image\s+\/Width \d+\s+\/Height (\d+)/g)].map(
-      ([, height]) => Number(height),
-    ),
+    links: [
+      ...pdf.matchAll(/\/Subtype \/Link\s+[\s\S]*?\/Rect \[([^\]]+)\][\s\S]*?\/URI \(([^)]*)\)/g),
+    ].map(([, rect, href]) => ({ href, rect: rect.split(/\s+/).map(Number) })),
   };
 }
 
@@ -28,7 +26,7 @@ test.beforeEach(async ({ page }) => {
 test("keeps the same PDF pages and link boxes across zoom levels", async ({ page }) => {
   const zoom = page.locator(".preview-stage__zoom-value");
   await expect(zoom).toHaveText("100%");
-  const baseline = await downloadPdf(page);
+  const baseline = await printedLayout(page);
   expect(baseline.pageCount).toBeGreaterThan(0);
   expect(baseline.links.length).toBeGreaterThan(0);
 
@@ -36,69 +34,74 @@ test("keeps the same PDF pages and link boxes across zoom levels", async ({ page
   await zoomOut.click();
   await zoomOut.click();
   await expect(zoom).toHaveText("50%");
-  expect(await downloadPdf(page)).toEqual(baseline);
+  expect(await printedLayout(page)).toEqual(baseline);
 
   const zoomIn = page.getByRole("button", { name: "Zoom in" });
   for (let step = 0; step < 4; step += 1) {
     await zoomIn.click();
   }
   await expect(zoom).toHaveText("150%");
-  expect(await downloadPdf(page)).toEqual(baseline);
+  expect(await printedLayout(page)).toEqual(baseline);
 });
 
 test("exports the same PDF from every mobile editing tab", async ({ page }) => {
   // Five full exports; on main it already ran close to the default timeout.
   test.slow();
-  const baseline = await downloadPdf(page);
+  const baseline = await printedLayout(page);
   await page.setViewportSize({ width: 375, height: 812 });
 
   const mobileNav = page.locator(".mobile-nav");
   for (const tab of ["Content", "Design", "Export"]) {
     await mobileNav.getByRole("button", { name: tab }).click();
     await expect(page.locator("#resume-preview")).toBeHidden();
-    expect(await downloadPdf(page)).toEqual(baseline);
+    expect(await printedLayout(page)).toEqual(baseline);
     await expect(page.locator("#resume-preview")).toBeHidden();
   }
   await mobileNav.getByRole("button", { name: "Preview" }).click();
   await expect(page.locator("#resume-preview")).toBeVisible();
-  expect(await downloadPdf(page)).toEqual(baseline);
+  expect(await printedLayout(page)).toEqual(baseline);
 });
 
-test("breaks before a line crossing the A4 boundary and keeps its link intact", async ({
+test("breaks where the preview guide shows, moving a crossing line whole with its link", async ({
   page,
 }) => {
-  const preview = page.locator("#resume-preview");
-  const line = await preview.evaluate((element) => {
+  // A line across the first page's lower margin, with more content after it.
+  const firstBreak = 1123 - 36;
+  await page.locator("#resume-preview").evaluate((element, lineTop) => {
+    const spacer = document.createElement("div");
+    spacer.style.height = `${String(lineTop)}px`;
     const link = document.createElement("a");
     link.href = "https://example.com/pdf-page-break";
     link.textContent = "Keep this line together";
-    const pageHeight = 1123;
-    element.style.position = "relative";
-    link.style.cssText = `position: absolute; top: ${pageHeight - 12}px; left: 20px; font: 20px/24px sans-serif`;
-    element.append(link);
+    link.style.cssText = "display: block; font: 20px/24px sans-serif";
+    const more = document.createElement("div");
+    more.style.height = "200px";
+    element.replaceChildren(spacer, link, more);
+  }, firstBreak - 12);
+  const guides = page.locator(".preview-stage__guide");
+  await expect(guides).toHaveCount(1);
+  await expect(guides).toHaveCSS("top", `${String(firstBreak)}px`);
+  await expect(page.locator(".preview-stage__pages")).toHaveText("2 pages");
 
-    const range = document.createRange();
-    range.selectNodeContents(link);
-    const offset = element.getBoundingClientRect().top;
-    const { top, bottom } = range.getBoundingClientRect();
-    return { top: top - offset, bottom: bottom - offset, pageHeight };
-  });
-  expect(line.top).toBeLessThan(line.pageHeight);
-  expect(line.bottom).toBeGreaterThan(line.pageHeight);
-
-  const pdf = await downloadPdf(page);
+  const pdf = await printedLayout(page);
   expect(pdf.pageCount).toBe(2);
-  // Every page is a full A4 image.
-  expect(pdf.imageHeights).toEqual([2246, 2246]);
-  const links = pdf.links.filter((link) => link.includes("https://example.com/pdf-page-break"));
+  const links = pdf.links.filter(({ href }) => href === "https://example.com/pdf-page-break");
   expect(links).toHaveLength(1);
-  const [, top, , bottom] = (/\/Rect \[([^\]]+)\]/.exec(links[0])?.[1] ?? "")
-    .split(/\s+/)
-    .map(Number);
-  const pointsPerPixel = 595.28 / 794;
-  // The whole line moved to the continued page, below its top margin.
-  expect(top - bottom).toBeCloseTo(24 * pointsPerPixel, 0);
-  expect(top).toBeLessThanOrEqual(841.89 - 36 * pointsPerPixel + 0.5);
+  const [, bottom, , top] = links[0].rect;
+  // The whole line moved to the second page, right below its top margin.
+  expect(top - bottom).toBeCloseTo(24 * POINTS_PER_PIXEL, 0);
+  expect(top).toBeCloseTo(A4_HEIGHT_PT - 36 * POINTS_PER_PIXEL, 0);
+});
+
+test("prints selectable text in the resume fonts and names the file after the resume", async ({
+  page,
+}) => {
+  const name = (await page.locator("#resume-preview h1").innerText()).trim();
+  const { pdf, title } = await printPdf(page);
+  expect(title).toBe(`${name.replace(/\s+/g, "_")}_Resume`);
+  // Embedded fonts with Unicode maps make the text selectable and searchable.
+  expect(pdf).toContain("/Type /Font");
+  expect(pdf).toContain("/ToUnicode");
 });
 
 test("announces an export failure and lets the user dismiss it", async ({ page }) => {

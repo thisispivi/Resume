@@ -21,8 +21,6 @@ export const CREDITS = [
   { name: "Lucide", license: "ISC", href: "https://lucide.dev" },
   { name: "circle-flags", license: "MIT", href: "https://github.com/HatScripts/circle-flags" },
   { name: "Fontsource fonts", license: "SIL OFL 1.1, Apache 2.0", href: "https://fontsource.org" },
-  { name: "jsPDF", license: "MIT", href: "https://github.com/parallax/jsPDF" },
-  { name: "html2canvas", license: "MIT", href: "https://html2canvas.hertzen.com" },
   {
     name: "react-avatar-editor",
     license: "MIT",

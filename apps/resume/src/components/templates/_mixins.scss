@@ -1,6 +1,5 @@
 // Square halftone dots: two stripe layers in the paper color leave a dot in
-// each tile. html2canvas tiles linear gradients but paints a repeated radial
-// gradient only once, so round dots would vanish from the PDF.
+// each tile.
 @mixin halftone($dot, $paper, $tile: 10px, $size: 3px) {
   background-color: $dot;
   background-image:

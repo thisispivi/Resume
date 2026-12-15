@@ -3,7 +3,6 @@
 @use "./base/tokens";
 @use "./base/animations";
 @use "./base/icons";
-@use "./base/print";
 
 // Atoms
 @use "../components/atoms/Button";
@@ -44,3 +43,6 @@
 
 // Pages
 @use "../pages/ResumeBuilderPage";
+
+// Print last, so its overrides win over the screen layout they replace.
+@use "./base/print";

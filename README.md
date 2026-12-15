@@ -21,7 +21,7 @@ you can edit, or a blank resume.
   Fontsource bundled with the app.
 - **Internationalization**: i18next and react-i18next, with English and Italian
   interfaces.
-- **PDF export**: html2canvas and jsPDF, in the browser.
+- **PDF export**: the browser's own print to PDF, with a print stylesheet for A4 pages.
 - **Photos**: react-avatar-editor for cropping and positioning.
 - **Icons**: Lucide.
 - **Quality**: Vitest, Playwright, ESLint, Prettier, Knip, TypeScript, and
@@ -70,8 +70,8 @@ you can edit, or a blank resume.
 
 ### Export and languages
 
-- A multi-page PDF that breaks between lines and entries, never through them,
-  and keeps sidebars and backgrounds running across pages.
+- A multi-page PDF with real, selectable text that applicant tracking systems
+  can read. Pages break between entries, never through them.
 - Links stay clickable in the PDF.
 - The interface is in English and Italian, and each language keeps its own
   version of the resume.
@@ -109,8 +109,8 @@ flowchart LR
 1. The form edits one resume per language. Every change updates the preview and
    is saved in the browser a moment later.
 2. The preview renders the chosen template with the shared resume sections.
-3. **Download PDF** captures the preview in the browser and splits it into A4
-   pages. No server sees the resume.
+3. **Download PDF** opens the browser's print dialog, where "Save as PDF"
+   writes the resume on A4 pages. No server sees the resume.
 4. A backup file holds the whole resume and your saved palettes. The app checks
    every file it opens before using it.
 
@@ -265,8 +265,6 @@ triages them.
 - Fonts are bundled from [Fontsource](https://fontsource.org) under the
   [SIL Open Font License 1.1](https://openfontlicense.org/) or Apache 2.0, so
   no visitor contacts a font service.
-- PDFs are made with [jsPDF](https://github.com/parallax/jsPDF) and
-  [html2canvas](https://html2canvas.hertzen.com) (MIT).
 - Photo cropping uses
   [react-avatar-editor](https://github.com/mosch/react-avatar-editor) (MIT).
 - Built with [React](https://react.dev) and [i18next](https://www.i18next.com)

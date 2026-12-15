@@ -11,6 +11,7 @@ import { usePersistence } from "@/context/usePersistence";
 import { useResumeDocuments } from "@/context/useResumeDocuments";
 import { useResumeStyle } from "@/context/useResumeStyle";
 import { useTheme } from "@/context/useTheme";
+import { printResume } from "@/utils/print";
 import { buildPdfFileName, buildResumeTemplate, downloadJsonFile } from "@/utils/resume";
 
 /**
@@ -63,8 +64,7 @@ export function useResumeBuilder() {
     setHasPdfExportError(false);
     setIsDownloading(true);
     try {
-      const { generateResumePdf } = await import("@/utils/pdf");
-      await generateResumePdf({
+      await printResume({
         elementId: RESUME_PREVIEW_ID,
         fileName: buildPdfFileName(resumeData?.name ?? ""),
       });
