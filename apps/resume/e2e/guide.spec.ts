@@ -34,6 +34,8 @@ test("places guide hints in their sections and remembers dismissal", async ({ pa
   await page.reload();
   await expect(page.getByRole("button", { name: "Dismiss guide" })).toHaveCount(0);
   await expect(page.getByText("Start with your name and the job you want.")).toHaveCount(0);
+  await page.getByRole("button", { name: "Show progress guide" }).click();
+  await expect(ring).toBeVisible();
 });
 
 test("shows guide hints in Italian", async ({ page }) => {

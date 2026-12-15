@@ -89,7 +89,7 @@
 
   &__body {
     container-type: inline-size;
-    padding: 0 $space-4 $space-4;
+    padding: $space-4;
     @include flex-col($space-3);
     animation: fade-in $duration-fast $ease-out both;
   }

@@ -1,8 +1,8 @@
 {
   "appTitle": "Resume Builder",
   "templateLabel": "Modello",
-  "designSearchLabel": "Cerca design",
-  "designSearchEmpty": "Nessun design corrispondente",
+  "templateSearchLabel": "Cerca modelli",
+  "templateSearchEmpty": "Nessun modello corrispondente",
   "paletteLabel": "Palette",
   "paletteGroupClassic": "Classiche",
   "paletteGroupBold": "Audaci",
@@ -752,6 +752,7 @@
     }
   },
   "guide": {
+    "show": "Mostra la guida ai progressi",
     "title": "I tuoi progressi",
     "collapse": "Riduci",
     "dismiss": "Nascondi guida",

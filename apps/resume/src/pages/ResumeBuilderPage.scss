@@ -10,7 +10,7 @@
   &__body {
     display: grid;
     position: relative;
-    grid-template-columns: var(--workspace-width, #{$workspace-width}) minmax(0, 1fr);
+    grid-template-columns: min(var(--workspace-width, #{$workspace-width}), 55vw) minmax(0, 1fr);
     height: calc(100vh - #{$navbar-height});
 
     @include below($bp-lg) {

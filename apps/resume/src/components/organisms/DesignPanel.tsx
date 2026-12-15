@@ -8,7 +8,6 @@ import ColorPalettePicker from "@/components/molecules/ColorPalettePicker";
 import FontPicker from "@/components/molecules/FontPicker";
 import TemplateGallery from "@/components/molecules/TemplateGallery";
 import ThemeCustomizer from "@/components/molecules/ThemeCustomizer";
-import { RESUME_FONTS } from "@/data/fonts";
 import type { TemplateId, TemplateOption, ThemeColors, ThemePalette } from "@/types";
 import { matchesSearch } from "@/utils/search";
 
@@ -69,14 +68,6 @@ function DesignPanel({
       ...template.tags.flatMap((tag) => [tag, t(`templateFilters.${tag}`)]),
     ].some((value) => matchesSearch(value, search)),
   );
-  const matchingPalettes = palettes.filter((palette) => matchesSearch(palette.name, search));
-  const matchingFonts = RESUME_FONTS.filter((font) => matchesSearch(font.family, search));
-  const noResults =
-    matchingTemplates.length === 0 &&
-    matchingPalettes.length === 0 &&
-    matchingFonts.length === 0 &&
-    !matchesSearch(t("templateFontsLabel"), search);
-
   return (
     <div
       className="design-panel"
@@ -89,14 +80,14 @@ function DesignPanel({
         } as CSSProperties
       }
     >
-      <TextInput
-        label={t("designSearchLabel")}
-        onChange={(event) => onSearchChange(event.target.value)}
-        value={search}
-      />
-      {noResults ? <p role="status">{t("designSearchEmpty")}</p> : null}
       <CollapsibleSection icon={LayoutTemplate} isOpenByDefault title={t("templateLabel")}>
         {showGuide ? <p className="panel-hint">{t("guide.steps.style.action")}</p> : null}
+        <TextInput
+          label={t("templateSearchLabel")}
+          onChange={(event) => onSearchChange(event.target.value)}
+          value={search}
+        />
+        {matchingTemplates.length === 0 ? <p role="status">{t("templateSearchEmpty")}</p> : null}
         <TemplateGallery
           onChange={onTemplateChange}
           templates={matchingTemplates}
@@ -108,7 +99,7 @@ function DesignPanel({
         <ColorPalettePicker
           label={t("paletteLabel")}
           onSelect={onPaletteChange}
-          palettes={matchingPalettes}
+          palettes={palettes}
           selectedId={paletteId}
           suggestedIds={suggestedPaletteIds}
         />
@@ -129,12 +120,7 @@ function DesignPanel({
       </CollapsibleSection>
 
       <CollapsibleSection icon={Type} isOpenByDefault title={t("fontLabel")}>
-        <FontPicker
-          fonts={matchingFonts}
-          onChange={onFontChange}
-          search={search}
-          value={fontOverride}
-        />
+        <FontPicker onChange={onFontChange} value={fontOverride} />
       </CollapsibleSection>
 
       <CollapsibleSection icon={SlidersHorizontal} isOpenByDefault title={t("pageOptionsLabel")}>
