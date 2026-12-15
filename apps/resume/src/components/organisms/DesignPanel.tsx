@@ -2,12 +2,15 @@ import { LayoutTemplate, Palette, Pipette, SlidersHorizontal, Type } from "lucid
 import type { CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
 import CollapsibleSection from "@/components/atoms/CollapsibleSection";
+import TextInput from "@/components/atoms/TextInput";
 import Toggle from "@/components/atoms/Toggle";
 import ColorPalettePicker from "@/components/molecules/ColorPalettePicker";
 import FontPicker from "@/components/molecules/FontPicker";
 import TemplateGallery from "@/components/molecules/TemplateGallery";
 import ThemeCustomizer from "@/components/molecules/ThemeCustomizer";
+import { RESUME_FONTS } from "@/data/fonts";
 import type { TemplateId, TemplateOption, ThemeColors, ThemePalette } from "@/types";
+import { matchesSearch } from "@/utils/search";
 
 interface DesignPanelProps {
   showGuide: boolean;
@@ -25,6 +28,8 @@ interface DesignPanelProps {
   onToggleResumeDark: () => void;
   paletteId: string;
   palettes: ThemePalette[];
+  search: string;
+  onSearchChange: (value: string) => void;
   suggestedPaletteIds: string[];
   templateId: TemplateId;
   templates: TemplateOption[];
@@ -42,16 +47,35 @@ function DesignPanel({
   onPaletteChange,
   onRenamePalette,
   onSavePalette,
+  onSearchChange,
   onTemplateChange,
   onToggleResumeDark,
   paletteId,
   palettes,
+  search,
   suggestedPaletteIds,
   showGuide,
   templateId,
   templates,
 }: DesignPanelProps) {
   const { t } = useTranslation();
+  const selectedTemplate = templates.find((option) => option.id === templateId);
+  const visibleColors = (selectedTemplate?.colors ?? []).filter(
+    (color) => !isResumeDark || (color !== "background" && color !== "surface" && color !== "text"),
+  );
+  const matchingTemplates = templates.filter((template) =>
+    [
+      t(`templateNames.${template.id}`, template.fallbackLabel),
+      ...template.tags.flatMap((tag) => [tag, t(`templateFilters.${tag}`)]),
+    ].some((value) => matchesSearch(value, search)),
+  );
+  const matchingPalettes = palettes.filter((palette) => matchesSearch(palette.name, search));
+  const matchingFonts = RESUME_FONTS.filter((font) => matchesSearch(font.family, search));
+  const noResults =
+    matchingTemplates.length === 0 &&
+    matchingPalettes.length === 0 &&
+    matchingFonts.length === 0 &&
+    !matchesSearch(t("templateFontsLabel"), search);
 
   return (
     <div
@@ -65,16 +89,26 @@ function DesignPanel({
         } as CSSProperties
       }
     >
+      <TextInput
+        label={t("designSearchLabel")}
+        onChange={(event) => onSearchChange(event.target.value)}
+        value={search}
+      />
+      {noResults ? <p role="status">{t("designSearchEmpty")}</p> : null}
       <CollapsibleSection icon={LayoutTemplate} isOpenByDefault title={t("templateLabel")}>
         {showGuide ? <p className="panel-hint">{t("guide.steps.style.action")}</p> : null}
-        <TemplateGallery onChange={onTemplateChange} templates={templates} value={templateId} />
+        <TemplateGallery
+          onChange={onTemplateChange}
+          templates={matchingTemplates}
+          value={templateId}
+        />
       </CollapsibleSection>
 
       <CollapsibleSection icon={Palette} isOpenByDefault title={t("paletteLabel")}>
         <ColorPalettePicker
           label={t("paletteLabel")}
           onSelect={onPaletteChange}
-          palettes={palettes}
+          palettes={matchingPalettes}
           selectedId={paletteId}
           suggestedIds={suggestedPaletteIds}
         />
@@ -90,11 +124,17 @@ function DesignPanel({
           onDelete={onDeletePalette}
           onRename={onRenamePalette}
           onSave={onSavePalette}
+          visibleColors={visibleColors}
         />
       </CollapsibleSection>
 
       <CollapsibleSection icon={Type} isOpenByDefault title={t("fontLabel")}>
-        <FontPicker onChange={onFontChange} value={fontOverride} />
+        <FontPicker
+          fonts={matchingFonts}
+          onChange={onFontChange}
+          search={search}
+          value={fontOverride}
+        />
       </CollapsibleSection>
 
       <CollapsibleSection icon={SlidersHorizontal} isOpenByDefault title={t("pageOptionsLabel")}>

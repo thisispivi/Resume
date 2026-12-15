@@ -28,7 +28,9 @@ interface ExportPanelProps {
   onResumeLocaleChange: (value: string) => void;
   onRemoveLocale: (locale: string) => void;
   onReset: () => void;
-  onUploadData: (file: File | null) => void;
+  onSelectBackup: (file: File | null) => void;
+  onConfirmBackup: () => void;
+  pendingBackup: File | null;
   resumeLocale: string;
   uploadError: string | null;
 }
@@ -46,7 +48,9 @@ function ExportPanel({
   onResumeLocaleChange,
   onRemoveLocale,
   onReset,
-  onUploadData,
+  onSelectBackup,
+  onConfirmBackup,
+  pendingBackup,
   resumeLocale,
   uploadError,
   showGuide,
@@ -108,20 +112,33 @@ function ExportPanel({
       </CollapsibleSection>
 
       <CollapsibleSection icon={FileJson} title={t("dataLabel")}>
-        <FileUploader hint={t("uploadHint")} label={t("uploadLabel")} onFileSelect={onUploadData} />
+        <div className="export-panel__actions">
+          <FileUploader
+            hint={t("backupOpenHint")}
+            label={t("uploadLabel")}
+            onFileSelect={onSelectBackup}
+          />
+          <div className="export-panel__action">
+            <Button aria-label={t("downloadDataLabel")} onClick={onDownloadData} variant="ghost">
+              <Download aria-hidden="true" className="icon icon--sm" />
+              {t("backupSaveAction")}
+            </Button>
+            <span className="file-uploader__hint">{t("backupSaveHint")}</span>
+          </div>
+          <div className="export-panel__action">
+            <Button
+              aria-label={t("downloadTemplateLabel")}
+              onClick={onDownloadTemplate}
+              variant="ghost"
+            >
+              <FileDown aria-hidden="true" className="icon icon--sm" />
+              {t("backupBlankAction")}
+            </Button>
+            <span className="file-uploader__hint">{t("backupBlankHint")}</span>
+          </div>
+        </div>
         <div className="panel-error" role="alert">
           {uploadError}
-        </div>
-
-        <div className="export-panel__actions">
-          <Button onClick={onDownloadData} variant="ghost">
-            <Download aria-hidden="true" className="icon icon--sm" />
-            {t("downloadDataLabel")}
-          </Button>
-          <Button onClick={onDownloadTemplate} variant="ghost">
-            <FileDown aria-hidden="true" className="icon icon--sm" />
-            {t("downloadTemplateLabel")}
-          </Button>
         </div>
       </CollapsibleSection>
 
@@ -152,6 +169,13 @@ function ExportPanel({
           }}
         />
       ) : null}
+      <ConfirmModal
+        actionLabel={t("backupConfirmAction")}
+        isOpen={pendingBackup !== null}
+        message={t("backupConfirmMessage", { name: pendingBackup?.name ?? "" })}
+        onCancel={() => onSelectBackup(null)}
+        onConfirm={onConfirmBackup}
+      />
     </div>
   );
 }

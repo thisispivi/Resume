@@ -5,80 +5,28 @@
   @include flex-col($space-2);
   font-size: $fs-sm;
 
-  &__label {
-    @include section-label;
-    display: inline-flex;
-    align-items: center;
-    gap: $space-1;
-  }
-
-  &__dropzone {
+  &__button {
     position: relative;
-    padding: $space-4 $space-3;
-    border: 0.125rem dashed var(--ui-border);
-    border-radius: $radius-md;
-    background: var(--ui-surface-hover);
-    text-align: center;
     cursor: pointer;
-    @include transition(border-color, background, box-shadow);
+    white-space: nowrap;
 
-    &:hover {
-      border-color: var(--ui-accent);
-      background: var(--ui-accent-subtle);
-      box-shadow: 0 0.125rem 0.75rem -0.25rem var(--ui-focus-glow);
-    }
-
-    &--active {
-      border-color: var(--ui-accent);
-      background: var(--ui-accent-subtle);
-      border-style: solid;
+    &:focus-within {
+      @include focus-ring;
     }
   }
 
   &__input {
-    font-size: $fs-sm;
-    color: var(--ui-ink);
-    cursor: pointer;
-
-    &::file-selector-button {
-      font-family: inherit;
-      font-size: $fs-sm;
-      font-weight: $fw-medium;
-      padding: $space-1 $space-3;
-      margin-right: $space-2;
-      border: 0.0625rem solid var(--ui-border);
-      border-radius: $radius-sm;
-      background: var(--ui-surface);
-      color: var(--ui-ink);
-      cursor: pointer;
-      @include transition(border-color, background, box-shadow);
-
-      &:hover {
-        border-color: var(--ui-border);
-        background: var(--ui-surface);
-        box-shadow: var(--ui-shadow-sm);
-      }
-    }
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 
   &__hint {
     font-size: 0.6875rem;
     color: var(--ui-ink-muted);
     line-height: 1.4;
-  }
-
-  &__preview {
-    @include flex-center;
-    padding: $space-2;
-    border-radius: $radius-sm;
-    background: var(--ui-surface-hover);
-    border: 0.0625rem solid var(--ui-border-subtle);
-
-    img {
-      max-width: 100%;
-      max-height: 5rem;
-      border-radius: $radius-xs;
-      object-fit: contain;
-    }
   }
 }
