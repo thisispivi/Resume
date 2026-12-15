@@ -37,7 +37,9 @@
     gap: 16px;
   }
 
-  .resume-section {
+  // `.tpl__aside` matches the columns layout's aside margin, so both columns keep the flex gap only.
+  .resume-section,
+  .tpl__aside .resume-section {
     margin-bottom: 0;
     padding: 16px 18px;
     border: 1px solid var(--border-light);
@@ -46,8 +48,39 @@
   }
 
   .tpl__section-title {
+    display: flex;
+    align-items: center;
+    gap: 7px;
     font-size: 14px;
     letter-spacing: 0;
     text-transform: none;
+  }
+
+  .tpl__section-icon {
+    flex-shrink: 0;
+  }
+
+  // Short project entries sit side by side so the card stays compact.
+  .tpl__section--projects {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 18px;
+
+    .tpl__section-title {
+      grid-column: 1 / -1;
+    }
+
+    // The link sits beside the title and wraps under it when both do not fit.
+    .resume-entry {
+      flex-flow: row wrap;
+      align-items: baseline;
+      gap: 2px 8px;
+      margin-bottom: 0;
+
+      > :not(.resume-entry__header, .resume-entry__link) {
+        flex-basis: 100%;
+        order: 1;
+      }
+    }
   }
 }

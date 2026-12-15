@@ -212,6 +212,7 @@ export const TEMPLATE_OPTIONS: TemplateOption[] = [
     fonts: { heading: "Plus Jakarta Sans", body: "DM Sans" },
     palettes: ["soft-contrast", "aqua-plum", "product"],
     skills: "tags",
+    hasSectionIcons: true,
   },
   {
     id: "highlight",

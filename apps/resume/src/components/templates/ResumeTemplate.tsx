@@ -1,3 +1,15 @@
+import {
+  BadgeCheck,
+  BriefcaseBusiness,
+  Contact,
+  FolderGit2,
+  GraduationCap,
+  IdCard,
+  Languages,
+  UserRound,
+  Wrench,
+} from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import { Fragment } from "react";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
@@ -77,6 +89,18 @@ const REGIONS: Record<TemplateLayout, Regions> = {
   },
 };
 
+const SECTION_ICONS: Record<Exclude<SectionKey, "extras">, LucideIcon> = {
+  profile: UserRound,
+  contact: Contact,
+  details: IdCard,
+  experience: BriefcaseBusiness,
+  education: GraduationCap,
+  projects: FolderGit2,
+  certifications: BadgeCheck,
+  skills: Wrench,
+  languages: Languages,
+};
+
 interface ResumeTemplateProps {
   data: ResumeData;
   resumeLocale: string;
@@ -93,12 +117,20 @@ function ResumeTemplate({ data, resumeLocale, template }: ResumeTemplateProps) {
   const regions = REGIONS[template.layout];
   const hasPhoto = template.tags.includes("photo");
 
-  const section = (key: SectionKey, title: string, children: ReactNode) => (
-    <section className={`resume-section tpl__section tpl__section--${key}`}>
-      <h2 className="tpl__section-title">{title}</h2>
-      {children}
-    </section>
-  );
+  const section = (key: keyof typeof SECTION_ICONS, title: string, children: ReactNode) => {
+    const Icon = SECTION_ICONS[key];
+    return (
+      <section className={`resume-section tpl__section tpl__section--${key}`}>
+        <h2 className="tpl__section-title">
+          {template.hasSectionIcons ? (
+            <Icon aria-hidden="true" className="tpl__section-icon" height={15} width={15} />
+          ) : null}
+          {title}
+        </h2>
+        {children}
+      </section>
+    );
+  };
 
   const sections: Record<SectionKey, ReactNode> = {
     profile: data.summary
