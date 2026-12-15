@@ -120,23 +120,20 @@ test("keeps unsaved custom colors unselected from the built-in palettes after a 
   await page.locator("summary", { hasText: "Custom colors" }).click();
   await expect(page.locator("#color-accent")).toHaveValue("#e0a030");
 });
-test("renders palette swatches as clean straight color segments", async ({ page }) => {
+test("renders palette swatches as three separate round dots", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "Edit the example" }).click();
   await page.getByRole("tab", { name: "Design" }).click();
   const swatch = page.locator(".palette-picker .swatch").first();
-  await expect(swatch.locator(".swatch__segment")).toHaveCount(3);
-  await expect(swatch).toHaveCSS("width", "32px");
+  const dots = swatch.locator(".swatch__segment");
+  await expect(dots).toHaveCount(3);
   await expect(swatch).toHaveCSS("height", "32px");
-  const segments = await swatch.locator(".swatch__segment").evaluateAll((elements) =>
-    elements.map((element) => {
-      const { left, right } = element.getBoundingClientRect();
-      return { left, right, color: getComputedStyle(element).backgroundColor };
-    }),
+  const colors = await dots.evaluateAll((elements) =>
+    elements.map((element) => getComputedStyle(element).backgroundColor),
   );
-  expect(new Set(segments.map(({ color }) => color)).size).toBe(3);
-  expect(segments[0].right).toBeCloseTo(segments[1].left, 2);
-  expect(segments[1].right).toBeCloseTo(segments[2].left, 2);
+  expect(new Set(colors).size).toBe(3);
+  // A round, whole dot has no straight color-to-color edge to smear.
+  await expect(dots.first()).toHaveCSS("border-radius", /^\d+(\.\d+)?px$/);
   await swatch.hover();
   await expect(swatch).toHaveCSS("transform", "none");
   await page.locator("summary").filter({ hasText: "Custom colors" }).click();

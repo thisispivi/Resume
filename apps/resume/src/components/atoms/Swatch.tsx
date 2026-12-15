@@ -1,5 +1,3 @@
-import { Check } from "lucide-react";
-
 interface SwatchProps {
   colors: [string, string, string];
   isActive: boolean;
@@ -7,7 +5,7 @@ interface SwatchProps {
   onClick: () => void;
 }
 
-/** Small rounded color chip button used for palette selection. */
+/** Pill of three color dots used for palette selection. */
 function Swatch({ colors, isActive, label, onClick }: SwatchProps) {
   return (
     <button
@@ -23,11 +21,6 @@ function Swatch({ colors, isActive, label, onClick }: SwatchProps) {
         <span className="swatch__segment" style={{ backgroundColor: colors[1] }} />
         <span className="swatch__segment" style={{ backgroundColor: colors[2] }} />
       </span>
-      {isActive ? (
-        <span className="swatch__check">
-          <Check aria-hidden="true" className="icon icon--xs" />
-        </span>
-      ) : null}
     </button>
   );
 }
