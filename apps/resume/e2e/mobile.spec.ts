@@ -72,3 +72,16 @@ test("shows one section at a time on a phone and jumps through them on desktop",
   await expect(page.locator("#section-skills")).toHaveJSProperty("open", true);
   await expect(page.locator("#section-skills")).toBeInViewport();
 });
+
+test("keeps the progress ring in the header on phones, clear of content", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Start blank" }).click();
+  const ring = await page.getByRole("button", { name: /Your progress/ }).boundingBox();
+  const header = await page.getByRole("banner").boundingBox();
+  const download = await page.getByRole("button", { name: "Download PDF" }).boundingBox();
+  expect((ring?.y ?? 0) + (ring?.height ?? 0)).toBeLessThanOrEqual(header?.height ?? 0);
+  expect((download?.x ?? 0) + (download?.width ?? 0)).toBeLessThanOrEqual(ring?.x ?? 0);
+  await page.getByRole("button", { name: /Your progress/ }).click();
+  await expect(page.getByRole("button", { name: "Minimize" })).toBeInViewport();
+});
