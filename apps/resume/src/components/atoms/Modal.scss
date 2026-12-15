@@ -61,9 +61,8 @@
   }
 
   @include below($bp-sm) {
-    width: 100vw;
-    max-height: 100vh;
-    border-radius: 0;
+    width: calc(100vw - 2rem);
+    max-height: calc(100dvh - 2rem);
   }
 
   &__header {

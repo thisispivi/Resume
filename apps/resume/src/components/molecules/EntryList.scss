@@ -45,6 +45,11 @@
     padding-inline-end: calc(4.75rem + #{$space-3} + #{$space-2});
     min-height: calc(1.5rem + 2 * #{$space-2});
     cursor: pointer;
+
+    @include below($bp-lg) {
+      padding-inline-end: calc(8.25rem + #{$space-3} + #{$space-2});
+      min-height: 3.25rem;
+    }
     list-style: none;
     user-select: none;
 
@@ -92,6 +97,10 @@
     align-items: center;
     gap: 0.125rem;
     flex-shrink: 0;
+
+    @include below($bp-lg) {
+      inset-block-start: 0.25rem;
+    }
   }
 
   &__action {
@@ -101,6 +110,13 @@
     padding: 0;
     border: none;
     border-radius: $radius-xs;
+
+    // 44px minimum touch target on phones and tablets.
+    @include below($bp-lg) {
+      width: 2.75rem;
+      height: 2.75rem;
+    }
+
     background: transparent;
     color: var(--ui-ink-muted);
     cursor: pointer;
