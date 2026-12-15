@@ -207,6 +207,10 @@
     "importBody": "Carry on from a backup file you saved from this app earlier."
   },
   "editor": {
+    "rail": {
+      "label": "Sections",
+      "filled": "filled"
+    },
     "basics": "Basics",
     "details": "Personal details",
     "save": "Save",

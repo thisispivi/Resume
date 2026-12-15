@@ -207,6 +207,10 @@
     "importBody": "Riprendi da un file di backup salvato in precedenza da questa app."
   },
   "editor": {
+    "rail": {
+      "label": "Sezioni",
+      "filled": "compilata"
+    },
     "basics": "Dati principali",
     "details": "Dati personali",
     "save": "Salva",

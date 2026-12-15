@@ -1,5 +1,5 @@
 import { Contact, Heart, IdCard, ImageUp, LayoutList, Trash2, User } from "lucide-react";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import CollapsibleSection from "@/components/atoms/CollapsibleSection";
 import Button from "@/components/atoms/Button";
@@ -12,6 +12,8 @@ import Avatar from "@/components/molecules/Avatar";
 import EntryFields from "@/components/molecules/EntryFields";
 import EntryList from "@/components/molecules/EntryList";
 import PhotoEditorModal from "@/components/molecules/PhotoEditorModal";
+import SectionRail from "@/components/molecules/SectionRail";
+import type { RailItem } from "@/components/molecules/SectionRail";
 import { CONTACT_TYPES } from "@/data/contactTypes";
 import {
   CUSTOM_ENTRY_FIELDS,
@@ -22,6 +24,8 @@ import {
 import type { ListSectionId, SectionEntry } from "@/data/resumeSections";
 import type { ContactLink, CustomEntry, CustomSection, ResumeData } from "@/types";
 import { readEntryField } from "@/utils/resume";
+
+const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
 
 interface ContentPanelProps {
   data: ResumeData;
@@ -49,6 +53,8 @@ function ContentPanel({ data, onChange, showGuide }: ContentPanelProps) {
   const { t } = useTranslation();
   const [photo, setPhoto] = useState<{ file: File; id: number; isOpen: boolean } | null>(null);
   const photoInputRef = useRef<HTMLInputElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const [activeId, setActiveId] = useState("section-basics");
 
   const updateField = <K extends keyof ResumeData>(key: K, value: ResumeData[K]) => {
     onChange({ ...data, [key]: value });
@@ -79,6 +85,77 @@ function ContentPanel({ data, onChange, showGuide }: ContentPanelProps) {
     skills: t("guide.steps.skills.action"),
   };
 
+  const railItems: RailItem[] = [
+    {
+      id: "section-basics",
+      label: t("editor.basics"),
+      icon: User,
+      isFilled: Boolean(data.name && data.jobTitle),
+    },
+    {
+      id: "section-contact",
+      label: t("sectionTitles.contact"),
+      icon: Contact,
+      isFilled: data.contact.length > 0,
+    },
+    {
+      id: "section-details",
+      label: t("editor.details"),
+      icon: IdCard,
+      isFilled: Object.values(data.personalDetails ?? {}).some(Boolean),
+    },
+    ...LIST_SECTION_IDS.map((id) => ({
+      id: `section-${id}`,
+      label: t(LIST_SECTIONS[id].titleKey),
+      icon: LIST_SECTIONS[id].icon,
+      isFilled: (data[id]?.length ?? 0) > 0,
+    })),
+    {
+      id: "section-interests",
+      label: t("sectionTitles.interests"),
+      icon: Heart,
+      isFilled: (data.interests?.length ?? 0) > 0,
+    },
+    {
+      id: "section-custom",
+      label: t("editor.customSections"),
+      icon: LayoutList,
+      isFilled: (data.customSections?.length ?? 0) > 0,
+    },
+  ];
+
+  // Scrollspy: the first section in the visible band of the editor is the current one.
+  useEffect(() => {
+    const panel = panelRef.current;
+    const scroller = panel?.closest(".workspace__content");
+    if (!panel || !scroller) return;
+    const visible = new Set<string>();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) visible.add(entry.target.id);
+          else visible.delete(entry.target.id);
+        }
+        const first = [...panel.querySelectorAll(".collapsible[id]")].find((node) =>
+          visible.has(node.id),
+        );
+        if (first) setActiveId(first.id);
+      },
+      { root: scroller, rootMargin: "0px 0px -70% 0px" },
+    );
+    panel.querySelectorAll(".collapsible[id]").forEach((node) => observer.observe(node));
+    return () => observer.disconnect();
+  }, []);
+
+  const selectSection = (id: string) => {
+    setActiveId(id);
+    const section = panelRef.current?.querySelector<HTMLDetailsElement>(`#${id}`);
+    if (!section) return;
+    section.open = true;
+    const behavior = window.matchMedia(REDUCED_MOTION).matches ? "auto" : "smooth";
+    section.scrollIntoView({ behavior, block: "start" });
+  };
+
   const renderListSection = <K extends ListSectionId>(id: K) => {
     const section = LIST_SECTIONS[id];
     const sectionData: { [Key in ListSectionId]?: SectionEntry<Key>[] } = data;
@@ -89,6 +166,7 @@ function ContentPanel({ data, onChange, showGuide }: ContentPanelProps) {
         badge={entries.length}
         icon={section.icon}
         id={`section-${id}`}
+        isCurrent={activeId === `section-${id}`}
         key={id}
         title={t(section.titleKey)}
       >
@@ -124,10 +202,12 @@ function ContentPanel({ data, onChange, showGuide }: ContentPanelProps) {
   };
 
   return (
-    <div className="content-panel">
+    <div className="content-panel" ref={panelRef}>
+      <SectionRail activeId={activeId} items={railItems} onSelect={selectSection} />
       <CollapsibleSection
         icon={User}
         id="section-basics"
+        isCurrent={activeId === "section-basics"}
         isOpenByDefault
         title={t("editor.basics")}
       >
@@ -194,6 +274,7 @@ function ContentPanel({ data, onChange, showGuide }: ContentPanelProps) {
         badge={data.contact.length}
         icon={Contact}
         id="section-contact"
+        isCurrent={activeId === "section-contact"}
         title={t("sectionTitles.contact")}
       >
         {showGuide ? <p className="panel-hint">{t("guide.steps.contact.action")}</p> : null}
@@ -240,7 +321,12 @@ function ContentPanel({ data, onChange, showGuide }: ContentPanelProps) {
         />
       </CollapsibleSection>
 
-      <CollapsibleSection icon={IdCard} title={t("editor.details")}>
+      <CollapsibleSection
+        icon={IdCard}
+        id="section-details"
+        isCurrent={activeId === "section-details"}
+        title={t("editor.details")}
+      >
         <EntryFields
           entry={data.personalDetails ?? {}}
           fields={PERSONAL_DETAIL_FIELDS}
@@ -254,6 +340,8 @@ function ContentPanel({ data, onChange, showGuide }: ContentPanelProps) {
       <CollapsibleSection
         badge={data.interests?.length ?? 0}
         icon={Heart}
+        id="section-interests"
+        isCurrent={activeId === "section-interests"}
         title={t("sectionTitles.interests")}
       >
         <div className="entry-fields">
@@ -273,6 +361,8 @@ function ContentPanel({ data, onChange, showGuide }: ContentPanelProps) {
       <CollapsibleSection
         badge={data.customSections?.length ?? 0}
         icon={LayoutList}
+        id="section-custom"
+        isCurrent={activeId === "section-custom"}
         title={t("editor.customSections")}
       >
         <EntryList<CustomSection>

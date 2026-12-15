@@ -23,7 +23,10 @@ test("lays custom color labels above their controls and keeps row actions tappab
   expect((label?.y ?? 0) + (label?.height ?? 0)).toBeLessThanOrEqual(swatch?.y ?? 0);
 
   await page.locator(".mobile-nav").getByRole("button", { name: "Content" }).click();
-  await page.locator("summary", { hasText: "Contact" }).click();
+  await page
+    .getByRole("navigation", { name: "Sections" })
+    .getByRole("button", { name: /^Contact/ })
+    .click();
   const action = await page.getByRole("button", { name: "Move up" }).first().boundingBox();
   expect(action?.height).toBeGreaterThanOrEqual(44);
 });
@@ -42,4 +45,29 @@ test("shows one navigation bar with 48px targets and no duplicate tabs", async (
   expect((header?.height ?? 0) + (bar?.height ?? 0)).toBeLessThanOrEqual(120);
   await nav.getByRole("button", { name: "Design" }).click();
   await expect(nav.getByRole("button", { name: "Design" })).toHaveAttribute("aria-current", "true");
+});
+
+test("shows one section at a time on a phone and jumps through them on desktop", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Edit the example" }).click();
+  const rail = page.getByRole("navigation", { name: "Sections" });
+  await expect(page.locator("#section-basics")).toBeVisible();
+  await expect(page.locator("#section-experience")).toBeHidden();
+
+  await rail.getByRole("button", { name: /^Experience/ }).click();
+  await expect(page.locator("#section-experience")).toBeVisible();
+  await expect(page.locator("#section-experience")).toHaveJSProperty("open", true);
+  await expect(page.locator("#section-basics")).toBeHidden();
+  await expect(rail.getByRole("button", { name: /^Experience/ })).toHaveAttribute(
+    "aria-current",
+    "location",
+  );
+
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await expect(page.locator("#section-basics")).toBeVisible();
+  await rail.getByRole("button", { name: /^Skills/ }).click();
+  await expect(page.locator("#section-skills")).toHaveJSProperty("open", true);
+  await expect(page.locator("#section-skills")).toBeInViewport();
 });
