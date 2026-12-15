@@ -1,10 +1,13 @@
 {
   "appTitle": "Resume Builder",
   "templateLabel": "Modello",
+  "designSearchLabel": "Cerca design",
+  "designSearchEmpty": "Nessun design corrispondente",
   "paletteLabel": "Palette",
   "paletteGroupClassic": "Classiche",
   "paletteGroupBold": "Audaci",
   "customColorsLabel": "Colori personalizzati",
+  "noTemplateColors": "Questo modello non ha colori modificabili nella modalità attuale del curriculum.",
   "primaryColorLabel": "Primario",
   "secondaryColorLabel": "Secondario",
   "accentColorLabel": "Accento",

@@ -273,6 +273,8 @@ export interface TemplateOption {
   fonts: { heading: string; body: string };
   /** Palette ids shown first in the palette picker. */
   palettes: string[];
+  /** Palette colors that affect this template in the light resume theme. */
+  colors: (keyof ThemeColors)[];
   skills: "grouped" | "inline" | "tags" | "groupedTags";
   /** Shows an icon before each section title. */
   hasSectionIcons?: boolean;

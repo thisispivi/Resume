@@ -10,6 +10,7 @@ import { RESUME_INK, WHITE, contrastRatio } from "@/utils/color";
 interface ThemeCustomizerProps {
   activePalette: ThemePalette | null;
   colors: ThemeColors;
+  visibleColors: (keyof ThemeColors)[];
   onChange: (colors: ThemeColors) => void;
   onDelete: () => void;
   onRename: (name: string) => void;
@@ -32,6 +33,7 @@ const MAX_NAME_LENGTH = 40;
 function ThemeCustomizer({
   activePalette,
   colors,
+  visibleColors,
   onChange,
   onDelete,
   onRename,
@@ -42,11 +44,25 @@ function ThemeCustomizer({
 
   // Pairs that carry text in the templates; secondary and accent text is adjusted automatically.
   const warnings = [
-    { key: "contrastInkOnSurface", ratio: contrastRatio(RESUME_INK, colors.surface) },
-    { key: "contrastInkOnBackground", ratio: contrastRatio(RESUME_INK, colors.background) },
-    { key: "contrastWhiteOnPrimary", ratio: contrastRatio(WHITE, colors.primary) },
-    { key: "contrastTextOnSurface", ratio: contrastRatio(colors.text, colors.surface) },
-  ].filter(({ ratio }) => ratio < MIN_CONTRAST);
+    {
+      key: "contrastInkOnSurface",
+      ratio: contrastRatio(RESUME_INK, colors.surface),
+      field: "surface",
+    },
+    {
+      key: "contrastInkOnBackground",
+      ratio: contrastRatio(RESUME_INK, colors.background),
+      field: "background",
+    },
+    {
+      key: "contrastWhiteOnPrimary",
+      ratio: contrastRatio(WHITE, colors.primary),
+      field: "primary",
+    },
+  ] satisfies { key: string; ratio: number; field: keyof ThemeColors }[];
+  const visibleWarnings = warnings.filter(
+    ({ ratio, field }) => ratio < MIN_CONTRAST && visibleColors.includes(field),
+  );
 
   const handleNameChange = (value: string) => {
     setName(value);
@@ -56,22 +72,26 @@ function ThemeCustomizer({
   return (
     <div className="theme-customizer">
       <span className="theme-customizer__label">{t("customColorsLabel")}</span>
-      <div className="theme-customizer__grid">
-        {COLOR_FIELDS.map(([key, labelKey]) => (
-          <ColorInput
-            id={`color-${key}`}
-            key={key}
-            label={t(labelKey)}
-            onChange={(value) => onChange({ ...colors, [key]: value })}
-            value={colors[key]}
-          />
-        ))}
-      </div>
+      {visibleColors.length > 0 ? (
+        <div className="theme-customizer__grid">
+          {COLOR_FIELDS.filter(([key]) => visibleColors.includes(key)).map(([key, labelKey]) => (
+            <ColorInput
+              id={`color-${key}`}
+              key={key}
+              label={t(labelKey)}
+              onChange={(value) => onChange({ ...colors, [key]: value })}
+              value={colors[key]}
+            />
+          ))}
+        </div>
+      ) : (
+        <p className="theme-customizer__hint">{t("noTemplateColors")}</p>
+      )}
 
       <div aria-live="polite" className="theme-customizer__warnings">
-        {warnings.length > 0 ? (
+        {visibleWarnings.length > 0 ? (
           <ul className="theme-customizer__warning-list">
-            {warnings.map(({ key, ratio }) => (
+            {visibleWarnings.map(({ key, ratio }) => (
               <li className="theme-customizer__warning" key={key}>
                 <TriangleAlert aria-hidden="true" className="icon icon--sm" />
                 {t("contrastWarning", { pair: t(key), ratio: ratio.toFixed(1) })}

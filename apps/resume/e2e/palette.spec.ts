@@ -43,6 +43,7 @@ test("saves, edits, exports, imports and deletes a custom palette", async ({ pag
   await page.goto("/");
   await page.getByRole("button", { name: "Edit the example" }).click();
   await page.getByRole("tab", { name: "Design" }).click();
+  await page.getByRole("button", { name: "Executive", exact: true }).click();
   await page.locator("summary", { hasText: "Custom colors" }).click();
 
   // A light primary under white header text is flagged.
@@ -107,6 +108,7 @@ test("keeps unsaved custom colors unselected from the built-in palettes after a 
   await page.goto("/");
   await page.getByRole("button", { name: "Edit the example" }).click();
   await page.getByRole("tab", { name: "Design" }).click();
+  await page.getByRole("button", { name: "Executive", exact: true }).click();
   await page.locator("summary", { hasText: "Custom colors" }).click();
   await page.locator("#color-accent").fill("#e0a030");
   const pressed = page.locator(".palette-picker [aria-pressed='true']");
@@ -117,4 +119,29 @@ test("keeps unsaved custom colors unselected from the built-in palettes after a 
   await expect(pressed).toHaveCount(0);
   await page.locator("summary", { hasText: "Custom colors" }).click();
   await expect(page.locator("#color-accent")).toHaveValue("#e0a030");
+});
+test("renders palette swatches as clean straight color segments", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Edit the example" }).click();
+  await page.getByRole("tab", { name: "Design" }).click();
+  const swatch = page.locator(".palette-picker .swatch").first();
+  await expect(swatch.locator(".swatch__segment")).toHaveCount(3);
+  await expect(swatch).toHaveCSS("width", "32px");
+  await expect(swatch).toHaveCSS("height", "32px");
+  const segments = await swatch.locator(".swatch__segment").evaluateAll((elements) =>
+    elements.map((element) => {
+      const { left, right } = element.getBoundingClientRect();
+      return { left, right, color: getComputedStyle(element).backgroundColor };
+    }),
+  );
+  expect(new Set(segments.map(({ color }) => color)).size).toBe(3);
+  expect(segments[0].right).toBeCloseTo(segments[1].left, 2);
+  expect(segments[1].right).toBeCloseTo(segments[2].left, 2);
+  await swatch.hover();
+  await expect(swatch).toHaveCSS("transform", "none");
+  await page.locator("summary").filter({ hasText: "Custom colors" }).click();
+  const fieldPositions = await page
+    .locator(".color-input__field")
+    .evaluateAll((fields) => fields.map((field) => field.getBoundingClientRect().left));
+  expect(Math.max(...fieldPositions) - Math.min(...fieldPositions)).toBeLessThan(1);
 });

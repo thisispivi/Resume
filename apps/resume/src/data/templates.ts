@@ -13,6 +13,7 @@ export const TEMPLATE_OPTIONS: TemplateOption[] = [
     tags: ["photo"],
     fonts: { heading: "Manrope", body: "Inter" },
     palettes: ["signal", "product", "steel-apricot"],
+    colors: ["primary", "secondary", "surface"],
     skills: "grouped",
   },
   {
@@ -22,6 +23,7 @@ export const TEMPLATE_OPTIONS: TemplateOption[] = [
     tags: ["ats", "formal"],
     fonts: { heading: "EB Garamond", body: "Source Serif 4" },
     palettes: ["print-black", "newspaper", "executive-green"],
+    colors: ["primary", "surface"],
     skills: "inline",
   },
   {
@@ -31,6 +33,7 @@ export const TEMPLATE_OPTIONS: TemplateOption[] = [
     tags: ["ats"],
     fonts: { heading: "Outfit", body: "Inter" },
     palettes: ["mono-acid", "atelier", "soft-contrast"],
+    colors: ["surface"],
     skills: "inline",
   },
   {
@@ -40,6 +43,7 @@ export const TEMPLATE_OPTIONS: TemplateOption[] = [
     tags: [],
     fonts: { heading: "Space Grotesk", body: "IBM Plex Sans" },
     palettes: ["techno", "cobalt-clay", "mint-oxide"],
+    colors: ["primary", "secondary", "surface"],
     skills: "tags",
   },
   {
@@ -49,6 +53,7 @@ export const TEMPLATE_OPTIONS: TemplateOption[] = [
     tags: ["formal"],
     fonts: { heading: "Playfair Display", body: "Source Sans 3" },
     palettes: ["executive-green", "marine-copper", "wine-sky"],
+    colors: ["primary", "secondary", "accent", "surface"],
     skills: "grouped",
   },
   {
@@ -58,6 +63,7 @@ export const TEMPLATE_OPTIONS: TemplateOption[] = [
     tags: ["photo", "creative"],
     fonts: { heading: "Syne", body: "DM Sans" },
     palettes: ["orchid-lime", "studio-red", "aqua-plum"],
+    colors: ["primary", "secondary", "surface"],
     skills: "tags",
   },
   {
@@ -67,6 +73,7 @@ export const TEMPLATE_OPTIONS: TemplateOption[] = [
     tags: [],
     fonts: { heading: "Barlow Condensed", body: "Barlow" },
     palettes: ["citrus-graphite", "steel-apricot", "signal"],
+    colors: ["primary", "secondary", "surface"],
     skills: "inline",
   },
   {
@@ -76,6 +83,7 @@ export const TEMPLATE_OPTIONS: TemplateOption[] = [
     tags: ["photo", "formal"],
     fonts: { heading: "Cormorant Garamond", body: "Lato" },
     palettes: ["gallery", "wine-sky", "olive-rose"],
+    colors: ["primary", "secondary", "surface"],
     skills: "inline",
   },
   {
@@ -85,6 +93,7 @@ export const TEMPLATE_OPTIONS: TemplateOption[] = [
     tags: [],
     fonts: { heading: "Montserrat", body: "Open Sans" },
     palettes: ["editorial-blue", "mint-oxide", "product"],
+    colors: ["primary", "secondary", "surface"],
     skills: "groupedTags",
   },
   {
@@ -94,6 +103,7 @@ export const TEMPLATE_OPTIONS: TemplateOption[] = [
     tags: ["photo", "creative"],
     fonts: { heading: "Poppins", body: "Nunito" },
     palettes: ["terra-cyan", "ink-coral", "sage-violet"],
+    colors: ["primary", "secondary", "accent", "surface"],
     skills: "tags",
   },
   {
@@ -103,6 +113,7 @@ export const TEMPLATE_OPTIONS: TemplateOption[] = [
     tags: ["formal"],
     fonts: { heading: "Fraunces", body: "Newsreader" },
     palettes: ["newspaper", "ink-coral", "paper-forest"],
+    colors: ["primary", "secondary", "surface"],
     skills: "inline",
   },
   {
@@ -112,6 +123,7 @@ export const TEMPLATE_OPTIONS: TemplateOption[] = [
     tags: ["photo"],
     fonts: { heading: "Raleway", body: "Lato" },
     palettes: ["aqua-plum", "cobalt-clay", "bright-system"],
+    colors: ["primary", "secondary", "accent", "surface"],
     skills: "tags",
   },
   {
@@ -121,6 +133,7 @@ export const TEMPLATE_OPTIONS: TemplateOption[] = [
     tags: ["photo", "creative"],
     fonts: { heading: "Space Grotesk", body: "Work Sans" },
     palettes: ["midnight-punch", "violet-amber", "bright-system"],
+    colors: ["primary", "secondary", "accent", "surface"],
     skills: "tags",
   },
   {
@@ -130,6 +143,7 @@ export const TEMPLATE_OPTIONS: TemplateOption[] = [
     tags: ["ats"],
     fonts: { heading: "Archivo", body: "Inter" },
     palettes: ["print-black", "atelier", "signal"],
+    colors: ["primary", "surface"],
     skills: "inline",
   },
   {
@@ -139,6 +153,7 @@ export const TEMPLATE_OPTIONS: TemplateOption[] = [
     tags: ["ats", "formal"],
     fonts: { heading: "Crimson Pro", body: "Source Sans 3" },
     palettes: ["marine-copper", "paper-forest", "editorial-blue"],
+    colors: ["primary", "secondary", "surface"],
     skills: "inline",
   },
   {
@@ -148,6 +163,7 @@ export const TEMPLATE_OPTIONS: TemplateOption[] = [
     tags: ["ats", "formal"],
     fonts: { heading: "Libre Baskerville", body: "Crimson Pro" },
     palettes: ["print-black", "executive-green", "newspaper"],
+    colors: ["surface"],
     skills: "inline",
   },
   {
@@ -157,6 +173,7 @@ export const TEMPLATE_OPTIONS: TemplateOption[] = [
     tags: ["formal"],
     fonts: { heading: "Lexend", body: "IBM Plex Sans" },
     palettes: ["product", "steel-apricot", "marine-copper"],
+    colors: ["primary", "secondary", "surface"],
     skills: "grouped",
   },
   {
@@ -166,6 +183,7 @@ export const TEMPLATE_OPTIONS: TemplateOption[] = [
     tags: ["ats"],
     fonts: { heading: "IBM Plex Mono", body: "IBM Plex Sans" },
     palettes: ["mono-acid", "citrus-graphite", "techno"],
+    colors: ["secondary", "surface"],
     skills: "inline",
   },
   {
@@ -175,6 +193,7 @@ export const TEMPLATE_OPTIONS: TemplateOption[] = [
     tags: ["photo"],
     fonts: { heading: "Figtree", body: "Lora" },
     palettes: ["sage-violet", "mint-oxide", "olive-rose"],
+    colors: ["primary", "secondary", "background", "surface"],
     skills: "groupedTags",
   },
   {
@@ -184,6 +203,7 @@ export const TEMPLATE_OPTIONS: TemplateOption[] = [
     tags: [],
     fonts: { heading: "JetBrains Mono", body: "Inter" },
     palettes: ["techno", "midnight-punch", "mono-acid"],
+    colors: ["primary", "secondary", "surface"],
     skills: "tags",
   },
   {
@@ -193,6 +213,7 @@ export const TEMPLATE_OPTIONS: TemplateOption[] = [
     tags: ["photo", "formal"],
     fonts: { heading: "Playfair Display", body: "Raleway" },
     palettes: ["gallery", "violet-amber", "wine-sky"],
+    colors: ["primary", "secondary", "surface"],
     skills: "inline",
   },
   {
@@ -202,6 +223,7 @@ export const TEMPLATE_OPTIONS: TemplateOption[] = [
     tags: ["ats"],
     fonts: { heading: "Archivo", body: "Karla" },
     palettes: ["signal", "cobalt-clay", "studio-red"],
+    colors: ["primary", "secondary", "surface"],
     skills: "grouped",
   },
   {
@@ -211,6 +233,7 @@ export const TEMPLATE_OPTIONS: TemplateOption[] = [
     tags: ["photo"],
     fonts: { heading: "Plus Jakarta Sans", body: "DM Sans" },
     palettes: ["soft-contrast", "aqua-plum", "product"],
+    colors: ["primary", "secondary", "background", "surface"],
     skills: "tags",
     hasSectionIcons: true,
   },
@@ -221,6 +244,7 @@ export const TEMPLATE_OPTIONS: TemplateOption[] = [
     tags: ["creative"],
     fonts: { heading: "Sora", body: "Work Sans" },
     palettes: ["citrus-graphite", "orchid-lime", "studio-red"],
+    colors: ["secondary", "accent", "surface"],
     skills: "tags",
   },
   {
@@ -230,6 +254,7 @@ export const TEMPLATE_OPTIONS: TemplateOption[] = [
     tags: ["photo", "formal"],
     fonts: { heading: "DM Serif Display", body: "DM Sans" },
     palettes: ["ink-coral", "terra-cyan", "gallery"],
+    colors: ["primary", "secondary", "surface"],
     skills: "inline",
   },
   {
@@ -239,6 +264,7 @@ export const TEMPLATE_OPTIONS: TemplateOption[] = [
     tags: ["photo", "creative"],
     fonts: { heading: "Outfit", body: "Nunito" },
     palettes: ["violet-amber", "ink-coral", "sage-violet"],
+    colors: ["primary", "secondary", "accent", "surface"],
     skills: "tags",
   },
   {
@@ -248,6 +274,7 @@ export const TEMPLATE_OPTIONS: TemplateOption[] = [
     tags: ["creative"],
     fonts: { heading: "Nunito", body: "Figtree" },
     palettes: ["bright-system", "mint-oxide", "soft-contrast"],
+    colors: ["primary", "secondary", "surface"],
     skills: "tags",
   },
   {
@@ -257,6 +284,7 @@ export const TEMPLATE_OPTIONS: TemplateOption[] = [
     tags: [],
     fonts: { heading: "Space Grotesk", body: "Lora" },
     palettes: ["steel-apricot", "editorial-blue", "terra-cyan"],
+    colors: ["primary", "secondary", "surface"],
     skills: "grouped",
   },
   {
@@ -266,6 +294,7 @@ export const TEMPLATE_OPTIONS: TemplateOption[] = [
     tags: ["formal"],
     fonts: { heading: "Newsreader", body: "Karla" },
     palettes: ["paper-forest", "olive-rose", "executive-green"],
+    colors: ["primary", "secondary", "surface"],
     skills: "inline",
   },
   {
@@ -275,6 +304,7 @@ export const TEMPLATE_OPTIONS: TemplateOption[] = [
     tags: ["photo"],
     fonts: { heading: "Oswald", body: "Source Sans 3" },
     palettes: ["atelier", "cobalt-clay", "signal"],
+    colors: ["primary", "secondary", "surface"],
     skills: "grouped",
   },
   {
@@ -284,6 +314,7 @@ export const TEMPLATE_OPTIONS: TemplateOption[] = [
     tags: ["ats"],
     fonts: { heading: "Roboto", body: "Roboto" },
     palettes: ["print-black", "editorial-blue", "product"],
+    colors: ["secondary", "surface"],
     skills: "inline",
   },
 
@@ -295,6 +326,7 @@ export const TEMPLATE_OPTIONS: TemplateOption[] = [
     tags: ["creative"],
     fonts: { heading: "Archivo Black", body: "Space Grotesk" },
     palettes: ["acid-pop", "monochrome-pop", "pastel-punch"],
+    colors: ["secondary", "accent", "surface"],
     skills: "tags",
     group: "bold",
   },
@@ -305,6 +337,7 @@ export const TEMPLATE_OPTIONS: TemplateOption[] = [
     tags: ["creative"],
     fonts: { heading: "Jost", body: "Work Sans" },
     palettes: ["signal-red", "monochrome-pop", "ember"],
+    colors: ["primary", "secondary", "accent", "surface"],
     skills: "grouped",
     group: "bold",
   },
@@ -315,6 +348,7 @@ export const TEMPLATE_OPTIONS: TemplateOption[] = [
     tags: ["creative"],
     fonts: { heading: "Righteous", body: "DM Sans" },
     palettes: ["pastel-punch", "vaporwave", "acid-pop"],
+    colors: ["primary", "secondary", "accent", "surface"],
     skills: "tags",
     group: "bold",
   },
@@ -325,6 +359,7 @@ export const TEMPLATE_OPTIONS: TemplateOption[] = [
     tags: ["creative"],
     fonts: { heading: "VT323", body: "IBM Plex Mono" },
     palettes: ["midnight-neon", "neon-void", "graphite-lime"],
+    colors: ["primary", "accent"],
     skills: "inline",
     group: "bold",
   },
@@ -335,6 +370,7 @@ export const TEMPLATE_OPTIONS: TemplateOption[] = [
     tags: ["creative"],
     fonts: { heading: "EB Garamond", body: "Lato" },
     palettes: ["concrete", "gold-standard", "blood-orange"],
+    colors: ["secondary", "background"],
     skills: "inline",
     group: "bold",
   },
@@ -345,6 +381,7 @@ export const TEMPLATE_OPTIONS: TemplateOption[] = [
     tags: ["creative"],
     fonts: { heading: "Chakra Petch", body: "IBM Plex Mono" },
     palettes: ["blueprint", "frost", "zenith"],
+    colors: ["primary", "accent"],
     skills: "inline",
     group: "bold",
   },
@@ -355,6 +392,7 @@ export const TEMPLATE_OPTIONS: TemplateOption[] = [
     tags: ["photo", "creative"],
     fonts: { heading: "Poiret One", body: "Jost" },
     palettes: ["gold-standard", "botanica", "deep-space"],
+    colors: ["primary", "accent"],
     skills: "inline",
     group: "bold",
   },
@@ -365,6 +403,7 @@ export const TEMPLATE_OPTIONS: TemplateOption[] = [
     tags: ["creative"],
     fonts: { heading: "Space Mono", body: "Courier Prime" },
     palettes: ["concrete", "carbon", "signal-red"],
+    colors: ["secondary", "background", "surface"],
     skills: "inline",
     group: "bold",
   },
@@ -375,6 +414,7 @@ export const TEMPLATE_OPTIONS: TemplateOption[] = [
     tags: ["creative"],
     fonts: { heading: "Oswald", body: "Barlow" },
     palettes: ["rooftop", "coral-reef", "lagoon"],
+    colors: ["primary", "secondary", "background", "surface"],
     skills: "tags",
     group: "bold",
   },
@@ -385,6 +425,7 @@ export const TEMPLATE_OPTIONS: TemplateOption[] = [
     tags: ["creative"],
     fonts: { heading: "Bungee", body: "Karla" },
     palettes: ["retro-sunset", "pastel-punch", "terracotta-sun"],
+    colors: ["primary", "secondary", "accent", "surface"],
     skills: "tags",
     group: "bold",
   },
@@ -395,6 +436,7 @@ export const TEMPLATE_OPTIONS: TemplateOption[] = [
     tags: ["photo", "creative"],
     fonts: { heading: "Orbitron", body: "Chakra Petch" },
     palettes: ["neo-tokyo", "cyber-grape", "neon-void"],
+    colors: ["primary", "secondary", "accent"],
     skills: "tags",
     group: "bold",
   },
@@ -405,6 +447,7 @@ export const TEMPLATE_OPTIONS: TemplateOption[] = [
     tags: ["creative"],
     fonts: { heading: "Press Start 2P", body: "Space Mono" },
     palettes: ["deep-space", "graphite-lime", "ice-violet"],
+    colors: ["primary", "secondary", "accent"],
     skills: "tags",
     group: "bold",
   },
@@ -415,6 +458,7 @@ export const TEMPLATE_OPTIONS: TemplateOption[] = [
     tags: ["creative"],
     fonts: { heading: "Bangers", body: "Nunito" },
     palettes: ["acid-pop", "blood-orange", "coral-reef"],
+    colors: ["primary", "secondary", "accent", "surface"],
     skills: "tags",
     group: "bold",
   },
@@ -425,6 +469,7 @@ export const TEMPLATE_OPTIONS: TemplateOption[] = [
     tags: ["creative"],
     fonts: { heading: "Permanent Marker", body: "Courier Prime" },
     palettes: ["blush-noir", "concrete", "terracotta-sun"],
+    colors: ["secondary", "accent", "background", "surface"],
     skills: "tags",
     group: "bold",
   },

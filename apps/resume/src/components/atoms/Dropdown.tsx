@@ -1,7 +1,7 @@
 import { useId, useRef, useState, useEffect, useCallback } from "react";
 import type { CSSProperties, KeyboardEvent, ReactNode } from "react";
 import { createPortal } from "react-dom";
-import { ChevronDown } from "lucide-react";
+import { Check, ChevronDown } from "lucide-react";
 
 interface DropdownOption {
   value: string;
@@ -15,13 +15,14 @@ interface DropdownProps {
   value: string;
   onChange: (value: string) => void;
   icon?: ReactNode;
+  selectedLabel?: string;
   /** Short help shown under the label and read with the control. */
   hint?: string;
 }
 
 const TYPEAHEAD_DELAY = 700;
 
-function Dropdown({ hint, icon, label, options, value, onChange }: DropdownProps) {
+function Dropdown({ hint, icon, label, options, selectedLabel, value, onChange }: DropdownProps) {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const [menuStyle, setMenuStyle] = useState<CSSProperties>();
   // A modal dialog sits in the top layer and makes the rest of the page inert,
@@ -178,7 +179,7 @@ function Dropdown({ hint, icon, label, options, value, onChange }: DropdownProps
           <>
             <span className="dropdown__value">
               {options[selectedIndex]?.decoration}
-              {options[selectedIndex]?.label}
+              {options[selectedIndex]?.label ?? selectedLabel}
             </span>
             <ChevronDown aria-hidden="true" className="dropdown__chevron icon icon--sm" />
           </>
@@ -220,6 +221,9 @@ function Dropdown({ hint, icon, label, options, value, onChange }: DropdownProps
                         <span aria-hidden="true">{option.decoration}</span>
                       ) : null}
                       {option.label}
+                      {isSelected ? (
+                        <Check aria-hidden="true" className="dropdown__check icon icon--sm" />
+                      ) : null}
                     </button>
                   </li>
                 );
