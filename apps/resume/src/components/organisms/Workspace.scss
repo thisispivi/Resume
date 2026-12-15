@@ -78,25 +78,6 @@
     min-height: 0;
   }
 
-  &__guide-progress {
-    @include flex-between;
-    padding: $space-1 $space-4;
-    color: var(--ui-ink-muted);
-    font-size: $fs-sm;
-
-    button {
-      @include flex-center;
-      border: 0;
-      background: transparent;
-      color: inherit;
-      cursor: pointer;
-
-      &:focus-visible {
-        @include focus-ring;
-      }
-    }
-  }
-
   &__content {
     &[hidden] {
       display: none;

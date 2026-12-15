@@ -751,6 +751,8 @@
     }
   },
   "guide": {
+    "title": "Your progress",
+    "collapse": "Minimize",
     "dismiss": "Dismiss guide",
     "stepCount": "Step {{current}} of {{total}}",
     "doneCount": "{{done}} of {{total}} done",

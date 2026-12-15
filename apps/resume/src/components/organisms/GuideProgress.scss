@@ -1,0 +1,205 @@
+@use "../../styles/base/variables" as *;
+@use "../../styles/base/mixins" as *;
+
+.guide-progress {
+  position: fixed;
+  inset-inline-end: $space-4;
+  inset-block-end: $space-4;
+  z-index: $z-mobile-nav;
+  display: grid;
+  align-items: end;
+  justify-items: end;
+
+  // The wrapper is as tall as the hidden card; only the visible parts take pointer input.
+  pointer-events: none;
+
+  // Phones: sit above the bottom navigation and its safe area.
+  @include below($bp-lg) {
+    inset-block-end: calc(#{$mobile-nav-height} + env(safe-area-inset-bottom) + #{$space-3});
+  }
+
+  // Ring and card share one grid cell so the card grows out of the ring's corner.
+  > * {
+    grid-area: 1 / 1;
+  }
+
+  &__ring {
+    position: relative;
+    @include flex-center;
+    width: 3.5rem;
+    height: 3.5rem;
+    padding: 0;
+    border: 0;
+    border-radius: $radius-full;
+    background: conic-gradient(var(--ui-accent) var(--guide-progress, 0%), var(--ui-border) 0);
+    box-shadow: var(--ui-shadow-md);
+    cursor: pointer;
+    pointer-events: auto;
+    @include transition(transform, opacity);
+
+    // Inner disc turns the filled conic gradient into a ring.
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0.25rem;
+      border-radius: inherit;
+      background: var(--ui-surface);
+    }
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        transform: scale(1.05);
+      }
+    }
+
+    &[aria-expanded="true"] {
+      opacity: 0;
+      transform: scale(0.8);
+      pointer-events: none;
+    }
+  }
+
+  &__count {
+    position: relative;
+    font-size: $fs-sm;
+    font-weight: $fw-semibold;
+    font-variant-numeric: tabular-nums;
+    color: var(--ui-ink);
+  }
+
+  &__card {
+    width: min(21rem, calc(100vw - 2rem));
+    padding: $space-4;
+    border: 0.0625rem solid var(--ui-border-subtle);
+    border-radius: $radius-lg;
+    background: var(--ui-surface);
+    box-shadow: var(--ui-shadow-lg);
+    transform-origin: bottom right;
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(0.85) translateY(0.5rem);
+    transition:
+      opacity $duration-fast $ease-in,
+      transform $duration-fast $ease-in,
+      visibility $duration-fast;
+
+    &--open {
+      pointer-events: auto;
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+      transition-duration: $duration-normal;
+      transition-timing-function: $ease-out;
+    }
+  }
+
+  &__header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: $space-1;
+    align-items: start;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: $fs-md;
+    font-weight: $fw-semibold;
+    color: var(--ui-ink);
+  }
+
+  &__summary {
+    margin: $space-1 0 0;
+    font-size: $fs-sm;
+    color: var(--ui-ink-muted);
+  }
+
+  &__action {
+    @include flex-center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border: 0;
+    border-radius: $radius-sm;
+    background: transparent;
+    color: var(--ui-ink-muted);
+    cursor: pointer;
+    @include transition(background, color);
+
+    @media (hover: hover) {
+      &:hover {
+        background: var(--ui-surface-hover);
+        color: var(--ui-ink);
+      }
+    }
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+  }
+
+  &__steps {
+    @include flex-col($space-1);
+    margin: $space-3 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__step {
+    display: flex;
+    align-items: center;
+    gap: $space-2;
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0 $space-2;
+    border: 0;
+    border-radius: $radius-sm;
+    background: transparent;
+    font-family: inherit;
+    font-size: $fs-base;
+    color: var(--ui-ink);
+    text-align: left;
+    cursor: pointer;
+    @include transition(background);
+
+    @media (hover: hover) {
+      &:hover {
+        background: var(--ui-surface-hover);
+      }
+    }
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+
+    > span:first-of-type {
+      flex: 1;
+      min-width: 0;
+    }
+
+    &--done {
+      color: var(--ui-ink-muted);
+
+      .icon {
+        color: var(--ui-accent-ink);
+      }
+    }
+  }
+
+  &__sr {
+    @include visually-hidden;
+  }
+
+  &__status {
+    font-size: $fs-xs;
+    color: var(--ui-ink-muted);
+  }
+}
+
+@media print {
+  .guide-progress {
+    display: none;
+  }
+}
