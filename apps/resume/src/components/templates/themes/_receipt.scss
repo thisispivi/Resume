@@ -21,6 +21,13 @@
   .tpl__body {
     margin-bottom: 40px;
     padding: 18px 34px 40px;
+
+    // Space below the last line would spill onto an extra, empty page when a
+    // pushed line fills the last page.
+    @media print {
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
   }
 
   .tpl__name {

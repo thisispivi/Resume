@@ -69,6 +69,7 @@ test("breaks where the preview guide shows, moving a crossing line whole with it
   const firstBreak = 1123 - 36;
   await page.locator("#resume-preview").evaluate((element, lineTop) => {
     const spacer = document.createElement("div");
+    spacer.style.flex = "none";
     spacer.style.height = `${String(lineTop)}px`;
     const link = document.createElement("a");
     link.href = "https://example.com/pdf-page-break";
@@ -125,4 +126,40 @@ test("announces an export failure and lets the user dismiss it", async ({ page }
   await expect(alert).toHaveText("Impossibile esportare il PDF. Riprova.");
   await page.getByRole("button", { name: "Chiudi", exact: true }).click();
   await expect(alert).toBeHidden();
+});
+
+test("prints Receipt on as many pages as the preview shows", async ({ page }) => {
+  await page.getByRole("tab", { name: "Design" }).click();
+  const receipt = page.locator(".template-gallery__card", { hasText: "Receipt" });
+  await receipt.click();
+  await expect(receipt).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("#resume-preview .tpl--receipt")).toBeVisible();
+  const firstBreak = 1123 - 36;
+  const twoPages = firstBreak + (1123 - 72);
+  // A line crossing the first break is pushed whole onto page two, so the
+  // printed resume grows past the height the preview counts pages from.
+  await page.locator("#resume-preview").evaluate(
+    (preview: HTMLElement, [lineTop, total]) => {
+      const body = preview.querySelector<HTMLElement>(".tpl__body");
+      if (!body) throw new Error("Receipt has no body");
+      const scale = preview.getBoundingClientRect().width / preview.offsetWidth;
+      const bodyTop =
+        (body.getBoundingClientRect().top - preview.getBoundingClientRect().top) / scale;
+      const spacer = document.createElement("div");
+      spacer.style.height = `${String(lineTop - bodyTop)}px`;
+      const line = document.createElement("div");
+      line.style.cssText = "height: 60px; break-inside: avoid";
+      const tail = document.createElement("div");
+      // The body lays its sections out as a flex row; one block keeps them stacked.
+      const column = document.createElement("div");
+      column.style.width = "100%";
+      column.append(spacer, line, tail);
+      body.replaceChildren(column);
+      // Fill the rest so the preview ends just inside page two.
+      tail.style.height = `${String(total - preview.scrollHeight)}px`;
+    },
+    [firstBreak - 55, twoPages - 30],
+  );
+  await expect(page.locator(".preview-stage__pages")).toHaveText("2 pages");
+  expect((await printedLayout(page)).pageCount).toBe(2);
 });
