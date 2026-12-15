@@ -8,8 +8,10 @@
   overflow: hidden;
   @include transition(border-color, box-shadow);
 
+  // Open reads as selected through a stronger border and a tinted header,
+  // not through shadow alone.
   &[open] {
-    border-color: var(--ui-border-subtle);
+    border-color: color-mix(in srgb, var(--ui-accent) 45%, var(--ui-border-subtle));
     box-shadow: var(--ui-shadow-sm);
   }
 
@@ -26,14 +28,15 @@
       display: none;
     }
 
-    &:hover {
-      .collapsible__marker {
-        color: var(--ui-accent-ink);
-      }
+    @include transition(background);
 
-      .collapsible__title {
-        text-decoration: underline;
-        text-underline-offset: 0.2em;
+    @media (hover: hover) {
+      &:hover {
+        background: var(--ui-surface-hover);
+
+        .collapsible__marker {
+          color: var(--ui-accent-ink);
+        }
       }
     }
 
@@ -81,6 +84,11 @@
     @include flex-col($space-3);
     animation: fade-in $duration-fast $ease-out both;
   }
+}
+
+// Open sections keep a faint header tint so the selected state survives without hover.
+.collapsible[open] > .collapsible__summary {
+  background: var(--ui-accent-subtle);
 }
 
 // Chevron rotation relies on the parent <details>, which SCSS cannot nest into.
