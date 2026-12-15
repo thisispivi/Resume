@@ -47,14 +47,20 @@
     cursor: pointer;
     list-style: none;
     user-select: none;
-    @include transition(background);
 
     &::-webkit-details-marker {
       display: none;
     }
 
     &:hover {
-      background: var(--ui-surface-hover);
+      .entry-list__marker {
+        color: var(--ui-accent-ink);
+      }
+
+      .entry-list__title {
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+      }
     }
 
     &:focus-visible {
@@ -66,7 +72,7 @@
   &__marker {
     flex-shrink: 0;
     color: var(--ui-ink-muted);
-    @include transition(transform);
+    @include transition(transform, color);
   }
 
   &__title {

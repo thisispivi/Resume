@@ -65,6 +65,11 @@
     color: var(--ui-accent-ink);
     cursor: pointer;
 
+    &:hover {
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+
     &:focus-visible {
       @include focus-ring;
     }
