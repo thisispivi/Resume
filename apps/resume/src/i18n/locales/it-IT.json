@@ -746,6 +746,7 @@
     }
   },
   "guide": {
+    "dismiss": "Nascondi guida",
     "stepCount": "Passo {{current}} di {{total}}",
     "doneCount": "{{done}} di {{total}} fatti",
     "doneTitle": "Il tuo curriculum è pronto",

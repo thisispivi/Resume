@@ -16,6 +16,7 @@ export interface PersistedBuilderState {
   customPalettes?: ThemePalette[];
   isResumeDark?: boolean;
   fontOverride?: string | null;
+  isGuideDismissed?: boolean;
 }
 
 const isTemplateId = (value: unknown): value is TemplateId =>
@@ -48,6 +49,8 @@ export function readPersistedState(): PersistedBuilderState {
       state.paletteId = parsed.paletteId;
     }
     if (typeof parsed.isPdfDark === "boolean") state.isResumeDark = parsed.isPdfDark;
+    if (typeof parsed.isGuideDismissed === "boolean")
+      state.isGuideDismissed = parsed.isGuideDismissed;
     // The old single `resumeFont` key is ignored on purpose: templates now ship their
     // own font pairings, so earlier saves start from the template's fonts.
     state.fontOverride = findFont(parsed.fontOverride)?.family ?? null;

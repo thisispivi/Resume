@@ -13,6 +13,7 @@ import type { TemplateId, TemplateOption, ThemeColors, ThemePalette } from "@/ty
 import { matchesSearch } from "@/utils/search";
 
 interface DesignPanelProps {
+  showGuide: boolean;
   activeCustomPalette: ThemePalette | null;
   colors: ThemeColors;
   fontOverride: string | null;
@@ -53,6 +54,7 @@ function DesignPanel({
   palettes,
   search,
   suggestedPaletteIds,
+  showGuide,
   templateId,
   templates,
 }: DesignPanelProps) {
@@ -94,6 +96,7 @@ function DesignPanel({
       />
       {noResults ? <p role="status">{t("designSearchEmpty")}</p> : null}
       <CollapsibleSection icon={LayoutTemplate} isOpenByDefault title={t("templateLabel")}>
+        {showGuide ? <p className="panel-hint">{t("guide.steps.style.action")}</p> : null}
         <TemplateGallery
           onChange={onTemplateChange}
           templates={matchingTemplates}

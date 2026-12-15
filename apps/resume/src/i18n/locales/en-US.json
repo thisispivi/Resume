@@ -746,6 +746,7 @@
     }
   },
   "guide": {
+    "dismiss": "Dismiss guide",
     "stepCount": "Step {{current}} of {{total}}",
     "doneCount": "{{done}} of {{total}} done",
     "doneTitle": "Your resume is ready",
