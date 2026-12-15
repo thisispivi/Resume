@@ -30,7 +30,9 @@ function MobileNav({ activeTab, isPreviewVisible, onSelectPreview, onSelectTab }
             onClick={() => onSelectTab(tab.id)}
             type="button"
           >
-            <tab.icon aria-hidden="true" className="icon" />
+            <span className="mobile-nav__icon">
+              <tab.icon aria-hidden="true" className="icon" />
+            </span>
             {t(tab.labelKey)}
           </button>
         );
@@ -41,7 +43,9 @@ function MobileNav({ activeTab, isPreviewVisible, onSelectPreview, onSelectTab }
         onClick={onSelectPreview}
         type="button"
       >
-        <Eye aria-hidden="true" className="icon" />
+        <span className="mobile-nav__icon">
+          <Eye aria-hidden="true" className="icon" />
+        </span>
         {t("workspace.preview")}
       </button>
     </nav>

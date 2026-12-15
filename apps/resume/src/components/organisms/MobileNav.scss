@@ -12,7 +12,7 @@
     z-index: $z-mobile-nav;
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    height: $mobile-nav-height;
+    height: calc(#{$mobile-nav-height} + env(safe-area-inset-bottom));
     padding-bottom: env(safe-area-inset-bottom);
     background: var(--ui-surface);
     box-shadow: var(--ui-shadow-md);
@@ -30,7 +30,7 @@
     font-weight: $fw-medium;
     color: var(--ui-ink-muted);
     cursor: pointer;
-    @include transition(color, background);
+    @include transition(color);
 
     &:focus-visible {
       @include focus-ring;
@@ -40,7 +40,19 @@
     &--active {
       color: var(--ui-accent-ink);
       font-weight: $fw-semibold;
-      background: var(--ui-accent-subtle);
+
+      .mobile-nav__icon {
+        background: var(--ui-accent-subtle);
+      }
     }
+  }
+
+  // The pill behind the icon marks the current destination.
+  &__icon {
+    @include flex-center;
+    width: 3.5rem;
+    height: 2rem;
+    border-radius: $radius-full;
+    @include transition(background);
   }
 }
