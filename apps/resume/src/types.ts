@@ -274,6 +274,8 @@ export interface TemplateOption {
   /** Palette ids shown first in the palette picker. */
   palettes: string[];
   skills: "grouped" | "inline" | "tags" | "groupedTags";
+  /** Shows an icon before each section title. */
+  hasSectionIcons?: boolean;
   /** Experimental styles that trade ATS parsing for impact. */
   group?: "bold";
 }
