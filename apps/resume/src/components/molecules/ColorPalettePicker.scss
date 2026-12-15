@@ -35,48 +35,51 @@
 
   &__swatches {
     display: flex;
-    gap: $space-2 * 1.25;
+    gap: $space-3;
     flex-wrap: wrap;
   }
 }
 
 .swatch {
-  width: 2.125rem;
-  height: 2.125rem;
+  width: 2rem;
+  height: 2rem;
   border-radius: $radius-md;
-  border: 0.125rem solid var(--ui-border-subtle);
+  border: 0.0625rem solid var(--ui-border-subtle);
   cursor: pointer;
   position: relative;
   padding: 0;
   @include flex-center;
-  @include transition(transform, box-shadow, border-color);
+  @include transition(box-shadow, border-color);
 
   &:hover {
-    transform: scale(1.08);
-    box-shadow: var(--ui-shadow-md);
+    border-color: var(--ui-border-strong);
   }
 
   &:focus-visible {
     @include focus-ring;
   }
 
-  &:active {
-    transform: scale(1.02);
+  &--active:not(:focus-visible) {
+    outline: 0.125rem solid var(--ui-border-strong);
+    outline-offset: 0.125rem;
   }
 
-  &--active {
-    border-color: var(--ui-surface);
-    box-shadow:
-      0 0 0 0.125rem var(--ui-border-strong),
-      var(--ui-shadow-md);
+  &__segments {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    overflow: hidden;
+    border-radius: inherit;
+  }
 
-    &:hover {
-      transform: scale(1.08);
-    }
+  &__segment {
+    flex: 1;
+    min-width: 0;
   }
 
   &__check {
     @include flex-center;
+    position: relative;
     width: 1.125rem;
     height: 1.125rem;
     border-radius: $radius-full;

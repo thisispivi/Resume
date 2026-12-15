@@ -4,7 +4,7 @@
 // ── Color Input ──
 .color-input {
   display: grid;
-  grid-template-columns: auto 2.25rem auto;
+  grid-template-columns: minmax(0, 1fr) 2rem 4.5rem;
   gap: $space-2;
   align-items: center;
   font-size: $fs-sm;
@@ -15,14 +15,14 @@
   }
 
   &__field {
-    width: 2.25rem;
-    height: 2.25rem;
-    border: 0.125rem solid var(--ui-border-subtle);
+    width: 2rem;
+    height: 2rem;
+    border: 0.0625rem solid var(--ui-border-subtle);
     border-radius: $radius-sm;
     background: transparent;
     padding: 0.125rem;
     cursor: pointer;
-    @include transition(border-color, box-shadow, transform);
+    @include transition(border-color, box-shadow);
 
     &::-webkit-color-swatch-wrapper {
       padding: 0;
@@ -40,7 +40,6 @@
 
     &:hover {
       border-color: var(--ui-border);
-      transform: scale(1.05);
       box-shadow: var(--ui-shadow-sm);
     }
 
