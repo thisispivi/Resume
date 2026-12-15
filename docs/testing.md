@@ -11,7 +11,7 @@ add a control, add it to this table and to the spec that owns its screen.
 | Start dialog | Edit the example, Start blank, Open a backup file, Close                                       | `guide`, `resume-data-protection`, `resume-import`, `motion` |
 | Navbar       | Settings, Download PDF                                                                         | `controls`, `settings`, `pdf-export`                         |
 | Settings     | App language, Dark mode, About links, Close                                                    | `settings`, `accessibility`, `controls`                      |
-| Guide        | Next step button, All steps, each step                                                         | `guide`                                                      |
+| Guide        | Section hints, progress count, dismiss                                                         | `guide`                                                      |
 | Workspace    | Content, Design and Export tabs; mobile Preview and tab bar                                    | `workspace`, `accessibility`, `controls`                     |
 | Content      | Basics fields, photo upload, position, zoom, save and remove                                   | `controls`, `photo-privacy`                                  |
 | Content      | Add, fill, move, remove and undo in every list section; references on request                  | `controls`, `resume-data-protection`                         |
