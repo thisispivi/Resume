@@ -43,7 +43,10 @@ test("saves, edits, exports, imports and deletes a custom palette", async ({ pag
   await page.goto("/");
   await page.getByRole("button", { name: "Edit the example" }).click();
   await page.getByRole("tab", { name: "Design" }).click();
-  await page.getByRole("button", { name: "Executive", exact: true }).click();
+  const executive = page.getByRole("button", { name: "Executive", exact: true });
+  await executive.click();
+  // Typing before the palette has applied would be overwritten by it.
+  await expect(executive).toHaveAttribute("aria-pressed", "true");
   await page.locator("summary", { hasText: "Custom colors" }).click();
 
   // A light primary under white header text is flagged.
