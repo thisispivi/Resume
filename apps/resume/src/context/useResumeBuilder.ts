@@ -80,6 +80,11 @@ export function useResumeBuilder() {
     ? GUIDE_STEPS.filter((step) => step.isDone(resumeData, guideProgress)).map((step) => step.id)
     : [];
 
+  const handleEditSection = (id: string) => {
+    handleSelectTab("content");
+    window.location.hash = id;
+  };
+
   const handleGoToStep = (id: GuideStepId) => {
     const tab: WorkspaceTab = id === "style" ? "design" : id === "download" ? "export" : "content";
     handleSelectTab(tab);
@@ -174,6 +179,7 @@ export function useResumeBuilder() {
     },
     isGuideVisible: !isGuideDismissed,
     previewStage: {
+      onEditSection: handleEditSection,
       isFontLoading: style.isFontLoading,
       isResumeDark: style.isResumeDark,
       themeStyle: style.themeStyle,

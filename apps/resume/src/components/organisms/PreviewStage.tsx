@@ -15,6 +15,8 @@ interface PreviewStageProps {
   themeStyle: CSSProperties;
   isResumeDark: boolean;
   isFontLoading: boolean;
+  /** Called with the editor section id of the resume part that was clicked. */
+  onEditSection: (id: string) => void;
 }
 
 /**
@@ -24,7 +26,13 @@ interface PreviewStageProps {
  * the user. Dashed guides mark where each PDF page will break; they live
  * outside the printed element and are hidden in print.
  */
-function PreviewStage({ children, isFontLoading, isResumeDark, themeStyle }: PreviewStageProps) {
+function PreviewStage({
+  children,
+  isFontLoading,
+  isResumeDark,
+  onEditSection,
+  themeStyle,
+}: PreviewStageProps) {
   const { t } = useTranslation();
   const containerRef = useRef<HTMLDivElement>(null);
   const pageRef = useRef<HTMLDivElement>(null);
@@ -53,6 +61,21 @@ function PreviewStage({ children, isFontLoading, isResumeDark, themeStyle }: Pre
     observer.observe(page);
     return () => observer.disconnect();
   }, []);
+
+  // Click-to-edit is a pointer shortcut; keyboard users reach every section through the section rail.
+  useEffect(() => {
+    const page = pageRef.current;
+    if (!page) return;
+    const handleClick = (event: MouseEvent) => {
+      const id =
+        event.target instanceof Element
+          ? event.target.closest("[data-section]")?.getAttribute("data-section")
+          : null;
+      if (id) onEditSection(id);
+    };
+    page.addEventListener("click", handleClick);
+    return () => page.removeEventListener("click", handleClick);
+  }, [onEditSection]);
 
   const scale = fitScale * ZOOM_STEPS[zoomIndex];
   const breaks = pageBreaks(pageHeight);

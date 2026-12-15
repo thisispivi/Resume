@@ -10,13 +10,16 @@ import PreviewStage from "@/components/organisms/PreviewStage";
 import PreviewErrorBoundary from "@/components/organisms/PreviewErrorBoundary";
 import ResumePreview from "@/components/organisms/ResumePreview";
 import SettingsModal from "@/components/organisms/SettingsModal";
+import WorkspaceResizer from "@/components/organisms/WorkspaceResizer";
 import Workspace from "@/components/organisms/Workspace";
 import StartModal from "@/components/molecules/StartModal";
 import { useResumeBuilder } from "@/context/useResumeBuilder";
+import { useWorkspaceWidth } from "@/context/useWorkspaceWidth";
 
 function ResumeBuilderPage() {
   const { t } = useTranslation();
   const builder = useResumeBuilder();
+  const workspaceWidth = useWorkspaceWidth();
   const {
     activeResumeLocale,
     hasPdfExportError,
@@ -49,7 +52,10 @@ function ResumeBuilderPage() {
         {hasStorageError ? t("resumeStorageError") : null}
       </div>
 
-      <div className="app__body">
+      <div
+        className="app__body"
+        style={{ "--workspace-width": `${String(workspaceWidth.width)}rem` } as React.CSSProperties}
+      >
         <Workspace
           {...builder.workspace}
           panels={{
@@ -64,6 +70,8 @@ function ResumeBuilderPage() {
             export: <ExportPanel {...builder.exportPanel} />,
           }}
         />
+
+        <WorkspaceResizer onChange={workspaceWidth.setWidth} width={workspaceWidth.width} />
 
         <main className={`app__preview${isPreviewVisible ? " app__preview--mobile-visible" : ""}`}>
           {resumeData ? (

@@ -9,7 +9,8 @@
   // Editor on the left, preview on the right; each scrolls independently.
   &__body {
     display: grid;
-    grid-template-columns: $workspace-width minmax(0, 1fr);
+    position: relative;
+    grid-template-columns: var(--workspace-width, #{$workspace-width}) minmax(0, 1fr);
     height: calc(100vh - #{$navbar-height});
 
     @include below($bp-lg) {

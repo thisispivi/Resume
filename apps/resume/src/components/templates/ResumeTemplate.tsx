@@ -120,7 +120,10 @@ function ResumeTemplate({ data, resumeLocale, template }: ResumeTemplateProps) {
   const section = (key: keyof typeof SECTION_ICONS, title: string, children: ReactNode) => {
     const Icon = SECTION_ICONS[key];
     return (
-      <section className={`resume-section tpl__section tpl__section--${key}`}>
+      <section
+        className={`resume-section tpl__section tpl__section--${key}`}
+        data-section={key === "profile" ? "section-basics" : `section-${key}`}
+      >
         <h2 className="tpl__section-title">
           {template.hasSectionIcons ? (
             <Icon aria-hidden="true" className="tpl__section-icon" height={15} width={15} />
@@ -220,7 +223,7 @@ function ResumeTemplate({ data, resumeLocale, template }: ResumeTemplateProps) {
     keys.map((key) => <Fragment key={key}>{sections[key]}</Fragment>);
 
   const identity = (
-    <div className="tpl__identity">
+    <div className="tpl__identity" data-section="section-basics">
       {hasPhoto ? <Avatar className="tpl__avatar" name={data.name} photo={data.photo} /> : null}
       <div className="tpl__heading">
         <h1 className="tpl__name">{data.name}</h1>
