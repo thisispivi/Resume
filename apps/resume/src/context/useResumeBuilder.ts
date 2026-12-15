@@ -2,7 +2,6 @@ import { addTransitionType, startTransition, useCallback, useState } from "react
 import { useTranslation } from "react-i18next";
 import type { WorkspaceTab } from "@/data/workspaceTabs";
 import { GUIDE_STEPS } from "@/data/guideSteps";
-import type { GuideStepId } from "@/data/guideSteps";
 import { THEME_PALETTES } from "@/data/palettes";
 import { RESUME_PREVIEW_ID } from "@/data/resumePage";
 import { TEMPLATE_OPTIONS } from "@/data/templates";
@@ -14,25 +13,11 @@ import { useTheme } from "@/context/useTheme";
 import { printResume } from "@/utils/print";
 import { buildPdfFileName, buildResumeTemplate, downloadJsonFile } from "@/utils/resume";
 
-/**
- * Opens and focuses an editor section once its tab panel is visible; the tab
- * switch runs in a transition, so the panel can take a few frames to show.
- */
-function revealSection(id: string, attempt = 0) {
-  const section = document.getElementById(id);
-  if (section instanceof HTMLDetailsElement && section.offsetParent !== null) {
-    section.open = true;
-    section.scrollIntoView({ block: "start" });
-    section.querySelector("summary")?.focus();
-  } else if (attempt < 30) {
-    requestAnimationFrame(() => revealSection(id, attempt + 1));
-  }
-}
-
 /** Combines the builder's state hooks and hands each panel the props it needs. */
 export function useResumeBuilder() {
   const { i18n } = useTranslation();
   const [initialState] = useState(readPersistedState);
+  const [isGuideDismissed, setIsGuideDismissed] = useState(initialState.isGuideDismissed ?? false);
   const style = useResumeStyle(initialState);
   const documents = useResumeDocuments(initialState, style.mergeImportedPalettes);
   const { hasStorageError, setHasStorageError } = usePersistence(
@@ -45,6 +30,7 @@ export function useResumeBuilder() {
       customPalettes: style.customPalettes,
       isResumeDark: style.isResumeDark,
       fontOverride: style.fontOverride,
+      isGuideDismissed,
     },
     documents.isStartOpen,
   );
@@ -86,32 +72,14 @@ export function useResumeBuilder() {
     });
   }, []);
 
-  const handleGuideSelect = useCallback(
-    (id: GuideStepId) => {
-      if (id === "download") {
-        void handleDownloadPdf();
-      } else if (id === "style") {
-        handleSelectTab("design");
-      } else {
-        handleSelectTab("content");
-        revealSection(`section-${id}`);
-      }
-    },
-    [handleDownloadPdf, handleSelectTab],
-  );
-
   const guideProgress = { hasVisitedDesign, hasDownloaded };
+  const doneSteps = resumeData
+    ? GUIDE_STEPS.filter((step) => step.isDone(resumeData, guideProgress)).length
+    : 0;
 
   return {
     activeResumeLocale: documents.activeResumeLocale,
-    guide: {
-      doneIds: resumeData
-        ? GUIDE_STEPS.filter((step) => step.isDone(resumeData, guideProgress)).map(
-            (step) => step.id,
-          )
-        : [],
-      onSelect: handleGuideSelect,
-    },
+    showGuide: !isGuideDismissed,
     dismissPdfExportError: () => setHasPdfExportError(false),
     hasPdfExportError,
     hasStorageError,
@@ -133,6 +101,7 @@ export function useResumeBuilder() {
       onToggleDark: toggleDark,
     },
     designPanel: {
+      showGuide: !isGuideDismissed,
       colors: style.colors,
       fontOverride: style.fontOverride,
       isResumeDark: style.isResumeDark,
@@ -152,6 +121,8 @@ export function useResumeBuilder() {
       templates: TEMPLATE_OPTIONS,
     },
     exportPanel: {
+      showGuide: !isGuideDismissed,
+      onDownloadPdf: () => void handleDownloadPdf(),
       availableLocales: documents.availableLocales,
       onAddLocale: documents.handleAddLocale,
       onDownloadData: () =>
@@ -167,6 +138,7 @@ export function useResumeBuilder() {
       onRemoveLocale: documents.handleRemoveLocale,
       onReset: () => {
         setHasStorageError(!clearPersistedState());
+        setIsGuideDismissed(false);
         documents.handleReset();
       },
       onUploadData: (file: File | null) => void documents.importJson(file),
@@ -174,6 +146,10 @@ export function useResumeBuilder() {
       uploadError: documents.uploadError,
     },
     workspace: {
+      guideDone: doneSteps,
+      guideTotal: GUIDE_STEPS.length,
+      showGuide: !isGuideDismissed,
+      onDismissGuide: () => setIsGuideDismissed(true),
       activeTab: workspaceTab,
       isHiddenOnMobile: isPreviewVisible,
       onTabChange: handleSelectTab,

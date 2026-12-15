@@ -10,6 +10,7 @@ import ThemeCustomizer from "@/components/molecules/ThemeCustomizer";
 import type { TemplateId, TemplateOption, ThemeColors, ThemePalette } from "@/types";
 
 interface DesignPanelProps {
+  showGuide: boolean;
   activeCustomPalette: ThemePalette | null;
   colors: ThemeColors;
   fontOverride: string | null;
@@ -46,6 +47,7 @@ function DesignPanel({
   paletteId,
   palettes,
   suggestedPaletteIds,
+  showGuide,
   templateId,
   templates,
 }: DesignPanelProps) {
@@ -64,6 +66,7 @@ function DesignPanel({
       }
     >
       <CollapsibleSection icon={LayoutTemplate} isOpenByDefault title={t("templateLabel")}>
+        {showGuide ? <p className="panel-hint">{t("guide.steps.style.action")}</p> : null}
         <TemplateGallery onChange={onTemplateChange} templates={templates} value={templateId} />
       </CollapsibleSection>
 

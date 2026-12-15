@@ -19,6 +19,8 @@ import LocalePicker from "@/components/molecules/LocalePicker";
 import { SUPPORTED_LOCALES } from "@/i18n";
 
 interface ExportPanelProps {
+  showGuide: boolean;
+  onDownloadPdf: () => void;
   availableLocales: string[];
   onAddLocale: (locale: string) => void;
   onDownloadData: () => void;
@@ -39,6 +41,7 @@ function ExportPanel({
   availableLocales,
   onAddLocale,
   onDownloadData,
+  onDownloadPdf,
   onDownloadTemplate,
   onResumeLocaleChange,
   onRemoveLocale,
@@ -46,6 +49,7 @@ function ExportPanel({
   onUploadData,
   resumeLocale,
   uploadError,
+  showGuide,
 }: ExportPanelProps) {
   const { t } = useTranslation();
   const [confirmation, setConfirmation] = useState<{
@@ -57,6 +61,15 @@ function ExportPanel({
 
   return (
     <div className="export-panel">
+      {showGuide ? (
+        <div>
+          <p className="panel-hint">{t("guide.steps.download.action")}</p>
+          <Button onClick={onDownloadPdf} size="sm">
+            <Download aria-hidden="true" className="icon icon--sm" />
+            {t("guide.steps.download.button")}
+          </Button>
+        </div>
+      ) : null}
       <CollapsibleSection icon={Languages} isOpenByDefault title={t("resumeLanguageLabel")}>
         <p className="panel-hint">{t("localesHint")}</p>
         <LocalePicker

@@ -114,7 +114,7 @@ test("announces an export failure and lets the user dismiss it", async ({ page }
   const results = await new AxeBuilder({ page }).include('[role="alert"]').analyze();
   expect(results.violations).toEqual([]);
   await expect(page.getByRole("button", { name: "Download PDF" })).toBeEnabled();
-  await page.getByRole("button", { name: "Dismiss" }).click();
+  await page.getByRole("button", { name: "Dismiss", exact: true }).click();
   await expect(alert).toBeHidden();
 
   await page.getByRole("button", { name: "Settings" }).click();

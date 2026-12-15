@@ -10,7 +10,6 @@ import PreviewErrorBoundary from "@/components/organisms/PreviewErrorBoundary";
 import ResumePreview from "@/components/organisms/ResumePreview";
 import SettingsModal from "@/components/organisms/SettingsModal";
 import Workspace from "@/components/organisms/Workspace";
-import GuideSteps from "@/components/molecules/GuideSteps";
 import StartModal from "@/components/molecules/StartModal";
 import { useResumeBuilder } from "@/context/useResumeBuilder";
 
@@ -52,10 +51,13 @@ function ResumeBuilderPage() {
       <div className="app__body">
         <Workspace
           {...builder.workspace}
-          guide={<GuideSteps {...builder.guide} />}
           panels={{
             content: resumeData ? (
-              <ContentPanel data={resumeData} onChange={builder.onResumeChange} />
+              <ContentPanel
+                data={resumeData}
+                onChange={builder.onResumeChange}
+                showGuide={builder.showGuide}
+              />
             ) : null,
             design: <DesignPanel {...builder.designPanel} />,
             export: <ExportPanel {...builder.exportPanel} />,
