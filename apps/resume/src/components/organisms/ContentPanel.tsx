@@ -125,7 +125,7 @@ function ContentPanel({ data, onChange }: ContentPanelProps) {
         title={t("editor.basics")}
       >
         <div className="entry-fields">
-          <div className="entry-fields__field">
+          <div className="entry-fields__field entry-fields__field--wide">
             <TextInput
               hint={t("help.basics.name.hint")}
               label={t("editor.name")}
@@ -134,7 +134,7 @@ function ContentPanel({ data, onChange }: ContentPanelProps) {
               value={data.name}
             />
           </div>
-          <div className="entry-fields__field">
+          <div className="entry-fields__field entry-fields__field--wide">
             <TextInput
               hint={t("help.basics.jobTitle.hint")}
               label={t("editor.jobTitle")}
@@ -197,7 +197,7 @@ function ContentPanel({ data, onChange }: ContentPanelProps) {
           onChange={(entries) => updateField("contact", entries)}
           renderFields={(entry, onFieldChange) => (
             <div className="entry-fields">
-              <div className="entry-fields__field">
+              <div className="entry-fields__field entry-fields__field--wide">
                 <Dropdown
                   hint={t("help.contact.type.hint")}
                   label={t("editor.contactType")}
@@ -206,7 +206,7 @@ function ContentPanel({ data, onChange }: ContentPanelProps) {
                   value={entry.type}
                 />
               </div>
-              <div className="entry-fields__field">
+              <div className="entry-fields__field entry-fields__field--wide">
                 <TextInput
                   hint={t("help.contact.value.hint")}
                   label={t("editor.contactValue")}

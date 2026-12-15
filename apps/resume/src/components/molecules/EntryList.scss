@@ -1,14 +1,14 @@
 @use "../../styles/base/variables" as *;
 @use "../../styles/base/mixins" as *;
 
-// Two-column field grid shared by every section of the content editor.
+// Paired short fields share a row only when their container has enough room.
 .entry-fields {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: $space-3;
 
-  @include below($bp-sm) {
-    grid-template-columns: minmax(0, 1fr);
+  @container (min-width: 32rem) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   &__field {
@@ -47,14 +47,20 @@
     cursor: pointer;
     list-style: none;
     user-select: none;
-    @include transition(background);
 
     &::-webkit-details-marker {
       display: none;
     }
 
     &:hover {
-      background: var(--ui-surface-hover);
+      .entry-list__marker {
+        color: var(--ui-accent-ink);
+      }
+
+      .entry-list__title {
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+      }
     }
 
     &:focus-visible {
@@ -66,7 +72,7 @@
   &__marker {
     flex-shrink: 0;
     color: var(--ui-ink-muted);
-    @include transition(transform);
+    @include transition(transform, color);
   }
 
   &__title {
@@ -121,6 +127,7 @@
   }
 
   &__body {
+    container-type: inline-size;
     padding: $space-3;
     border-top: 0.0625rem solid var(--ui-border-subtle);
     background: var(--ui-surface);

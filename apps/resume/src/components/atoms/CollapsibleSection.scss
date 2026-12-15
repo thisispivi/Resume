@@ -21,14 +21,20 @@
     cursor: pointer;
     list-style: none;
     user-select: none;
-    @include transition(background);
 
     &::-webkit-details-marker {
       display: none;
     }
 
     &:hover {
-      background: var(--ui-surface-hover);
+      .collapsible__marker {
+        color: var(--ui-accent-ink);
+      }
+
+      .collapsible__title {
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+      }
     }
 
     &:focus-visible {
@@ -40,7 +46,7 @@
   &__marker {
     flex-shrink: 0;
     color: var(--ui-ink-muted);
-    @include transition(transform);
+    @include transition(transform, color);
   }
 
   &__icon {
@@ -70,6 +76,7 @@
   }
 
   &__body {
+    container-type: inline-size;
     padding: 0 $space-4 $space-4;
     @include flex-col($space-3);
     animation: fade-in $duration-fast $ease-out both;

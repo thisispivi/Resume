@@ -43,7 +43,8 @@ function EntryFields({ entry, fields, helpScope, onChange }: EntryFieldsProps) {
         const label = t(field.labelKey);
         const hint = help(field.key, "hint");
         const placeholder = help(field.key, "example");
-        const className = `entry-fields__field${field.isWide ? " entry-fields__field--wide" : ""}`;
+        const isWide = field.isWide || field.kind !== "month";
+        const className = `entry-fields__field${isWide ? " entry-fields__field--wide" : ""}`;
         const text = readText(value);
         const invalidWebsite = field.kind === "url" && Boolean(text.trim()) && !readWebsite(text);
         const errorId = `${fieldId}-${field.key}-error`;

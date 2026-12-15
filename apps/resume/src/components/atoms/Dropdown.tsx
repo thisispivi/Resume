@@ -1,7 +1,7 @@
 import { useId, useRef, useState, useEffect, useCallback } from "react";
 import type { CSSProperties, KeyboardEvent, ReactNode } from "react";
 import { createPortal } from "react-dom";
-import { ChevronDown } from "lucide-react";
+import { Check, ChevronDown } from "lucide-react";
 
 interface DropdownOption {
   value: string;
@@ -221,6 +221,9 @@ function Dropdown({ hint, icon, label, options, selectedLabel, value, onChange }
                         <span aria-hidden="true">{option.decoration}</span>
                       ) : null}
                       {option.label}
+                      {isSelected ? (
+                        <Check aria-hidden="true" className="dropdown__check icon icon--sm" />
+                      ) : null}
                     </button>
                   </li>
                 );
