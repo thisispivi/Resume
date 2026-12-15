@@ -42,7 +42,9 @@ function CollapsibleSection({
         <span className="collapsible__title">{title}</span>
         {badge ? <span className="collapsible__badge">{badge}</span> : null}
       </summary>
-      <div className="collapsible__body">{children}</div>
+      <div className="collapsible__body">
+        <div className="collapsible__inner">{children}</div>
+      </div>
     </details>
   );
 }

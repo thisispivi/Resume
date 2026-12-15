@@ -54,6 +54,6 @@ test("keeps the editor usable when the preview cannot render", async ({ page }) 
   await page.getByRole("tab", { name: "Export", exact: true }).click();
   await page.locator("summary:visible").filter({ hasText: "Advanced" }).click();
   await expect(
-    page.getByRole("tabpanel", { name: "Export" }).getByText("Open", { exact: true }),
+    page.getByRole("tabpanel", { name: "Export" }).getByText("Open a backup file", { exact: true }),
   ).toBeVisible();
 });

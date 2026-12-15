@@ -87,11 +87,10 @@
     text-align: center;
   }
 
-  &__body {
+  &__inner {
     container-type: inline-size;
     padding: $space-4;
     @include flex-col($space-3);
-    animation: fade-in $duration-fast $ease-out both;
   }
 }
 

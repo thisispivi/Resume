@@ -174,8 +174,10 @@ function EntryList<T extends object>({
                 {getHeader(entry) || `${addLabel} ${String(index + 1)}`}
               </span>
             </summary>
-            <div className="entry-list__body">
-              {renderFields(entry, (key, value) => handleFieldChange(index, key, value))}
+            <div className="entry-list__clip">
+              <div className="entry-list__body">
+                {renderFields(entry, (key, value) => handleFieldChange(index, key, value))}
+              </div>
             </div>
           </details>
           <span className="entry-list__actions">

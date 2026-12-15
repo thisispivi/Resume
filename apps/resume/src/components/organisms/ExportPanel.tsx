@@ -1,6 +1,7 @@
 import {
   Download,
-  FileDown,
+  FilePlus2,
+  ChevronRight,
   FileJson,
   Languages,
   RotateCcw,
@@ -118,24 +119,36 @@ function ExportPanel({
             label={t("uploadLabel")}
             onFileSelect={onSelectBackup}
           />
-          <div className="export-panel__action">
-            <Button aria-label={t("downloadDataLabel")} onClick={onDownloadData} variant="ghost">
-              <Download aria-hidden="true" className="icon icon--sm" />
-              {t("backupSaveAction")}
-            </Button>
-            <span className="file-uploader__hint">{t("backupSaveHint")}</span>
-          </div>
-          <div className="export-panel__action">
-            <Button
-              aria-label={t("downloadTemplateLabel")}
-              onClick={onDownloadTemplate}
-              variant="ghost"
+          {[
+            {
+              icon: Download,
+              title: t("downloadDataLabel"),
+              hint: t("backupSaveHint"),
+              onClick: onDownloadData,
+            },
+            {
+              icon: FilePlus2,
+              title: t("downloadTemplateLabel"),
+              hint: t("backupBlankHint"),
+              onClick: onDownloadTemplate,
+            },
+          ].map((action) => (
+            <button
+              className="backup-row btn"
+              key={action.title}
+              onClick={action.onClick}
+              type="button"
             >
-              <FileDown aria-hidden="true" className="icon icon--sm" />
-              {t("backupBlankAction")}
-            </Button>
-            <span className="file-uploader__hint">{t("backupBlankHint")}</span>
-          </div>
+              <span aria-hidden="true" className="backup-row__icon">
+                <action.icon className="icon" />
+              </span>
+              <span className="backup-row__text">
+                <span className="backup-row__title">{action.title}</span>
+                <span className="backup-row__hint">{action.hint}</span>
+              </span>
+              <ChevronRight aria-hidden="true" className="backup-row__chevron icon icon--sm" />
+            </button>
+          ))}
         </div>
         <div className="panel-error" role="alert">
           {uploadError}
