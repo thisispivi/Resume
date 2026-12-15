@@ -57,7 +57,11 @@ test("undo restores a nested entry to its original position", async ({ page }) =
 
   await page.getByRole("tab", { name: "Export" }).press("Enter");
   await page.locator("summary:visible").filter({ hasText: "Advanced" }).click();
-  await page.locator('input[type="file"]:visible').setInputFiles(file);
+  await page.getByLabel("Open a backup file").setInputFiles(file);
+  await page
+    .getByRole("dialog", { name: "Open backup" })
+    .getByRole("button", { name: "Open backup" })
+    .click();
   await expect(page.locator("#resume-preview")).toContainText("Morning class");
   await page.getByRole("tab", { name: "Content" }).press("Enter");
 

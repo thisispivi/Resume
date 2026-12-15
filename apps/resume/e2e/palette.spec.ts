@@ -88,11 +88,15 @@ test("saves, edits, exports, imports and deletes a custom palette", async ({ pag
 
   // Importing the exported file brings the palette back.
   await page.getByRole("tab", { name: "Export", exact: true }).click();
-  await page.locator('input[type="file"]:visible').setInputFiles({
+  await page.getByLabel("Open a backup file").setInputFiles({
     name: "resume-data.json",
     mimeType: "application/json",
     buffer: Buffer.from(JSON.stringify(exported)),
   });
+  await page
+    .getByRole("dialog", { name: "Open backup" })
+    .getByRole("button", { name: "Open backup" })
+    .click();
   await page.getByRole("tab", { name: "Design" }).click();
   await expect(custom.getByRole("button", { name: "Harbor night" })).toBeVisible();
 });
