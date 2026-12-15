@@ -7,6 +7,7 @@
   "paletteGroupClassic": "Classic",
   "paletteGroupBold": "Bold",
   "customColorsLabel": "Custom colors",
+  "noTemplateColors": "This template has no adjustable colors in the current resume mode.",
   "primaryColorLabel": "Primary",
   "secondaryColorLabel": "Secondary",
   "accentColorLabel": "Accent",

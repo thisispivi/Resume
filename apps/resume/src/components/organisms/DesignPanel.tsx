@@ -57,6 +57,10 @@ function DesignPanel({
   templates,
 }: DesignPanelProps) {
   const { t } = useTranslation();
+  const selectedTemplate = templates.find((option) => option.id === templateId);
+  const visibleColors = (selectedTemplate?.colors ?? []).filter(
+    (color) => !isResumeDark || (color !== "background" && color !== "surface" && color !== "text"),
+  );
   const matchingTemplates = templates.filter((template) =>
     [
       t(`templateNames.${template.id}`, template.fallbackLabel),
@@ -117,6 +121,7 @@ function DesignPanel({
           onDelete={onDeletePalette}
           onRename={onRenamePalette}
           onSave={onSavePalette}
+          visibleColors={visibleColors}
         />
       </CollapsibleSection>
 
