@@ -7,6 +7,7 @@
   "paletteGroupClassic": "Classiche",
   "paletteGroupBold": "Audaci",
   "customColorsLabel": "Colori personalizzati",
+  "pickColor": "Scegli {{color}}",
   "noTemplateColors": "Questo modello non ha colori modificabili nella modalità attuale del curriculum.",
   "primaryColorLabel": "Primario",
   "secondaryColorLabel": "Secondario",

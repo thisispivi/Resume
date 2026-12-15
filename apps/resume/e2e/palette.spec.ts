@@ -142,3 +142,27 @@ test("renders palette swatches as three separate round dots", async ({ page }) =
     .evaluateAll((fields) => fields.map((field) => field.getBoundingClientRect().left));
   expect(Math.max(...fieldPositions) - Math.min(...fieldPositions)).toBeLessThan(1);
 });
+
+test("picks a custom color with the picker and the hex field", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Edit the example" }).click();
+  await page.getByRole("tab", { name: "Design" }).click();
+  await page.locator("summary", { hasText: "Custom colors" }).click();
+
+  const hex = page.locator("#color-primary");
+  await page.getByRole("button", { name: "Pick Primary" }).click();
+  await expect(page.locator("#color-primary-picker")).toBeVisible();
+  const before = await hex.inputValue();
+  await page
+    .locator("#color-primary-picker .react-colorful__hue .react-colorful__interactive")
+    .press("ArrowRight");
+  await expect(hex).not.toHaveValue(before);
+
+  // A half-typed value is kept while typing and never reaches the resume.
+  await hex.fill("#12");
+  await expect(hex).toHaveValue("#12");
+  await hex.fill("#123456");
+  await expect(hex).toHaveValue("#123456");
+  await hex.blur();
+  await expect(hex).toHaveValue("#123456");
+});

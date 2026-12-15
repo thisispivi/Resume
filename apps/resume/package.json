@@ -1,6 +1,6 @@
 {
   "name": "resume",
-  "version": "1.20.2",
+  "version": "1.21.0",
   "private": true,
   "type": "module",
   "homepage": "https://resume.pivi.dev",
@@ -91,6 +91,7 @@
     "lucide-react": "^1.91.0",
     "react": "^19.3.1",
     "react-avatar-editor": "^16.0.0",
+    "react-colorful": "^5.9.0",
     "react-dom": "^19.3.1",
     "react-i18next": "^18.0.3"
   },

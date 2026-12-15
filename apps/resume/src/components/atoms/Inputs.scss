@@ -4,7 +4,7 @@
 // ── Color Input ──
 .color-input {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 2rem 4.5rem;
+  grid-template-columns: minmax(0, 1fr) 2rem 5.5rem;
   gap: $space-2;
   align-items: center;
   font-size: $fs-sm;
@@ -14,32 +14,17 @@
     color: var(--ui-ink-muted);
   }
 
-  &__field {
+  &__swatch {
     width: 2rem;
     height: 2rem;
-    border: 0.0625rem solid var(--ui-border-subtle);
-    border-radius: $radius-sm;
-    background: transparent;
-    padding: 0.125rem;
+    border: 0.0625rem solid var(--ui-border);
+    border-radius: $radius-full;
+    padding: 0;
     cursor: pointer;
     @include transition(border-color, box-shadow);
 
-    &::-webkit-color-swatch-wrapper {
-      padding: 0;
-    }
-
-    &::-webkit-color-swatch {
-      border: none;
-      border-radius: $radius-xs;
-    }
-
-    &::-moz-color-swatch {
-      border: none;
-      border-radius: $radius-xs;
-    }
-
     &:hover {
-      border-color: var(--ui-border);
+      border-color: var(--ui-border-strong);
       box-shadow: var(--ui-shadow-sm);
     }
 
@@ -48,11 +33,47 @@
     }
   }
 
-  &__value {
+  &__field {
+    width: 100%;
+    padding: $space-1 $space-2;
+    border: 0.0625rem solid var(--ui-border-subtle);
+    border-radius: $radius-sm;
+    background: var(--ui-surface);
     font-family: $font-mono;
-    font-size: 0.6875rem;
-    color: var(--ui-ink-muted);
-    letter-spacing: 0.02em;
+    font-size: 0.75rem;
+    color: var(--ui-ink);
+    @include transition(border-color, box-shadow);
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+  }
+
+  &__picker {
+    grid-column: 1 / -1;
+
+    .react-colorful {
+      width: 100%;
+      height: 9rem;
+    }
+
+    .react-colorful__saturation {
+      border-radius: $radius-sm $radius-sm 0 0;
+    }
+
+    .react-colorful__hue {
+      height: 0.875rem;
+      border-radius: 0 0 $radius-sm $radius-sm;
+    }
+
+    .react-colorful__pointer {
+      width: 1.125rem;
+      height: 1.125rem;
+    }
+
+    .react-colorful__interactive:focus-visible .react-colorful__pointer {
+      @include focus-ring;
+    }
   }
 }
 
