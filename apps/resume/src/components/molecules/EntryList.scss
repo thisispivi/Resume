@@ -57,14 +57,15 @@
       display: none;
     }
 
-    &:hover {
-      .entry-list__marker {
-        color: var(--ui-accent-ink);
-      }
+    @include transition(background);
 
-      .entry-list__title {
-        text-decoration: underline;
-        text-underline-offset: 0.2em;
+    @media (hover: hover) {
+      &:hover {
+        background: var(--ui-surface-active);
+
+        .entry-list__marker {
+          color: var(--ui-accent-ink);
+        }
       }
     }
 
