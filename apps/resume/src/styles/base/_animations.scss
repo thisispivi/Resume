@@ -116,10 +116,10 @@
   animation: panel-enter $duration-normal $ease-out backwards;
 }
 
-// New rows, picker panels, newly filtered cards and phone section switches.
+// New rows, picker panels and phone section switches. Not the template grid:
+// dozens of cards fading at once costs more than it explains.
 .entry-list__item,
-.color-input__picker,
-.template-gallery__card {
+.color-input__picker {
   animation: panel-enter $duration-normal $ease-out backwards;
 }
 
