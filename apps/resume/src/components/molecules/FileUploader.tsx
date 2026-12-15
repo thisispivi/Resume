@@ -1,6 +1,5 @@
 import { Upload } from "lucide-react";
 import type { ChangeEvent, DragEvent } from "react";
-import { useTranslation } from "react-i18next";
 
 interface FileUploaderProps {
   label: string;
@@ -10,7 +9,6 @@ interface FileUploaderProps {
 
 /** File input for uploading JSON resume data, with a label and hint text. */
 function FileUploader({ label, hint, onFileSelect }: FileUploaderProps) {
-  const { t } = useTranslation();
   const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0] ?? null;
     onFileSelect(file);
@@ -23,24 +21,26 @@ function FileUploader({ label, hint, onFileSelect }: FileUploaderProps) {
   };
 
   return (
-    <div className="file-uploader">
-      <label
-        className="file-uploader__button btn btn--ghost btn--md"
-        onDragOver={(event) => event.preventDefault()}
-        onDrop={handleDrop}
-      >
-        <Upload aria-hidden="true" className="icon icon--sm" />
-        {t("backupOpenAction")}
-        <input
-          accept=".json,application/json"
-          aria-label={label}
-          className="file-uploader__input"
-          onChange={handleChange}
-          type="file"
-        />
-      </label>
-      <span className="file-uploader__hint">{hint}</span>
-    </div>
+    <label
+      className="file-uploader__button"
+      onDragOver={(event) => event.preventDefault()}
+      onDrop={handleDrop}
+    >
+      <span aria-hidden="true" className="backup-row__icon">
+        <Upload className="icon" />
+      </span>
+      <span className="backup-row__text">
+        <span className="backup-row__title">{label}</span>
+        <span className="backup-row__hint">{hint}</span>
+      </span>
+      <input
+        accept=".json,application/json"
+        aria-label={label}
+        className="file-uploader__input"
+        onChange={handleChange}
+        type="file"
+      />
+    </label>
   );
 }
 

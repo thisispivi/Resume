@@ -76,14 +76,15 @@
   animation: fade-in $duration-normal $ease-out both;
 }
 
-// Shared height animation for native disclosures; content-visibility keeps the
-// closing body rendered until the collapse finishes.
+// Shared height animation for native disclosures. A grid row growing from 0fr
+// to 1fr animates to the natural height in every engine that has
+// `::details-content`; content-visibility keeps the closing body rendered.
 @mixin disclosure-motion {
   &::details-content {
-    block-size: 0;
-    overflow: clip;
+    display: grid;
+    grid-template-rows: 0fr;
     transition:
-      block-size $duration-normal $ease-out,
+      grid-template-rows $duration-normal $ease-out,
       content-visibility $duration-normal allow-discrete;
 
     // The global reduced-motion rule cannot reach this pseudo-element.
@@ -93,13 +94,39 @@
   }
 
   &[open]::details-content {
-    block-size: auto;
+    grid-template-rows: 1fr;
   }
 }
 
 .collapsible,
 .entry-list__details {
   @include disclosure-motion;
+}
+
+// The grid child must be able to shrink to nothing; padding lives one level in.
+.collapsible__body,
+.entry-list__clip {
+  min-height: 0;
+  overflow: hidden;
+}
+
+// Content eases in each time a section opens.
+.collapsible[open] .collapsible__inner,
+.entry-list__details[open] .entry-list__body {
+  animation: panel-enter $duration-normal $ease-out backwards;
+}
+
+// New rows, picker panels, newly filtered cards and phone section switches.
+.entry-list__item,
+.color-input__picker,
+.template-gallery__card {
+  animation: panel-enter $duration-normal $ease-out backwards;
+}
+
+.collapsible:not(.collapsible--off-screen) {
+  @media (max-width: $bp-lg) {
+    animation: panel-enter $duration-normal $ease-out backwards;
+  }
 }
 
 .entry-list__undo > span,

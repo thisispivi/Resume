@@ -1,4 +1,14 @@
 import { useId, useState } from "react";
+import {
+  Briefcase,
+  Columns2,
+  Image,
+  LayoutGrid,
+  RectangleVertical,
+  ScanText,
+  Sparkles,
+} from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import type { TemplateId, TemplateLayout, TemplateOption, TemplateTag } from "@/types";
 
@@ -11,6 +21,16 @@ interface TemplateGalleryProps {
 type Filter = "all" | TemplateTag | "one-column" | "two-column";
 
 const FILTERS: Filter[] = ["all", "ats", "one-column", "two-column", "photo", "creative", "formal"];
+
+const FILTER_ICONS: Record<Filter, LucideIcon> = {
+  all: LayoutGrid,
+  ats: ScanText,
+  "one-column": RectangleVertical,
+  "two-column": Columns2,
+  photo: Image,
+  creative: Sparkles,
+  formal: Briefcase,
+};
 
 const isOneColumn = (layout: TemplateLayout) => layout === "single" || layout === "gutter";
 
@@ -86,17 +106,21 @@ function TemplateGallery({ onChange, templates, value }: TemplateGalleryProps) {
         className="template-gallery__filters"
         role="group"
       >
-        {FILTERS.map((option) => (
-          <button
-            aria-pressed={filter === option}
-            className={`template-gallery__filter${filter === option ? " template-gallery__filter--active" : ""}`}
-            key={option}
-            onClick={() => setFilter(option)}
-            type="button"
-          >
-            {t(`templateFilters.${option}`)}
-          </button>
-        ))}
+        {FILTERS.map((option) => {
+          const Icon = FILTER_ICONS[option];
+          return (
+            <button
+              aria-pressed={filter === option}
+              className={`template-gallery__filter${filter === option ? " template-gallery__filter--active" : ""}`}
+              key={option}
+              onClick={() => setFilter(option)}
+              type="button"
+            >
+              <Icon aria-hidden="true" className="icon icon--sm" />
+              {t(`templateFilters.${option}`)}
+            </button>
+          );
+        })}
       </div>
 
       {selected ? (

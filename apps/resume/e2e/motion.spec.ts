@@ -125,10 +125,10 @@ test("disclosures animate their height and stay instant under reduced motion", a
     section.evaluate(
       (details) => getComputedStyle(details, "::details-content").transitionProperty,
     );
-  expect(await contentTransition()).toContain("block-size");
+  expect(await contentTransition()).toContain("grid-template-rows");
 
   await page.emulateMedia({ reducedMotion: "reduce" });
-  expect(await contentTransition()).not.toContain("block-size");
+  expect(await contentTransition()).not.toContain("grid-template-rows");
 });
 
 test("template, palette and theme switches crossfade while typing never does", async ({ page }) => {

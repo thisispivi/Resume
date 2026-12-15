@@ -34,7 +34,7 @@
     color: var(--ui-ink-muted);
     white-space: nowrap;
     cursor: pointer;
-    @include transition(color, background, border-color);
+    @include transition(color, background, border-color, transform);
 
     @include below($bp-lg) {
       min-height: 2.75rem;
@@ -49,6 +49,10 @@
 
     &:focus-visible {
       @include focus-ring;
+    }
+
+    &:active {
+      transform: scale(0.96);
     }
 
     &--active {
