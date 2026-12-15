@@ -1,8 +1,8 @@
 import italy from "circle-flags/flags/it.svg";
-import unitedStates from "circle-flags/flags/us.svg";
+import unitedKingdom from "circle-flags/flags/gb.svg";
 
 const FLAGS: Record<string, string> = {
-  "en-US": unitedStates,
+  "en-US": unitedKingdom,
   "it-IT": italy,
 };
 
