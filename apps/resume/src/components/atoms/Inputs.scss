@@ -4,12 +4,14 @@
 // ── Color Input ──
 .color-input {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 2rem 5.5rem;
+  grid-template-columns: 2rem minmax(0, 1fr);
   gap: $space-2;
   align-items: center;
   font-size: $fs-sm;
 
+  // The label gets its own line so it never competes with the swatch and field.
   &__label {
+    grid-column: 1 / -1;
     font-weight: $fw-semibold;
     color: var(--ui-ink-muted);
   }

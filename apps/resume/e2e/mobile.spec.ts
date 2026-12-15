@@ -1,0 +1,29 @@
+import { expect, test } from "@playwright/test";
+
+test.use({ viewport: { width: 390, height: 844 } });
+
+test("keeps dialogs rounded with side margins on a phone", async ({ page }) => {
+  await page.goto("/");
+  const box = await page.locator("dialog.modal[open]").boundingBox();
+  expect(box?.x).toBeGreaterThanOrEqual(16);
+  expect((box?.x ?? 0) + (box?.width ?? 0)).toBeLessThanOrEqual(374);
+  await expect(page.locator("dialog.modal[open]")).not.toHaveCSS("border-radius", "0px");
+});
+
+test("lays custom color labels above their controls and keeps row actions tappable", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Edit the example" }).click();
+  await page.getByRole("tab", { name: "Design" }).click();
+  await page.locator("summary", { hasText: "Custom colors" }).click();
+  const label = await page.locator(".color-input__label").first().boundingBox();
+  const swatch = await page.locator(".color-input__swatch").first().boundingBox();
+  expect(label?.width).toBeGreaterThan(100);
+  expect((label?.y ?? 0) + (label?.height ?? 0)).toBeLessThanOrEqual(swatch?.y ?? 0);
+
+  await page.getByRole("tab", { name: "Content" }).click();
+  await page.locator("summary", { hasText: "Contact" }).click();
+  const action = await page.getByRole("button", { name: "Move up" }).first().boundingBox();
+  expect(action?.height).toBeGreaterThanOrEqual(44);
+});
