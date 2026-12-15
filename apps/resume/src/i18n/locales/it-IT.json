@@ -68,6 +68,7 @@
   "uploadErrorInvalid": "JSON non valido. Carica un file di dati del CV corretto.",
   "uploadErrorInvalidLocale": "Le chiavi della lingua del CV devono essere tag di lingua validi, come it-IT.",
   "workspace": {
+    "resize": "Ridimensiona l'editor",
     "label": "Area di lavoro",
     "content": "Contenuti",
     "design": "Aspetto",

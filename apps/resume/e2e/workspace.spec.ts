@@ -38,3 +38,30 @@ test("keeps disclosure and scroll state per workspace tab", async ({ page }) => 
   await page.getByRole("tab", { name: "Design" }).click();
   expect(await design.evaluate((panel) => panel.scrollTop)).toBe(designScroll);
 });
+
+test("resizes the editor by keyboard and remembers the width", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 800 });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Edit the example" }).click();
+  const workspace = page.locator(".workspace");
+  const before = (await workspace.boundingBox())?.width ?? 0;
+  const resizer = page.getByRole("slider", { name: "Resize the editor" });
+  await resizer.focus();
+  await resizer.press("ArrowRight");
+  await expect
+    .poll(async () => (await workspace.boundingBox())?.width ?? 0)
+    .toBeGreaterThan(before);
+  await page.reload();
+  expect((await workspace.boundingBox())?.width ?? 0).toBeGreaterThan(before);
+});
+
+test("opens the editor section for the resume part that was clicked", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 800 });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Edit the example" }).click();
+  await page.locator("#resume-preview [data-section='section-skills']").first().click();
+  await expect(page.locator("#section-skills")).toHaveJSProperty("open", true);
+  await expect(page.locator("#section-skills")).toBeInViewport();
+  await page.locator("#resume-preview [data-section='section-basics']").first().click();
+  await expect(page.getByRole("textbox", { name: "Full name" })).toBeFocused();
+});

@@ -163,6 +163,9 @@ function ContentPanel({ data, onChange, showGuide }: ContentPanelProps) {
       if (!id.startsWith("section-")) return;
       history.replaceState(null, "", window.location.pathname + window.location.search);
       selectSection(id);
+      panelRef.current
+        ?.querySelector<HTMLElement>(`#${id} input, #${id} textarea, #${id} .entry-list__summary`)
+        ?.focus({ preventScroll: true });
     };
     window.addEventListener("hashchange", handleHash);
     return () => window.removeEventListener("hashchange", handleHash);

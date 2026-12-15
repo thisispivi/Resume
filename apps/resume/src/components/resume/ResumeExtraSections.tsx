@@ -57,7 +57,11 @@ function ResumeExtraSections({
   const t = i18n.getFixedT(resumeLocale);
 
   const renderSection = (title: string, key: string, children: ReactNode) => (
-    <section className="resume-section" key={key}>
+    <section
+      className="resume-section"
+      data-section={key.startsWith("custom-") ? "section-custom" : `section-${key}`}
+      key={key}
+    >
       <h2 className={titleClassName}>{title}</h2>
       {children}
     </section>

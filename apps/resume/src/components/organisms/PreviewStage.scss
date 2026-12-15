@@ -127,4 +127,16 @@
 
 .preview-wrapper {
   position: relative;
+
+  // Hovering a resume part shows that clicking it opens its editor section.
+  @media (hover: hover) {
+    [data-section] {
+      cursor: pointer;
+    }
+
+    [data-section]:hover {
+      outline: 0.125rem dashed color-mix(in srgb, var(--ui-accent), transparent 30%);
+      outline-offset: 0.25rem;
+    }
+  }
 }

@@ -68,6 +68,7 @@
   "uploadErrorInvalid": "Invalid JSON. Please upload a valid resume data file.",
   "uploadErrorInvalidLocale": "Resume language keys must be valid language tags, such as en-US.",
   "workspace": {
+    "resize": "Resize the editor",
     "label": "Workspace",
     "content": "Content",
     "design": "Design",
