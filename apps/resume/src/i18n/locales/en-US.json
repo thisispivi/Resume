@@ -1,6 +1,8 @@
 {
   "appTitle": "Resume Builder",
   "templateLabel": "Template",
+  "designSearchLabel": "Search designs",
+  "designSearchEmpty": "No matching designs",
   "paletteLabel": "Palette",
   "paletteGroupClassic": "Classic",
   "paletteGroupBold": "Bold",
