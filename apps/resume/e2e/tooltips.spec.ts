@@ -30,6 +30,13 @@ test("shows tooltips to keyboard users and keeps them inside the window", async 
 
 test("explains what an ATS is on the template filter", async ({ page }) => {
   await page.getByRole("tab", { name: "Design" }).click();
-  await page.getByRole("button", { name: "ATS-friendly" }).hover();
-  await expect(page.getByRole("tooltip")).toContainText("software that reads resumes");
+  const filter = page.getByRole("button", { name: "ATS-friendly" });
+  // A scroll that is still settling hides the tooltip, so hover again until it stays.
+  await expect(async () => {
+    await page.mouse.move(0, 0);
+    await filter.hover();
+    await expect(page.getByRole("tooltip")).toContainText("software that reads resumes", {
+      timeout: 1000,
+    });
+  }).toPass();
 });

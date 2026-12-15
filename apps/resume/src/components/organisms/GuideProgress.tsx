@@ -1,5 +1,5 @@
 import { Check, Circle, Minimize2, X } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { GUIDE_STEPS } from "@/data/guideSteps";
 import type { GuideStepId } from "@/data/guideSteps";
@@ -21,6 +21,27 @@ function GuideProgress({ doneIds, onDismiss, onGoToStep }: GuideProgressProps) {
   const done = doneIds.length;
   const isComplete = done === total;
   const summary = t("guide.doneCount", { done, total });
+  const ringRef = useRef<HTMLButtonElement>(null);
+  const collapseRef = useRef<HTMLButtonElement>(null);
+  const cardRef = useRef<HTMLDivElement>(null);
+
+  const close = () => {
+    setIsOpen(false);
+    ringRef.current?.focus();
+  };
+
+  useEffect(() => {
+    const card = cardRef.current;
+    if (!isOpen || !card) return;
+    collapseRef.current?.focus();
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setIsOpen(false);
+      ringRef.current?.focus();
+    };
+    card.addEventListener("keydown", handleKeyDown);
+    return () => card.removeEventListener("keydown", handleKeyDown);
+  }, [isOpen]);
 
   return (
     <aside aria-label={t("guide.title")} className="guide-progress">
@@ -30,6 +51,7 @@ function GuideProgress({ doneIds, onDismiss, onGoToStep }: GuideProgressProps) {
         className="guide-progress__ring"
         data-tooltip={t("tips.guide")}
         onClick={() => setIsOpen(true)}
+        ref={ringRef}
         style={{ "--guide-progress": `${String((done / total) * 100)}%` } as React.CSSProperties}
         tabIndex={isOpen ? -1 : 0}
         type="button"
@@ -41,13 +63,16 @@ function GuideProgress({ doneIds, onDismiss, onGoToStep }: GuideProgressProps) {
       </button>
 
       <div
+        aria-labelledby="guide-progress-title"
         className={`guide-progress__card${isOpen ? " guide-progress__card--open" : ""}`}
         id="guide-progress-card"
         inert={!isOpen}
+        ref={cardRef}
+        role="group"
       >
         <div className="guide-progress__header">
           <div>
-            <h2 className="guide-progress__title">
+            <h2 className="guide-progress__title" id="guide-progress-title">
               {isComplete ? t("guide.doneTitle") : t("guide.title")}
             </h2>
             <p className="guide-progress__summary">{isComplete ? t("guide.doneBody") : summary}</p>
@@ -56,7 +81,8 @@ function GuideProgress({ doneIds, onDismiss, onGoToStep }: GuideProgressProps) {
             aria-label={t("guide.collapse")}
             className="guide-progress__action"
             data-tooltip={t("guide.collapse")}
-            onClick={() => setIsOpen(false)}
+            onClick={close}
+            ref={collapseRef}
             type="button"
           >
             <Minimize2 aria-hidden="true" className="icon icon--sm" />
@@ -79,7 +105,7 @@ function GuideProgress({ doneIds, onDismiss, onGoToStep }: GuideProgressProps) {
                 <button
                   className={`guide-progress__step${isDone ? " guide-progress__step--done" : ""}`}
                   onClick={() => {
-                    setIsOpen(false);
+                    close();
                     onGoToStep(step.id);
                   }}
                   type="button"
