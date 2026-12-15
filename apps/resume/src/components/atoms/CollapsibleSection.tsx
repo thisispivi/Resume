@@ -12,6 +12,8 @@ interface CollapsibleSectionProps {
   /** Lets the guide open and scroll to this section. */
   id?: string;
   isOpenByDefault?: boolean;
+  /** When false the section is hidden on phones, where the section rail shows one at a time. */
+  isCurrent?: boolean;
 }
 
 /**
@@ -24,11 +26,16 @@ function CollapsibleSection({
   children,
   icon: Icon,
   id,
+  isCurrent = true,
   isOpenByDefault = false,
   title,
 }: CollapsibleSectionProps) {
   return (
-    <details className="collapsible" id={id} open={isOpenByDefault}>
+    <details
+      className={`collapsible${isCurrent ? "" : " collapsible--off-screen"}`}
+      id={id}
+      open={isOpenByDefault}
+    >
       <summary className="collapsible__summary">
         <ChevronDown aria-hidden="true" className="collapsible__marker icon icon--sm" />
         <Icon aria-hidden="true" className="collapsible__icon icon" />

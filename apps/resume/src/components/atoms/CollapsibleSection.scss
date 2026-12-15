@@ -10,6 +10,15 @@
 
   // Open reads as selected through a stronger border and a tinted header,
   // not through shadow alone.
+  // The sticky section rail covers the top edge when a section is scrolled into view.
+  scroll-margin-top: 3.5rem;
+
+  &--off-screen {
+    @include below($bp-lg) {
+      display: none;
+    }
+  }
+
   &[open] {
     border-color: color-mix(in srgb, var(--ui-accent) 45%, var(--ui-border-subtle));
     box-shadow: var(--ui-shadow-sm);
