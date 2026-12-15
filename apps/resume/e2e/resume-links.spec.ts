@@ -1,5 +1,5 @@
-import { readFile } from "node:fs/promises";
 import { expect, test } from "@playwright/test";
+import { printPdf } from "./printPdf";
 
 test("normalizes bare resume links in the preview and exported PDF", async ({ page }) => {
   await page.addInitScript(() => {
@@ -39,9 +39,7 @@ test("normalizes bare resume links in the preview and exported PDF", async ({ pa
     );
   expect(links.sort()).toEqual(expectedUrls.toSorted());
 
-  const pdfPromise = page.waitForEvent("download", { timeout: 10_000 });
-  await page.getByRole("button", { name: "Download PDF" }).click();
-  const pdf = await readFile(await (await pdfPromise).path(), "latin1");
+  const { pdf } = await printPdf(page);
   for (const url of expectedUrls) expect(pdf).toContain(`/URI (${url})`);
 });
 

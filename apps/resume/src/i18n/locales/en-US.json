@@ -29,6 +29,7 @@
   "uploadLabel": "Open a backup file",
   "uploadHint": "Pick a .json backup saved from this app. It replaces the resume you are editing.",
   "downloadLabel": "Download PDF",
+  "downloadPdfHint": "Opens the print dialog. Choose Save as PDF.",
   "downloadDataLabel": "Save a backup file",
   "downloadTemplateLabel": "Blank file to fill in by hand",
   "darkModeLabel": "Dark mode",
@@ -774,7 +775,7 @@
       },
       "download": {
         "label": "Download",
-        "action": "Download your resume as a PDF to send or print.",
+        "action": "In the print dialog, choose Save as PDF to get a file to send or print.",
         "button": "Download my resume"
       }
     }

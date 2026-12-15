@@ -199,11 +199,3 @@
     min-width: 0;
   }
 }
-
-@media print {
-  .resume-preview__page {
-    box-shadow: none;
-    width: 100%;
-    height: auto;
-  }
-}

@@ -8,7 +8,6 @@
     padding-bottom: 44px;
     background: var(--color-primary);
 
-    // Real boxes rather than gradients: html2canvas misplaces offset gradient shapes.
     &::before,
     &::after {
       content: "";

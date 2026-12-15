@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { expect, test } from "@playwright/test";
+import { printPdf } from "./printPdf";
 
 test("Creative paints its fact panel with the palette in both resume modes", async ({ page }) => {
   await page.goto("/");
@@ -15,9 +16,7 @@ test("Creative paints its fact panel with the palette in both resume modes", asy
   for (const dark of [false, true]) {
     if (dark) await mode.click();
     await expect(panel).toHaveCSS("background-color", "rgb(38, 34, 58)");
-    const download = page.waitForEvent("download", { timeout: 10_000 });
-    await page.getByRole("button", { name: "Download PDF" }).click();
-    expect(await readFile(await (await download).path(), "latin1")).toMatch(/^%PDF-/);
+    await printPdf(page);
   }
   await page.getByRole("button", { name: "Timeline", exact: true }).click();
   const heading = page.locator("#resume-preview h1");

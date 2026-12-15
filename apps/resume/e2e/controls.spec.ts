@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { expect, test } from "@playwright/test";
 import type { Locator, Page } from "@playwright/test";
+import { printPdf } from "./printPdf";
 
 // Every interactive element of the builder is used here or in the spec that
 // docs/testing.md names for it, and each check looks at the result, not only
@@ -27,14 +28,10 @@ const PIXEL_PNG = Buffer.from(
   "base64",
 );
 
-async function downloadFrom(
-  page: Page,
-  trigger: () => Promise<void>,
-  encoding: "latin1" | "utf8" = "latin1",
-) {
+async function downloadFrom(page: Page, trigger: () => Promise<void>) {
   const download = page.waitForEvent("download", { timeout: 20_000 });
   await trigger();
-  return readFile(await (await download).path(), encoding);
+  return readFile(await (await download).path(), "utf8");
 }
 
 /** Fills every field of an open entry; the first text field gets `title`. */
@@ -204,18 +201,14 @@ test("manages languages, backups and a full reset from the Export tab", async ({
 
   await panel.locator("summary", { hasText: "Advanced" }).click();
   const backup = JSON.parse(
-    await downloadFrom(
-      page,
-      () => panel.getByRole("button", { name: "Save a backup file" }).click(),
-      "utf8",
+    await downloadFrom(page, () =>
+      panel.getByRole("button", { name: "Save a backup file" }).click(),
     ),
   ) as Record<string, { name?: string }>;
   // The re-added English version starts as a copy of the Italian one.
   expect(backup["en-US"]?.name).toBe(backup["it-IT"]?.name);
-  const blank = await downloadFrom(
-    page,
-    () => panel.getByRole("button", { name: "Blank file to fill in by hand" }).click(),
-    "utf8",
+  const blank = await downloadFrom(page, () =>
+    panel.getByRole("button", { name: "Blank file to fill in by hand" }).click(),
   );
   expect(Object.keys(JSON.parse(blank) as object)).toContain("en-US");
 
@@ -279,10 +272,7 @@ for (const setup of [
     await page.getByRole("button", { name: "Zoom out" }).click();
     await expect(zoom).toHaveText(before);
 
-    const pdf = await downloadFrom(page, () =>
-      page.getByRole("button", { name: "Download PDF" }).click(),
-    );
-    expect(pdf).toMatch(/^%PDF-/);
+    await printPdf(page);
   });
 }
 
@@ -311,9 +301,6 @@ test("renders and exports every template and every palette at least once", async
     await swatch.click();
     await expect(swatch).toHaveAttribute("aria-pressed", "true");
     await expect(page.locator("#resume-preview h1")).toBeVisible();
-    const pdf = await downloadFrom(page, () =>
-      page.getByRole("button", { name: "Download PDF" }).click(),
-    );
-    expect(pdf, `${await card.innerText()} with ${palette}`).toMatch(/^%PDF-/);
+    await printPdf(page);
   }
 });

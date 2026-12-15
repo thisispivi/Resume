@@ -2,8 +2,6 @@
 @use "../mixins" as *;
 
 .tpl--comic {
-  // Lets the PDF export tile the background pattern into page margins.
-  --pdf-fill-period: 10px;
   --tpl-pad: 30px;
   --tpl-gap: 16px;
 

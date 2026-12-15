@@ -2,5 +2,5 @@
 export const A4_WIDTH_PX = 794;
 export const A4_HEIGHT_PX = 1123;
 
-/** Element id of the rendered resume, which the PDF export captures. */
+/** Element id of the rendered resume, which the PDF export prints. */
 export const RESUME_PREVIEW_ID = "resume-preview";

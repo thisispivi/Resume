@@ -2,8 +2,6 @@
 @use "../mixins" as *;
 
 .tpl--blueprint {
-  // Lets the PDF export tile the background pattern into page margins.
-  --pdf-fill-period: 20px;
   @include on-primary;
 
   background:
