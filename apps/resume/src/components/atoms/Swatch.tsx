@@ -12,8 +12,8 @@ function Swatch({ colors, isActive, label, onClick }: SwatchProps) {
       aria-label={label}
       aria-pressed={isActive}
       className={`swatch${isActive ? " swatch--active" : ""}`}
+      data-tooltip={label}
       onClick={onClick}
-      title={label}
       type="button"
     >
       <span aria-hidden="true" className="swatch__segments">

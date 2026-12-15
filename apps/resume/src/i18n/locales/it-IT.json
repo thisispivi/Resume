@@ -797,5 +797,72 @@
         "button": "Scarica il mio curriculum"
       }
     }
+  },
+  "tips": {
+    "settings": "Lingua dell'app, tema scuro e link sul progetto.",
+    "download": "Apre la finestra di stampa. Scegli Salva come PDF per avere il file.",
+    "showGuide": "Riporta la lista di ciò che resta da fare.",
+    "guide": "La tua lista. Aprila per vedere cosa manca e andarci.",
+    "tabContent": "Scrivi il contenuto del curriculum.",
+    "tabDesign": "Scegli modello, colori e font.",
+    "tabExport": "Scarica il PDF, gestisci lingue e backup.",
+    "preview": "Guarda il curriculum come verrà stampato.",
+    "zoomIn": "Ingrandisce l'anteprima. Il PDF non cambia.",
+    "zoomOut": "Riduce l'anteprima. Il PDF non cambia.",
+    "pages": "Le linee tratteggiate indicano dove finisce ogni pagina. Spesso si preferiscono una o due.",
+    "resize": "Trascina per allargare o restringere l'editor.",
+    "upload": "Meglio una foto quadrata e ben illuminata. Non lascia mai il tuo browser.",
+    "moveUp": "Sposta questa voce più in alto nel curriculum.",
+    "moveDown": "Sposta questa voce più in basso nel curriculum.",
+    "remove": "Elimina questa voce. Puoi annullare subito dopo.",
+    "darkResume": "Testo chiaro su pagina scura. Il chiaro è più sicuro per stampa e software di selezione.",
+    "sections": {
+      "basics": "Nome, ruolo, un breve profilo e una foto facoltativa.",
+      "contact": "Come contattarti: email, telefono, link e città.",
+      "details": "Dati facoltativi come nazionalità o permesso di lavoro. Aggiungi solo ciò che è d'uso.",
+      "experience": "I lavori, dal più recente. Inizia i punti con ciò che hai ottenuto.",
+      "education": "Titoli di studio e scuole, dal più recente.",
+      "skills": "Raggruppa le competenze affini per leggerle in fretta.",
+      "languages": "Le lingue che parli e il livello di ciascuna.",
+      "projects": "Lavori da mostrare, con un link se c'è.",
+      "certifications": "Certificazioni rilevanti per il lavoro.",
+      "licenses": "Patenti e abilitazioni, di guida o professionali.",
+      "awards": "Premi e riconoscimenti.",
+      "publications": "Articoli, studi o libri che hai scritto.",
+      "courses": "Formazione breve utile per il lavoro.",
+      "volunteering": "Lavoro volontario. Mostra competenze anche quello.",
+      "references": "Chi può garantire per te, o indica che sono disponibili su richiesta.",
+      "interests": "Qualche interesse, solo se aggiunge qualcosa.",
+      "custom": "Crea una sezione per ciò che non rientra altrove."
+    },
+    "design": {
+      "template": "L'impaginazione. Il testo resta identico se cambi.",
+      "palette": "Un insieme di colori pronto per tutto il curriculum.",
+      "customColors": "Scegli i tuoi colori e salvali come palette.",
+      "font": "Tieni i font del modello o usane uno ovunque.",
+      "page": "Opzioni che cambiano tutta la pagina."
+    },
+    "export": {
+      "language": "Una versione del curriculum per ogni lingua.",
+      "backup": "Tieni una copia dei dati per ripristinarli o passare a un altro dispositivo.",
+      "reset": "Cancella tutto ciò che è salvato in questo browser."
+    },
+    "filters": {
+      "all": "Tutti i modelli.",
+      "ats": "I sistemi ATS leggono i curriculum in automatico. Questi modelli sono i più facili da leggere.",
+      "one-column": "Tutto si legge dall'alto in basso.",
+      "two-column": "Una colonna laterale fa stare di più in una pagina.",
+      "photo": "Modelli con spazio per la foto.",
+      "creative": "Stili più audaci per ruoli creativi.",
+      "formal": "Stili sobri per settori tradizionali."
+    },
+    "colors": {
+      "primary": "Colore principale: intestazioni, barra laterale e titoli.",
+      "secondary": "Colore di supporto per sottotitoli e dettagli.",
+      "accent": "Colore per evidenziare piccoli segni e link.",
+      "background": "Il colore della pagina.",
+      "surface": "Colore di riquadri e pannelli sulla pagina.",
+      "text": "Colore del testo."
+    }
   }
 }

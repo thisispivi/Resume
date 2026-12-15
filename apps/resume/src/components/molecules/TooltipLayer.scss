@@ -1,0 +1,27 @@
+@use "../../styles/base/variables" as *;
+@use "../../styles/base/mixins" as *;
+
+.tooltip {
+  // Undo the popover defaults; the position is set from the anchor in script.
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  max-width: min(18rem, calc(100vw - 1rem));
+  padding: $space-2 $space-3;
+  border: 0.0625rem solid var(--ui-border);
+  border-radius: $radius-sm;
+  background: var(--ui-surface);
+  box-shadow: var(--ui-shadow-md);
+  color: var(--ui-ink);
+  font-size: $fs-sm;
+  font-weight: $fw-medium;
+  line-height: 1.45;
+  text-align: left;
+  animation: panel-enter $duration-fast $ease-out backwards;
+}
+
+@media print {
+  .tooltip {
+    display: none;
+  }
+}

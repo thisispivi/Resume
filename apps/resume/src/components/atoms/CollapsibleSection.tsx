@@ -1,4 +1,4 @@
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, Info } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 
@@ -14,6 +14,8 @@ interface CollapsibleSectionProps {
   isOpenByDefault?: boolean;
   /** When false the section is hidden on phones, where the section rail shows one at a time. */
   isCurrent?: boolean;
+  /** Explains what the section is for; shown as a tooltip on its header. */
+  help?: string;
 }
 
 /**
@@ -24,6 +26,7 @@ interface CollapsibleSectionProps {
 function CollapsibleSection({
   badge,
   children,
+  help,
   icon: Icon,
   id,
   isCurrent = true,
@@ -36,10 +39,11 @@ function CollapsibleSection({
       id={id}
       open={isOpenByDefault}
     >
-      <summary className="collapsible__summary">
+      <summary className="collapsible__summary" data-tooltip={help}>
         <ChevronDown aria-hidden="true" className="collapsible__marker icon icon--sm" />
         <Icon aria-hidden="true" className="collapsible__icon icon" />
         <span className="collapsible__title">{title}</span>
+        {help ? <Info aria-hidden="true" className="collapsible__info icon icon--sm" /> : null}
         {badge ? <span className="collapsible__badge">{badge}</span> : null}
       </summary>
       <div className="collapsible__body">

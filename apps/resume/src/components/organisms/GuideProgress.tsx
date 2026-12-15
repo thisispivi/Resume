@@ -28,6 +28,7 @@ function GuideProgress({ doneIds, onDismiss, onGoToStep }: GuideProgressProps) {
         aria-controls="guide-progress-card"
         aria-expanded={isOpen}
         className="guide-progress__ring"
+        data-tooltip={t("tips.guide")}
         onClick={() => setIsOpen(true)}
         style={{ "--guide-progress": `${String((done / total) * 100)}%` } as React.CSSProperties}
         tabIndex={isOpen ? -1 : 0}
@@ -54,8 +55,8 @@ function GuideProgress({ doneIds, onDismiss, onGoToStep }: GuideProgressProps) {
           <button
             aria-label={t("guide.collapse")}
             className="guide-progress__action"
+            data-tooltip={t("guide.collapse")}
             onClick={() => setIsOpen(false)}
-            title={t("guide.collapse")}
             type="button"
           >
             <Minimize2 aria-hidden="true" className="icon icon--sm" />
@@ -63,8 +64,8 @@ function GuideProgress({ doneIds, onDismiss, onGoToStep }: GuideProgressProps) {
           <button
             aria-label={t("guide.dismiss")}
             className="guide-progress__action"
+            data-tooltip={t("guide.dismiss")}
             onClick={onDismiss}
-            title={t("guide.dismiss")}
             type="button"
           >
             <X aria-hidden="true" className="icon icon--sm" />

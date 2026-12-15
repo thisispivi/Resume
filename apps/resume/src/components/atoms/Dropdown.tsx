@@ -167,12 +167,12 @@ function Dropdown({ hint, icon, label, options, selectedLabel, value, onChange }
         className={
           isIconTrigger ? "dropdown__trigger dropdown__trigger--icon" : "dropdown__trigger"
         }
+        data-tooltip={isIconTrigger ? label : undefined}
         onBlur={close}
         onClick={() => (isOpen ? close() : open())}
         onKeyDown={handleKeyDown}
         ref={triggerRef}
         role="combobox"
-        title={isIconTrigger ? label : undefined}
         type="button"
       >
         {icon ?? (

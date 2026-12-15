@@ -12,6 +12,7 @@ import ResumePreview from "@/components/organisms/ResumePreview";
 import SettingsModal from "@/components/organisms/SettingsModal";
 import WorkspaceResizer from "@/components/organisms/WorkspaceResizer";
 import Workspace from "@/components/organisms/Workspace";
+import TooltipLayer from "@/components/molecules/TooltipLayer";
 import StartModal from "@/components/molecules/StartModal";
 import { useResumeBuilder } from "@/context/useResumeBuilder";
 import { useWorkspaceWidth } from "@/context/useWorkspaceWidth";
@@ -102,6 +103,7 @@ function ResumeBuilderPage() {
       <MobileNav {...builder.mobileNav} />
 
       <StartModal {...builder.startModal} />
+      <TooltipLayer />
     </div>
   );
 }

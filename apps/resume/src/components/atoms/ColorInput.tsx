@@ -7,13 +7,15 @@ interface ColorInputProps {
   id: string;
   label: string;
   value: string;
+  /** What the color is used for, shown as a tooltip on the label. */
+  help: string;
   onChange: (value: string) => void;
 }
 
 const HEX_COLOR = /^#[0-9a-f]{6}$/i;
 
 /** Labeled color control: a swatch that opens a picker, and a hex field. */
-function ColorInput({ id, label, value, onChange }: ColorInputProps) {
+function ColorInput({ help, id, label, value, onChange }: ColorInputProps) {
   const { t } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
   // Typing passes through partial values that are not colors yet.
@@ -27,7 +29,7 @@ function ColorInput({ id, label, value, onChange }: ColorInputProps) {
 
   return (
     <div className="color-input">
-      <label className="color-input__label" htmlFor={id}>
+      <label className="color-input__label" data-tooltip={help} htmlFor={id}>
         {label}
       </label>
       <button

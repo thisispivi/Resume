@@ -76,6 +76,7 @@ function ThemeCustomizer({
         <div className="theme-customizer__grid">
           {COLOR_FIELDS.filter(([key]) => visibleColors.includes(key)).map(([key, labelKey]) => (
             <ColorInput
+              help={t(`tips.colors.${key}`)}
               id={`color-${key}`}
               key={key}
               label={t(labelKey)}

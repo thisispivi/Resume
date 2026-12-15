@@ -797,5 +797,72 @@
         "button": "Download my resume"
       }
     }
+  },
+  "tips": {
+    "settings": "App language, dark mode and links about the project.",
+    "download": "Opens the print dialog. Choose Save as PDF to get your file.",
+    "showGuide": "Bring back the checklist of what is left to do.",
+    "guide": "Your checklist. Open it to see what is left and jump there.",
+    "tabContent": "Write what goes in your resume.",
+    "tabDesign": "Choose the template, colors and font.",
+    "tabExport": "Download the PDF, manage languages and backups.",
+    "preview": "See the resume as it will print.",
+    "zoomIn": "Make the preview bigger. The PDF does not change.",
+    "zoomOut": "Make the preview smaller. The PDF does not change.",
+    "pages": "Dashed lines on the preview mark where each page ends. Recruiters often prefer one or two.",
+    "resize": "Drag to make the editor wider or narrower.",
+    "upload": "A square, well lit photo works best. It never leaves your browser.",
+    "moveUp": "Move this entry earlier on the resume.",
+    "moveDown": "Move this entry later on the resume.",
+    "remove": "Delete this entry. You can undo right after.",
+    "darkResume": "Print light text on a dark page. Light is safer for printing and screening software.",
+    "sections": {
+      "basics": "Your name, job title, a short summary and an optional photo.",
+      "contact": "How employers reach you: email, phone, links and city.",
+      "details": "Optional facts such as nationality or work permit. Only add what is usual where you apply.",
+      "experience": "Your jobs, newest first. Start bullet points with what you achieved.",
+      "education": "Degrees, schools and courses of study, newest first.",
+      "skills": "Group related skills so they can be scanned quickly.",
+      "languages": "Languages you speak and your level in each.",
+      "projects": "Work you want to show, with a link if there is one.",
+      "certifications": "Certificates that matter for the job.",
+      "licenses": "Licenses you hold, such as a driving or professional license.",
+      "awards": "Prizes and recognition.",
+      "publications": "Articles, papers or books you wrote.",
+      "courses": "Shorter training that helps for the job.",
+      "volunteering": "Unpaid work. It shows skills too.",
+      "references": "People who can vouch for you, or just say they are available on request.",
+      "interests": "A few hobbies, only if they add something.",
+      "custom": "Make your own section for anything that does not fit elsewhere."
+    },
+    "design": {
+      "template": "The page layout. Your text stays the same when you switch.",
+      "palette": "A ready set of colors for the whole resume.",
+      "customColors": "Pick your own colors and save them as a palette.",
+      "font": "Keep the template's font pair or use one family everywhere.",
+      "page": "Options that change the whole page."
+    },
+    "export": {
+      "language": "One version of your resume for each language.",
+      "backup": "Keep a copy of your data to restore it or move to another device.",
+      "reset": "Erase everything saved in this browser."
+    },
+    "filters": {
+      "all": "Every template.",
+      "ats": "Applicant tracking systems are software that reads resumes. These layouts are the easiest for them.",
+      "one-column": "Everything reads top to bottom.",
+      "two-column": "A side column fits more on one page.",
+      "photo": "Templates with a place for your photo.",
+      "creative": "Bolder looks for design-minded roles.",
+      "formal": "Restrained looks for traditional fields."
+    },
+    "colors": {
+      "primary": "Main color: headers, sidebar and titles.",
+      "secondary": "Supporting color for subtitles and details.",
+      "accent": "Highlight color for small marks and links.",
+      "background": "The page color.",
+      "surface": "Color of boxes and panels on the page.",
+      "text": "Color of the body text."
+    }
   }
 }

@@ -45,6 +45,7 @@ function Workspace({ activeTab, panels, isHiddenOnMobile, onTabChange }: Workspa
             aria-controls={`${id}-panel-${tab.id}`}
             aria-selected={activeTab === tab.id}
             className={`workspace__tab${activeTab === tab.id ? " workspace__tab--active" : ""}`}
+            data-tooltip={t(tab.tipKey)}
             id={`${id}-${tab.id}`}
             key={tab.id}
             onClick={() => onTabChange(tab.id)}
