@@ -61,6 +61,8 @@ test("drops remote photos and permits uploaded photos, fonts, and PDF export", a
   await page.getByRole("tab", { name: "Design" }).click();
   const font = page.getByRole("combobox", { name: "Font" });
   await font.press("End");
+  // Enter before the menu has opened would only toggle it.
+  await expect(page.getByRole("listbox", { name: "Font" })).toBeVisible();
   await font.press("Enter");
   await expect(resume.locator("h1")).toHaveCSS("font-family", /Permanent Marker/);
 
