@@ -67,7 +67,9 @@ test("moves through tabs and operates font, resume language and contact type by 
   await expect(exportTab).toBeFocused();
   const resumeLanguage = page.getByRole("combobox", { name: "Resume language" });
   await resumeLanguage.press("Enter");
+  await expect(page.getByRole("listbox", { name: "Resume language" })).toBeVisible();
   await resumeLanguage.press("End");
+  await expect(page.getByRole("listbox").getByRole("option").last()).toHaveClass(/--highlighted/);
   await resumeLanguage.press("Enter");
   await expect(page.locator("#resume-preview")).toHaveAttribute("lang", "it-IT");
 
