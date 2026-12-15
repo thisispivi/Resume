@@ -1,5 +1,5 @@
 import { Contact, Heart, IdCard, ImageUp, LayoutList, Trash2, User } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import CollapsibleSection from "@/components/atoms/CollapsibleSection";
 import Button from "@/components/atoms/Button";
@@ -147,14 +147,26 @@ function ContentPanel({ data, onChange, showGuide }: ContentPanelProps) {
     return () => observer.disconnect();
   }, []);
 
-  const selectSection = (id: string) => {
+  const selectSection = useCallback((id: string) => {
     setActiveId(id);
     const section = panelRef.current?.querySelector<HTMLDetailsElement>(`#${id}`);
     if (!section) return;
     section.open = true;
     const behavior = window.matchMedia(REDUCED_MOTION).matches ? "auto" : "smooth";
     section.scrollIntoView({ behavior, block: "start" });
-  };
+  }, []);
+
+  useEffect(() => {
+    // The guide links here by hash; clear it so the same step can be chosen again.
+    const handleHash = () => {
+      const id = window.location.hash.slice(1);
+      if (!id.startsWith("section-")) return;
+      history.replaceState(null, "", window.location.pathname + window.location.search);
+      selectSection(id);
+    };
+    window.addEventListener("hashchange", handleHash);
+    return () => window.removeEventListener("hashchange", handleHash);
+  }, [selectSection]);
 
   const renderListSection = <K extends ListSectionId>(id: K) => {
     const section = LIST_SECTIONS[id];

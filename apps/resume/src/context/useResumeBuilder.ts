@@ -2,6 +2,7 @@ import { addTransitionType, startTransition, useCallback, useState } from "react
 import { useTranslation } from "react-i18next";
 import type { WorkspaceTab } from "@/data/workspaceTabs";
 import { GUIDE_STEPS } from "@/data/guideSteps";
+import type { GuideStepId } from "@/data/guideSteps";
 import { THEME_PALETTES } from "@/data/palettes";
 import { RESUME_PREVIEW_ID } from "@/data/resumePage";
 import { TEMPLATE_OPTIONS } from "@/data/templates";
@@ -75,9 +76,16 @@ export function useResumeBuilder() {
   }, []);
 
   const guideProgress = { hasVisitedDesign, hasDownloaded };
-  const doneSteps = resumeData
-    ? GUIDE_STEPS.filter((step) => step.isDone(resumeData, guideProgress)).length
-    : 0;
+  const doneIds = resumeData
+    ? GUIDE_STEPS.filter((step) => step.isDone(resumeData, guideProgress)).map((step) => step.id)
+    : [];
+
+  const handleGoToStep = (id: GuideStepId) => {
+    const tab: WorkspaceTab = id === "style" ? "design" : id === "download" ? "export" : "content";
+    handleSelectTab(tab);
+    // ContentPanel listens for this hash to open and scroll to the section.
+    if (tab === "content") window.location.hash = `section-${id}`;
+  };
 
   return {
     activeResumeLocale: documents.activeResumeLocale,
@@ -155,14 +163,16 @@ export function useResumeBuilder() {
       uploadError: documents.uploadError,
     },
     workspace: {
-      guideDone: doneSteps,
-      guideTotal: GUIDE_STEPS.length,
-      showGuide: !isGuideDismissed,
-      onDismissGuide: () => setIsGuideDismissed(true),
       activeTab: workspaceTab,
       isHiddenOnMobile: isPreviewVisible,
       onTabChange: handleSelectTab,
     },
+    guide: {
+      doneIds,
+      onDismiss: () => setIsGuideDismissed(true),
+      onGoToStep: handleGoToStep,
+    },
+    isGuideVisible: !isGuideDismissed,
     previewStage: {
       isFontLoading: style.isFontLoading,
       isResumeDark: style.isResumeDark,

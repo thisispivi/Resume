@@ -1,5 +1,4 @@
 import { useId, useRef, ViewTransition } from "react";
-import { X } from "lucide-react";
 import type { KeyboardEvent, ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { WORKSPACE_TABS } from "@/data/workspaceTabs";
@@ -7,25 +6,12 @@ import type { WorkspaceTab } from "@/data/workspaceTabs";
 
 interface WorkspaceProps {
   activeTab: WorkspaceTab;
-  guideDone: number;
-  guideTotal: number;
-  showGuide: boolean;
-  onDismissGuide: () => void;
   onTabChange: (tab: WorkspaceTab) => void;
   panels: Record<WorkspaceTab, ReactNode>;
   isHiddenOnMobile: boolean;
 }
 
-function Workspace({
-  activeTab,
-  guideDone,
-  guideTotal,
-  showGuide,
-  onDismissGuide,
-  panels,
-  isHiddenOnMobile,
-  onTabChange,
-}: WorkspaceProps) {
+function Workspace({ activeTab, panels, isHiddenOnMobile, onTabChange }: WorkspaceProps) {
   const { t } = useTranslation();
   const id = useId();
   const tabsRef = useRef<HTMLDivElement>(null);
@@ -72,22 +58,6 @@ function Workspace({
           </button>
         ))}
       </div>
-      {showGuide ? (
-        <div className="workspace__guide-progress">
-          <span>{t("guide.doneCount", { done: guideDone, total: guideTotal })}</span>
-          <button
-            aria-label={t("guide.dismiss")}
-            onClick={() => {
-              onDismissGuide();
-              tabsRef.current?.querySelector<HTMLButtonElement>('[aria-selected="true"]')?.focus();
-            }}
-            title={t("guide.dismiss")}
-            type="button"
-          >
-            <X aria-hidden="true" className="icon icon--sm" />
-          </button>
-        </div>
-      ) : null}
       <ViewTransition
         default="none"
         update={{ default: "none", "workspace-tab": "workspace-panel" }}

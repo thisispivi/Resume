@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 import Button from "@/components/atoms/Button";
 import ContentPanel from "@/components/organisms/ContentPanel";
 import DesignPanel from "@/components/organisms/DesignPanel";
+import GuideProgress from "@/components/organisms/GuideProgress";
 import ExportPanel from "@/components/organisms/ExportPanel";
 import MobileNav from "@/components/organisms/MobileNav";
 import Navbar from "@/components/organisms/Navbar";
@@ -87,6 +88,8 @@ function ResumeBuilderPage() {
           )}
         </main>
       </div>
+
+      {builder.isGuideVisible ? <GuideProgress {...builder.guide} /> : null}
 
       <MobileNav {...builder.mobileNav} />
 

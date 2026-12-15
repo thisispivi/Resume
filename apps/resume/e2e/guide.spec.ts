@@ -3,8 +3,11 @@ import { expect, test } from "@playwright/test";
 test("places guide hints in their sections and remembers dismissal", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "Start blank" }).click();
-  await expect(page.locator(".workspace__guide")).toHaveCount(0);
-  await expect(page.getByText("0 of 7 done")).toBeVisible();
+  const ring = page.getByRole("button", { name: /Your progress/ });
+  await ring.click();
+  await expect(page.locator(".guide-progress__summary")).toHaveText("0 of 7 done");
+  await page.getByRole("button", { name: "Minimize" }).click();
+  await expect(page.locator(".guide-progress__card")).toBeHidden();
   await expect(page.locator("#section-basics")).toContainText(
     "Start with your name and the job you want.",
   );
@@ -26,6 +29,7 @@ test("places guide hints in their sections and remembers dismissal", async ({ pa
   await expect(page.getByRole("tabpanel", { name: "Export" })).toContainText(
     "In the print dialog, choose Save as PDF",
   );
+  await ring.click();
   await page.getByRole("button", { name: "Dismiss guide" }).click();
   await page.reload();
   await expect(page.getByRole("button", { name: "Dismiss guide" })).toHaveCount(0);
@@ -39,8 +43,27 @@ test("shows guide hints in Italian", async ({ page }) => {
   await page.getByRole("combobox", { name: "App language" }).click();
   await page.getByRole("option", { name: "Italiano" }).click();
   await page.keyboard.press("Escape");
+  await page.getByRole("button", { name: /I tuoi progressi/ }).click();
   await expect(page.getByRole("button", { name: "Nascondi guida" })).toBeVisible();
   await expect(page.locator("#section-basics .panel-hint")).toHaveText(
     "Inizia dal tuo nome e dal lavoro che cerchi.",
   );
+});
+
+test("opens the step a guide item points to", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Start blank" }).click();
+  await page.getByRole("button", { name: /Your progress/ }).click();
+  await page
+    .locator("#guide-progress-card")
+    .getByRole("button", { name: /^Skills/ })
+    .click();
+  await expect(page.locator("#section-skills")).toHaveJSProperty("open", true);
+  await expect(page.locator("#section-skills")).toBeInViewport();
+  await page.getByRole("button", { name: /Your progress/ }).click();
+  await page
+    .locator("#guide-progress-card")
+    .getByRole("button", { name: /^Style/ })
+    .click();
+  await expect(page.getByRole("tab", { name: "Design" })).toHaveAttribute("aria-selected", "true");
 });
