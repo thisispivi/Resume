@@ -23,6 +23,7 @@ you can edit, or a blank resume.
   interfaces.
 - **PDF export**: the browser's own print to PDF, with a print stylesheet for A4 pages.
 - **Photos**: react-avatar-editor for cropping and positioning.
+- **Color picker**: react-colorful, styled with the app tokens.
 - **Icons**: Lucide.
 - **Quality**: Vitest, Playwright, ESLint, Prettier, Knip, TypeScript, and
   Husky with lint-staged.
@@ -33,9 +34,10 @@ you can edit, or a blank resume.
 ### Getting started
 
 - A start screen: edit a filled-in example, start blank, or open a backup file.
-- A guide above the workspace shows the next step (name and job title, contact
-  details, experience, education, skills, style, download) and how many are
-  done. Every step can be opened at any time, in any order.
+- Short guide hints sit in the section they belong to (name and job title,
+  contact details, experience, education, skills, style, download), with a
+  compact count of what is done. Fill them in any order, and dismiss the guide
+  once you know your way around; the app remembers.
 - Every field has a hint under its label and an example in the box, written in
   plain language.
 - Empty sections say what to add next.
@@ -49,6 +51,8 @@ you can edit, or a blank resume.
   volunteering, interests, references, and your own sections.
 - Personal details for jobs that ask for them, such as driving licence, work
   authorization, shift and travel availability, and notice period.
+- Fields that need room get a full row, with their hint below, and dates sit
+  side by side only when there is space.
 - Month pickers formatted for each language, and an "I am still here" switch.
 - A bullet list of results for each role, project, or qualification.
 - Photo upload with cropping and positioning. The photo is stored inside the
@@ -61,9 +65,13 @@ you can edit, or a blank resume.
   palettes.
 - 14 experimental Bold templates, such as Neo-brutalist, Bauhaus, Blueprint, and
   Risograph, for printed or portfolio use. They are not ATS-friendly.
-- 55 palettes in classic and bold groups. You can also pick your own colors,
-  save them as named palettes, and reuse them with any template. The color
-  editor warns when text would be hard to read.
+- 55 palettes in classic and bold groups, each shown as three round color dots.
+  You can also pick your own colors with a color picker or a hex code, save
+  them as named palettes, and reuse them with any template. The color editor
+  shows only the colors the chosen template uses, and warns when text would be
+  hard to read.
+- A search box filters templates, palettes and fonts together, without changing
+  your choices.
 - 50 fonts bundled with the app and loaded on demand, with no request to a
   font service. One font can replace a template's pairing.
 - Dark mode for the app and, separately, for the resume.
@@ -75,8 +83,10 @@ you can edit, or a blank resume.
 - Links stay clickable in the PDF.
 - The interface is in English and Italian, and each language keeps its own
   version of the resume.
-- Save a backup file at any time and open it later, here or on another
-  computer. Saved palettes travel with it.
+- Open, Save and Blank file actions in the Export tab. Save a backup file at any
+  time and open it later, here or on another computer, or drop one on the page;
+  the app asks before it replaces the current resume. Saved palettes travel
+  with it.
 - To try a non-technical resume, download the
   [hospitality example](./examples/hospitality.json) and open it as a backup
   file.
@@ -91,7 +101,7 @@ you can edit, or a blank resume.
 
 ![The editor with the guide, the content form and the live preview](./docs/screenshots/editor.jpg)
 
-![The Design tab with the template gallery](./docs/screenshots/design.jpg)
+![The Design tab with the palettes](./docs/screenshots/design.jpg)
 
 ![Eight of the 45 templates: Modern, Editorial, Creative, Timeline, Bauhaus, Neo-brutalist, Blueprint and Risograph](./docs/screenshots/templates.jpg)
 
@@ -150,10 +160,14 @@ pnpm lint && pnpm format:check && pnpm knip && pnpm test && pnpm build && pnpm a
 | `pnpm dev`          | Start development server            |
 | `pnpm build`        | Type-check and build for production |
 | `pnpm preview`      | Preview production build            |
+| `pnpm dev:lan`      | Start the server on the local network |
 | `pnpm lint`         | Run ESLint                          |
 | `pnpm lint:fix`     | Run ESLint with auto-fix            |
 | `pnpm format`       | Format code with Prettier           |
 | `pnpm format:check` | Verify formatting without writing   |
+| `pnpm knip`         | Find unused files and dependencies  |
+| `pnpm audit`        | Audit dependencies for known issues |
+| `pnpm peers check`  | Check peer dependencies             |
 | `pnpm test`         | Run the Vitest unit tests           |
 | `pnpm test:e2e`     | Run the Playwright browser tests    |
 

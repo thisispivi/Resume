@@ -8,7 +8,7 @@ The start dialog offers three choices: edit a filled-in example, start blank, or
 
 ## A guided order you can leave
 
-The guide card above the workspace tabs shows the next step (name and job title, contact details, experience, education, skills, style, download), how many are done, and one button that goes there. **All steps** lists every step, and any of them can be opened at any time. This follows the wizard guidance from Nielsen Norman Group: show progress and the next action, but let people move freely when the steps do not depend on each other ([Wizards: definition and design recommendations](https://www.nngroup.com/articles/wizards/)). The guide does not lock the editor into pages, because people fill in resumes in their own order and come back to edit.
+The guide steps (name and job title, contact details, experience, education, skills, style, download) sit in the Content, Design and Export sections they belong to, each with one line saying what to do there, and a compact count shows how many are done. A step can be filled in at any time, and dismissing the guide is remembered in this browser. This follows the wizard guidance from Nielsen Norman Group: show progress and the next action, but let people move freely when the steps do not depend on each other ([Wizards: definition and design recommendations](https://www.nngroup.com/articles/wizards/)). The guide does not lock the editor into pages, because people fill in resumes in their own order and come back to edit.
 
 A step counts as done only when it has real content. Style is done once the Design tab has been opened, and download once a PDF has been saved in this session.
 
