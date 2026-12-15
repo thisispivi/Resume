@@ -21,6 +21,11 @@
     flex-shrink: 0;
     border-bottom: 0.0625rem solid var(--ui-border-subtle);
     background: var(--ui-surface);
+
+    // The bottom navigation replaces these tabs on phones and tablets.
+    @include below($bp-lg) {
+      display: none;
+    }
   }
 
   &__tab {

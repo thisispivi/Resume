@@ -15,15 +15,31 @@ test("lays custom color labels above their controls and keeps row actions tappab
 }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "Edit the example" }).click();
-  await page.getByRole("tab", { name: "Design" }).click();
+  await page.locator(".mobile-nav").getByRole("button", { name: "Design" }).click();
   await page.locator("summary", { hasText: "Custom colors" }).click();
   const label = await page.locator(".color-input__label").first().boundingBox();
   const swatch = await page.locator(".color-input__swatch").first().boundingBox();
   expect(label?.width).toBeGreaterThan(100);
   expect((label?.y ?? 0) + (label?.height ?? 0)).toBeLessThanOrEqual(swatch?.y ?? 0);
 
-  await page.getByRole("tab", { name: "Content" }).click();
+  await page.locator(".mobile-nav").getByRole("button", { name: "Content" }).click();
   await page.locator("summary", { hasText: "Contact" }).click();
   const action = await page.getByRole("button", { name: "Move up" }).first().boundingBox();
   expect(action?.height).toBeGreaterThanOrEqual(44);
+});
+
+test("shows one navigation bar with 48px targets and no duplicate tabs", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Edit the example" }).click();
+  await expect(page.getByRole("tab", { name: "Design" })).toBeHidden();
+  const nav = page.locator(".mobile-nav");
+  for (const name of ["Content", "Design", "Export", "Preview"]) {
+    const box = await nav.getByRole("button", { name }).boundingBox();
+    expect(box?.height).toBeGreaterThanOrEqual(48);
+  }
+  const header = await page.locator(".navbar").boundingBox();
+  const bar = await nav.boundingBox();
+  expect((header?.height ?? 0) + (bar?.height ?? 0)).toBeLessThanOrEqual(120);
+  await nav.getByRole("button", { name: "Design" }).click();
+  await expect(nav.getByRole("button", { name: "Design" })).toHaveAttribute("aria-current", "true");
 });

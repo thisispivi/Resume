@@ -14,7 +14,9 @@
 
     @include below($bp-lg) {
       grid-template-columns: minmax(0, 1fr);
-      height: calc(100vh - #{$navbar-height} - #{$mobile-nav-height});
+      height: calc(
+        100dvh - #{$navbar-height} - #{$mobile-nav-height} - env(safe-area-inset-bottom)
+      );
     }
   }
 

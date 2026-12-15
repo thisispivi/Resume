@@ -310,8 +310,8 @@ for (const setup of [
       const nav = page.locator(".mobile-nav");
       for (const tab of ["Design", "Export", "Content"]) {
         await nav.getByRole("button", { name: tab }).click();
-        await expect(page.getByRole("tab", { name: tab, exact: true })).toHaveAttribute(
-          "aria-selected",
+        await expect(nav.getByRole("button", { name: tab })).toHaveAttribute(
+          "aria-current",
           "true",
         );
       }
