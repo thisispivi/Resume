@@ -6,7 +6,7 @@ template is data plus one stylesheet:
 
 - Its definition in [templates.ts](../apps/resume/src/data/templates.ts) sets the
   page structure (`layout`), gallery tags, the heading and body fonts, the
-  suggested palettes, and how skills are listed.
+  suggested palettes, the palette `colors` used by the template, and how skills are listed.
 - Its partial in [themes](../apps/resume/src/components/templates/themes) styles
   the page root `.tpl--<id>`. It overrides only what the template changes.
 
@@ -34,7 +34,12 @@ parsers meet the experience first. A left sidebar comes first.
    and its definition to `TEMPLATE_OPTIONS`. Pick fonts from
    [fonts.ts](../apps/resume/src/data/fonts.ts) and two to four palette ids from
    [palettes.ts](../apps/resume/src/data/palettes.ts). Experimental styles get
-   `group: "bold"`.
+   `group: "bold"`. Declare the palette keys that affect the rendered template in
+   `colors`, including colors used through the shared engine. The customizer hides
+   other inputs and hides background, surface and text in dark resume mode, where
+   those values are overridden. All six values remain in saved palettes and exports.
+   The template color tests check stylesheet references and compare rendered styles
+   for every declared and omitted color in both resume modes.
 2. Add `themes/_<id>.scss` and register it in `themes/_index.scss`. Use the resume
    tokens (`--color-*`, `--ink*`, `--border*`, `--fill*`) so light and dark resume
    modes and every palette keep working. To paint a block in the primary color,

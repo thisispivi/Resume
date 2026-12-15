@@ -43,6 +43,7 @@ test("saves, edits, exports, imports and deletes a custom palette", async ({ pag
   await page.goto("/");
   await page.getByRole("button", { name: "Edit the example" }).click();
   await page.getByRole("tab", { name: "Design" }).click();
+  await page.getByRole("button", { name: "Executive", exact: true }).click();
   await page.locator("summary", { hasText: "Custom colors" }).click();
 
   // A light primary under white header text is flagged.
@@ -103,6 +104,7 @@ test("keeps unsaved custom colors unselected from the built-in palettes after a 
   await page.goto("/");
   await page.getByRole("button", { name: "Edit the example" }).click();
   await page.getByRole("tab", { name: "Design" }).click();
+  await page.getByRole("button", { name: "Executive", exact: true }).click();
   await page.locator("summary", { hasText: "Custom colors" }).click();
   await page.locator("#color-accent").fill("#e0a030");
   const pressed = page.locator(".palette-picker [aria-pressed='true']");
