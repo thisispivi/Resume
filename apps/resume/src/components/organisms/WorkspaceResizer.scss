@@ -8,10 +8,10 @@
   @media (min-width: #{$bp-lg + 0.0625rem}) {
     position: absolute;
     inset-block: 0;
-    inset-inline-start: calc(var(--workspace-width) - 0.25rem);
+    inset-inline-start: calc(min(var(--workspace-width), 55vw) - 0.5rem);
     z-index: $z-workspace + 1;
     display: block;
-    width: 0.5rem;
+    width: 1rem;
 
     // The range input is the accessible control; it stays focusable but invisible.
     &__input {
@@ -29,12 +29,14 @@
         content: "";
         position: absolute;
         inset-block: 0;
-        inset-inline: 0.1875rem;
-        background: transparent;
+        inset-inline: 0.4375rem;
+        width: 0.125rem;
+        background: var(--ui-border);
         @include transition(background);
       }
 
-      &:hover::after {
+      &:hover::after,
+      &:active::after {
         background: var(--ui-accent);
       }
     }

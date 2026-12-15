@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 
 export const WORKSPACE_MIN_REM = 25;
-export const WORKSPACE_MAX_REM = 35;
+export const WORKSPACE_MAX_REM = 45;
 const STORAGE_KEY = "resume-workspace-width";
 
 const clamp = (rem: number) => Math.min(WORKSPACE_MAX_REM, Math.max(WORKSPACE_MIN_REM, rem));

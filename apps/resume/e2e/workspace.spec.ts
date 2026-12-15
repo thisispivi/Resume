@@ -65,3 +65,20 @@ test("opens the editor section for the resume part that was clicked", async ({ p
   await page.locator("#resume-preview [data-section='section-basics']").first().click();
   await expect(page.getByRole("textbox", { name: "Full name" })).toBeFocused();
 });
+
+test("drags the editor wider and narrower with the pointer", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 800 });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Edit the example" }).click();
+  const workspace = page.locator(".workspace");
+  const before = (await workspace.boundingBox())?.width ?? 0;
+  const grip = await page.locator(".workspace-resizer__grip").boundingBox();
+  const x = (grip?.x ?? 0) + (grip?.width ?? 0) / 2;
+  await page.mouse.move(x, 400);
+  await page.mouse.down();
+  await page.mouse.move(x + 160, 400, { steps: 4 });
+  await page.mouse.up();
+  await expect
+    .poll(async () => (await workspace.boundingBox())?.width)
+    .toBeCloseTo(before + 160, -1);
+});

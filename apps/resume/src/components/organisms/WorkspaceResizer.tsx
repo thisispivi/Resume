@@ -1,3 +1,4 @@
+import { useRef } from "react";
 import type { ChangeEvent, PointerEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { WORKSPACE_MAX_REM, WORKSPACE_MIN_REM } from "@/context/useWorkspaceWidth";
@@ -14,11 +15,19 @@ interface WorkspaceResizerProps {
 function WorkspaceResizer({ onChange, width }: WorkspaceResizerProps) {
   const { t } = useTranslation();
 
+  const dragStartRef = useRef({ x: 0, width: 0 });
+
+  const handlePointerDown = (event: PointerEvent<HTMLDivElement>) => {
+    // Stops the drag from selecting text across the page.
+    event.preventDefault();
+    event.currentTarget.setPointerCapture(event.pointerId);
+    dragStartRef.current = { x: event.clientX, width };
+  };
+
   const handlePointerMove = (event: PointerEvent<HTMLDivElement>) => {
     if (!event.currentTarget.hasPointerCapture(event.pointerId)) return;
     const root = parseFloat(getComputedStyle(document.documentElement).fontSize);
-    const left = event.currentTarget.parentElement?.getBoundingClientRect().left ?? 0;
-    onChange((event.clientX - left) / root);
+    onChange(dragStartRef.current.width + (event.clientX - dragStartRef.current.x) / root);
   };
 
   return (
@@ -36,7 +45,7 @@ function WorkspaceResizer({ onChange, width }: WorkspaceResizerProps) {
       <div
         aria-hidden="true"
         className="workspace-resizer__grip"
-        onPointerDown={(event) => event.currentTarget.setPointerCapture(event.pointerId)}
+        onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
       />
     </div>

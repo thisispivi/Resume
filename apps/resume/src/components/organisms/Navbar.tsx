@@ -1,4 +1,4 @@
-import { Download, Settings } from "lucide-react";
+import { Download, ListChecks, Settings } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import Spinner from "@/components/atoms/Spinner";
 import Logo from "@/assets/icons/logo.svg?react";
@@ -6,11 +6,13 @@ import Logo from "@/assets/icons/logo.svg?react";
 interface NavbarProps {
   onDownloadPdf: () => void;
   onOpenSettings: () => void;
+  /** Set only after the progress guide was closed, to bring it back. */
+  onShowGuide: (() => void) | null;
   isDownloading: boolean;
 }
 
 /** Top bar with branding, the settings entry point, and the primary export action. */
-function Navbar({ isDownloading, onDownloadPdf, onOpenSettings }: NavbarProps) {
+function Navbar({ isDownloading, onDownloadPdf, onOpenSettings, onShowGuide }: NavbarProps) {
   const { t } = useTranslation();
   return (
     <header className="navbar">
@@ -22,6 +24,17 @@ function Navbar({ isDownloading, onDownloadPdf, onOpenSettings }: NavbarProps) {
       <div className="navbar__spacer" />
 
       <nav className="navbar__actions">
+        {onShowGuide ? (
+          <button
+            aria-label={t("guide.show")}
+            className="navbar__icon-btn"
+            onClick={onShowGuide}
+            title={t("guide.show")}
+            type="button"
+          >
+            <ListChecks aria-hidden="true" className="icon icon--lg" />
+          </button>
+        ) : null}
         <button
           aria-label={t("settings.title")}
           className="navbar__icon-btn"

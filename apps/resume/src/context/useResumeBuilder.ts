@@ -106,6 +106,7 @@ export function useResumeBuilder() {
       isDownloading,
       onDownloadPdf: () => void handleDownloadPdf(),
       onOpenSettings: () => setIsSettingsOpen(true),
+      onShowGuide: isGuideDismissed ? () => setIsGuideDismissed(false) : null,
     },
     settings: {
       appLocale: i18n.language,
