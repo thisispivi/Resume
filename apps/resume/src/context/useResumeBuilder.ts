@@ -50,6 +50,7 @@ export function useResumeBuilder() {
   );
 
   const [workspaceTab, setWorkspaceTab] = useState<WorkspaceTab>("content");
+  const [pendingBackup, setPendingBackup] = useState<File | null>(null);
   const [designSearch, setDesignSearch] = useState("");
   const [hasVisitedDesign, setHasVisitedDesign] = useState(false);
   const [hasDownloaded, setHasDownloaded] = useState(false);
@@ -172,7 +173,12 @@ export function useResumeBuilder() {
         setHasStorageError(!clearPersistedState());
         documents.handleReset();
       },
-      onUploadData: (file: File | null) => void documents.importJson(file),
+      pendingBackup,
+      onSelectBackup: setPendingBackup,
+      onConfirmBackup: () => {
+        if (pendingBackup) void documents.importJson(pendingBackup);
+        setPendingBackup(null);
+      },
       resumeLocale: documents.activeResumeLocale,
       uploadError: documents.uploadError,
     },

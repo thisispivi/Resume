@@ -215,11 +215,29 @@ test("manages languages, backups and a full reset from the Export tab", async ({
   const edited = Object.fromEntries(
     Object.entries(backup).map(([locale, data]) => [locale, { ...data, name: "Restored Name" }]),
   );
+  const transfer = await page.evaluateHandle(() => {
+    const data = new DataTransfer();
+    data.items.add(new File(["{}"], "dropped.json", { type: "application/json" }));
+    return data;
+  });
+  await panel.locator(".file-uploader__button").dispatchEvent("drop", { dataTransfer: transfer });
+  await expect(page.getByRole("dialog", { name: "Open backup" })).toContainText("dropped.json");
+  await page
+    .getByRole("dialog", { name: "Open backup" })
+    .getByRole("button", { name: "Cancel" })
+    .click();
+  await expect(page.locator("#resume-preview")).not.toContainText("Restored Name");
   await panel.locator('input[type="file"]').setInputFiles({
     name: "backup.json",
     mimeType: "application/json",
     buffer: Buffer.from(JSON.stringify(edited)),
   });
+  await expect(page.getByRole("dialog", { name: "Open backup" })).toBeVisible();
+  await expect(page.locator("#resume-preview")).not.toContainText("Restored Name");
+  await page
+    .getByRole("dialog", { name: "Open backup" })
+    .getByRole("button", { name: "Open backup" })
+    .click();
   await expect(page.locator("#resume-preview")).toContainText("Restored Name");
 
   await panel.locator("summary", { hasText: "Start over" }).click();
@@ -229,6 +247,42 @@ test("manages languages, backups and a full reset from the Export tab", async ({
     .getByRole("button", { name: "Reset everything" })
     .click();
   await expect(page.getByRole("dialog", { name: "Let's build your resume" })).toBeVisible();
+});
+
+test("backup actions fit at desktop width", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Edit the example" }).click();
+  await page.getByRole("tab", { name: "Export", exact: true }).click();
+  await page.locator("summary:visible").filter({ hasText: "Advanced" }).click();
+  for (const action of await page.locator(".export-panel__actions .btn").all()) {
+    expect(await action.evaluate((element) => element.scrollWidth <= element.clientWidth)).toBe(
+      true,
+    );
+  }
+});
+
+test("backup actions fit on mobile and the file input has visible keyboard focus", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Edit the example" }).click();
+  await page.locator(".mobile-nav").getByRole("button", { name: "Export" }).click();
+  await page.locator("summary:visible").filter({ hasText: "Advanced" }).click();
+  const actions = page.locator(".export-panel__actions");
+  for (const action of await actions.locator(".btn").all()) {
+    expect(await action.evaluate((element) => element.scrollWidth <= element.clientWidth)).toBe(
+      true,
+    );
+  }
+  const input = page.getByLabel("Open a backup file");
+  await input.focus();
+  await expect(input).toBeFocused();
+  const outline = await page
+    .locator(".file-uploader__button")
+    .evaluate((element) => getComputedStyle(element).outlineStyle);
+  expect(outline).not.toBe("none");
 });
 
 for (const setup of [
