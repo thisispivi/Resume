@@ -155,18 +155,13 @@
     }
 
     &--highlighted {
-      outline: 0.125rem solid var(--ui-accent-ink);
-      outline-offset: -0.125rem;
-    }
-
-    &--active {
-      color: var(--ui-accent-ink);
-      font-weight: $fw-medium;
       background: var(--ui-accent-subtle);
-
-      &:hover {
-        background: var(--ui-accent-subtle-hover);
-      }
     }
+  }
+
+  &__check {
+    flex-shrink: 0;
+    margin-inline-start: auto;
+    color: var(--ui-accent-ink);
   }
 }
