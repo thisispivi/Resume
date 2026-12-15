@@ -92,6 +92,8 @@
       opacity: 1;
       visibility: visible;
       transform: none;
+      // Visibility flips at once so focus can move into the card as it opens.
+      transition-property: opacity, transform;
       transition-duration: $duration-normal;
       transition-timing-function: $ease-out;
     }

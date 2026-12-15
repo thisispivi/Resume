@@ -38,6 +38,21 @@ test("places guide hints in their sections and remembers dismissal", async ({ pa
   await expect(ring).toBeVisible();
 });
 
+test("moves focus into the progress card and back to the ring", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Start blank" }).click();
+  const ring = page.getByRole("button", { name: /Your progress/ });
+  const minimize = page.getByRole("button", { name: "Minimize" });
+  await ring.press("Enter");
+  await expect(minimize).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(ring).toBeFocused();
+  await expect(ring).toHaveAttribute("aria-expanded", "false");
+  await ring.press("Enter");
+  await minimize.press("Enter");
+  await expect(ring).toBeFocused();
+});
+
 test("shows guide hints in Italian", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "Start blank" }).click();
