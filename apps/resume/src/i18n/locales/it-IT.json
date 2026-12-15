@@ -1,6 +1,8 @@
 {
   "appTitle": "Resume Builder",
   "templateLabel": "Modello",
+  "designSearchLabel": "Cerca design",
+  "designSearchEmpty": "Nessun design corrispondente",
   "paletteLabel": "Palette",
   "paletteGroupClassic": "Classiche",
   "paletteGroupBold": "Audaci",
