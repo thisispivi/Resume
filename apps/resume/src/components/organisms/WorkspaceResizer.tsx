@@ -45,6 +45,7 @@ function WorkspaceResizer({ onChange, width }: WorkspaceResizerProps) {
       <div
         aria-hidden="true"
         className="workspace-resizer__grip"
+        data-tooltip={t("tips.resize")}
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
       />

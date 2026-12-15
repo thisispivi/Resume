@@ -88,6 +88,8 @@ test("moves through tabs and operates font, resume language and contact type by 
 });
 
 test("has no serious or critical axe violations on the tabs and dialogs", async ({ page }) => {
+  // Many full-page scans; alone it takes about 13s, more when workers compete.
+  test.slow();
   await expectNoSeriousViolations(page);
   await page.getByRole("button", { name: "Edit the example" }).click();
 

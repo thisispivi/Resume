@@ -26,6 +26,7 @@ function MobileNav({ activeTab, isPreviewVisible, onSelectPreview, onSelectTab }
           <button
             aria-current={isActive}
             className={`mobile-nav__item${isActive ? " mobile-nav__item--active" : ""}`}
+            data-tooltip={t(tab.tipKey)}
             key={tab.id}
             onClick={() => onSelectTab(tab.id)}
             type="button"
@@ -40,6 +41,7 @@ function MobileNav({ activeTab, isPreviewVisible, onSelectPreview, onSelectTab }
       <button
         aria-current={isPreviewVisible}
         className={`mobile-nav__item${isPreviewVisible ? " mobile-nav__item--active" : ""}`}
+        data-tooltip={t("tips.preview")}
         onClick={onSelectPreview}
         type="button"
       >

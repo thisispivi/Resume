@@ -79,6 +79,7 @@ function ContentPanel({ data, onChange, showGuide }: ContentPanelProps) {
   }));
 
   const sectionLabel = (kind: "add" | "empty", id: ListSectionId) => t(`editor.${kind}.${id}`);
+  const sectionHelp = (id: ListSectionId) => t(`tips.sections.${id}`);
   const guideHints: Partial<Record<ListSectionId, string>> = {
     experience: t("guide.steps.experience.action"),
     education: t("guide.steps.education.action"),
@@ -90,36 +91,42 @@ function ContentPanel({ data, onChange, showGuide }: ContentPanelProps) {
       id: "section-basics",
       label: t("editor.basics"),
       icon: User,
+      help: t("tips.sections.basics"),
       isFilled: Boolean(data.name && data.jobTitle),
     },
     {
       id: "section-contact",
       label: t("sectionTitles.contact"),
       icon: Contact,
+      help: t("tips.sections.contact"),
       isFilled: data.contact.length > 0,
     },
     {
       id: "section-details",
       label: t("editor.details"),
       icon: IdCard,
+      help: t("tips.sections.details"),
       isFilled: Object.values(data.personalDetails ?? {}).some(Boolean),
     },
     ...LIST_SECTION_IDS.map((id) => ({
       id: `section-${id}`,
       label: t(LIST_SECTIONS[id].titleKey),
       icon: LIST_SECTIONS[id].icon,
+      help: t(`tips.sections.${id}`),
       isFilled: (data[id]?.length ?? 0) > 0,
     })),
     {
       id: "section-interests",
       label: t("sectionTitles.interests"),
       icon: Heart,
+      help: t("tips.sections.interests"),
       isFilled: (data.interests?.length ?? 0) > 0,
     },
     {
       id: "section-custom",
       label: t("editor.customSections"),
       icon: LayoutList,
+      help: t("tips.sections.custom"),
       isFilled: (data.customSections?.length ?? 0) > 0,
     },
   ];
@@ -179,6 +186,7 @@ function ContentPanel({ data, onChange, showGuide }: ContentPanelProps) {
     return (
       <CollapsibleSection
         badge={entries.length}
+        help={sectionHelp(id)}
         icon={section.icon}
         id={`section-${id}`}
         isCurrent={activeId === `section-${id}`}
@@ -220,6 +228,7 @@ function ContentPanel({ data, onChange, showGuide }: ContentPanelProps) {
     <div className="content-panel" ref={panelRef}>
       <SectionRail activeId={activeId} items={railItems} onSelect={selectSection} />
       <CollapsibleSection
+        help={t("tips.sections.basics")}
         icon={User}
         id="section-basics"
         isCurrent={activeId === "section-basics"}
@@ -262,10 +271,12 @@ function ContentPanel({ data, onChange, showGuide }: ContentPanelProps) {
             <div className="content-panel__photo">
               <Avatar name={data.name} photo={data.photo} />
               <div className="content-panel__photo-actions">
-                <Button onClick={() => photoInputRef.current?.click()} size="sm" variant="ghost">
-                  <ImageUp aria-hidden="true" className="icon icon--sm" />
-                  {t("editor.uploadPhoto")}
-                </Button>
+                <span data-tooltip={t("tips.upload")}>
+                  <Button onClick={() => photoInputRef.current?.click()} size="sm" variant="ghost">
+                    <ImageUp aria-hidden="true" className="icon icon--sm" />
+                    {t("editor.uploadPhoto")}
+                  </Button>
+                </span>
                 {data.photo ? (
                   <Button onClick={() => updateField("photo", "")} size="sm" variant="ghost">
                     <Trash2 aria-hidden="true" className="icon icon--sm" />
@@ -287,6 +298,7 @@ function ContentPanel({ data, onChange, showGuide }: ContentPanelProps) {
 
       <CollapsibleSection
         badge={data.contact.length}
+        help={t("tips.sections.contact")}
         icon={Contact}
         id="section-contact"
         isCurrent={activeId === "section-contact"}
@@ -337,6 +349,7 @@ function ContentPanel({ data, onChange, showGuide }: ContentPanelProps) {
       </CollapsibleSection>
 
       <CollapsibleSection
+        help={t("tips.sections.details")}
         icon={IdCard}
         id="section-details"
         isCurrent={activeId === "section-details"}
@@ -354,6 +367,7 @@ function ContentPanel({ data, onChange, showGuide }: ContentPanelProps) {
 
       <CollapsibleSection
         badge={data.interests?.length ?? 0}
+        help={t("tips.sections.interests")}
         icon={Heart}
         id="section-interests"
         isCurrent={activeId === "section-interests"}
@@ -375,6 +389,7 @@ function ContentPanel({ data, onChange, showGuide }: ContentPanelProps) {
 
       <CollapsibleSection
         badge={data.customSections?.length ?? 0}
+        help={t("tips.sections.custom")}
         icon={LayoutList}
         id="section-custom"
         isCurrent={activeId === "section-custom"}

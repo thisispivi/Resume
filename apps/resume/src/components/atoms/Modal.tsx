@@ -68,8 +68,8 @@ function Modal({ children, initialFocusRef, isOpen, isWide = false, onClose, tit
         <button
           aria-label={t("closeDialogLabel")}
           className="modal__close"
+          data-tooltip={t("closeDialogLabel")}
           onClick={onClose}
-          title={t("closeDialogLabel")}
           type="button"
         >
           <X aria-hidden="true" className="icon icon--lg" />

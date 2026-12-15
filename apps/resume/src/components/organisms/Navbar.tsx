@@ -28,8 +28,8 @@ function Navbar({ isDownloading, onDownloadPdf, onOpenSettings, onShowGuide }: N
           <button
             aria-label={t("guide.show")}
             className="navbar__icon-btn"
+            data-tooltip={t("tips.showGuide")}
             onClick={onShowGuide}
-            title={t("guide.show")}
             type="button"
           >
             <ListChecks aria-hidden="true" className="icon icon--lg" />
@@ -38,18 +38,19 @@ function Navbar({ isDownloading, onDownloadPdf, onOpenSettings, onShowGuide }: N
         <button
           aria-label={t("settings.title")}
           className="navbar__icon-btn"
+          data-tooltip={t("tips.settings")}
           onClick={onOpenSettings}
-          title={t("settings.title")}
           type="button"
         >
           <Settings aria-hidden="true" className="icon icon--lg" />
         </button>
 
         <button
+          aria-label={t("downloadLabel")}
           className="navbar__download"
+          data-tooltip={t("tips.download")}
           disabled={isDownloading}
           onClick={onDownloadPdf}
-          title={t("downloadPdfHint")}
           type="button"
         >
           {isDownloading ? (

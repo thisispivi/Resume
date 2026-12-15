@@ -75,7 +75,12 @@ function ExportPanel({
           </Button>
         </div>
       ) : null}
-      <CollapsibleSection icon={Languages} isOpenByDefault title={t("resumeLanguageLabel")}>
+      <CollapsibleSection
+        help={t("tips.export.language")}
+        icon={Languages}
+        isOpenByDefault
+        title={t("resumeLanguageLabel")}
+      >
         <p className="panel-hint">{t("localesHint")}</p>
         <LocalePicker
           label={t("resumeLanguageLabel")}
@@ -112,7 +117,7 @@ function ExportPanel({
         ) : null}
       </CollapsibleSection>
 
-      <CollapsibleSection icon={FileJson} title={t("dataLabel")}>
+      <CollapsibleSection help={t("tips.export.backup")} icon={FileJson} title={t("dataLabel")}>
         <div className="export-panel__actions">
           <FileUploader
             hint={t("backupOpenHint")}
@@ -155,7 +160,11 @@ function ExportPanel({
         </div>
       </CollapsibleSection>
 
-      <CollapsibleSection icon={TriangleAlert} title={t("dangerZoneLabel")}>
+      <CollapsibleSection
+        help={t("tips.export.reset")}
+        icon={TriangleAlert}
+        title={t("dangerZoneLabel")}
+      >
         <p className="panel-hint">{t("resetHint")}</p>
         <Button onClick={() => setConfirmation({ action: "reset", isOpen: true })} variant="ghost">
           <RotateCcw aria-hidden="true" className="icon icon--sm" />

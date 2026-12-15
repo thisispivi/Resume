@@ -74,6 +74,12 @@
     @include truncate;
   }
 
+  &__info {
+    flex-shrink: 0;
+    color: var(--ui-ink-muted);
+    opacity: 0.7;
+  }
+
   &__badge {
     flex-shrink: 0;
     min-width: 1.25rem;

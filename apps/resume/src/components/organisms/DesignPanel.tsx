@@ -80,7 +80,12 @@ function DesignPanel({
         } as CSSProperties
       }
     >
-      <CollapsibleSection icon={LayoutTemplate} isOpenByDefault title={t("templateLabel")}>
+      <CollapsibleSection
+        help={t("tips.design.template")}
+        icon={LayoutTemplate}
+        isOpenByDefault
+        title={t("templateLabel")}
+      >
         {showGuide ? <p className="panel-hint">{t("guide.steps.style.action")}</p> : null}
         <TextInput
           label={t("templateSearchLabel")}
@@ -95,7 +100,12 @@ function DesignPanel({
         />
       </CollapsibleSection>
 
-      <CollapsibleSection icon={Palette} isOpenByDefault title={t("paletteLabel")}>
+      <CollapsibleSection
+        help={t("tips.design.palette")}
+        icon={Palette}
+        isOpenByDefault
+        title={t("paletteLabel")}
+      >
         <ColorPalettePicker
           label={t("paletteLabel")}
           onSelect={onPaletteChange}
@@ -105,7 +115,11 @@ function DesignPanel({
         />
       </CollapsibleSection>
 
-      <CollapsibleSection icon={Pipette} title={t("customColorsLabel")}>
+      <CollapsibleSection
+        help={t("tips.design.customColors")}
+        icon={Pipette}
+        title={t("customColorsLabel")}
+      >
         <ThemeCustomizer
           // A fresh name field for each palette.
           activePalette={activeCustomPalette}
@@ -119,16 +133,28 @@ function DesignPanel({
         />
       </CollapsibleSection>
 
-      <CollapsibleSection icon={Type} isOpenByDefault title={t("fontLabel")}>
+      <CollapsibleSection
+        help={t("tips.design.font")}
+        icon={Type}
+        isOpenByDefault
+        title={t("fontLabel")}
+      >
         <FontPicker onChange={onFontChange} value={fontOverride} />
       </CollapsibleSection>
 
-      <CollapsibleSection icon={SlidersHorizontal} isOpenByDefault title={t("pageOptionsLabel")}>
-        <Toggle
-          isChecked={isResumeDark}
-          label={t("resumeDarkModeLabel")}
-          onChange={onToggleResumeDark}
-        />
+      <CollapsibleSection
+        help={t("tips.design.page")}
+        icon={SlidersHorizontal}
+        isOpenByDefault
+        title={t("pageOptionsLabel")}
+      >
+        <div data-tooltip={t("tips.darkResume")}>
+          <Toggle
+            isChecked={isResumeDark}
+            label={t("resumeDarkModeLabel")}
+            onChange={onToggleResumeDark}
+          />
+        </div>
       </CollapsibleSection>
     </div>
   );

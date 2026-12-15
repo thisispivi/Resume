@@ -184,9 +184,9 @@ function EntryList<T extends object>({
             <button
               aria-label={t("editor.moveUp")}
               className="entry-list__action"
+              data-tooltip={t("tips.moveUp")}
               disabled={index === 0}
               onClick={() => handleMove(index, -1)}
-              title={t("editor.moveUp")}
               type="button"
             >
               <ArrowUp aria-hidden="true" className="icon icon--sm" />
@@ -194,9 +194,9 @@ function EntryList<T extends object>({
             <button
               aria-label={t("editor.moveDown")}
               className="entry-list__action"
+              data-tooltip={t("tips.moveDown")}
               disabled={index === entries.length - 1}
               onClick={() => handleMove(index, 1)}
-              title={t("editor.moveDown")}
               type="button"
             >
               <ArrowDown aria-hidden="true" className="icon icon--sm" />
@@ -204,8 +204,8 @@ function EntryList<T extends object>({
             <button
               aria-label={t("editor.remove")}
               className="entry-list__action entry-list__action--danger"
+              data-tooltip={t("tips.remove")}
               onClick={() => handleRemove(index)}
-              title={t("editor.remove")}
               type="button"
             >
               <Trash2 aria-hidden="true" className="icon icon--sm" />

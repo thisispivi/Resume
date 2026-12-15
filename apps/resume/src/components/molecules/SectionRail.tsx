@@ -6,6 +6,7 @@ export interface RailItem {
   label: string;
   icon: LucideIcon;
   isFilled: boolean;
+  help: string;
 }
 
 interface SectionRailProps {
@@ -27,6 +28,7 @@ function SectionRail({ activeId, items, onSelect }: SectionRailProps) {
         <button
           aria-current={item.id === activeId ? "location" : undefined}
           className={`section-rail__chip${item.id === activeId ? " section-rail__chip--active" : ""}`}
+          data-tooltip={item.help}
           key={item.id}
           onClick={() => onSelect(item.id)}
           type="button"

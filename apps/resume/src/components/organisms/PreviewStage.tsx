@@ -88,9 +88,9 @@ function PreviewStage({
           <button
             aria-label={t("preview.zoomOut")}
             className="preview-stage__zoom-btn"
+            data-tooltip={t("tips.zoomOut")}
             disabled={zoomIndex === 0}
             onClick={() => setZoomIndex((index) => Math.max(0, index - 1))}
-            title={t("preview.zoomOut")}
             type="button"
           >
             <Minus aria-hidden="true" className="icon icon--sm" />
@@ -99,15 +99,17 @@ function PreviewStage({
           <button
             aria-label={t("preview.zoomIn")}
             className="preview-stage__zoom-btn"
+            data-tooltip={t("tips.zoomIn")}
             disabled={zoomIndex === ZOOM_STEPS.length - 1}
             onClick={() => setZoomIndex((index) => Math.min(ZOOM_STEPS.length - 1, index + 1))}
-            title={t("preview.zoomIn")}
             type="button"
           >
             <Plus aria-hidden="true" className="icon icon--sm" />
           </button>
         </div>
-        <span className="preview-stage__pages">{t("preview.pageCount", { count: pageCount })}</span>
+        <span className="preview-stage__pages" data-tooltip={t("tips.pages")}>
+          {t("preview.pageCount", { count: pageCount })}
+        </span>
       </div>
 
       {/* Wraps the scroll box, not the page, so the snapshot stays clipped to the stage. */}

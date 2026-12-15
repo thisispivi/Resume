@@ -83,9 +83,9 @@ function TemplateGallery({ onChange, templates, value }: TemplateGalleryProps) {
           <button
             aria-pressed={isActive}
             className={`template-gallery__card${isActive ? " template-gallery__card--active" : ""}`}
+            data-tooltip={t(`templateDescriptions.${template.id}`)}
             key={template.id}
             onClick={() => onChange(template.id)}
-            title={t(`templateDescriptions.${template.id}`)}
             type="button"
           >
             <TemplateThumb layout={template.layout} />
@@ -112,6 +112,7 @@ function TemplateGallery({ onChange, templates, value }: TemplateGalleryProps) {
             <button
               aria-pressed={filter === option}
               className={`template-gallery__filter${filter === option ? " template-gallery__filter--active" : ""}`}
+              data-tooltip={t(`tips.filters.${option}`)}
               key={option}
               onClick={() => setFilter(option)}
               type="button"

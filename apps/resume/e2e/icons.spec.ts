@@ -21,7 +21,9 @@ test("gives every tab and section an icon and names every icon-only button", asy
   const unnamed = await page.locator("button:visible").evaluateAll((buttons) =>
     buttons
       .filter((button) => !button.textContent.trim())
-      .filter((button) => !button.getAttribute("aria-label") || !button.getAttribute("title"))
+      .filter(
+        (button) => !button.getAttribute("aria-label") || !button.getAttribute("data-tooltip"),
+      )
       .map((button) => button.outerHTML.slice(0, 120)),
   );
   expect(unnamed).toEqual([]);
