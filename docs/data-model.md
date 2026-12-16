@@ -7,4 +7,8 @@ A JSON resume is a `ResumeDataMap` keyed by locale. [The validator](../apps/resu
 3. Render the field in its [shared resume section](../apps/resume/src/components/resume). Update the preview's empty-section handling if needed.
 4. Update `buildResumeTemplate` in [resume.ts](../apps/resume/src/utils/resume.ts) with an example. [The data shape test](../apps/resume/src/utils/dataShape.test.ts) fails until the validator keeps the example and the blank file shows every editor field. Check the [validator tests](../apps/resume/src/utils/validateResumeData.test.ts) and [template tests](../apps/resume/e2e/templates.spec.ts) for import compatibility and rendering.
 
+Month fields are stored as `YYYY-MM` and the birth date as `YYYY-MM-DD`; both use
+the date picker and are printed in the resume's language. Any other text is kept,
+edited as plain text and printed as written, so imported documents lose nothing.
+
 The storage adapter keeps the `resume-builder-state-v3` key and its legacy serialized names for the active resume locale and dark-resume preference. Preserve these names when editing the state shape. [Storage adapter](../apps/resume/src/context/resumeBuilderStorage.ts)
