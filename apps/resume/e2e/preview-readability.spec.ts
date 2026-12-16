@@ -119,3 +119,9 @@ test("keeps dark-mode tab and selection indicators visible across all palettes",
     }
   }
 });
+
+test("outlines the page so its edges show on every template", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Edit the example" }).click();
+  await expect(page.locator(".preview-stage__sizer")).not.toHaveCSS("box-shadow", "none");
+});
