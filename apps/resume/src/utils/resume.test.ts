@@ -52,6 +52,11 @@ describe("resume helpers", () => {
     ["//example.com/work", "https://example.com/work"],
     ["http://example.com/work", "http://example.com/work"],
     ["mailto:resume@example.com", "mailto:resume@example.com"],
+    ["tel:+15550000000", "tel:+15550000000"],
+    ["file:///C:/notes.txt", undefined],
+    ["data:text/plain,hello", undefined],
+    ["javascript:void(0)", undefined],
+    ["ms-msdt:/id", undefined],
   ])("normalizes %s to %s", (input, expected) => {
     expect(normalizeUrl(input)).toBe(expected);
   });
