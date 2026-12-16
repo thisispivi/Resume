@@ -102,6 +102,29 @@ test("keeps one main landmark and every control inside a landmark", async ({ pag
   expect(violations).toEqual([]);
 });
 
+test("keeps a main landmark and a heading on phones, in the editor and the preview", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await page.getByRole("button", { name: "Start blank" }).click();
+  const scan = async () =>
+    (
+      await new AxeBuilder({ page })
+        .withRules([
+          "landmark-one-main",
+          "page-has-heading-one",
+          "landmark-unique",
+          "empty-heading",
+          "region",
+        ])
+        .analyze()
+    ).violations;
+  expect(await scan()).toEqual([]);
+  await page.getByRole("button", { name: "Preview" }).click();
+  await expect(page.getByRole("region", { name: "Preview" })).toBeVisible();
+  expect(await scan()).toEqual([]);
+});
+
 test("has no serious or critical axe violations on the tabs and dialogs", async ({ page }) => {
   // Many full-page scans; alone it takes about 13s, more when workers compete.
   test.slow();
