@@ -4,4 +4,3 @@ cd "$(dirname "$0")/../apps/resume"
 
 pnpm exec tsc -b
 pnpm exec lint-staged --max-arg-length 7000
-pnpm run lint
