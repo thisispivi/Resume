@@ -3,6 +3,15 @@ import { expect, test } from "@playwright/test";
 import type { Page } from "@playwright/test";
 
 async function contrastViolations(page: Page) {
+  // Text read mid-fade has lower contrast than the text the user ends up with.
+  await page.evaluate(() =>
+    Promise.all(
+      document
+        .getAnimations()
+        .filter((animation) => animation.effect?.getTiming().iterations !== Infinity)
+        .map((animation) => animation.finished.catch(() => undefined)),
+    ),
+  );
   const { violations } = await new AxeBuilder({ page })
     .withRules(["color-contrast"])
     // The resume page follows the user's palette, not the builder theme.
