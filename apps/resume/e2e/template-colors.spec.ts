@@ -56,7 +56,11 @@ test("shows only colors that affect the chosen template and keeps hidden values"
   await page.getByRole("button", { name: "Edit the example" }).click();
   await page.getByRole("tab", { name: "Design" }).click();
   await page.locator("summary", { hasText: "Custom colors" }).click();
-  await page.locator("#color-primary").fill("#aabbcc");
+  // Under load Chromium can insert nothing into this 7-character field when filling it.
+  await expect(async () => {
+    await page.locator("#color-primary").fill("#aabbcc");
+    await expect(page.locator("#color-primary")).toHaveValue("#aabbcc", { timeout: 1000 });
+  }).toPass();
   await page.getByRole("button", { name: "Minimal", exact: true }).click();
   await expect(page.locator(".color-input__field")).toHaveCount(1);
   await expect(page.locator("#color-surface")).toBeVisible();

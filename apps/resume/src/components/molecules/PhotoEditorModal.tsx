@@ -22,6 +22,8 @@ function PhotoEditorModal({ image, isOpen, onCancel, onSave }: PhotoEditorModalP
   const { t } = useTranslation();
   const [scale, setScale] = useState(1.2);
   const editorRef = useRef<AvatarEditorRef>(null);
+  // Saving needs the decoded image; before that the editor has nothing to crop.
+  const [isReady, setIsReady] = useState(false);
 
   const handleSave = () => {
     const dataUrl = editorRef.current?.getImageScaledToCanvas().toDataURL("image/png");
@@ -37,6 +39,7 @@ function PhotoEditorModal({ image, isOpen, onCancel, onSave }: PhotoEditorModalP
           color={[0, 0, 0, 0.5]}
           height={EDITOR_SIZE}
           image={image}
+          onLoadSuccess={() => setIsReady(true)}
           ref={editorRef}
           scale={scale}
           width={EDITOR_SIZE}
@@ -59,7 +62,7 @@ function PhotoEditorModal({ image, isOpen, onCancel, onSave }: PhotoEditorModalP
             <X aria-hidden="true" className="icon icon--sm" />
             {t("editor.cancel")}
           </Button>
-          <Button onClick={handleSave}>
+          <Button disabled={!isReady} onClick={handleSave}>
             <Check aria-hidden="true" className="icon icon--sm" />
             {t("editor.save")}
           </Button>
