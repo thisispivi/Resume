@@ -2,7 +2,6 @@ import { useId, useState } from "react";
 import {
   Briefcase,
   Columns2,
-  Image,
   LayoutGrid,
   RectangleVertical,
   ScanText,
@@ -20,14 +19,13 @@ interface TemplateGalleryProps {
 
 type Filter = "all" | TemplateTag | "one-column" | "two-column";
 
-const FILTERS: Filter[] = ["all", "ats", "one-column", "two-column", "photo", "creative", "formal"];
+const FILTERS: Filter[] = ["all", "ats", "one-column", "two-column", "creative", "formal"];
 
 const FILTER_ICONS: Record<Filter, LucideIcon> = {
   all: LayoutGrid,
   ats: ScanText,
   "one-column": RectangleVertical,
   "two-column": Columns2,
-  photo: Image,
   creative: Sparkles,
   formal: Briefcase,
 };

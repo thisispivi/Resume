@@ -261,7 +261,7 @@ export type TemplateLayout =
   "single" | "gutter" | "sidebar-left" | "sidebar-right" | "banner" | "columns";
 
 /** Gallery filters; the column count is derived from the layout. */
-export type TemplateTag = "ats" | "photo" | "creative" | "formal";
+export type TemplateTag = "ats" | "creative" | "formal";
 
 /** A resume template: its structure, typography, and suggested palettes. */
 export interface TemplateOption {

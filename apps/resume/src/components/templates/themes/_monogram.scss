@@ -1,10 +1,13 @@
-// Ringed badge with photo or initials above a centred serif name.
+// Ringed photo above a centred serif name, closed off by a double rule.
 
 .tpl--monogram {
   .tpl__header {
     align-items: center;
     padding-top: 50px;
     padding-bottom: 26px;
+    margin: 0 var(--tpl-pad) 26px;
+    padding-inline: 0;
+    border-bottom: 4px double var(--color-primary);
     text-align: center;
   }
 
@@ -19,13 +22,6 @@
     border: 6px double var(--color-primary);
     background: var(--color-surface);
     background-clip: padding-box;
-  }
-
-  .avatar__initials {
-    font-family: var(--font-heading);
-    font-size: 28px;
-    color: var(--color-primary);
-    text-shadow: none;
   }
 
   .tpl__name {

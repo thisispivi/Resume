@@ -55,13 +55,14 @@ you can edit, or a blank resume.
   side by side only when there is space.
 - Month pickers formatted for each language, and an "I am still here" switch.
 - A bullet list of results for each role, project, or qualification.
-- Photo upload with cropping and positioning. The photo is stored inside the
+- Photo upload with cropping and positioning. Every template shows an uploaded
+  photo and none shows a placeholder without one. The photo is stored inside the
   resume, so the PDF export never depends on another server.
 
 ### Design
 
 - 31 templates on six page structures, filterable by ATS-friendly, one or two
-  columns, photo, creative, and formal. Each one has its own fonts and suggested
+  columns, creative, and formal. Each one has its own fonts and suggested
   palettes.
 - 14 experimental Bold templates, such as Neo-brutalist, Bauhaus, Blueprint, and
   Risograph, for printed or portfolio use. They are not ATS-friendly.

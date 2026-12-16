@@ -368,7 +368,6 @@
     "ats": "Adatti agli ATS",
     "one-column": "Una colonna",
     "two-column": "Due colonne",
-    "photo": "Con foto",
     "creative": "Creativi",
     "formal": "Formali",
     "empty": "Nessun modello corrisponde a questo filtro."
@@ -445,7 +444,7 @@
         "example": "es. Cuoca con otto anni in cucine affollate, cerco un ruolo da capo cuoca."
       },
       "photo": {
-        "hint": "Facoltativa. In molti paesi non si mette: controlla cosa è normale dove ti candidi."
+        "hint": "Facoltativa. Se la carichi compare in ogni modello; senza, nessuno mostra un'immagine. In molti Paesi non si usa: controlla cosa è consueto dove ti candidi."
       }
     },
     "contact": {
@@ -854,7 +853,6 @@
       "ats": "I sistemi ATS leggono i curriculum in automatico. Questi modelli sono i più facili da leggere.",
       "one-column": "Tutto si legge dall'alto in basso.",
       "two-column": "Una colonna laterale fa stare di più in una pagina.",
-      "photo": "Modelli con spazio per la foto.",
       "creative": "Stili più audaci per ruoli creativi.",
       "formal": "Stili sobri per settori tradizionali."
     },

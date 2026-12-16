@@ -157,7 +157,7 @@ test("filters templates, picks a font and switches the resume to dark", async ({
   await page.getByRole("tab", { name: "Design" }).click();
   const filters = page.getByRole("group", { name: "Filter templates" });
   const cards = page.locator(".template-gallery__card");
-  for (const name of ["ATS-friendly", "One column", "Two columns", "Photo", "Creative", "Formal"]) {
+  for (const name of ["ATS-friendly", "One column", "Two columns", "Creative", "Formal"]) {
     await filters.getByRole("button", { name }).click();
     await expect(filters.getByRole("button", { name })).toHaveAttribute("aria-pressed", "true");
     expect(await cards.count(), name).toBeGreaterThan(0);

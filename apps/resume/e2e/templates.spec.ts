@@ -187,12 +187,6 @@ test("filters the gallery by tag and keeps Bold styles in their own group", asyn
   await expect(cards).toHaveCount(8);
   await expect(bold).toHaveCount(0);
 
-  await filters.getByRole("button", { name: "Photo" }).click();
-  for (const card of await cards.all()) {
-    await card.click();
-    await expect(page.locator("#resume-preview .tpl__avatar")).toBeVisible();
-  }
-
   await filters.getByRole("button", { name: "All" }).click();
   await expect(cards).toHaveCount(45);
 });
@@ -375,4 +369,37 @@ test("imports the hospitality example and edits its licence and work details", a
   await page.locator("summary:visible").filter({ hasText: "Front-of-house Supervisor" }).click();
   await page.getByRole("textbox", { name: "Industry", exact: true }).fill("Food service");
   await expect(preview).toContainText("Food service");
+});
+
+test("shows a photo only when one is uploaded, on every template", async ({ page }) => {
+  test.setTimeout(180_000);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Edit the example" }).click();
+  const avatar = page.locator("#resume-preview .tpl__avatar");
+  const cards = page.locator(".template-gallery__card");
+  const pick = async (index: number) => {
+    await page.getByRole("tab", { name: "Design" }).click();
+    await cards.nth(index).click();
+    await expect(cards.nth(index)).toHaveAttribute("aria-pressed", "true");
+  };
+  await page.getByRole("tab", { name: "Design" }).click();
+  const count = await cards.count();
+  for (let index = 0; index < count; index++) {
+    await pick(index);
+    await expect(avatar).toHaveCount(0);
+  }
+  await page.getByRole("tab", { name: "Content" }).click();
+  await page.locator('input[accept="image/*"]').setInputFiles({
+    name: "photo.svg",
+    mimeType: "image/svg+xml",
+    buffer: Buffer.from(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"><rect width="64" height="64" fill="#357"/></svg>',
+    ),
+  });
+  await page.getByRole("dialog").getByRole("button", { name: "Save" }).click();
+  for (let index = 0; index < count; index++) {
+    await pick(index);
+    await expect(avatar.locator("img")).toBeVisible();
+  }
 });
