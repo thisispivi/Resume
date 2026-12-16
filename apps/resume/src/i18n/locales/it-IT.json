@@ -865,5 +865,13 @@
       "surface": "Colore di riquadri e pannelli sulla pagina.",
       "text": "Colore del testo."
     }
+  },
+  "datePicker": {
+    "monthPlaceholder": "MM/AAAA",
+    "dayPlaceholder": "GG/MM/AAAA",
+    "open": "Apri il calendario per {{field}}",
+    "clear": "Cancella {{field}}",
+    "previous": "Precedente",
+    "next": "Successivo"
   }
 }

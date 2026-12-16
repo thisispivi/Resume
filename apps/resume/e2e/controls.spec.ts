@@ -361,3 +361,35 @@ test("renders and exports every template and every palette at least once", async
     await printPdf(page);
   }
 });
+
+test("picks dates by month and year grids and keeps free text editable", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Edit the example" }).click();
+  await page.locator("#section-experience summary").first().click();
+  const experience = page.locator("#section-experience");
+  await experience.locator(".entry-list__summary").first().click();
+  const start = experience.getByRole("textbox", { name: "Start" }).first();
+  await expect(start).toHaveValue("03/2021");
+
+  await experience.getByRole("button", { name: "Open the calendar for Start" }).first().click();
+  const calendar = page.locator(".date-field__content:visible");
+  await calendar.getByRole("button", { name: /^2021$/ }).click();
+  await calendar.getByRole("button", { name: "Previous" }).click();
+  await calendar.getByText("2019", { exact: true }).click();
+  await calendar.getByText("Sep", { exact: true }).click();
+  await expect(start).toHaveValue("09/2019");
+  await expect(page.locator("#resume-preview")).toContainText("Sep 2019");
+
+  await start.fill("04/2018");
+  await start.press("Enter");
+  await expect(page.locator("#resume-preview")).toContainText("Apr 2018");
+
+  await page.locator("#section-details summary").first().click();
+  const details = page.locator("#section-details");
+  await expect(details.getByRole("textbox", { name: "Birth date" })).toHaveValue("04/12/1995");
+  await details.getByRole("button", { name: "Open the calendar for Birth date" }).click();
+  await calendar.getByRole("button", { name: "April", exact: true }).click();
+  await calendar.getByText("Jun", { exact: true }).click();
+  await calendar.locator(".date-field__cell:not([data-outside-range])", { hasText: /^7$/ }).click();
+  await expect(page.locator("#resume-preview")).toContainText("June 7, 1995");
+});

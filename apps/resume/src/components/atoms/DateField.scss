@@ -1,0 +1,158 @@
+@use "../../styles/base/variables" as *;
+@use "../../styles/base/mixins" as *;
+
+.date-field {
+  @include flex-col($space-1);
+
+  &__control {
+    display: flex;
+    gap: $space-1;
+    align-items: center;
+  }
+
+  &__input {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__button {
+    @include flex-center;
+    flex-shrink: 0;
+    width: 2.25rem;
+    height: 2.25rem;
+    border: 0.0625rem solid var(--ui-border-subtle);
+    border-radius: $radius-sm;
+    background: var(--ui-surface);
+    color: var(--ui-ink-muted);
+    cursor: pointer;
+    @include transition(background, color);
+
+    @media (pointer: coarse) {
+      width: 2.75rem;
+      height: 2.75rem;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        background: var(--ui-surface-hover);
+        color: var(--ui-ink);
+      }
+    }
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+  }
+
+  &__content {
+    z-index: $z-navbar + 1;
+    width: min(18rem, calc(100vw - 1rem));
+    padding: $space-3;
+    border: 0.0625rem solid var(--ui-border);
+    border-radius: $radius-md;
+    background: var(--ui-surface);
+    box-shadow: var(--ui-shadow-lg);
+    color: var(--ui-ink);
+
+    &[data-state="open"] {
+      animation: panel-enter $duration-fast $ease-out backwards;
+    }
+  }
+
+  &__header {
+    display: flex;
+    gap: $space-2;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: $space-2;
+  }
+
+  &__titles {
+    display: flex;
+    gap: $space-1;
+  }
+
+  &__title,
+  &__range {
+    min-height: 2.25rem;
+    padding: 0 $space-2;
+    border: 0;
+    border-radius: $radius-sm;
+    background: transparent;
+    color: var(--ui-ink);
+    font-family: inherit;
+    font-size: $fs-base;
+    font-weight: $fw-semibold;
+    line-height: 2.25rem;
+    text-transform: capitalize;
+  }
+
+  &__title {
+    cursor: pointer;
+
+    @media (hover: hover) {
+      &:hover {
+        background: var(--ui-surface-hover);
+      }
+    }
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+  }
+
+  &__table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+
+    th {
+      padding: $space-1 0;
+      color: var(--ui-ink-muted);
+      font-size: $fs-xs;
+      font-weight: $fw-medium;
+    }
+  }
+
+  &__cell {
+    @include flex-center;
+    min-height: 2.25rem;
+    border-radius: $radius-sm;
+    font-size: $fs-sm;
+    text-transform: capitalize;
+    cursor: pointer;
+    @include transition(background, color);
+
+    @media (hover: hover) {
+      &:hover {
+        background: var(--ui-surface-hover);
+      }
+    }
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+
+    &[data-today] {
+      color: var(--ui-accent-ink);
+      font-weight: $fw-semibold;
+    }
+
+    &[data-outside-range] {
+      color: var(--ui-ink-muted);
+      opacity: 0.6;
+    }
+
+    &[data-selected] {
+      background: var(--ui-accent);
+      color: var(--ui-on-accent);
+      opacity: 1;
+    }
+  }
+}
+
+@media print {
+  .date-field__positioner {
+    display: none;
+  }
+}

@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { PERSONAL_DETAIL_FIELDS } from "@/data/resumeSections";
 import type { PersonalDetails } from "@/types";
+import { formatDayValue } from "@/utils/dates";
 
 interface PersonalDetailsListProps {
   details?: PersonalDetails;
@@ -14,7 +15,8 @@ function PersonalDetailsList({ details, resumeLocale }: PersonalDetailsListProps
   const entries = PERSONAL_DETAIL_FIELDS.map(({ key, labelKey }) => ({
     key,
     label: t(labelKey),
-    value: details?.[key],
+    value:
+      key === "birthDate" ? formatDayValue(details?.[key] ?? "", resumeLocale) : details?.[key],
   })).filter((entry) => entry.value?.trim());
 
   if (entries.length === 0) return null;

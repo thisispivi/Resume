@@ -1,6 +1,6 @@
 {
   "name": "resume",
-  "version": "1.32.0",
+  "version": "1.33.0",
   "private": true,
   "type": "module",
   "homepage": "https://resume.pivi.dev",
@@ -36,6 +36,7 @@
     ]
   },
   "dependencies": {
+    "@ark-ui/react": "^5.40.3",
     "@fontsource-variable/archivo": "^5.3.1",
     "@fontsource-variable/cormorant-garamond": "^5.3.1",
     "@fontsource-variable/crimson-pro": "^5.3.1",

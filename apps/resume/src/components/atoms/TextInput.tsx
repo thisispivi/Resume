@@ -5,7 +5,7 @@ interface TextInputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "ty
   label: string;
   /** Short help shown under the label and read with the field. */
   hint?: string;
-  type?: "text" | "url";
+  type?: "text" | "url" | "email" | "tel";
 }
 
 /** Labeled text input field styled consistently with the app theme. */

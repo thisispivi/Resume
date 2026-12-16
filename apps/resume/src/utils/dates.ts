@@ -1,4 +1,5 @@
 import type { DateRange } from "@/types";
+import { isStoredDate } from "@/utils/dateInput";
 
 /** Matches the `YYYY-MM` shape produced by `<input type="month">`. */
 const MONTH_PATTERN = /^(\d{4})-(0[1-9]|1[0-2])$/;
@@ -54,6 +55,15 @@ export function formatDateValue(value: string | undefined, locale: string): stri
   const [, year, month] = monthMatch;
   const date = new Date(Number(year), Number(month) - 1, 1);
   return getMonthFormatter(locale).format(date);
+}
+
+/** A full `YYYY-MM-DD` date written out; any other string is returned as it is. */
+export function formatDayValue(value: string, locale: string): string {
+  if (!isStoredDate(value, "day")) return value;
+  const [year, month, day] = value.split("-").map(Number);
+  return new Intl.DateTimeFormat(locale, { dateStyle: "long" }).format(
+    new Date(year, month - 1, day),
+  );
 }
 
 /**

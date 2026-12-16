@@ -33,6 +33,17 @@ interface ContentPanelProps {
   onChange: (data: ResumeData) => void;
 }
 
+/** The keyboard and autofill that suit a kind of contact. */
+const contactInput = (type: ContactLink["type"]) => {
+  if (type === "email") return { type: "email" as const, autoComplete: "email" };
+  if (type === "phone" || type === "whatsapp") {
+    return { type: "tel" as const, autoComplete: "tel" };
+  }
+  // Addresses are often written without a protocol, which a url input would reject.
+  if (type === "location" || type === "custom") return { type: "text" as const };
+  return { type: "text" as const, inputMode: "url" as const };
+};
+
 const EMPTY_CONTACT: ContactLink = { type: "email", value: "" };
 const EMPTY_CUSTOM_SECTION: CustomSection = { title: "", entries: [] };
 
@@ -298,6 +309,7 @@ function ContentPanel({ data, onChange, showGuide }: ContentPanelProps) {
                   label={t("editor.contactValue")}
                   onChange={(event) => onFieldChange("value", event.target.value)}
                   placeholder={t("help.contact.value.example")}
+                  {...contactInput(entry.type)}
                   value={entry.value}
                 />
               </div>

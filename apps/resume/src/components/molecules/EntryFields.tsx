@@ -1,7 +1,7 @@
 import { useId } from "react";
 import { useTranslation } from "react-i18next";
 import Checkbox from "@/components/atoms/Checkbox";
-import MonthInput from "@/components/atoms/MonthInput";
+import DateField from "@/components/atoms/DateField";
 import StringListInput from "@/components/atoms/StringListInput";
 import TextArea from "@/components/atoms/TextArea";
 import TextInput from "@/components/atoms/TextInput";
@@ -56,6 +56,7 @@ function EntryFields({ entry, fields, helpScope, onChange }: EntryFieldsProps) {
                 aria-describedby={invalidWebsite ? errorId : undefined}
                 aria-invalid={invalidWebsite || undefined}
                 hint={hint}
+                inputMode={field.inputMode}
                 label={label}
                 onChange={(event) => onChange(field.key, event.target.value)}
                 placeholder={placeholder}
@@ -80,8 +81,9 @@ function EntryFields({ entry, fields, helpScope, onChange }: EntryFieldsProps) {
               />
             ) : null}
 
-            {field.kind === "month" ? (
-              <MonthInput
+            {field.kind === "month" || field.kind === "date" ? (
+              <DateField
+                granularity={field.kind === "month" ? "month" : "day"}
                 hint={hint}
                 label={label}
                 onChange={(value) => onChange(field.key, value)}

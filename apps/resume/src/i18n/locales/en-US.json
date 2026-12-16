@@ -865,5 +865,13 @@
       "surface": "Color of boxes and panels on the page.",
       "text": "Color of the body text."
     }
+  },
+  "datePicker": {
+    "monthPlaceholder": "MM/YYYY",
+    "dayPlaceholder": "MM/DD/YYYY",
+    "open": "Open the calendar for {{field}}",
+    "clear": "Clear {{field}}",
+    "previous": "Previous",
+    "next": "Next"
   }
 }

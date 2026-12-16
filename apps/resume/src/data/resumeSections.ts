@@ -18,18 +18,20 @@ import type { PersonalDetails, ResumeData } from "@/types";
 /**
  * How a single entry field is rendered by the content editor.
  *
- * - `month` uses a native month picker, degrading to free text for imported
- *   values that are not `YYYY-MM`.
+ * - `month` and `date` use the date picker, degrading to free text for imported
+ *   values that are not stored dates.
  * - `tags` edits a `string[]` as a comma-separated line.
  * - `bullets` edits a `string[]` as one line per bullet.
  */
-type FieldKind = "text" | "url" | "textarea" | "month" | "tags" | "bullets" | "checkbox";
+type FieldKind = "text" | "url" | "textarea" | "month" | "date" | "tags" | "bullets" | "checkbox";
 
 /** Declarative description of one editable field inside a list entry. */
 export interface FieldDef {
   key: string;
   kind: FieldKind;
   labelKey: string;
+  /** Keyboard a touch screen should offer for a text field. */
+  inputMode?: "numeric" | "decimal";
   /** Hidden while the named sibling boolean field is true (e.g. "still working here"). */
   hiddenWhenTrue?: string;
   /** Renders across both columns of the two-column field grid. */
@@ -310,9 +312,9 @@ export const CUSTOM_ENTRY_FIELDS: FieldDef[] = [
 /** Personal-details fields, in the order Europass-style resumes list them. */
 export const PERSONAL_DETAIL_FIELDS: (FieldDef & { key: keyof PersonalDetails })[] = [
   { key: "location", kind: "text", labelKey: "fieldLabels.location" },
-  { key: "birthDate", kind: "text", labelKey: "fieldLabels.birthDate" },
+  { key: "birthDate", kind: "date", labelKey: "fieldLabels.birthDate" },
   { key: "birthPlace", kind: "text", labelKey: "fieldLabels.birthPlace" },
-  { key: "age", kind: "text", labelKey: "fieldLabels.age" },
+  { key: "age", kind: "text", labelKey: "fieldLabels.age", inputMode: "numeric" },
   { key: "nationality", kind: "text", labelKey: "fieldLabels.nationality" },
   { key: "gender", kind: "text", labelKey: "fieldLabels.gender" },
   { key: "maritalStatus", kind: "text", labelKey: "fieldLabels.maritalStatus" },
