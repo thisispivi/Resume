@@ -20,6 +20,14 @@
   animation: panel-enter $duration-fast $ease-out backwards;
 }
 
+// A long press explains, so it must not also select text or open a system menu.
+@media (pointer: coarse) {
+  [data-tooltip] {
+    -webkit-touch-callout: none;
+    user-select: none;
+  }
+}
+
 @media print {
   .tooltip {
     display: none;

@@ -58,7 +58,10 @@ function Navbar({ isDownloading, onDownloadPdf, onOpenSettings, onShowGuide }: N
           ) : (
             <Download aria-hidden="true" className="icon icon--sm" />
           )}
-          <span>{isDownloading ? t("generatingLabel") : t("downloadLabel")}</span>
+          <span className="navbar__download-label">
+            {isDownloading ? t("generatingLabel") : t("downloadLabel")}
+          </span>
+          <span className="navbar__download-short">{t("downloadShortLabel")}</span>
         </button>
       </nav>
     </header>

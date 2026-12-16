@@ -40,3 +40,22 @@ test("explains what an ATS is on the template filter", async ({ page }) => {
     });
   }).toPass();
 });
+
+test.describe("on a touch screen", () => {
+  test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } });
+
+  test("explains on a tap of the info icon and on a long press of a control", async ({ page }) => {
+    await expect(page.locator(".navbar__name")).toBeVisible();
+    const tooltip = page.getByRole("tooltip");
+    await page.locator("#section-basics .collapsible__info").tap();
+    await expect(tooltip).toContainText("Your name, job title");
+
+    const chip = page.getByRole("button", { name: /^Contact/ });
+    const press = { pointerType: "touch", isPrimary: true, bubbles: true };
+    await chip.dispatchEvent("pointerdown", press);
+    await expect(tooltip).toContainText("How employers reach you");
+    await chip.dispatchEvent("pointerup", press);
+    await chip.dispatchEvent("click");
+    await expect(chip).not.toHaveAttribute("aria-current", "location");
+  });
+});
