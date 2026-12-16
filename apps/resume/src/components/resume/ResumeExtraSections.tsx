@@ -1,3 +1,14 @@
+import {
+  BookOpen,
+  HandHeart,
+  Heart,
+  LayoutList,
+  Library,
+  MessageSquareQuote,
+  ScrollText,
+  Trophy,
+} from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import CertificationsSection from "@/components/resume/CertificationsSection";
@@ -15,7 +26,19 @@ interface ResumeExtraSectionsProps {
   resumeLocale: string;
   /** Lets a template pass its own section-heading class instead of the shared one. */
   titleClassName?: string;
+  /** Puts an icon before each section title, like the sections templates lay out. */
+  hasIcons?: boolean;
 }
+
+const ICONS: Record<string, LucideIcon> = {
+  licenses: ScrollText,
+  volunteering: HandHeart,
+  awards: Trophy,
+  publications: Library,
+  courses: BookOpen,
+  interests: Heart,
+  references: MessageSquareQuote,
+};
 
 interface GenericEntry {
   key: string;
@@ -50,22 +73,31 @@ const renderEntries = (entries: GenericEntry[]) =>
  */
 function ResumeExtraSections({
   data,
+  hasIcons = false,
   resumeLocale,
   titleClassName = "resume-section__title",
 }: ResumeExtraSectionsProps) {
   const { i18n } = useTranslation();
   const t = i18n.getFixedT(resumeLocale);
 
-  const renderSection = (title: string, key: string, children: ReactNode) => (
-    <section
-      className="resume-section"
-      data-section={key.startsWith("custom-") ? "section-custom" : `section-${key}`}
-      key={key}
-    >
-      <h2 className={titleClassName}>{title}</h2>
-      {children}
-    </section>
-  );
+  const renderSection = (title: string, key: string, children: ReactNode) => {
+    const Icon = ICONS[key] ?? LayoutList;
+    return (
+      <section
+        className="resume-section"
+        data-section={key.startsWith("custom-") ? "section-custom" : `section-${key}`}
+        key={key}
+      >
+        <h2 className={titleClassName}>
+          {hasIcons ? (
+            <Icon aria-hidden="true" className="tpl__section-icon" height={15} width={15} />
+          ) : null}
+          {title}
+        </h2>
+        {children}
+      </section>
+    );
+  };
 
   const sections: ReactNode[] = [];
 

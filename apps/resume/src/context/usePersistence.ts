@@ -21,6 +21,7 @@ export function usePersistence(state: PersistedBuilderState, isPaused: boolean) 
     isResumeDark,
     fontOverride,
     isGuideDismissed,
+    sectionIcons,
   } = state;
 
   // Arm the save listeners as soon as the draft commits, before navigation can start.
@@ -35,6 +36,7 @@ export function usePersistence(state: PersistedBuilderState, isPaused: boolean) 
       isResumeDark,
       fontOverride,
       isGuideDismissed,
+      sectionIcons,
     };
     let timer: number | undefined = window.setTimeout(savePendingDraft, PERSIST_DELAY_MS);
 
@@ -71,6 +73,7 @@ export function usePersistence(state: PersistedBuilderState, isPaused: boolean) 
     paletteId,
     resumeDataMap,
     resumeLocale,
+    sectionIcons,
     templateId,
   ]);
 

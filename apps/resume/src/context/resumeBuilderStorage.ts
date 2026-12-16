@@ -15,6 +15,7 @@ export interface PersistedBuilderState {
   colors?: ThemeColors;
   customPalettes?: ThemePalette[];
   isResumeDark?: boolean;
+  sectionIcons?: boolean | null;
   fontOverride?: string | null;
   isGuideDismissed?: boolean;
 }
@@ -49,6 +50,7 @@ export function readPersistedState(): PersistedBuilderState {
       state.paletteId = parsed.paletteId;
     }
     if (typeof parsed.isPdfDark === "boolean") state.isResumeDark = parsed.isPdfDark;
+    if (typeof parsed.sectionIcons === "boolean") state.sectionIcons = parsed.sectionIcons;
     if (typeof parsed.isGuideDismissed === "boolean")
       state.isGuideDismissed = parsed.isGuideDismissed;
     // The old single `resumeFont` key is ignored on purpose: templates now ship their

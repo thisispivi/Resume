@@ -21,6 +21,8 @@ interface DesignPanelProps {
   colors: ThemeColors;
   fontOverride: string | null;
   isResumeDark: boolean;
+  hasSectionIcons: boolean;
+  onSectionIconsChange: (hasSectionIcons: boolean) => void;
   onColorsChange: (colors: ThemeColors) => void;
   onDeletePalette: () => void;
   onFontChange: (family: string | null) => void;
@@ -43,7 +45,9 @@ function DesignPanel({
   activeCustomPalette,
   colors,
   fontOverride,
+  hasSectionIcons,
   isResumeDark,
+  onSectionIconsChange,
   onColorsChange,
   onDeletePalette,
   onFontChange,
@@ -203,6 +207,11 @@ function DesignPanel({
         isOpenByDefault
         title={t("pageOptionsLabel")}
       >
+        <Toggle
+          isChecked={hasSectionIcons}
+          label={t("sectionIconsLabel")}
+          onChange={() => onSectionIconsChange(!hasSectionIcons)}
+        />
         <div data-tooltip={t("tips.darkResume")}>
           <Toggle
             isChecked={isResumeDark}
