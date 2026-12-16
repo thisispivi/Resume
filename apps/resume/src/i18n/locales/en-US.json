@@ -210,7 +210,9 @@
   "editor": {
     "rail": {
       "label": "Sections",
-      "filled": "filled"
+      "filled": "filled",
+      "previous": "Earlier sections",
+      "next": "More sections"
     },
     "basics": "Basics",
     "details": "Personal details",
