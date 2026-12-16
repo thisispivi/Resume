@@ -37,30 +37,37 @@ export function useResumeDocuments(
     : getFirstLocale(resumeDataMap, DEFAULT_LOCALE);
   const resumeData = resumeDataMap[activeResumeLocale] ?? resumeDataMap[availableLocales[0]];
 
+  // Parses and validates a backup, reporting why it cannot be opened.
+  const readBackup = useCallback(async (file: File) => {
+    try {
+      const parsed: unknown = JSON.parse(await file.text());
+      const validation = validateResumeDataMap(parsed);
+      if (validation.errors.length > 0 || !validation.data) {
+        setUploadErrorKey(
+          validation.hasInvalidLocale ? "uploadErrorInvalidLocale" : "uploadErrorInvalid",
+        );
+        return null;
+      }
+      setUploadErrorKey(null);
+      return { parsed, data: validation.data };
+    } catch (error) {
+      console.error("Failed to parse uploaded JSON:", error);
+      setUploadErrorKey("uploadErrorInvalid");
+      return null;
+    }
+  }, []);
+
   const importJson = useCallback(
     async (file: File | null) => {
-      if (!file) return false;
-      try {
-        const parsed: unknown = JSON.parse(await file.text());
-        const validation = validateResumeDataMap(parsed);
-        if (validation.errors.length > 0 || !validation.data) {
-          setUploadErrorKey(
-            validation.hasInvalidLocale ? "uploadErrorInvalidLocale" : "uploadErrorInvalid",
-          );
-          return false;
-        }
-        setUploadErrorKey(null);
-        onImportPalettes(isRecord(parsed) ? readCustomPalettes(parsed._palettes) : []);
-        setResumeDataMap(validation.data);
-        setResumeLocale(getFirstLocale(validation.data, DEFAULT_LOCALE));
-        return true;
-      } catch (error) {
-        console.error("Failed to parse uploaded JSON:", error);
-        setUploadErrorKey("uploadErrorInvalid");
-        return false;
-      }
+      const backup = file ? await readBackup(file) : null;
+      if (!backup) return false;
+      const { data, parsed } = backup;
+      onImportPalettes(isRecord(parsed) ? readCustomPalettes(parsed._palettes) : []);
+      setResumeDataMap(data);
+      setResumeLocale(getFirstLocale(data, DEFAULT_LOCALE));
+      return true;
     },
-    [onImportPalettes],
+    [onImportPalettes, readBackup],
   );
 
   const handleResumeChange = useCallback(
@@ -133,6 +140,7 @@ export function useResumeDocuments(
     handleUseExample,
     importJson,
     isStartOpen,
+    readBackup,
     resumeData,
     resumeDataMap,
     setResumeLocale,

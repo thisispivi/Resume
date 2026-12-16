@@ -215,11 +215,11 @@ test("manages languages, backups and a full reset from the Export tab", async ({
   const edited = Object.fromEntries(
     Object.entries(backup).map(([locale, data]) => [locale, { ...data, name: "Restored Name" }]),
   );
-  const transfer = await page.evaluateHandle(() => {
+  const transfer = await page.evaluateHandle((json) => {
     const data = new DataTransfer();
-    data.items.add(new File(["{}"], "dropped.json", { type: "application/json" }));
+    data.items.add(new File([json], "dropped.json", { type: "application/json" }));
     return data;
-  });
+  }, JSON.stringify(edited));
   await panel.locator(".file-uploader__button").dispatchEvent("drop", { dataTransfer: transfer });
   await expect(page.getByRole("dialog", { name: "Open backup" })).toContainText("dropped.json");
   await page
