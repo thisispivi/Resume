@@ -428,3 +428,47 @@ test("adds and removes section icons on every template and remembers it", async 
   await expect(page.locator("#resume-preview h2").first()).toBeVisible();
   await expect(icons).toHaveCount(0);
 });
+
+test("keeps names and section titles readable on every dark template", async ({ page }) => {
+  test.setTimeout(180_000);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Edit the example" }).click();
+  await page.getByRole("tab", { name: "Design" }).click();
+  await page.getByRole("switch", { name: "Dark resume" }).dispatchEvent("click");
+  for (const card of await page.locator(".template-gallery__card").all()) {
+    await card.dispatchEvent("click");
+    await expect(card).toHaveAttribute("aria-pressed", "true");
+    await expect(async () => {
+      const faint = await page.locator("#resume-preview").evaluate((preview) => {
+        const context = document.createElement("canvas").getContext("2d")!;
+        // Painting every background from the page up blends translucent panels.
+        const luminance = (colors: string[]) => {
+          context.clearRect(0, 0, 1, 1);
+          for (const color of ["#fff", ...colors]) {
+            context.fillStyle = color;
+            context.fillRect(0, 0, 1, 1);
+          }
+          const rgb = context.getImageData(0, 0, 1, 1).data;
+          return [0.2126, 0.7152, 0.0722].reduce((sum, weight, index) => {
+            const value = rgb[index] / 255;
+            const linear = value <= 0.03928 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+            return sum + weight * linear;
+          }, 0);
+        };
+        return [...preview.querySelectorAll("h1, h2")]
+          .filter((heading) => {
+            const layers: string[] = [];
+            for (let node: Element | null = heading; node; node = node.parentElement) {
+              layers.unshift(getComputedStyle(node).backgroundColor);
+            }
+            const back = luminance(layers);
+            const front = luminance([...layers, getComputedStyle(heading).color]);
+            return (Math.max(front, back) + 0.05) / (Math.min(front, back) + 0.05) < 3;
+          })
+          .map((heading) => heading.textContent);
+      });
+      expect(faint, await card.innerText()).toEqual([]);
+    }).toPass({ timeout: 5000 });
+  }
+});

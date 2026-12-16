@@ -39,4 +39,9 @@
     border-radius: 0;
     background: transparent;
   }
+
+  // The side column is lighter than the page, so its headings need more light.
+  .tpl__aside .tpl__section-title {
+    color: color-mix(in srgb, var(--accent-ink) 75%, var(--white));
+  }
 }

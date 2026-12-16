@@ -10,6 +10,12 @@
     text-align: center;
   }
 
+  // Without a photo there is nothing to overlap the edge, so the band just ends.
+  .tpl__header:not(:has(.tpl__avatar)) {
+    margin-bottom: 28px;
+    padding-bottom: 28px;
+  }
+
   .tpl__identity {
     display: contents;
   }

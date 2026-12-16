@@ -44,7 +44,7 @@
     font-size: 40px;
     font-weight: 400;
     line-height: 1.05;
-    color: var(--color-primary);
+    color: var(--primary-ink);
     text-shadow: 3px 2px 0 var(--color-accent);
   }
 
@@ -58,6 +58,8 @@
     background: color-mix(in srgb, var(--color-accent) 25%, var(--color-surface));
     font-size: 15px;
     font-weight: 400;
+    // Leans toward the text color to stay readable on the tinted label.
+    color: color-mix(in srgb, var(--primary-ink) 80%, var(--ink));
     letter-spacing: 1px;
     text-shadow: 2px 1px 0 var(--color-accent);
   }
