@@ -1,6 +1,8 @@
 @use "../../styles/base/variables" as *;
 @use "../../styles/base/mixins" as *;
 
+$guide-ring-compact: 2.75rem;
+
 .guide-progress {
   position: fixed;
   inset-inline-end: $space-4;
@@ -13,9 +15,12 @@
   // The wrapper is as tall as the hidden card; only the visible parts take pointer input.
   pointer-events: none;
 
-  // Phones: sit above the bottom navigation and its safe area.
+  // Phones: sit in the header, where it covers no content, and open downwards.
   @include below($bp-lg) {
-    inset-block-end: calc(#{$mobile-nav-height} + env(safe-area-inset-bottom) + #{$space-3});
+    inset-block: calc((#{$navbar-height} - #{$guide-ring-compact}) / 2) auto;
+    inset-inline-end: $space-3;
+    z-index: $z-navbar + 1;
+    align-items: start;
   }
 
   // Ring and card share one grid cell so the card grows out of the ring's corner.
@@ -56,6 +61,11 @@
       }
     }
 
+    @include below($bp-lg) {
+      width: $guide-ring-compact;
+      height: $guide-ring-compact;
+    }
+
     &[aria-expanded="true"] {
       opacity: 0;
       transform: scale(0.8);
@@ -86,6 +96,12 @@
       opacity $duration-fast $ease-in,
       transform $duration-fast $ease-in,
       visibility $duration-fast;
+
+    @include below($bp-lg) {
+      max-height: calc(100dvh - #{$navbar-height} - #{$space-2});
+      overflow-y: auto;
+      transform-origin: top right;
+    }
 
     &--open {
       pointer-events: auto;
@@ -197,6 +213,13 @@
   &__status {
     font-size: $fs-xs;
     color: var(--ui-ink-muted);
+  }
+}
+
+// Keeps the header buttons clear of the ring while it is there.
+@include below($bp-lg) {
+  .app:has(.guide-progress) .navbar {
+    padding-inline-end: calc(#{$space-3} + #{$guide-ring-compact} + #{$space-2});
   }
 }
 
