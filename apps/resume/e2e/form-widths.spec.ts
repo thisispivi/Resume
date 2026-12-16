@@ -20,6 +20,9 @@ for (const width of [1280, 375]) {
   });
 }
 
+// Positions are compared, so nothing may still be sliding in.
+test.use({ contextOptions: { reducedMotion: "reduce" } });
+
 test("pairs dates only when their container is wide enough", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "Start blank" }).click();
