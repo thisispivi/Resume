@@ -873,5 +873,14 @@
     "clear": "Cancella {{field}}",
     "previous": "Precedente",
     "next": "Successivo"
+  },
+  "toast": {
+    "region": "Notifiche",
+    "backupSaved": "File di backup scaricato",
+    "backupRestored": "Backup aperto",
+    "paletteSaved": "Palette salvata",
+    "paletteDeleted": "Palette eliminata",
+    "languageAdded": "Lingua aggiunta",
+    "languageRemoved": "Lingua rimossa"
   }
 }

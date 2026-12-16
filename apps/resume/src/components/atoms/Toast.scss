@@ -1,0 +1,25 @@
+// Sonner draws the toasts; this gives them the app's surface and hides them in print.
+// The library injects its theme colors later, so this needs more weight than one attribute pair.
+html [data-sonner-toaster][data-sonner-theme] {
+  --normal-bg: var(--ui-surface);
+  --normal-border: var(--ui-border);
+  --normal-text: var(--ui-ink);
+  font-family: inherit;
+
+  [data-sonner-toast][data-styled="true"] {
+    background: var(--normal-bg);
+    border-color: var(--normal-border);
+    box-shadow: var(--ui-shadow-md);
+    color: var(--normal-text);
+  }
+
+  [data-sonner-toast] [data-icon] {
+    color: var(--ui-accent-ink);
+  }
+}
+
+@media print {
+  [data-sonner-toaster] {
+    display: none;
+  }
+}

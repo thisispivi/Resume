@@ -873,5 +873,14 @@
     "clear": "Clear {{field}}",
     "previous": "Previous",
     "next": "Next"
+  },
+  "toast": {
+    "region": "Notifications",
+    "backupSaved": "Backup file downloaded",
+    "backupRestored": "Backup opened",
+    "paletteSaved": "Palette saved",
+    "paletteDeleted": "Palette deleted",
+    "languageAdded": "Language added",
+    "languageRemoved": "Language removed"
   }
 }

@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import { Toaster } from "sonner";
 import Button from "@/components/atoms/Button";
 import ContentPanel from "@/components/organisms/ContentPanel";
 import DesignPanel from "@/components/organisms/DesignPanel";
@@ -35,6 +36,13 @@ function ResumeBuilderPage() {
     <div className="app">
       <Navbar {...builder.navbar} />
       <SettingsModal {...builder.settings} />
+      <Toaster
+        containerAriaLabel={t("toast.region")}
+        mobileOffset={{ top: "4.5rem" }}
+        offset={{ top: "4.5rem" }}
+        position="top-center"
+        theme={builder.settings.isDark ? "dark" : "light"}
+      />
 
       <div className={hasPdfExportError ? "app__export-error" : undefined}>
         <div className="panel-error" role="alert">
