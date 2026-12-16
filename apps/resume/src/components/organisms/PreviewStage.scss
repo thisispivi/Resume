@@ -81,6 +81,14 @@
     position: relative;
     flex-shrink: 0;
     overflow: clip;
+    // Marks where the page ends on templates whose paper matches the stage.
+    box-shadow:
+      0 0 0 0.0625rem color-mix(in srgb, var(--ui-ink) 28%, transparent),
+      var(--ui-shadow-md);
+
+    @media print {
+      box-shadow: none;
+    }
   }
 
   &__scaler {
