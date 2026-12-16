@@ -1,5 +1,6 @@
 import { addTransitionType, startTransition, useCallback, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { toast } from "sonner";
 import type { WorkspaceTab } from "@/data/workspaceTabs";
 import { GUIDE_STEPS } from "@/data/guideSteps";
 import type { GuideStepId } from "@/data/guideSteps";
@@ -16,7 +17,7 @@ import { buildPdfFileName, buildResumeTemplate, downloadJsonFile } from "@/utils
 
 /** Combines the builder's state hooks and hands each panel the props it needs. */
 export function useResumeBuilder() {
-  const { i18n } = useTranslation();
+  const { i18n, t } = useTranslation();
   const [initialState] = useState(readPersistedState);
   const [isGuideDismissed, setIsGuideDismissed] = useState(initialState.isGuideDismissed ?? false);
   const style = useResumeStyle(initialState);
@@ -127,9 +128,15 @@ export function useResumeBuilder() {
       isResumeDark: style.isResumeDark,
       activeCustomPalette: style.activeCustomPalette,
       onColorsChange: style.handleColorsChange,
-      onDeletePalette: style.handleDeletePalette,
+      onDeletePalette: () => {
+        style.handleDeletePalette();
+        toast.success(t("toast.paletteDeleted"));
+      },
       onRenamePalette: style.handleRenamePalette,
-      onSavePalette: style.handleSavePalette,
+      onSavePalette: (name: string) => {
+        style.handleSavePalette(name);
+        toast.success(t("toast.paletteSaved"));
+      },
       onFontChange: style.setFontOverride,
       onPaletteChange: style.handlePaletteChange,
       onTemplateChange: style.handleTemplateChange,
@@ -146,18 +153,26 @@ export function useResumeBuilder() {
       showGuide: !isGuideDismissed,
       onDownloadPdf: () => void handleDownloadPdf(),
       availableLocales: documents.availableLocales,
-      onAddLocale: documents.handleAddLocale,
-      onDownloadData: () =>
+      onAddLocale: (locale: string) => {
+        documents.handleAddLocale(locale);
+        toast.success(t("toast.languageAdded"));
+      },
+      onDownloadData: () => {
         downloadJsonFile(
           // Older versions skip keys that start with "_", so the file still imports there.
           style.customPalettes.length > 0
             ? { ...documents.resumeDataMap, _palettes: style.customPalettes }
             : documents.resumeDataMap,
           "resume-data.json",
-        ),
+        );
+        toast.success(t("toast.backupSaved"));
+      },
       onDownloadTemplate: () => downloadJsonFile(buildResumeTemplate(), "resume-template.json"),
       onResumeLocaleChange: documents.setResumeLocale,
-      onRemoveLocale: documents.handleRemoveLocale,
+      onRemoveLocale: (locale: string) => {
+        documents.handleRemoveLocale(locale);
+        toast.success(t("toast.languageRemoved"));
+      },
       onReset: () => {
         setHasStorageError(!clearPersistedState());
         setIsGuideDismissed(false);

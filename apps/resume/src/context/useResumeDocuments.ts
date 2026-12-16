@@ -1,5 +1,6 @@
 import { useCallback, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { toast } from "sonner";
 import rawData from "@/assets/template/data.json";
 import { DEFAULT_LOCALE } from "@/i18n";
 import type { PersistedBuilderState } from "@/context/resumeBuilderStorage";
@@ -65,9 +66,10 @@ export function useResumeDocuments(
       onImportPalettes(isRecord(parsed) ? readCustomPalettes(parsed._palettes) : []);
       setResumeDataMap(data);
       setResumeLocale(getFirstLocale(data, DEFAULT_LOCALE));
+      toast.success(t("toast.backupRestored"));
       return true;
     },
-    [onImportPalettes, readBackup],
+    [onImportPalettes, readBackup, t],
   );
 
   const handleResumeChange = useCallback(

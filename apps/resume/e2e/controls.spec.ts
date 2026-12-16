@@ -393,3 +393,24 @@ test("picks dates by month and year grids and keeps free text editable", async (
   await calendar.locator(".date-field__cell:not([data-outside-range])", { hasText: /^7$/ }).click();
   await expect(page.locator("#resume-preview")).toContainText("June 7, 1995");
 });
+
+test("confirms palette, language and backup actions with a toast", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Edit the example" }).click();
+  const toasts = page.getByRole("region", { name: /Notifications/ });
+
+  await page.getByRole("tab", { name: "Design" }).click();
+  await page.locator("summary", { hasText: "Custom colors" }).click();
+  await page.getByRole("textbox", { name: "Palette name" }).fill("Mine");
+  await page.getByRole("button", { name: "Save palette" }).click();
+  await expect(toasts).toContainText("Palette saved");
+
+  await page.getByRole("tab", { name: "Export" }).click();
+  const download = page.waitForEvent("download");
+  await page.locator("summary:visible").filter({ hasText: "Advanced" }).click();
+  await page.getByRole("button", { name: /^Save a backup file/ }).click();
+  await download;
+  await expect(toasts).toContainText("Backup file downloaded");
+  await page.emulateMedia({ media: "print" });
+  await expect(page.getByText("Backup file downloaded")).toBeHidden();
+});
