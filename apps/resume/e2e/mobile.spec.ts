@@ -85,3 +85,13 @@ test("keeps the progress ring in the header on phones, clear of content", async 
   await page.getByRole("button", { name: /Your progress/ }).click();
   await expect(page.getByRole("button", { name: "Minimize" })).toBeInViewport();
 });
+
+test("lets the section rail scroll away on short screens", async ({ page }) => {
+  await page.setViewportSize({ width: 640, height: 400 });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Edit the example" }).click();
+  const rail = page.getByRole("navigation", { name: "Sections" });
+  await expect(rail).toBeInViewport();
+  await page.locator(".workspace__content:not([hidden])").evaluate((node) => node.scrollBy(0, 400));
+  await expect(rail).not.toBeInViewport();
+});
