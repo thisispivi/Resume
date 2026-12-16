@@ -24,6 +24,7 @@ function ResumeBuilderPage() {
   const workspaceWidth = useWorkspaceWidth();
   const {
     activeResumeLocale,
+    hasConflict,
     hasPdfExportError,
     hasStorageError,
     isPreviewVisible,
@@ -61,6 +62,18 @@ function ResumeBuilderPage() {
       >
         {hasStorageError ? t("resumeStorageError") : null}
       </div>
+
+      {hasConflict ? (
+        <div className="app__tab-conflict" role="alert">
+          <p>{t("tabConflict.message")}</p>
+          <Button onClick={() => window.location.reload()} size="sm">
+            {t("tabConflict.useOther")}
+          </Button>
+          <Button onClick={builder.keepThisVersion} size="sm" variant="ghost">
+            {t("tabConflict.keepThis")}
+          </Button>
+        </div>
+      ) : null}
 
       <div
         className="app__body"

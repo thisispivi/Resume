@@ -874,6 +874,11 @@
     "previous": "Precedente",
     "next": "Successivo"
   },
+  "tabConflict": {
+    "message": "Questo curriculum è stato modificato in un'altra scheda. Qui il salvataggio è in pausa finché non scegli quale versione tenere.",
+    "useOther": "Usa l'altra versione",
+    "keepThis": "Tieni questa versione"
+  },
   "toast": {
     "region": "Notifiche",
     "backupSaved": "File di backup scaricato",
