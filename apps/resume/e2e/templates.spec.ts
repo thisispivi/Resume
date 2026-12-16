@@ -380,9 +380,10 @@ test("shows a photo only when one is uploaded, on every template", async ({ page
   const cards = page.locator(".template-gallery__card");
   // Dispatched so 90 template switches do not each wait for scrolling into view.
   const pick = async (index: number) => {
-    await cards.nth(index).dispatchEvent("click");
-    // A switch waits for the template's fonts, which takes long on a loaded machine.
-    await expect(cards.nth(index)).toHaveAttribute("aria-pressed", "true", { timeout: 20_000 });
+    await expect(async () => {
+      await cards.nth(index).dispatchEvent("click");
+      await expect(cards.nth(index)).toHaveAttribute("aria-pressed", "true", { timeout: 2000 });
+    }).toPass();
   };
   await page.getByRole("tab", { name: "Design" }).click();
   const count = await cards.count();
