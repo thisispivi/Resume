@@ -39,6 +39,11 @@
     @include truncate;
 
     @include below($bp-sm) {
+      font-size: $fs-md;
+    }
+
+    // Narrower than this there is no room beside the header buttons.
+    @media (max-width: 22.4rem) {
       display: none;
     }
   }
@@ -125,6 +130,21 @@
     @include below($bp-sm) {
       padding: 0 $space-3;
       font-size: $fs-sm;
+    }
+  }
+
+  &__download-short {
+    display: none;
+  }
+
+  // Phones: "PDF" leaves room for the app name.
+  @include below($bp-sm) {
+    &__download-label {
+      display: none;
+    }
+
+    &__download-short {
+      display: inline;
     }
   }
 }
