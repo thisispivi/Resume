@@ -7,7 +7,7 @@
     padding-bottom: 26px;
     margin: 0 var(--tpl-pad) 26px;
     padding-inline: 0;
-    border-bottom: 4px double var(--color-primary);
+    border-bottom: 4px double var(--primary-ink);
     text-align: center;
   }
 
@@ -19,7 +19,7 @@
   .tpl__avatar {
     width: 78px;
     height: 78px;
-    border: 6px double var(--color-primary);
+    border: 6px double var(--primary-ink);
     background: var(--color-surface);
     background-clip: padding-box;
   }

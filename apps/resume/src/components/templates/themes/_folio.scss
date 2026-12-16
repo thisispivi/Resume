@@ -13,6 +13,11 @@
     justify-content: space-between;
   }
 
+  // Keeps the name at the start of the reversed row when there is no portrait.
+  .tpl__heading {
+    margin-right: auto;
+  }
+
   .tpl__avatar {
     width: 92px;
     height: 112px;
@@ -25,7 +30,7 @@
     font-weight: 400;
     letter-spacing: -1px;
     line-height: 1;
-    color: var(--color-primary);
+    color: var(--primary-ink);
   }
 
   .tpl__aside {

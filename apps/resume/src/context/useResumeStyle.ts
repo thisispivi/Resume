@@ -14,7 +14,7 @@ import type { TemplateId, ThemeColors, ThemePalette } from "@/types";
 import { readableOn, textOn } from "@/utils/color";
 
 // Above the 4.5:1 minimum so text keeps it on tinted panels too.
-const TEXT_CONTRAST = 5;
+const TEXT_CONTRAST = 5.5;
 
 /** Template, palette, saved palettes, fonts and dark mode of the resume. */
 export function useResumeStyle(initialState: PersistedBuilderState) {
@@ -69,6 +69,8 @@ export function useResumeStyle(initialState: PersistedBuilderState) {
     "--color-background": isResumeDark ? undefined : colors.background,
     "--color-surface": isResumeDark ? undefined : colors.surface,
     "--color-text": isResumeDark ? undefined : colors.text,
+    // A dark primary disappears on the dark page, so text and rules use this instead.
+    "--primary-ink": readableOn(colors.primary, resumeSurface, TEXT_CONTRAST),
     "--secondary-ink": readableOn(colors.secondary, resumeSurface, TEXT_CONTRAST),
     "--secondary-ink-on-primary": readableOn(colors.secondary, colors.primary, TEXT_CONTRAST),
     "--accent-ink": readableOn(colors.accent, resumeSurface, TEXT_CONTRAST),
