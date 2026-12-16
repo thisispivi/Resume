@@ -31,7 +31,7 @@ function WorkspaceResizer({ onChange, width }: WorkspaceResizerProps) {
   };
 
   return (
-    <div className="workspace-resizer">
+    <div aria-label={t("workspace.resize")} className="workspace-resizer" role="region">
       <input
         aria-label={t("workspace.resize")}
         className="workspace-resizer__input"

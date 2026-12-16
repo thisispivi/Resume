@@ -89,6 +89,19 @@ test("moves through tabs and operates font, resume language and contact type by 
   await expect(page.locator("summary button, summary a")).toHaveCount(0);
 });
 
+test("keeps one main landmark and every control inside a landmark", async ({ page }) => {
+  await page.getByRole("button", { name: "Edit the example" }).click();
+  const { violations } = await new AxeBuilder({ page })
+    .withRules([
+      "landmark-main-is-top-level",
+      "landmark-no-duplicate-main",
+      "landmark-unique",
+      "region",
+    ])
+    .analyze();
+  expect(violations).toEqual([]);
+});
+
 test("has no serious or critical axe violations on the tabs and dialogs", async ({ page }) => {
   // Many full-page scans; alone it takes about 13s, more when workers compete.
   test.slow();

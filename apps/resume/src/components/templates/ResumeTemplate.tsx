@@ -243,11 +243,12 @@ function ResumeTemplate({ data, resumeLocale, template }: ResumeTemplateProps) {
     </header>
   );
 
+  // Plain divs: landmarks here would compete with the ones of the app around the preview.
   const aside = regions.aside ? (
-    <aside className="tpl__aside">
+    <div className="tpl__aside">
       {regions.hasAsideIdentity ? identity : null}
       {render(regions.aside)}
-    </aside>
+    </div>
   ) : null;
 
   return (
@@ -256,7 +257,7 @@ function ResumeTemplate({ data, resumeLocale, template }: ResumeTemplateProps) {
       <div className="tpl__body">
         {/* A left sidebar reads first; any other side column follows the main content. */}
         {regions.hasAsideIdentity ? aside : null}
-        <main className="tpl__main">{render(regions.main)}</main>
+        <div className="tpl__main">{render(regions.main)}</div>
         {regions.hasAsideIdentity ? null : aside}
       </div>
     </div>
