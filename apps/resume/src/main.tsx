@@ -5,8 +5,19 @@ import "@fontsource-variable/jetbrains-mono";
 import "./i18n";
 import App from "./App.tsx";
 
-createRoot(document.getElementById("root")!).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-);
+const root = document.getElementById("root")!;
+
+// GitHub Pages cannot send frame-ancestors, so a framed copy only offers to open the real page.
+if (window.self === window.top) {
+  createRoot(root).render(
+    <StrictMode>
+      <App />
+    </StrictMode>,
+  );
+} else {
+  const link = document.createElement("a");
+  link.href = link.textContent = window.location.href;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  root.append(link);
+}
