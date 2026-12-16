@@ -1,6 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import packageJson from "../package.json" with { type: "json" };
+import { settle } from "./settle";
 
 const { version } = packageJson;
 
@@ -104,9 +105,7 @@ test("the navbar keeps only brand, settings and download while settings use the 
     if (theme === "dark") await dialog.getByRole("switch", { name: "Dark mode" }).click();
     await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
     // Colors are mid-transition until the theme crossfade finishes.
-    await page.evaluate(() =>
-      Promise.all(document.getAnimations().map((animation) => animation.finished)),
-    );
+    await settle(page);
     const { violations } = await new AxeBuilder({ page })
       .include(".modal[open]")
       .withRules(["color-contrast"])

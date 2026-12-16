@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+import { settle } from "./settle";
 import type { Page } from "@playwright/test";
 
 async function contrastViolations(page: Page) {
@@ -38,6 +39,7 @@ for (const theme of ["light", "dark"] as const) {
     for (const tab of ["Content", "Design", "Export"]) {
       await page.getByRole("tab", { name: tab }).click();
       await page.getByRole("tabpanel", { name: tab }).locator("summary").first().waitFor();
+      await settle(page);
       expect(await contrastViolations(page)).toEqual([]);
     }
   });

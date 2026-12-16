@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { settle } from "./settle";
 
 for (const width of [1280, 375]) {
   test(`keeps long fields readable at ${String(width)}px`, async ({ page }) => {
@@ -32,6 +33,7 @@ test("pairs dates only when their container is wide enough", async ({ page }) =>
   const body = section.locator(".entry-list__body").last();
   const start = body.getByLabel("Start", { exact: true });
   const end = body.getByLabel("End", { exact: true });
+  await settle(page);
   await body.evaluate((element) => {
     element.style.width = "600px";
   });
