@@ -5,7 +5,7 @@ import type { ResumeDataMap, TemplateId, ThemeColors, ThemePalette } from "@/typ
 import { isRecord, validateResumeDataMap } from "@/utils/validateResumeData";
 import { readCustomPalettes, readThemeColors } from "@/utils/validatePalettes";
 
-const STORAGE_KEY = "resume-builder-state-v3";
+export const STORAGE_KEY = "resume-builder-state-v3";
 
 export interface PersistedBuilderState {
   resumeDataMap?: ResumeDataMap;

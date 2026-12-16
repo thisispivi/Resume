@@ -41,6 +41,16 @@
     background: var(--ui-surface);
   }
 
+  &__tab-conflict {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: $space-3;
+    padding: $space-2 $space-4;
+    background: var(--ui-surface);
+    font-size: $fs-sm;
+  }
+
   &__export-error {
     @include flex-between;
     gap: $space-3;

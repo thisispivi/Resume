@@ -874,6 +874,11 @@
     "previous": "Previous",
     "next": "Next"
   },
+  "tabConflict": {
+    "message": "This resume was changed in another tab. Saving is paused here until you choose which version to keep.",
+    "useOther": "Use the other version",
+    "keepThis": "Keep this version"
+  },
   "toast": {
     "region": "Notifications",
     "backupSaved": "Backup file downloaded",

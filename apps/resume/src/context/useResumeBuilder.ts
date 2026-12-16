@@ -22,7 +22,7 @@ export function useResumeBuilder() {
   const [isGuideDismissed, setIsGuideDismissed] = useState(initialState.isGuideDismissed ?? false);
   const style = useResumeStyle(initialState);
   const documents = useResumeDocuments(initialState, style.mergeImportedPalettes);
-  const { hasStorageError, setHasStorageError } = usePersistence(
+  const { hasConflict, hasStorageError, keepThisVersion, setHasStorageError } = usePersistence(
     {
       resumeDataMap: documents.resumeDataMap,
       resumeLocale: documents.activeResumeLocale,
@@ -98,8 +98,10 @@ export function useResumeBuilder() {
     activeResumeLocale: documents.activeResumeLocale,
     showGuide: !isGuideDismissed,
     dismissPdfExportError: () => setHasPdfExportError(false),
+    hasConflict,
     hasPdfExportError,
     hasStorageError,
+    keepThisVersion,
     isPreviewVisible,
     resumeData,
     onResumeChange: documents.handleResumeChange,
