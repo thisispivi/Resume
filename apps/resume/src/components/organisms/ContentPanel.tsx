@@ -21,6 +21,7 @@ import {
   LIST_SECTIONS,
   PERSONAL_DETAIL_FIELDS,
 } from "@/data/resumeSections";
+import { useIsCompact } from "@/context/useIsCompact";
 import { useSectionSpy } from "@/context/useSectionSpy";
 import type { ListSectionId, SectionEntry } from "@/data/resumeSections";
 import type { ContactLink, CustomEntry, CustomSection, ResumeData } from "@/types";
@@ -53,7 +54,8 @@ function ContentPanel({ data, onChange, showGuide }: ContentPanelProps) {
   const [photo, setPhoto] = useState<{ file: File; id: number; isOpen: boolean } | null>(null);
   const photoInputRef = useRef<HTMLInputElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
-  const { activeId, selectSection } = useSectionSpy(panelRef, "section-basics");
+  const isCompact = useIsCompact();
+  const { activeId, selectSection } = useSectionSpy(panelRef, "section-basics", isCompact);
 
   const updateField = <K extends keyof ResumeData>(key: K, value: ResumeData[K]) => {
     onChange({ ...data, [key]: value });

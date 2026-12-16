@@ -19,9 +19,22 @@
     }
   }
 
+  &--static,
   &[open] {
     border-color: color-mix(in srgb, var(--ui-accent) 45%, var(--ui-border-subtle));
     box-shadow: var(--ui-shadow-sm);
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    gap: $space-2;
+    padding: $space-3 $space-4;
+    background: var(--ui-accent-subtle);
+  }
+
+  &__title {
+    margin: 0;
   }
 
   &__summary {

@@ -1,6 +1,7 @@
 import { ChevronDown, Info } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
+import { useIsCompact } from "@/context/useIsCompact";
 
 interface CollapsibleSectionProps {
   title: string;
@@ -19,9 +20,8 @@ interface CollapsibleSectionProps {
 }
 
 /**
- * Disclosure panel for one editor section, built on native `<details>` so
- * keyboard access, screen-reader semantics, and find-in-page all work without
- * extra state.
+ * One editor section. Wide screens use a native `<details>` accordion; compact
+ * ones show a single section picked from the rail, so it is a plain panel.
  */
 function CollapsibleSection({
   badge,
@@ -33,22 +33,44 @@ function CollapsibleSection({
   isOpenByDefault = false,
   title,
 }: CollapsibleSectionProps) {
-  return (
-    <details
-      className={`collapsible${isCurrent ? "" : " collapsible--off-screen"}`}
-      id={id}
-      open={isOpenByDefault}
-    >
-      <summary className="collapsible__summary" data-tooltip={help}>
+  const isCompact = useIsCompact();
+  const className = `collapsible${isCurrent ? "" : " collapsible--off-screen"}`;
+  const header = (
+    <>
+      {isCompact ? null : (
         <ChevronDown aria-hidden="true" className="collapsible__marker icon icon--sm" />
-        <Icon aria-hidden="true" className="collapsible__icon icon" />
+      )}
+      <Icon aria-hidden="true" className="collapsible__icon icon" />
+      {isCompact ? (
+        <h2 className="collapsible__title">{title}</h2>
+      ) : (
         <span className="collapsible__title">{title}</span>
-        {help ? <Info aria-hidden="true" className="collapsible__info icon icon--sm" /> : null}
-        {badge ? <span className="collapsible__badge">{badge}</span> : null}
+      )}
+      {help ? (
+        <span className="collapsible__info" data-tooltip={help} data-tooltip-tap="">
+          <Info aria-hidden="true" className="icon icon--sm" />
+        </span>
+      ) : null}
+      {badge ? <span className="collapsible__badge">{badge}</span> : null}
+    </>
+  );
+  const body = (
+    <div className="collapsible__body">
+      <div className="collapsible__inner">{children}</div>
+    </div>
+  );
+
+  return isCompact ? (
+    <section aria-label={title} className={`${className} collapsible--static`} id={id}>
+      <div className="collapsible__header">{header}</div>
+      {body}
+    </section>
+  ) : (
+    <details className={className} id={id} open={isOpenByDefault}>
+      <summary className="collapsible__summary" data-tooltip={help}>
+        {header}
       </summary>
-      <div className="collapsible__body">
-        <div className="collapsible__inner">{children}</div>
-      </div>
+      {body}
     </details>
   );
 }

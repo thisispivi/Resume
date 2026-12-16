@@ -16,7 +16,10 @@ test("lays custom color labels above their controls and keeps row actions tappab
   await page.goto("/");
   await page.getByRole("button", { name: "Edit the example" }).click();
   await page.locator(".mobile-nav").getByRole("button", { name: "Design" }).click();
-  await page.locator("summary", { hasText: "Custom colors" }).click();
+  await page
+    .getByRole("navigation", { name: "Sections" })
+    .getByRole("button", { name: /^Custom colors/ })
+    .click();
   const label = await page.locator(".color-input__label").first().boundingBox();
   const swatch = await page.locator(".color-input__swatch").first().boundingBox();
   expect(label?.width).toBeGreaterThan(100);
@@ -59,7 +62,6 @@ test("shows one section at a time on a phone and jumps through them on desktop",
 
   await rail.getByRole("button", { name: /^Experience/ }).click();
   await expect(page.locator("#section-experience")).toBeVisible();
-  await expect(page.locator("#section-experience")).toHaveJSProperty("open", true);
   await expect(page.locator("#section-basics")).toBeHidden();
   await expect(rail.getByRole("button", { name: /^Experience/ })).toHaveAttribute(
     "aria-current",
@@ -107,4 +109,25 @@ test.describe("on a touch screen", () => {
     // Subpixel layout can report a hair under 44.
     expect(chip?.height).toBeGreaterThan(43.9);
   });
+});
+
+test("picks one section at a time from the chips on every tab of a phone", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Edit the example" }).click();
+  for (const [tab, chip] of [
+    ["Content", "Languages"],
+    ["Design", "Font"],
+    ["Export", "Start over"],
+  ]) {
+    await page.getByRole("button", { name: tab, exact: true }).click();
+    const panel = page.locator(".workspace__content:not([hidden])");
+    await panel
+      .getByRole("navigation", { name: "Sections" })
+      .getByRole("button", { name: new RegExp(`^${chip}`) })
+      .click();
+    await expect(panel.getByRole("region", { name: chip })).toBeVisible();
+    await expect(panel.locator(".collapsible:visible")).toHaveCount(1);
+    await expect(panel.locator("summary:visible").filter({ hasText: chip })).toHaveCount(0);
+  }
 });

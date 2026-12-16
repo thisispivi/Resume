@@ -1,3 +1,7 @@
+import { useRef } from "react";
+import SectionRail from "@/components/molecules/SectionRail";
+import { useIsCompact } from "@/context/useIsCompact";
+import { useSectionSpy } from "@/context/useSectionSpy";
 import { LayoutTemplate, Palette, Pipette, SlidersHorizontal, Type } from "lucide-react";
 import type { CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
@@ -58,6 +62,9 @@ function DesignPanel({
   templates,
 }: DesignPanelProps) {
   const { t } = useTranslation();
+  const panelRef = useRef<HTMLDivElement>(null);
+  const isCompact = useIsCompact();
+  const { activeId, selectSection } = useSectionSpy(panelRef, "design-template", isCompact);
   const selectedTemplate = templates.find((option) => option.id === templateId);
   const visibleColors = (selectedTemplate?.colors ?? []).filter(
     (color) => !isResumeDark || (color !== "background" && color !== "surface" && color !== "text"),
@@ -71,6 +78,7 @@ function DesignPanel({
   return (
     <div
       className="design-panel"
+      ref={panelRef}
       // Template thumbnails preview the resume palette; the rest of the chrome ignores it.
       style={
         {
@@ -80,9 +88,47 @@ function DesignPanel({
         } as CSSProperties
       }
     >
+      <SectionRail
+        activeId={activeId}
+        items={[
+          {
+            id: "design-template",
+            label: t("templateLabel"),
+            icon: LayoutTemplate,
+            help: t("tips.design.template"),
+          },
+          {
+            id: "design-palette",
+            label: t("paletteLabel"),
+            icon: Palette,
+            help: t("tips.design.palette"),
+          },
+          {
+            id: "design-colors",
+            label: t("customColorsLabel"),
+            icon: Pipette,
+            help: t("tips.design.customColors"),
+          },
+          {
+            id: "design-font",
+            label: t("fontLabel"),
+            icon: Type,
+            help: t("tips.design.font"),
+          },
+          {
+            id: "design-page",
+            label: t("pageOptionsLabel"),
+            icon: SlidersHorizontal,
+            help: t("tips.design.page"),
+          },
+        ]}
+        onSelect={selectSection}
+      />
       <CollapsibleSection
         help={t("tips.design.template")}
         icon={LayoutTemplate}
+        id="design-template"
+        isCurrent={activeId === "design-template"}
         isOpenByDefault
         title={t("templateLabel")}
       >
@@ -104,6 +150,8 @@ function DesignPanel({
       <CollapsibleSection
         help={t("tips.design.palette")}
         icon={Palette}
+        id="design-palette"
+        isCurrent={activeId === "design-palette"}
         isOpenByDefault
         title={t("paletteLabel")}
       >
@@ -119,6 +167,8 @@ function DesignPanel({
       <CollapsibleSection
         help={t("tips.design.customColors")}
         icon={Pipette}
+        id="design-colors"
+        isCurrent={activeId === "design-colors"}
         title={t("customColorsLabel")}
       >
         <ThemeCustomizer
@@ -137,6 +187,8 @@ function DesignPanel({
       <CollapsibleSection
         help={t("tips.design.font")}
         icon={Type}
+        id="design-font"
+        isCurrent={activeId === "design-font"}
         isOpenByDefault
         title={t("fontLabel")}
       >
@@ -146,6 +198,8 @@ function DesignPanel({
       <CollapsibleSection
         help={t("tips.design.page")}
         icon={SlidersHorizontal}
+        id="design-page"
+        isCurrent={activeId === "design-page"}
         isOpenByDefault
         title={t("pageOptionsLabel")}
       >
