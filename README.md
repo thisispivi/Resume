@@ -53,7 +53,8 @@ you can edit, or a blank resume.
   authorization, shift and travel availability, and notice period.
 - Fields that need room get a full row, with their hint below, and dates sit
   side by side only when there is space.
-- Month pickers formatted for each language, and an "I am still here" switch.
+- A calendar for dates, with month and year grids, formatted for each language,
+  and an "I am still here" switch.
 - A bullet list of results for each role, project, or qualification.
 - Photo upload with cropping and positioning. Every template shows an uploaded
   photo and none shows a placeholder without one. The photo is stored inside the
@@ -75,6 +76,7 @@ you can edit, or a blank resume.
   your choices.
 - 50 fonts bundled with the app and loaded on demand, with no request to a
   font service. One font can replace a template's pairing.
+- Icons before section titles, switched on or off for any template.
 - Dark mode for the app and, separately, for the resume.
 
 ### Export and languages

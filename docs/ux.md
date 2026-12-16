@@ -12,6 +12,20 @@ The guide steps (name and job title, contact details, experience, education, ski
 
 A step counts as done only when it has real content. Style is done once the Design tab has been opened, and download once a PDF has been saved in this session.
 
+## Finding your way
+
+Content, Design and Export share one row of section chips. A chip scrolls to its
+section and stays marked while that section is in view. Phones have room for one
+thing at a time, so there the picked section shows without an accordion around
+it.
+
+## Typed inputs and confirmations
+
+Email, phone and link fields open the matching keyboard. Dates come from a
+calendar whose month and year open their own grids, and can still be typed.
+Actions with no visible result, such as saving a backup or a palette, show a
+short toast. Errors stay next to their cause until they are fixed.
+
 ## Help on every field
 
 Each field has a label, a one-line hint under it, and an example as its placeholder. The hint tells people what to write and, where it matters, what employers look for. It is linked with `aria-describedby`, so screen readers read it with the field. Hints and examples live in the locale files under `help.<section>.<field>`; dates and other shared fields fall back to `help.common`. [A unit test](../apps/resume/src/data/fieldHelp.test.ts) fails when a field has no hint, or a free-text field no example, in any locale.

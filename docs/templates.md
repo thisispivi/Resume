@@ -25,6 +25,16 @@ sections by hand, so a new resume field reaches every template at once.
 | `banner`        | A primary band with contacts  | Details, skills, languages, certifications            |
 | `columns`       | Identity and inline contacts  | Education, skills, languages, certifications, details |
 
+## Photo and section icons
+
+The engine decides both, so a template only styles them:
+
+- `.tpl__avatar` is rendered only when the resume has a photo. A layout built
+  around the portrait must also work without it, using
+  `:has(.tpl__avatar)` where the spacing differs.
+- `hasSectionIcons` in the definition is the default. The **Section icons**
+  switch in Design overrides it for every template and is remembered.
+
 The main column reads before a right-hand column in the DOM, so screen readers and
 parsers meet the experience first. A left sidebar comes first.
 
@@ -62,9 +72,12 @@ migration.
   A text shadow prints as a second copy of its text, which applicant tracking
   systems read twice, so keep shadows to display text in creative templates.
 - **Text.** Body text stays on `--ink*` tokens so it meets WCAG AA in every
-  palette. Secondary and accent text uses `--secondary-ink` and `--accent-ink`,
-  which the builder darkens or lightens per palette until they reach 5:1. Raw
-  palette colors are for rules, shapes and display text.
+  palette. Primary, secondary and accent text and rules on the page use
+  `--primary-ink`, `--secondary-ink` and `--accent-ink`, which the builder
+  darkens or lightens per palette until they reach 5.5:1. Raw palette colors are
+  for fills and shapes.
+- **Dark mode.** A test checks names and section titles on every template. Also
+  look at tinted side columns, which lower contrast.
 - **Fonts.** Display-only faces (single-weight fonts such as Bangers or VT323) are
   for names and headings. Keep entry titles and body text in a legible face.
 - **Decoration.** Pseudo-element content holds symbols only, never words, because

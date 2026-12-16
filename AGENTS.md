@@ -39,6 +39,8 @@ Install the browser for `pnpm test:e2e` with
 
 - Render resume sections with shared components in `apps/resume/src/components/resume/`. Templates arrange and style those sections.
 - Add each resume data field to the type, validator, editor, and resume component in the same change.
+- Every template shows an uploaded photo and no placeholder without one, follows
+  the section icon switch, and stays readable in dark mode. The [template guide](./docs/templates.md#rules-for-the-page) has the details.
 - Follow the guides for [templates](./docs/templates.md), [resume fields](./docs/data-model.md), and [locales](./docs/i18n.md).
 
 - Never commit personal resume data, photos, or exported PDFs.

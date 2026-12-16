@@ -24,6 +24,17 @@ written. Existing deviations are not precedent.
   sorted (ESLint enforces it).
 - Keep state in `src/context/`; components receive data and callbacks.
 
+## Interaction
+
+- Give each input the type that fits its value, so touch keyboards and autofill
+  help. Dates use the `DateField` atom, never a native or free-form input, and
+  imported text that is not a stored date stays editable as written.
+- Confirm a finished action with a `sonner` toast when nothing else on screen
+  shows it. Errors that need action stay inline, next to what caused them.
+- Every tab navigates with the same section chips. Phones show the picked
+  section without an accordion around it, and tooltips open by touch.
+- Check each change in light and dark, at phone width and with the keyboard.
+
 ## Data and trust boundaries
 
 - Normalize imported and locally stored resume data through the shared validator at the boundary. Preserve compatibility with previously exported documents.
@@ -40,6 +51,9 @@ written. Existing deviations are not precedent.
 ## Styles
 
 - Use SCSS with BEM class names and use color tokens from `src/styles/`.
+- In resume templates, color text and rules drawn on the page with the `*-ink`
+  tokens (`--primary-ink`, `--secondary-ink`, `--accent-ink`). Raw palette colors
+  are for fills: a dark primary disappears on a dark resume.
 - Use the existing spacing and font-size tokens when the value matches. Resume
   templates retain fixed pixel dimensions to preserve the printed page layout.
 
