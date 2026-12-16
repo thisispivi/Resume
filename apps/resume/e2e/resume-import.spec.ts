@@ -19,14 +19,11 @@ test("rejects an invalid locale without replacing the current resume", async ({ 
   await page.getByRole("tab", { name: "Export", exact: true }).click();
   await page.locator("summary:visible").filter({ hasText: "Advanced" }).click();
   await page.getByLabel("Open a backup file").setInputFiles(invalidLocaleFile);
-  await page
-    .getByRole("dialog", { name: "Open backup" })
-    .getByRole("button", { name: "Open backup" })
-    .click();
 
   await expect(page.getByRole("tabpanel", { name: "Export" }).getByRole("alert")).toContainText(
     "Resume language keys must be valid language tags",
   );
+  await expect(page.getByRole("dialog", { name: "Open backup" })).toHaveCount(0);
   expect(await preview.innerText()).toBe(originalResume);
 });
 

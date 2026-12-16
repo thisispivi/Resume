@@ -160,7 +160,11 @@ export function useResumeBuilder() {
         documents.handleReset();
       },
       pendingBackup,
-      onSelectBackup: setPendingBackup,
+      // Only a file that can be opened asks to replace the current resume.
+      onSelectBackup: (file: File | null) => {
+        if (!file) return setPendingBackup(null);
+        void documents.readBackup(file).then((backup) => setPendingBackup(backup ? file : null));
+      },
       onConfirmBackup: () => {
         if (pendingBackup) void documents.importJson(pendingBackup);
         setPendingBackup(null);
