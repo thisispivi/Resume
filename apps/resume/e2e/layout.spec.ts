@@ -14,3 +14,30 @@ for (const viewport of [
     expect(await overflow()).toBeLessThanOrEqual(0);
   });
 }
+
+test("brings every section chip within reach of the mouse", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Edit the example" }).click();
+  const rail = page.getByRole("navigation", { name: "Sections" });
+  const last = rail.getByRole("button", { name: /Custom sections/ });
+  await expect(last).not.toBeInViewport({ ratio: 0.9 });
+
+  const more = page.getByRole("button", { name: "More sections" });
+  await expect(async () => {
+    await more.click({ timeout: 500 });
+    await expect(more).toHaveCount(0, { timeout: 500 });
+  }).toPass();
+  await expect(last).toBeInViewport({ ratio: 0.9 });
+  await expect(page.getByRole("button", { name: "Earlier sections" })).toBeVisible();
+});
+
+test("keeps the active section chip in view while the editor scrolls", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Edit the example" }).click();
+  const rail = page.getByRole("navigation", { name: "Sections" });
+  await page.locator(".workspace__content:visible").evaluate((scroller) => {
+    scroller.scrollTop = scroller.scrollHeight;
+  });
+  await expect(rail.locator("[aria-current]")).not.toHaveText(/Basics/);
+  await expect(rail.locator("[aria-current]")).toBeInViewport({ ratio: 0.9 });
+});

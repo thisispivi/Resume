@@ -5,23 +5,61 @@
   position: sticky;
   top: -$space-4;
   z-index: 2;
-  display: flex;
-  gap: $space-2;
   margin: (-$space-4) (-$space-4) $space-2;
-  padding: $space-2 $space-4;
-  overflow-x: auto;
   background: var(--ui-surface);
   border-bottom: 0.0625rem solid var(--ui-border-subtle);
-  scrollbar-width: none;
-
-  &::-webkit-scrollbar {
-    display: none;
-  }
 
   // Short screens (zoom, landscape phones): scroll away with the form instead of taking a fifth of it.
   @media (max-height: 32rem) {
     position: relative;
     top: 0;
+  }
+
+  &__track {
+    // Positions the chips and their screen reader text inside the scrolled strip.
+    position: relative;
+    display: flex;
+    gap: $space-2;
+    padding: $space-2 $space-4;
+    overflow-x: auto;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  &__arrow {
+    position: absolute;
+    top: 50%;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border: 0.0625rem solid var(--ui-border-subtle);
+    border-radius: $radius-full;
+    background: var(--ui-surface);
+    color: var(--ui-ink);
+    cursor: pointer;
+    transform: translateY(-50%);
+
+    &:hover {
+      background: var(--ui-surface-hover);
+    }
+
+    &--previous {
+      left: $space-1;
+    }
+
+    &--next {
+      right: $space-1;
+    }
+
+    @media (hover: none) {
+      display: none;
+    }
   }
 
   &__chip {

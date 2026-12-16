@@ -210,7 +210,9 @@
   "editor": {
     "rail": {
       "label": "Sezioni",
-      "filled": "compilata"
+      "filled": "compilata",
+      "previous": "Sezioni precedenti",
+      "next": "Altre sezioni"
     },
     "basics": "Dati principali",
     "details": "Dati personali",
