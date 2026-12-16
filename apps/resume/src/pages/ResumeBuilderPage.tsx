@@ -75,7 +75,7 @@ function ResumeBuilderPage() {
         </div>
       ) : null}
 
-      <div
+      <main
         className="app__body"
         style={{ "--workspace-width": `${String(workspaceWidth.width)}rem` } as React.CSSProperties}
       >
@@ -96,7 +96,10 @@ function ResumeBuilderPage() {
 
         <WorkspaceResizer onChange={workspaceWidth.setWidth} width={workspaceWidth.width} />
 
-        <main className={`app__preview${isPreviewVisible ? " app__preview--mobile-visible" : ""}`}>
+        <section
+          aria-label={t("workspace.preview")}
+          className={`app__preview${isPreviewVisible ? " app__preview--mobile-visible" : ""}`}
+        >
           {resumeData ? (
             <PreviewStage {...builder.previewStage}>
               <PreviewErrorBoundary
@@ -118,8 +121,8 @@ function ResumeBuilderPage() {
           ) : (
             <div className="preview-empty">{t("preview.empty")}</div>
           )}
-        </main>
-      </div>
+        </section>
+      </main>
 
       {builder.isGuideVisible ? <GuideProgress {...builder.guide} /> : null}
 

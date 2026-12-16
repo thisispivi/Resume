@@ -18,12 +18,12 @@ function Navbar({ isDownloading, onDownloadPdf, onOpenSettings, onShowGuide }: N
     <header className="navbar">
       <div className="navbar__brand">
         <Logo className="navbar__logo" height={32} width={32} />
-        <span className="navbar__name">{t("appTitle")}</span>
+        <h1 className="navbar__name">{t("appTitle")}</h1>
       </div>
 
       <div className="navbar__spacer" />
 
-      <nav className="navbar__actions">
+      <div className="navbar__actions">
         {onShowGuide ? (
           <button
             aria-label={t("guide.show")}
@@ -63,7 +63,7 @@ function Navbar({ isDownloading, onDownloadPdf, onOpenSettings, onShowGuide }: N
           </span>
           <span className="navbar__download-short">{t("downloadShortLabel")}</span>
         </button>
-      </nav>
+      </div>
     </header>
   );
 }

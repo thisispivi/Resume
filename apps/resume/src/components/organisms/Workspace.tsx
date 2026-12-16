@@ -33,7 +33,7 @@ function Workspace({ activeTab, panels, isHiddenOnMobile, onTabChange }: Workspa
   };
 
   return (
-    <aside className={`workspace${isHiddenOnMobile ? " workspace--hidden-mobile" : ""}`}>
+    <div className={`workspace${isHiddenOnMobile ? " workspace--hidden-mobile" : ""}`}>
       <div
         aria-label={t("workspace.label")}
         className="workspace__tabs"
@@ -79,7 +79,7 @@ function Workspace({ activeTab, panels, isHiddenOnMobile, onTabChange }: Workspa
           ))}
         </div>
       </ViewTransition>
-    </aside>
+    </div>
   );
 }
 

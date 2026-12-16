@@ -228,7 +228,7 @@ function ResumeTemplate({ data, hasSectionIcons, resumeLocale, template }: Resum
       {/* Every template shows an uploaded photo; without one there is no placeholder. */}
       {data.photo ? <Avatar className="tpl__avatar" name={data.name} photo={data.photo} /> : null}
       <div className="tpl__heading">
-        <h1 className="tpl__name">{data.name}</h1>
+        {data.name ? <h1 className="tpl__name">{data.name}</h1> : null}
         {data.jobTitle ? <p className="tpl__title">{data.jobTitle}</p> : null}
       </div>
     </div>

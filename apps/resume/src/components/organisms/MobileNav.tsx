@@ -19,7 +19,7 @@ function MobileNav({ activeTab, isPreviewVisible, onSelectPreview, onSelectTab }
   const { t } = useTranslation();
 
   return (
-    <nav className="mobile-nav">
+    <nav aria-label={t("workspace.label")} className="mobile-nav">
       {WORKSPACE_TABS.map((tab) => {
         const isActive = !isPreviewVisible && activeTab === tab.id;
         return (
