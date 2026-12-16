@@ -18,6 +18,11 @@
     display: none;
   }
 
+  // Short screens (zoom, landscape phones): scroll away with the form instead of taking a fifth of it.
+  @media (max-height: 32rem) {
+    position: static;
+  }
+
   &__chip {
     display: inline-flex;
     flex-shrink: 0;
