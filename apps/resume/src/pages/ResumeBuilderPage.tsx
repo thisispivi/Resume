@@ -27,6 +27,7 @@ function ResumeBuilderPage() {
     hasStorageError,
     isPreviewVisible,
     resumeData,
+    sectionIcons,
     templateId,
   } = builder;
 
@@ -88,6 +89,7 @@ function ResumeBuilderPage() {
                 <ResumePreview
                   data={resumeData}
                   resumeLocale={activeResumeLocale}
+                  sectionIcons={sectionIcons}
                   templateId={templateId}
                 />
               </PreviewErrorBoundary>

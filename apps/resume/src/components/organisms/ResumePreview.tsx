@@ -5,6 +5,8 @@ import type { ResumeData, TemplateId } from "@/types";
 
 interface ResumePreviewProps {
   data: ResumeData;
+  /** The reader's choice; null keeps what the template does by default. */
+  sectionIcons: boolean | null;
   templateId: TemplateId;
   resumeLocale: string;
 }
@@ -48,7 +50,7 @@ function visibleResume(data: ResumeData): ResumeData {
 }
 
 /** Renders the selected resume template inside a preview container. */
-function ResumePreview({ data, templateId, resumeLocale }: ResumePreviewProps) {
+function ResumePreview({ data, sectionIcons, templateId, resumeLocale }: ResumePreviewProps) {
   const template =
     TEMPLATE_OPTIONS.find((option) => option.id === templateId) ?? TEMPLATE_OPTIONS[0];
 
@@ -61,6 +63,7 @@ function ResumePreview({ data, templateId, resumeLocale }: ResumePreviewProps) {
       >
         <ResumeTemplate
           data={visibleResume(data)}
+          hasSectionIcons={sectionIcons ?? template.hasSectionIcons ?? false}
           resumeLocale={resumeLocale}
           template={template}
         />

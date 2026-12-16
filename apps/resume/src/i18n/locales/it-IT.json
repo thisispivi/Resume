@@ -38,6 +38,7 @@
   "backupConfirmAction": "Apri backup",
   "backupConfirmMessage": "Aprire {{name}} e sostituire il curriculum e le versioni linguistiche attuali?",
   "uploadHint": "Scegli un backup .json salvato da questa app. Sostituisce il curriculum che stai modificando.",
+  "sectionIconsLabel": "Icone delle sezioni",
   "downloadShortLabel": "PDF",
   "downloadLabel": "Scarica PDF",
   "downloadPdfHint": "Apre la finestra di stampa. Scegli Salva come PDF.",

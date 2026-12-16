@@ -378,9 +378,9 @@ test("shows a photo only when one is uploaded, on every template", async ({ page
   await page.getByRole("button", { name: "Edit the example" }).click();
   const avatar = page.locator("#resume-preview .tpl__avatar");
   const cards = page.locator(".template-gallery__card");
+  // Dispatched so 90 template switches do not each wait for scrolling into view.
   const pick = async (index: number) => {
-    await page.getByRole("tab", { name: "Design" }).click();
-    await cards.nth(index).click();
+    await cards.nth(index).dispatchEvent("click");
     await expect(cards.nth(index)).toHaveAttribute("aria-pressed", "true");
   };
   await page.getByRole("tab", { name: "Design" }).click();
@@ -398,8 +398,33 @@ test("shows a photo only when one is uploaded, on every template", async ({ page
     ),
   });
   await page.getByRole("dialog").getByRole("button", { name: "Save" }).click();
+  await page.getByRole("tab", { name: "Design" }).click();
   for (let index = 0; index < count; index++) {
     await pick(index);
     await expect(avatar.locator("img")).toBeVisible();
   }
+});
+
+test("adds and removes section icons on every template and remembers it", async ({ page }) => {
+  test.setTimeout(180_000);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Edit the example" }).click();
+  await page.getByRole("tab", { name: "Design" }).click();
+  const toggle = page.getByRole("switch", { name: "Section icons" });
+  const titles = page.locator("#resume-preview h2");
+  const icons = page.locator("#resume-preview h2 .tpl__section-icon");
+  const cards = page.locator(".template-gallery__card");
+  await toggle.click();
+  for (const card of await cards.all()) {
+    await card.dispatchEvent("click");
+    await expect(card).toHaveAttribute("aria-pressed", "true");
+    await expect(toggle).toBeChecked();
+    await expect(icons).toHaveCount(await titles.count());
+  }
+  await toggle.click();
+  await expect(icons).toHaveCount(0);
+  await page.reload();
+  await expect(page.locator("#resume-preview h2").first()).toBeVisible();
+  await expect(icons).toHaveCount(0);
 });

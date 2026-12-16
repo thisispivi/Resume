@@ -103,6 +103,7 @@ const SECTION_ICONS: Record<Exclude<SectionKey, "extras">, LucideIcon> = {
 
 interface ResumeTemplateProps {
   data: ResumeData;
+  hasSectionIcons: boolean;
   resumeLocale: string;
   template: TemplateOption;
 }
@@ -111,7 +112,7 @@ interface ResumeTemplateProps {
  * Renders any template: the layout decides where each shared section goes, and
  * the template's stylesheet (`.tpl--<id>`) decides how it looks.
  */
-function ResumeTemplate({ data, resumeLocale, template }: ResumeTemplateProps) {
+function ResumeTemplate({ data, hasSectionIcons, resumeLocale, template }: ResumeTemplateProps) {
   const { i18n } = useTranslation();
   const t = i18n.getFixedT(resumeLocale);
   const regions = REGIONS[template.layout];
@@ -124,7 +125,7 @@ function ResumeTemplate({ data, resumeLocale, template }: ResumeTemplateProps) {
         data-section={key === "profile" ? "section-basics" : `section-${key}`}
       >
         <h2 className="tpl__section-title">
-          {template.hasSectionIcons ? (
+          {hasSectionIcons ? (
             <Icon aria-hidden="true" className="tpl__section-icon" height={15} width={15} />
           ) : null}
           {title}
@@ -212,6 +213,7 @@ function ResumeTemplate({ data, resumeLocale, template }: ResumeTemplateProps) {
     extras: (
       <ResumeExtraSections
         data={data}
+        hasIcons={hasSectionIcons}
         resumeLocale={resumeLocale}
         titleClassName="tpl__section-title"
       />

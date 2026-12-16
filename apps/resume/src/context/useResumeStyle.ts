@@ -31,6 +31,10 @@ export function useResumeStyle(initialState: PersistedBuilderState) {
     initialState.fontOverride ?? null,
   );
   const [isResumeDark, setIsResumeDark] = useState(initialState.isResumeDark ?? false);
+  // null keeps the template's own choice.
+  const [sectionIcons, setSectionIcons] = useState<boolean | null>(
+    initialState.sectionIcons ?? null,
+  );
   const [isFontLoading, setIsFontLoading] = useState(false);
   const [prevFontKey, setPrevFontKey] = useState<string | null>(null);
 
@@ -164,7 +168,9 @@ export function useResumeStyle(initialState: PersistedBuilderState) {
     isResumeDark,
     mergeImportedPalettes,
     paletteId,
+    sectionIcons,
     setFontOverride,
+    setSectionIcons,
     template,
     templateId,
     themeStyle,

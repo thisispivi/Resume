@@ -38,6 +38,7 @@
   "backupConfirmAction": "Open backup",
   "backupConfirmMessage": "Open {{name}} and replace your current resume and language versions?",
   "uploadHint": "Pick a .json backup saved from this app. It replaces the resume you are editing.",
+  "sectionIconsLabel": "Section icons",
   "downloadShortLabel": "PDF",
   "downloadLabel": "Download PDF",
   "downloadPdfHint": "Opens the print dialog. Choose Save as PDF.",

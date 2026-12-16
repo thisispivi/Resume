@@ -110,6 +110,14 @@
     color: var(--color-primary);
   }
 
+  // Inline so it follows whatever alignment the theme gives its headings.
+  &__section-icon {
+    display: inline-block;
+    flex-shrink: 0;
+    margin-inline-end: 6px;
+    vertical-align: -0.2em;
+  }
+
   .resume-entry__title {
     font-family: var(--font-heading);
   }
