@@ -91,8 +91,19 @@ test("keeps the picked section selected after jumping to it", async ({ page }) =
     const chip = rail.getByRole("button", { name });
     await chip.click();
     await expect(chip).toHaveAttribute("aria-current", "location");
-    // Give the smooth scroll time to report what it passed.
-    await page.waitForTimeout(800);
+    // The smooth scroll reports what it passes, so check again once it stops.
+    await page.locator(".workspace__content:visible").evaluate(
+      (scroller) =>
+        new Promise<void>((resolve) => {
+          let last = -1;
+          const check = () => {
+            if (scroller.scrollTop === last) return resolve();
+            last = scroller.scrollTop;
+            setTimeout(check, 150);
+          };
+          setTimeout(check, 150);
+        }),
+    );
     await expect(chip).toHaveAttribute("aria-current", "location");
   }
 });

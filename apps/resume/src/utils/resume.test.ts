@@ -7,7 +7,7 @@ import {
   hasPersonalDetails,
 } from "@/utils/resume";
 import { formatCertificationPeriod, joinMeta } from "@/utils/resumeFormat";
-import { normalizeUrl } from "@/utils/urls";
+import { normalizeUrl, readWebsite } from "@/utils/urls";
 
 describe("resume helpers", () => {
   it("chooses a saved locale or the provided fallback", () => {
@@ -59,5 +59,12 @@ describe("resume helpers", () => {
     ["ms-msdt:/id", undefined],
   ])("normalizes %s to %s", (input, expected) => {
     expect(normalizeUrl(input)).toBe(expected);
+  });
+
+  it("reads only absolute web addresses as websites", () => {
+    expect(readWebsite(" https://example.com ")).toBe("https://example.com");
+    expect(readWebsite("example.com")).toBeUndefined();
+    expect(readWebsite("mailto:resume@example.com")).toBeUndefined();
+    expect(readWebsite(3)).toBeUndefined();
   });
 });
