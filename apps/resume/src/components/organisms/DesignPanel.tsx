@@ -90,6 +90,7 @@ function DesignPanel({
         <TextInput
           label={t("templateSearchLabel")}
           onChange={(event) => onSearchChange(event.target.value)}
+          placeholder={t("templateSearchPlaceholder")}
           value={search}
         />
         {matchingTemplates.length === 0 ? <p role="status">{t("templateSearchEmpty")}</p> : null}

@@ -1,5 +1,5 @@
 import { Contact, Heart, IdCard, ImageUp, LayoutList, Trash2, User } from "lucide-react";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import CollapsibleSection from "@/components/atoms/CollapsibleSection";
 import Button from "@/components/atoms/Button";
@@ -21,11 +21,10 @@ import {
   LIST_SECTIONS,
   PERSONAL_DETAIL_FIELDS,
 } from "@/data/resumeSections";
+import { useSectionSpy } from "@/context/useSectionSpy";
 import type { ListSectionId, SectionEntry } from "@/data/resumeSections";
 import type { ContactLink, CustomEntry, CustomSection, ResumeData } from "@/types";
 import { readEntryField } from "@/utils/resume";
-
-const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
 
 interface ContentPanelProps {
   data: ResumeData;
@@ -54,7 +53,7 @@ function ContentPanel({ data, onChange, showGuide }: ContentPanelProps) {
   const [photo, setPhoto] = useState<{ file: File; id: number; isOpen: boolean } | null>(null);
   const photoInputRef = useRef<HTMLInputElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
-  const [activeId, setActiveId] = useState("section-basics");
+  const { activeId, selectSection } = useSectionSpy(panelRef, "section-basics");
 
   const updateField = <K extends keyof ResumeData>(key: K, value: ResumeData[K]) => {
     onChange({ ...data, [key]: value });
@@ -130,38 +129,6 @@ function ContentPanel({ data, onChange, showGuide }: ContentPanelProps) {
       isFilled: (data.customSections?.length ?? 0) > 0,
     },
   ];
-
-  // Scrollspy: the first section in the visible band of the editor is the current one.
-  useEffect(() => {
-    const panel = panelRef.current;
-    const scroller = panel?.closest(".workspace__content");
-    if (!panel || !scroller) return;
-    const visible = new Set<string>();
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) visible.add(entry.target.id);
-          else visible.delete(entry.target.id);
-        }
-        const first = [...panel.querySelectorAll(".collapsible[id]")].find((node) =>
-          visible.has(node.id),
-        );
-        if (first) setActiveId(first.id);
-      },
-      { root: scroller, rootMargin: "0px 0px -70% 0px" },
-    );
-    panel.querySelectorAll(".collapsible[id]").forEach((node) => observer.observe(node));
-    return () => observer.disconnect();
-  }, []);
-
-  const selectSection = useCallback((id: string) => {
-    setActiveId(id);
-    const section = panelRef.current?.querySelector<HTMLDetailsElement>(`#${id}`);
-    if (!section) return;
-    section.open = true;
-    const behavior = window.matchMedia(REDUCED_MOTION).matches ? "auto" : "smooth";
-    section.scrollIntoView({ behavior, block: "start" });
-  }, []);
 
   useEffect(() => {
     // The guide links here by hash; clear it so the same step can be chosen again.
