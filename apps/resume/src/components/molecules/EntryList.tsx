@@ -54,6 +54,7 @@ function EntryList<T extends object>({
   const addRef = useRef<HTMLButtonElement>(null);
   const itemsRef = useRef<(HTMLDivElement | null)[]>([]);
   const pendingShiftRef = useRef<PendingShift | null>(null);
+  const focusIndexRef = useRef<number | null>(null);
 
   // Rows are keyed by index, so the DOM stays put while content moves: slide
   // each row from where its content used to be (FLIP) and fade in new ones.
@@ -87,6 +88,16 @@ function EntryList<T extends object>({
     };
   };
 
+  // Waits for the entry to be in the page, open, before moving into it.
+  useEffect(() => {
+    const index = focusIndexRef.current;
+    if (index === null || !itemsRef.current[index]) return;
+    focusIndexRef.current = null;
+    itemsRef.current[index]
+      .querySelector<HTMLElement>(".entry-list__body :is(input, textarea)")
+      ?.focus();
+  }, [entries]);
+
   useEffect(() => {
     if (undo) undoRef.current?.focus();
   }, [undo]);
@@ -109,6 +120,7 @@ function EntryList<T extends object>({
     recordShift((index) => (index === entries.length ? -1 : index));
     onChange([...entries, structuredClone(emptyEntry)]);
     setOpenIndex(entries.length);
+    focusIndexRef.current = entries.length;
   };
 
   const handleRemove = (index: number) => {

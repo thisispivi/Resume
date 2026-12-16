@@ -64,3 +64,20 @@ test("keeps Tab inside an open date calendar", async ({ page }) => {
     }
   }
 });
+
+for (const width of [1280, 390]) {
+  test(`focuses the first field of a new entry at ${width} pixels`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto("/");
+    await page.getByRole("button", { name: "Edit the example" }).click();
+    if (width < 800) {
+      await page.getByRole("button", { name: "Experience" }).first().click();
+    }
+    const experience = page.locator("#section-experience");
+    if (width >= 800) await experience.locator("summary").first().click();
+    await experience.getByRole("button", { name: "Add Role" }).click();
+    const first = experience.locator(".entry-list__body").last().locator("input").first();
+    await expect(first).toBeFocused();
+    await expect(first).toBeInViewport();
+  });
+}
