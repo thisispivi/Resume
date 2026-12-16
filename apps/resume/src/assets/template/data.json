@@ -12,7 +12,7 @@
     ],
     "personalDetails": {
       "location": "Berlin, Germany",
-      "birthDate": "12 April 1995",
+      "birthDate": "1995-04-12",
       "nationality": "Italian",
       "drivingLicense": "B",
       "workAuthorization": "EU citizen",
@@ -163,7 +163,7 @@
     ],
     "personalDetails": {
       "location": "Milano, Italia",
-      "birthDate": "12 aprile 1995",
+      "birthDate": "1995-04-12",
       "nationality": "Italiana",
       "drivingLicense": "B",
       "workAuthorization": "Cittadino UE",

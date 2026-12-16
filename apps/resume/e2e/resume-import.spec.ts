@@ -38,9 +38,11 @@ test("shows an invalid locale error in the welcome dialog", async ({ page }) => 
 
 test("keeps the editor usable when the preview cannot render", async ({ page }) => {
   await page.addInitScript(() => {
+    // Only the resume prints short months, so the fault stays inside the preview.
     Intl.DateTimeFormat = new Proxy(Intl.DateTimeFormat, {
-      construct() {
-        throw new Error("Formatting failed");
+      construct(target, args: ConstructorParameters<typeof Intl.DateTimeFormat>) {
+        if (args[1]?.month === "short") throw new Error("Formatting failed");
+        return new target(...args);
       },
     });
   });
