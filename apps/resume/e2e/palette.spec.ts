@@ -92,6 +92,7 @@ test("saves, edits, exports, imports and deletes a custom palette", async ({ pag
 
   // Importing the exported file brings the palette back.
   await page.getByRole("tab", { name: "Export", exact: true }).click();
+  await expect(page.getByRole("tabpanel", { name: "Export" })).toBeVisible();
   await page.getByLabel("Open a backup file").setInputFiles({
     name: "resume-data.json",
     mimeType: "application/json",

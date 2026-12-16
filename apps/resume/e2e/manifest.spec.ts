@@ -24,7 +24,8 @@ test("every icon the page and manifest reference is served at its declared size"
     .locator('link[rel~="icon"], link[rel="apple-touch-icon"]')
     .evaluateAll((links) =>
       links.map((link) => ({
-        href: link.getAttribute("href") ?? "",
+        // The build writes page links relative to the page, the dev server from its root.
+        href: (link.getAttribute("href") ?? "").replace(/^\.\//, "/"),
         sizes: link.getAttribute("sizes") ?? "any",
       })),
     );

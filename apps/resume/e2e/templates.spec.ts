@@ -391,6 +391,7 @@ test("shows a photo only when one is uploaded, on every template", async ({ page
     await expect(avatar).toHaveCount(0);
   }
   await page.getByRole("tab", { name: "Content" }).click();
+  await expect(page.getByRole("tabpanel", { name: "Content" })).toBeVisible();
   await page.locator('input[accept="image/*"]').setInputFiles({
     name: "photo.svg",
     mimeType: "image/svg+xml",

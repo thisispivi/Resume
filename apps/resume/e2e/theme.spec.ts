@@ -5,14 +5,7 @@ import type { Page } from "@playwright/test";
 
 async function contrastViolations(page: Page) {
   // Text read mid-fade has lower contrast than the text the user ends up with.
-  await page.evaluate(() =>
-    Promise.all(
-      document
-        .getAnimations()
-        .filter((animation) => animation.effect?.getTiming().iterations !== Infinity)
-        .map((animation) => animation.finished.catch(() => undefined)),
-    ),
-  );
+  await settle(page);
   const { violations } = await new AxeBuilder({ page })
     .withRules(["color-contrast"])
     // The resume page follows the user's palette, not the builder theme.
@@ -39,7 +32,6 @@ for (const theme of ["light", "dark"] as const) {
     for (const tab of ["Content", "Design", "Export"]) {
       await page.getByRole("tab", { name: tab }).click();
       await page.getByRole("tabpanel", { name: tab }).locator("summary").first().waitFor();
-      await settle(page);
       expect(await contrastViolations(page)).toEqual([]);
     }
   });

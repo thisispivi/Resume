@@ -114,6 +114,7 @@ test("has no serious or critical axe violations on the tabs and dialogs", async 
   }
 
   await page.getByRole("tab", { name: "Content" }).click();
+  await expect(page.getByRole("tabpanel", { name: "Content" })).toBeVisible();
   await page.locator('input[accept="image/*"]').setInputFiles({
     name: "photo.png",
     mimeType: "image/png",
