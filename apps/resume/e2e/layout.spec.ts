@@ -41,3 +41,26 @@ test("keeps the active section chip in view while the editor scrolls", async ({ 
   await expect(rail.locator("[aria-current]")).not.toHaveText(/Basics/);
   await expect(rail.locator("[aria-current]")).toBeInViewport({ ratio: 0.9 });
 });
+
+test("keeps Tab inside an open date calendar", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Edit the example" }).click();
+  const experience = page.locator("#section-experience");
+  await experience.locator("summary").first().click();
+  await experience.locator(".entry-list__summary").first().click();
+  await experience
+    .getByRole("button", { name: "Open the calendar for Start" })
+    .first()
+    .press("Enter");
+  const calendar = page.locator(".date-field__content");
+  await expect(calendar).toBeVisible();
+  await expect(calendar.locator(":focus")).toHaveCount(1);
+  for (const key of ["Tab", "Shift+Tab"]) {
+    for (let presses = 0; presses < 8; presses++) {
+      await page.keyboard.press(key);
+      expect(await calendar.evaluate((element) => element.contains(document.activeElement))).toBe(
+        true,
+      );
+    }
+  }
+});
