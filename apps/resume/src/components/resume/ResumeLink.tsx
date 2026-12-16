@@ -8,13 +8,11 @@ interface ResumeLinkProps {
 
 function ResumeLink({ href, inline = false, label }: ResumeLinkProps) {
   if (!href?.trim()) return null;
+  const className = inline ? "resume-entry__inline-link" : "resume-entry__link";
+  const url = normalizeUrl(href);
+  if (!url) return <span className={className}>{label ?? href}</span>;
   return (
-    <a
-      className={inline ? "resume-entry__inline-link" : "resume-entry__link"}
-      href={normalizeUrl(href)}
-      rel="noopener noreferrer"
-      target="_blank"
-    >
+    <a className={className} href={url} rel="noopener noreferrer" target="_blank">
       {label ?? href}
     </a>
   );

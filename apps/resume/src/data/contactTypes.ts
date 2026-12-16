@@ -21,7 +21,7 @@ export interface ContactTypeConfig {
   icon: ComponentType<SVGProps<SVGSVGElement>>;
   labelKey: string;
   fallbackLabel: string;
-  buildHref?: (value: string) => string;
+  buildHref?: (value: string) => string | undefined;
   formatDisplay?: (value: string) => string;
 }
 

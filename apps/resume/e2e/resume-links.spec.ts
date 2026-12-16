@@ -95,3 +95,29 @@ test("edits an imported organization's website and only links valid HTTP address
   await expect(company).toHaveCount(0);
   expect(outboundRequests).toEqual([]);
 });
+
+test("shows links with other schemes as text, in the preview and the PDF", async ({ page }) => {
+  const unsafe = ["file:///C:/notes.txt", "data:text/plain,hello", "ms-msdt:/id"];
+  await page.addInitScript((values) => {
+    localStorage.setItem(
+      "resume-builder-state-v3",
+      JSON.stringify({
+        resumeDataMap: {
+          "en-US": {
+            name: "Example",
+            jobTitle: "Engineer",
+            contact: values.map((value) => ({ type: "website", value })),
+            projects: values.map((link) => ({ name: link, link })),
+          },
+        },
+      }),
+    );
+  }, unsafe);
+  await page.goto("/");
+  const preview = page.locator("#resume-preview");
+  await expect(preview.getByText("ms-msdt:/id").first()).toBeVisible();
+  await expect(preview.locator("a")).toHaveCount(0);
+
+  const { pdf } = await printPdf(page);
+  expect(pdf).not.toContain("/URI");
+});
