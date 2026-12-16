@@ -20,7 +20,8 @@
 
   // Short screens (zoom, landscape phones): scroll away with the form instead of taking a fifth of it.
   @media (max-height: 32rem) {
-    position: static;
+    position: relative;
+    top: 0;
   }
 
   &__chip {
