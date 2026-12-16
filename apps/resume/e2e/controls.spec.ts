@@ -269,7 +269,10 @@ test("backup actions fit on mobile and the file input has visible keyboard focus
   await page.goto("/");
   await page.getByRole("button", { name: "Edit the example" }).click();
   await page.locator(".mobile-nav").getByRole("button", { name: "Export" }).click();
-  await page.locator("summary:visible").filter({ hasText: "Advanced" }).click();
+  await page
+    .getByRole("navigation", { name: "Sections" })
+    .getByRole("button", { name: /^Advanced/ })
+    .click();
   const actions = page.locator(".export-panel__actions");
   for (const action of await actions.locator(".btn").all()) {
     expect(await action.evaluate((element) => element.scrollWidth <= element.clientWidth)).toBe(

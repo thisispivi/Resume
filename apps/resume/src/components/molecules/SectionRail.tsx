@@ -5,7 +5,7 @@ export interface RailItem {
   id: string;
   label: string;
   icon: LucideIcon;
-  isFilled: boolean;
+  isFilled?: boolean;
   help: string;
 }
 

@@ -1,3 +1,6 @@
+import SectionRail from "@/components/molecules/SectionRail";
+import { useIsCompact } from "@/context/useIsCompact";
+import { useSectionSpy } from "@/context/useSectionSpy";
 import {
   Download,
   FilePlus2,
@@ -8,7 +11,7 @@ import {
   Trash2,
   TriangleAlert,
 } from "lucide-react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import Button from "@/components/atoms/Button";
 import CollapsibleSection from "@/components/atoms/CollapsibleSection";
@@ -57,6 +60,9 @@ function ExportPanel({
   showGuide,
 }: ExportPanelProps) {
   const { t } = useTranslation();
+  const panelRef = useRef<HTMLDivElement>(null);
+  const isCompact = useIsCompact();
+  const { activeId, selectSection } = useSectionSpy(panelRef, "export-language", isCompact);
   const [confirmation, setConfirmation] = useState<{
     action: "reset" | "removeLocale";
     isOpen: boolean;
@@ -65,7 +71,31 @@ function ExportPanel({
   const addableLocales = SUPPORTED_LOCALES.filter((locale) => !availableLocales.includes(locale));
 
   return (
-    <div className="export-panel">
+    <div className="export-panel" ref={panelRef}>
+      <SectionRail
+        activeId={activeId}
+        items={[
+          {
+            id: "export-language",
+            label: t("resumeLanguageLabel"),
+            icon: Languages,
+            help: t("tips.export.language"),
+          },
+          {
+            id: "export-backup",
+            label: t("dataLabel"),
+            icon: FileJson,
+            help: t("tips.export.backup"),
+          },
+          {
+            id: "export-reset",
+            label: t("dangerZoneLabel"),
+            icon: TriangleAlert,
+            help: t("tips.export.reset"),
+          },
+        ]}
+        onSelect={selectSection}
+      />
       {showGuide ? (
         <div>
           <p className="panel-hint">{t("guide.steps.download.action")}</p>
@@ -78,6 +108,8 @@ function ExportPanel({
       <CollapsibleSection
         help={t("tips.export.language")}
         icon={Languages}
+        id="export-language"
+        isCurrent={activeId === "export-language"}
         isOpenByDefault
         title={t("resumeLanguageLabel")}
       >
@@ -117,7 +149,13 @@ function ExportPanel({
         ) : null}
       </CollapsibleSection>
 
-      <CollapsibleSection help={t("tips.export.backup")} icon={FileJson} title={t("dataLabel")}>
+      <CollapsibleSection
+        help={t("tips.export.backup")}
+        icon={FileJson}
+        id="export-backup"
+        isCurrent={activeId === "export-backup"}
+        title={t("dataLabel")}
+      >
         <div className="export-panel__actions">
           <FileUploader
             hint={t("backupOpenHint")}
@@ -163,6 +201,8 @@ function ExportPanel({
       <CollapsibleSection
         help={t("tips.export.reset")}
         icon={TriangleAlert}
+        id="export-reset"
+        isCurrent={activeId === "export-reset"}
         title={t("dangerZoneLabel")}
       >
         <p className="panel-hint">{t("resetHint")}</p>
