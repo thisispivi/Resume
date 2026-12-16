@@ -7,7 +7,7 @@ const PERSIST_DELAY_MS = 400;
 
 /**
  * Saves the builder state shortly after each change, and right away when the
- * page is hidden. While `isPaused` (the start dialog is open) only the timer saves.
+ * page is hidden. Nothing is saved while `isPaused` (the start dialog is open).
  */
 export function usePersistence(state: PersistedBuilderState, isPaused: boolean) {
   const [hasStorageError, setHasStorageError] = useState(false);
@@ -38,6 +38,8 @@ export function usePersistence(state: PersistedBuilderState, isPaused: boolean) 
       isGuideDismissed,
       sectionIcons,
     };
+    if (isPaused) return;
+
     let timer: number | undefined = window.setTimeout(savePendingDraft, PERSIST_DELAY_MS);
 
     function savePendingDraft() {
@@ -48,19 +50,15 @@ export function usePersistence(state: PersistedBuilderState, isPaused: boolean) 
     }
 
     // Saving on hide covers mobile browsers that may terminate a backgrounded tab.
-    function saveBeforeLeaving() {
-      if (!isPaused) savePendingDraft();
-    }
-
     function saveWhenHidden() {
-      if (document.visibilityState === "hidden") saveBeforeLeaving();
+      if (document.visibilityState === "hidden") savePendingDraft();
     }
 
-    window.addEventListener("pagehide", saveBeforeLeaving);
+    window.addEventListener("pagehide", savePendingDraft);
     document.addEventListener("visibilitychange", saveWhenHidden);
     return () => {
       window.clearTimeout(timer);
-      window.removeEventListener("pagehide", saveBeforeLeaving);
+      window.removeEventListener("pagehide", savePendingDraft);
       document.removeEventListener("visibilitychange", saveWhenHidden);
     };
   }, [

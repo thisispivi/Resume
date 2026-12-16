@@ -19,3 +19,12 @@ test("keeps a website typed without a scheme after a reload, without linking it"
   await expect.poll(() => stored(page)).toContain("acme.example.com");
   await expect(page.locator("#resume-preview a[href*='acme.example.com']")).toHaveCount(0);
 });
+
+test("saves nothing until the start dialog is answered", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await page.waitForFunction(() => performance.now() > 1500);
+  await page.reload();
+  await expect(page.getByRole("button", { name: "Edit the example" })).toBeVisible();
+  expect(await stored(page)).toBe("");
+});
