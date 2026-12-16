@@ -3,6 +3,7 @@ import type { DateValue } from "@ark-ui/react/date-picker";
 import { Portal } from "@ark-ui/react/portal";
 import { CalendarDays, ChevronLeft, ChevronRight, X } from "lucide-react";
 import { useId } from "react";
+import type { KeyboardEvent } from "react";
 import { useTranslation } from "react-i18next";
 import TextInput from "@/components/atoms/TextInput";
 import { formatDateInput, isStoredDate, parseDateInput } from "@/utils/dateInput";
@@ -19,6 +20,19 @@ interface DateFieldProps {
 }
 
 const GRID_COLUMNS = 3;
+const TAB_STOPS = 'button:not([disabled]):not([tabindex="-1"]), [tabindex="0"]';
+
+// The calendar is portalled to the end of the page, so Tab has to wrap inside it.
+function keepTabInside(event: KeyboardEvent<HTMLElement>) {
+  if (event.key !== "Tab") return;
+  const stops = [...event.currentTarget.querySelectorAll<HTMLElement>(TAB_STOPS)].filter((stop) =>
+    stop.checkVisibility(),
+  );
+  const edge = event.shiftKey ? stops[0] : stops.at(-1);
+  if (document.activeElement !== edge && document.activeElement !== event.currentTarget) return;
+  event.preventDefault();
+  (event.shiftKey ? stops.at(-1) : stops[0])?.focus();
+}
 
 /**
  * Date field with a calendar. The month and the year in its header open their
@@ -94,7 +108,7 @@ function DateField({ granularity, hint, label, onChange, value }: DateFieldProps
       </DatePicker.Control>
       <Portal>
         <DatePicker.Positioner className="date-field__positioner">
-          <DatePicker.Content className="date-field__content">
+          <DatePicker.Content className="date-field__content" onKeyDown={keepTabInside}>
             <DatePicker.Context>
               {(api) => {
                 const month = new Intl.DateTimeFormat(locale, { month: "long" }).format(
