@@ -368,7 +368,6 @@
     "ats": "ATS-friendly",
     "one-column": "One column",
     "two-column": "Two columns",
-    "photo": "Photo",
     "creative": "Creative",
     "formal": "Formal",
     "empty": "No template matches this filter."
@@ -445,7 +444,7 @@
         "example": "e.g. Chef with eight years in busy kitchens, looking for a head chef role."
       },
       "photo": {
-        "hint": "Optional. Many countries expect no photo; check what is usual where you apply."
+        "hint": "Optional. Every template shows it once uploaded; without one, none shows a picture. Many countries expect no photo, so check what is usual where you apply."
       }
     },
     "contact": {
@@ -854,7 +853,6 @@
       "ats": "Applicant tracking systems are software that reads resumes. These layouts are the easiest for them.",
       "one-column": "Everything reads top to bottom.",
       "two-column": "A side column fits more on one page.",
-      "photo": "Templates with a place for your photo.",
       "creative": "Bolder looks for design-minded roles.",
       "formal": "Restrained looks for traditional fields."
     },

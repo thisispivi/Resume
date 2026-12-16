@@ -115,7 +115,6 @@ function ResumeTemplate({ data, resumeLocale, template }: ResumeTemplateProps) {
   const { i18n } = useTranslation();
   const t = i18n.getFixedT(resumeLocale);
   const regions = REGIONS[template.layout];
-  const hasPhoto = template.tags.includes("photo");
 
   const section = (key: keyof typeof SECTION_ICONS, title: string, children: ReactNode) => {
     const Icon = SECTION_ICONS[key];
@@ -224,7 +223,8 @@ function ResumeTemplate({ data, resumeLocale, template }: ResumeTemplateProps) {
 
   const identity = (
     <div className="tpl__identity" data-section="section-basics">
-      {hasPhoto ? <Avatar className="tpl__avatar" name={data.name} photo={data.photo} /> : null}
+      {/* Every template shows an uploaded photo; without one there is no placeholder. */}
+      {data.photo ? <Avatar className="tpl__avatar" name={data.name} photo={data.photo} /> : null}
       <div className="tpl__heading">
         <h1 className="tpl__name">{data.name}</h1>
         {data.jobTitle ? <p className="tpl__title">{data.jobTitle}</p> : null}
