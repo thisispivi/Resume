@@ -95,3 +95,16 @@ test("lets the section rail scroll away on short screens", async ({ page }) => {
   await page.locator(".workspace__content:not([hidden])").evaluate((node) => node.scrollBy(0, 400));
   await expect(rail).not.toBeInViewport();
 });
+
+test.describe("on a touch screen", () => {
+  test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } });
+
+  test("gives the template filters a 44px target", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("button", { name: "Edit the example" }).click();
+    await page.getByRole("button", { name: "Design", exact: true }).click();
+    const chip = await page.getByRole("button", { name: "ATS-friendly" }).boundingBox();
+    // Subpixel layout can report a hair under 44.
+    expect(chip?.height).toBeGreaterThan(43.9);
+  });
+});

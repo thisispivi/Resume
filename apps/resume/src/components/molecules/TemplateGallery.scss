@@ -11,6 +11,10 @@
   }
 
   &__filter {
+    @media (pointer: coarse) {
+      min-height: 2.75rem;
+    }
+
     display: inline-flex;
     align-items: center;
     gap: $space-1;
