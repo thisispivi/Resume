@@ -9,9 +9,10 @@ on:
 permissions:
   contents: read
 
-# Nothing here publishes, so superseded runs are always safe to cancel.
+# Release runs after CI passes on main, so every push there gets its own group:
+# only superseded pull request runs are cancelled.
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ci-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
   cancel-in-progress: true
 
 env:
