@@ -82,3 +82,17 @@ test("drags the editor wider and narrower with the pointer", async ({ page }) =>
     .poll(async () => (await workspace.boundingBox())?.width)
     .toBeCloseTo(before + 160, -1);
 });
+
+test("keeps the picked section selected after jumping to it", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Edit the example" }).click();
+  const rail = page.getByRole("navigation", { name: "Sections" });
+  for (const name of [/^Contact/, /^Interests/]) {
+    const chip = rail.getByRole("button", { name });
+    await chip.click();
+    await expect(chip).toHaveAttribute("aria-current", "location");
+    // Give the smooth scroll time to report what it passed.
+    await page.waitForTimeout(800);
+    await expect(chip).toHaveAttribute("aria-current", "location");
+  }
+});

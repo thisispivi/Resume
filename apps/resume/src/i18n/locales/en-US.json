@@ -2,6 +2,7 @@
   "appTitle": "Resume Builder",
   "templateLabel": "Template",
   "templateSearchLabel": "Search templates",
+  "templateSearchPlaceholder": "e.g. Classic, two columns, serif",
   "templateSearchEmpty": "No matching templates",
   "paletteLabel": "Palette",
   "paletteGroupClassic": "Classic",
