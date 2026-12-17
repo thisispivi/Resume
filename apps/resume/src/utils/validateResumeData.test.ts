@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { buildResumeTemplate } from "@/utils/resume";
+import { buildBlankFile } from "@/utils/resume";
 import { validateResumeDataMap } from "@/utils/validateResumeData";
 
 describe("validateResumeDataMap", () => {
   it("accepts the starter document and skips its annotation keys", () => {
-    const template = buildResumeTemplate();
+    const template = buildBlankFile();
     const result = validateResumeDataMap(template);
     expect(result.errors).toEqual([]);
     expect(Object.keys(result.data ?? {})).toEqual(["en-US"]);

@@ -13,7 +13,7 @@ import { useResumeDocuments } from "@/context/useResumeDocuments";
 import { useResumeStyle } from "@/context/useResumeStyle";
 import { useTheme } from "@/context/useTheme";
 import { printResume } from "@/utils/print";
-import { buildPdfFileName, buildResumeTemplate, downloadJsonFile } from "@/utils/resume";
+import { buildPdfFileName, buildBlankFile, downloadJsonFile } from "@/utils/resume";
 
 /** Combines the builder's state hooks and hands each panel the props it needs. */
 export function useResumeBuilder() {
@@ -168,7 +168,7 @@ export function useResumeBuilder() {
         );
         toast.success(t("toast.backupSaved"));
       },
-      onDownloadTemplate: () => downloadJsonFile(buildResumeTemplate(), "resume-template.json"),
+      onDownloadTemplate: () => downloadJsonFile(buildBlankFile(), "resume-template.json"),
       onResumeLocaleChange: documents.setResumeLocale,
       onRemoveLocale: (locale: string) => {
         documents.handleRemoveLocale(locale);
