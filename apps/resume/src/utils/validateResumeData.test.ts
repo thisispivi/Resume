@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildBlankFile } from "@/utils/resume";
+import { buildBlankFile } from "@/data/blankFile";
 import { validateResumeDataMap } from "@/utils/validateResumeData";
 
 describe("validateResumeDataMap", () => {

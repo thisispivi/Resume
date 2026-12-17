@@ -1,17 +1,14 @@
-import { ImageUp, Trash2 } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import CollapsibleSection from "@/components/atoms/CollapsibleSection";
-import Button from "@/components/atoms/Button";
 import Dropdown from "@/components/atoms/Dropdown";
 import StringListInput from "@/components/atoms/StringListInput";
 import TextArea from "@/components/atoms/TextArea";
 import TextInput from "@/components/atoms/TextInput";
 import Toggle from "@/components/atoms/Toggle";
-import Avatar from "@/components/molecules/Avatar";
 import EntryFields from "@/components/molecules/EntryFields";
 import EntryList from "@/components/molecules/EntryList";
-import PhotoEditorModal from "@/components/molecules/PhotoEditorModal";
+import PhotoField from "@/components/molecules/PhotoField";
 import SectionRail from "@/components/molecules/SectionRail";
 import type { RailItem } from "@/components/molecules/SectionRail";
 import { SECTION_ICONS } from "@/data/sectionIcons";
@@ -63,8 +60,6 @@ const buildHeader = (entry: object, keys: string[]) =>
  */
 function ContentPanel({ data, onChange, isGuideVisible }: ContentPanelProps) {
   const { t } = useTranslation();
-  const [photo, setPhoto] = useState<{ file: File; id: number; isOpen: boolean } | null>(null);
-  const photoInputRef = useRef<HTMLInputElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const isCompact = useIsCompact();
   const { activeId, selectSection } = useSectionSpy(panelRef, "section-basics", isCompact);
@@ -78,12 +73,6 @@ function ContentPanel({ data, onChange, isGuideVisible }: ContentPanelProps) {
       ...data,
       personalDetails: { ...data.personalDetails, [key]: value },
     });
-  };
-
-  const handlePhotoSelect = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0] ?? null;
-    event.target.value = "";
-    if (file) setPhoto((current) => ({ file, id: (current?.id ?? 0) + 1, isOpen: true }));
   };
 
   const contactOptions = CONTACT_TYPES.map((config) => ({
@@ -246,34 +235,11 @@ function ContentPanel({ data, onChange, isGuideVisible }: ContentPanelProps) {
               value={data.summary ?? ""}
             />
           </div>
-          <div className="entry-fields__field entry-fields__field--wide">
-            <span className="text-input__label">{t("editor.photo")}</span>
-            <p className="text-input__hint">{t("help.basics.photo.hint")}</p>
-            <div className="content-panel__photo">
-              <Avatar name={data.name} photo={data.photo} />
-              <div className="content-panel__photo-actions">
-                <span data-tooltip={t("tips.upload")}>
-                  <Button onClick={() => photoInputRef.current?.click()} size="sm" variant="ghost">
-                    <ImageUp aria-hidden="true" className="icon icon--sm" />
-                    {t("editor.uploadPhoto")}
-                  </Button>
-                </span>
-                {data.photo ? (
-                  <Button onClick={() => updateField("photo", "")} size="sm" variant="ghost">
-                    <Trash2 aria-hidden="true" className="icon icon--sm" />
-                    {t("editor.removePhoto")}
-                  </Button>
-                ) : null}
-              </div>
-            </div>
-            <input
-              accept="image/*"
-              hidden
-              onChange={handlePhotoSelect}
-              ref={photoInputRef}
-              type="file"
-            />
-          </div>
+          <PhotoField
+            name={data.name}
+            onChange={(photo) => updateField("photo", photo)}
+            photo={data.photo}
+          />
         </div>
       </CollapsibleSection>
 
@@ -417,19 +383,6 @@ function ContentPanel({ data, onChange, isGuideVisible }: ContentPanelProps) {
           )}
         />
       </CollapsibleSection>
-
-      {photo ? (
-        <PhotoEditorModal
-          image={photo.file}
-          isOpen={photo.isOpen}
-          key={photo.id}
-          onCancel={() => setPhoto({ ...photo, isOpen: false })}
-          onSave={(dataUrl) => {
-            updateField("photo", dataUrl);
-            setPhoto({ ...photo, isOpen: false });
-          }}
-        />
-      ) : null}
     </div>
   );
 }
