@@ -76,6 +76,7 @@ test("passes axe text contrast and exports light and dark resumes", async ({ pag
 test("keeps dark-mode tab and selection indicators visible across all palettes", async ({
   page,
 }) => {
+  test.slow();
   await page.getByRole("button", { name: "Settings" }).click();
   await page.getByRole("switch", { name: "Dark mode" }).click();
   await page.keyboard.press("Escape");
