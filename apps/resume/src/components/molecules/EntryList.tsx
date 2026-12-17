@@ -7,7 +7,7 @@ import Button from "@/components/atoms/Button";
 // Mirror $ease-out and the fast/normal durations in styles/base/_variables.scss.
 const EASE_OUT = "cubic-bezier(0.16, 1, 0.3, 1)";
 const ENTER_MS = 150;
-const SHIFT_MS = 200;
+const SHIFT_MS = 250;
 
 /** Positions before a list change, and where each row's content came from (-1 for new rows). */
 interface PendingShift {
