@@ -13,6 +13,7 @@ import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import CertificationsSection from "@/components/resume/CertificationsSection";
 import { formatAffiliation } from "@/components/resume/formatAffiliation";
+import ResumeEntry from "@/components/resume/ResumeEntry";
 import ResumeLink from "@/components/resume/ResumeLink";
 import ResumeTags from "@/components/resume/ResumeTags";
 import ResumeHighlights from "@/components/resume/ResumeHighlights";
@@ -53,16 +54,16 @@ interface GenericEntry {
 /** Renders a run of generic entries; shared by every section below. */
 const renderEntries = (entries: GenericEntry[]) =>
   entries.map((entry) => (
-    <div className="resume-entry" key={entry.key}>
-      <div className="resume-entry__header">
-        <h3 className="resume-entry__title">{entry.title}</h3>
-        {entry.date ? <span className="resume-entry__date">{entry.date}</span> : null}
-      </div>
-      {entry.subtitle ? <p className="resume-entry__subtitle">{entry.subtitle}</p> : null}
-      {entry.description ? <p className="resume-entry__body">{entry.description}</p> : null}
+    <ResumeEntry
+      date={entry.date || undefined}
+      description={entry.description}
+      key={entry.key}
+      subtitle={entry.subtitle || undefined}
+      title={entry.title}
+    >
       <ResumeHighlights items={entry.highlights} />
       <ResumeLink href={entry.link} />
-    </div>
+    </ResumeEntry>
   ));
 
 /**
