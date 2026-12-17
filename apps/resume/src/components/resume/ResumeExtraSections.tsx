@@ -1,14 +1,3 @@
-import {
-  BookOpen,
-  HandHeart,
-  Heart,
-  LayoutList,
-  Library,
-  MessageSquareQuote,
-  ScrollText,
-  Trophy,
-} from "lucide-react";
-import type { LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import CertificationsSection from "@/components/resume/CertificationsSection";
@@ -17,6 +6,7 @@ import ResumeEntry from "@/components/resume/ResumeEntry";
 import ResumeLink from "@/components/resume/ResumeLink";
 import ResumeTags from "@/components/resume/ResumeTags";
 import ResumeHighlights from "@/components/resume/ResumeHighlights";
+import { SECTION_ICONS } from "@/data/sectionIcons";
 import type { ResumeData } from "@/types";
 import { formatDateValue } from "@/utils/dates";
 import { formatPeriod, joinMeta } from "@/utils/resumeFormat";
@@ -31,16 +21,6 @@ interface ResumeExtraSectionsProps {
   hasIcons?: boolean;
 }
 
-const ICONS: Record<string, LucideIcon> = {
-  licenses: ScrollText,
-  volunteering: HandHeart,
-  awards: Trophy,
-  publications: Library,
-  courses: BookOpen,
-  interests: Heart,
-  references: MessageSquareQuote,
-};
-
 interface GenericEntry {
   key: string;
   title: string;
@@ -50,6 +30,11 @@ interface GenericEntry {
   highlights?: string[];
   link?: string;
 }
+
+type SectionId = keyof typeof SECTION_ICONS;
+
+const isCustom = (key: SectionId | `custom-${string}`): key is `custom-${string}` =>
+  key.startsWith("custom-");
 
 /** Renders a run of generic entries; shared by every section below. */
 const renderEntries = (entries: GenericEntry[]) =>
@@ -81,8 +66,12 @@ function ResumeExtraSections({
   const { i18n } = useTranslation();
   const t = i18n.getFixedT(resumeLocale);
 
-  const renderSection = (title: string, key: string, children: ReactNode) => {
-    const Icon = ICONS[key] ?? LayoutList;
+  const renderSection = (
+    title: string,
+    key: SectionId | `custom-${string}`,
+    children: ReactNode,
+  ) => {
+    const Icon = SECTION_ICONS[isCustom(key) ? "custom" : key];
     return (
       <section
         className="resume-section"
