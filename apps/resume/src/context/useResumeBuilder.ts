@@ -96,7 +96,6 @@ export function useResumeBuilder() {
 
   return {
     activeResumeLocale: documents.activeResumeLocale,
-    showGuide: !isGuideDismissed,
     dismissPdfExportError: () => setHasPdfExportError(false),
     hasConflict,
     hasPdfExportError,
@@ -122,7 +121,7 @@ export function useResumeBuilder() {
       onToggleDark: toggleDark,
     },
     designPanel: {
-      showGuide: !isGuideDismissed,
+      isGuideVisible: !isGuideDismissed,
       colors: style.colors,
       search: designSearch,
       onSearchChange: setDesignSearch,
@@ -152,7 +151,7 @@ export function useResumeBuilder() {
       templates: TEMPLATE_OPTIONS,
     },
     exportPanel: {
-      showGuide: !isGuideDismissed,
+      isGuideVisible: !isGuideDismissed,
       onDownloadPdf: () => void handleDownloadPdf(),
       availableLocales: documents.availableLocales,
       onAddLocale: (locale: string) => {

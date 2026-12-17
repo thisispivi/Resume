@@ -30,7 +30,7 @@ import { readEntryField } from "@/utils/resume";
 
 interface ContentPanelProps {
   data: ResumeData;
-  showGuide: boolean;
+  isGuideVisible: boolean;
   onChange: (data: ResumeData) => void;
 }
 
@@ -61,7 +61,7 @@ const buildHeader = (entry: object, keys: string[]) =>
  * `data/resumeSections.ts`, so the form here stays the same size as the app
  * grows new sections.
  */
-function ContentPanel({ data, onChange, showGuide }: ContentPanelProps) {
+function ContentPanel({ data, onChange, isGuideVisible }: ContentPanelProps) {
   const { t } = useTranslation();
   const [photo, setPhoto] = useState<{ file: File; id: number; isOpen: boolean } | null>(null);
   const photoInputRef = useRef<HTMLInputElement>(null);
@@ -174,7 +174,7 @@ function ContentPanel({ data, onChange, showGuide }: ContentPanelProps) {
         key={id}
         title={t(section.titleKey)}
       >
-        {showGuide && guideHints[id] ? <p className="panel-hint">{guideHints[id]}</p> : null}
+        {isGuideVisible && guideHints[id] ? <p className="panel-hint">{guideHints[id]}</p> : null}
         {id === "references" ? (
           <div className="content-panel__inline-toggle">
             <Toggle
@@ -216,7 +216,7 @@ function ContentPanel({ data, onChange, showGuide }: ContentPanelProps) {
         isOpenByDefault
         title={t("editor.basics")}
       >
-        {showGuide ? <p className="panel-hint">{t("guide.steps.basics.action")}</p> : null}
+        {isGuideVisible ? <p className="panel-hint">{t("guide.steps.basics.action")}</p> : null}
         <div className="entry-fields">
           <div className="entry-fields__field entry-fields__field--wide">
             <TextInput
@@ -285,7 +285,7 @@ function ContentPanel({ data, onChange, showGuide }: ContentPanelProps) {
         isCurrent={activeId === "section-contact"}
         title={t("sectionTitles.contact")}
       >
-        {showGuide ? <p className="panel-hint">{t("guide.steps.contact.action")}</p> : null}
+        {isGuideVisible ? <p className="panel-hint">{t("guide.steps.contact.action")}</p> : null}
         <EntryList<ContactLink>
           addLabel={t("editor.addContact")}
           emptyEntry={EMPTY_CONTACT}
