@@ -105,8 +105,8 @@ test("announces an invalid file in the welcome dialog and clears the error on cl
     mimeType: "application/json",
     buffer: Buffer.from("{"),
   });
-  await expect(welcome.getByRole("alert")).toContainText("Invalid JSON");
+  await expect(welcome.getByRole("alert")).toContainText("This file could not be opened");
   await page.keyboard.press("Escape");
   await expect(welcome).toBeHidden();
-  await expect(page.getByText("Invalid JSON.", { exact: false })).toHaveCount(0);
+  await expect(page.getByText("This file could not be opened", { exact: false })).toHaveCount(0);
 });

@@ -17,7 +17,7 @@ test("searches templates only and restores choices when cleared", async ({ page 
   await page.keyboard.press("Escape");
   await search.fill("no-such-design-123");
   await expect(cards).toHaveCount(0);
-  await expect(page.getByText("No matching templates")).toBeVisible();
+  await expect(page.getByText("No template matches your search.")).toBeVisible();
   await search.clear();
   await expect(cards).toHaveCount(45);
 });
