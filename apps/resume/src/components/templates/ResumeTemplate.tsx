@@ -1,15 +1,3 @@
-import {
-  BadgeCheck,
-  BriefcaseBusiness,
-  Contact,
-  FolderGit2,
-  GraduationCap,
-  IdCard,
-  Languages,
-  UserRound,
-  Wrench,
-} from "lucide-react";
-import type { LucideIcon } from "lucide-react";
 import { Fragment } from "react";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
@@ -24,6 +12,7 @@ import ProjectsSection from "@/components/resume/ProjectsSection";
 import ResumeExtraSections from "@/components/resume/ResumeExtraSections";
 import SkillsSection from "@/components/resume/SkillsSection";
 import type { ResumeData, TemplateLayout, TemplateOption } from "@/types";
+import { SECTION_ICONS } from "@/data/sectionIcons";
 import { hasPersonalDetails } from "@/utils/resume";
 
 type SectionKey =
@@ -89,18 +78,6 @@ const REGIONS: Record<TemplateLayout, Regions> = {
   },
 };
 
-const SECTION_ICONS: Record<Exclude<SectionKey, "extras">, LucideIcon> = {
-  profile: UserRound,
-  contact: Contact,
-  details: IdCard,
-  experience: BriefcaseBusiness,
-  education: GraduationCap,
-  projects: FolderGit2,
-  certifications: BadgeCheck,
-  skills: Wrench,
-  languages: Languages,
-};
-
 interface ResumeTemplateProps {
   data: ResumeData;
   hasSectionIcons: boolean;
@@ -117,8 +94,8 @@ function ResumeTemplate({ data, hasSectionIcons, resumeLocale, template }: Resum
   const t = i18n.getFixedT(resumeLocale);
   const regions = REGIONS[template.layout];
 
-  const section = (key: keyof typeof SECTION_ICONS, title: string, children: ReactNode) => {
-    const Icon = SECTION_ICONS[key];
+  const section = (key: Exclude<SectionKey, "extras">, title: string, children: ReactNode) => {
+    const Icon = SECTION_ICONS[key === "profile" ? "basics" : key];
     return (
       <section
         className={`resume-section tpl__section tpl__section--${key}`}
