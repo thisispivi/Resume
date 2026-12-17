@@ -5,7 +5,7 @@ import {
   LIST_SECTION_IDS,
   PERSONAL_DETAIL_FIELDS,
 } from "@/data/resumeSections";
-import { buildBlankFile } from "@/utils/resume";
+import { buildBlankFile } from "@/data/blankFile";
 import { validateResumeDataMap } from "@/utils/validateResumeData";
 
 // The data shape is written in the types, the validator, the editor fields and

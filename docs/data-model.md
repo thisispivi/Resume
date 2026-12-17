@@ -5,7 +5,7 @@ A JSON resume is a `ResumeDataMap` keyed by locale. [The validator](../apps/resu
 1. Add the field to [types.ts](../apps/resume/src/types.ts) and wire it into the relevant section reader in the validator. Keep additions optional so existing documents load.
 2. Add the editor entry in [resumeSections.ts](../apps/resume/src/data/resumeSections.ts), with its label in both [locale dictionaries](../apps/resume/src/i18n/locales), plus a hint and an example under `help.<section>.<field>` ([field help](./ux.md#help-on-every-field)).
 3. Render the field in its [shared resume section](../apps/resume/src/components/resume). Update the preview's empty-section handling if needed.
-4. Update `buildBlankFile` in [resume.ts](../apps/resume/src/utils/resume.ts) with an example. [The data shape test](../apps/resume/src/utils/dataShape.test.ts) fails until the validator keeps the example and the blank file shows every editor field. Check the [validator tests](../apps/resume/src/utils/validateResumeData.test.ts) and [template tests](../apps/resume/e2e/templates.spec.ts) for import compatibility and rendering.
+4. Update `buildBlankFile` in [blankFile.ts](../apps/resume/src/data/blankFile.ts) with an example. [The data shape test](../apps/resume/src/utils/dataShape.test.ts) fails until the validator keeps the example and the blank file shows every editor field. Check the [validator tests](../apps/resume/src/utils/validateResumeData.test.ts) and [template tests](../apps/resume/e2e/templates.spec.ts) for import compatibility and rendering.
 
 Month fields are stored as `YYYY-MM` and the birth date as `YYYY-MM-DD`; both use
 the date picker and are printed in the resume's language. Any other text is kept,

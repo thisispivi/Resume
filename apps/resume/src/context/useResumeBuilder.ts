@@ -13,7 +13,8 @@ import { useResumeDocuments } from "@/context/useResumeDocuments";
 import { useResumeStyle } from "@/context/useResumeStyle";
 import { useTheme } from "@/context/useTheme";
 import { printResume } from "@/utils/print";
-import { buildPdfFileName, buildBlankFile, downloadJsonFile } from "@/utils/resume";
+import { buildBlankFile } from "@/data/blankFile";
+import { buildPdfFileName, downloadJsonFile } from "@/utils/resume";
 
 /** Combines the builder's state hooks and hands each panel the props it needs. */
 export function useResumeBuilder() {

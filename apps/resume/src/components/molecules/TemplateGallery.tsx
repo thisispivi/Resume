@@ -9,7 +9,9 @@ import {
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import type { TemplateId, TemplateLayout, TemplateOption, TemplateTag } from "@/types";
+import type { TemplateId, TemplateOption, TemplateTag } from "@/types";
+import TemplateThumb from "@/components/atoms/TemplateThumb";
+import { isOneColumn } from "@/data/templates";
 
 interface TemplateGalleryProps {
   templates: TemplateOption[];
@@ -30,38 +32,12 @@ const FILTER_ICONS: Record<Filter, LucideIcon> = {
   formal: Briefcase,
 };
 
-const isOneColumn = (layout: TemplateLayout) => layout === "single" || layout === "gutter";
-
 const matches = (template: TemplateOption, filter: Filter) => {
   if (filter === "all") return true;
   if (filter === "one-column") return isOneColumn(template.layout);
   if (filter === "two-column") return !isOneColumn(template.layout);
   return template.tags.includes(filter);
 };
-
-/** Placeholder text lines inside a thumbnail. */
-const lines = (count: number) =>
-  Array.from({ length: count }, (_, index) => (
-    <span className="template-thumb__line" key={index} />
-  ));
-
-/** Schematic preview of a template's page structure, drawn from theme colors. */
-function TemplateThumb({ layout }: { layout: TemplateLayout }) {
-  const hasAside = !isOneColumn(layout);
-  return (
-    <span aria-hidden="true" className={`template-thumb template-thumb--${layout}`}>
-      {layout === "sidebar-left" ? null : <span className="template-thumb__banner" />}
-      <span className="template-thumb__body">
-        {layout === "gutter" ? <span className="template-thumb__gutter">{lines(3)}</span> : null}
-        <span className="template-thumb__main">
-          <span className="template-thumb__heading" />
-          {lines(hasAside ? 5 : 6)}
-        </span>
-        {hasAside ? <span className="template-thumb__aside">{lines(4)}</span> : null}
-      </span>
-    </span>
-  );
-}
 
 /** Grid of resume templates with tag filters, split into standard and Bold styles. */
 function TemplateGallery({ onChange, templates, value }: TemplateGalleryProps) {

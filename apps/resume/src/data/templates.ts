@@ -1,4 +1,4 @@
-import type { TemplateOption } from "@/types";
+import type { TemplateOption, TemplateLayout } from "@/types";
 
 /**
  * Every resume template. The engine in `ResumeTemplate` renders the layout and
@@ -474,3 +474,7 @@ export const TEMPLATE_OPTIONS: TemplateOption[] = [
     group: "bold",
   },
 ];
+
+export function isOneColumn(layout: TemplateLayout) {
+  return layout === "single" || layout === "gutter";
+}
