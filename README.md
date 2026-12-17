@@ -24,6 +24,8 @@ you can edit, or a blank resume.
 - **PDF export**: the browser's own print to PDF, with a print stylesheet for A4 pages.
 - **Photos**: react-avatar-editor for cropping and positioning.
 - **Color picker**: react-colorful, styled with the app tokens.
+- **Date picker**: Ark UI.
+- **Notifications**: Sonner.
 - **Icons**: Lucide.
 - **Quality**: Vitest, Playwright, ESLint, Prettier, Knip, TypeScript, and
   Husky with lint-staged.
