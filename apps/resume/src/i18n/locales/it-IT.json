@@ -3,7 +3,8 @@
   "templateLabel": "Modello",
   "templateSearchLabel": "Cerca modelli",
   "templateSearchPlaceholder": "es. Classic, due colonne, serif",
-  "templateSearchEmpty": "Nessun modello corrispondente",
+  "templateSearchEmpty": "Nessun modello corrisponde alla ricerca.",
+  "templateSearchClear": "Cancella ricerca",
   "paletteLabel": "Palette",
   "paletteGroupClassic": "Classiche",
   "paletteGroupBold": "Audaci",
@@ -65,7 +66,7 @@
   "closeDialogLabel": "Chiudi finestra",
   "loadingLabel": "Caricamento",
   "dismissLabel": "Chiudi",
-  "uploadErrorInvalid": "JSON non valido. Carica un file di dati del CV corretto.",
+  "uploadErrorInvalid": "Impossibile aprire questo file. Scegli un backup salvato da Resume Builder.",
   "uploadErrorInvalidLocale": "Le chiavi della lingua del CV devono essere tag di lingua validi, come it-IT.",
   "workspace": {
     "resize": "Ridimensiona l'editor",

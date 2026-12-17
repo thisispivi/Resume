@@ -144,7 +144,7 @@ function TemplateGallery({ onChange, templates, value }: TemplateGalleryProps) {
           {renderCards(bold)}
         </section>
       ) : null}
-      {visible.length === 0 ? (
+      {templates.length > 0 && visible.length === 0 ? (
         <p className="template-gallery__empty">{t("templateFilters.empty")}</p>
       ) : null}
     </div>
