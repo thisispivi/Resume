@@ -26,7 +26,6 @@
   "dangerZoneLabel": "Ricomincia da capo",
   "resetLabel": "Reimposta tutto",
   "resetHint": "Cancella il CV salvato in questo browser e ricarica l'esempio incluso.",
-  "localeLabel": "Lingua",
   "localesHint": "Puoi tenere una versione del CV per ogni lingua. Le modifiche valgono per quella selezionata.",
   "addLocaleLabel": "Aggiungi una lingua",
   "addLocalePlaceholder": "Scegli una lingua…",
@@ -39,11 +38,9 @@
   "backupBlankHint": "Scarica un file vuoto.",
   "backupConfirmAction": "Apri backup",
   "backupConfirmMessage": "Aprire {{name}} e sostituire il curriculum e le versioni linguistiche attuali?",
-  "uploadHint": "Scegli un backup .json salvato da questa app. Sostituisce il curriculum che stai modificando.",
   "sectionIconsLabel": "Icone delle sezioni",
   "downloadShortLabel": "PDF",
   "downloadLabel": "Scarica PDF",
-  "downloadPdfHint": "Apre la finestra di stampa. Scegli Salva come PDF.",
   "downloadDataLabel": "Salva un file di backup",
   "downloadTemplateLabel": "File vuoto da compilare a mano",
   "darkModeLabel": "Modalità scura",
@@ -152,7 +149,6 @@
     "references": "Referenze"
   },
   "fieldLabels": {
-    "technologies": "Tecnologie",
     "workTools": "Strumenti e attrezzature",
     "credentialLink": "Vedi certificazione",
     "present": "in corso",
@@ -388,7 +384,6 @@
   "contrastInkOnSurface": "Testo sul colore del foglio",
   "contrastInkOnBackground": "Testo sul colore di sfondo",
   "contrastWhiteOnPrimary": "Testo bianco sul colore primario",
-  "contrastTextOnSurface": "Colore del testo sul colore del foglio",
   "help": {
     "common": {
       "website": {
@@ -759,11 +754,9 @@
     "title": "I tuoi progressi",
     "collapse": "Riduci",
     "dismiss": "Nascondi guida",
-    "stepCount": "Passo {{current}} di {{total}}",
     "doneCount": "{{done}} di {{total}} fatti",
     "doneTitle": "Il tuo curriculum è pronto",
     "doneBody": "Puoi continuare a modificarlo quando vuoi: le modifiche restano salvate in questo browser.",
-    "allSteps": "Tutti i passi",
     "stepDone": "Fatto",
     "stepTodo": "Da fare",
     "steps": {

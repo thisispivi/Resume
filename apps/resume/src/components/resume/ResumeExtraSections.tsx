@@ -15,8 +15,8 @@ import { readWebsite } from "@/utils/urls";
 interface ResumeExtraSectionsProps {
   data: ResumeData;
   resumeLocale: string;
-  /** Lets a template pass its own section-heading class instead of the shared one. */
-  titleClassName?: string;
+  /** The template's section-heading class. */
+  titleClassName: string;
   /** Puts an icon before each section title, like the sections templates lay out. */
   hasIcons?: boolean;
 }
@@ -61,7 +61,7 @@ function ResumeExtraSections({
   data,
   hasIcons = false,
   resumeLocale,
-  titleClassName = "resume-section__title",
+  titleClassName,
 }: ResumeExtraSectionsProps) {
   const { i18n } = useTranslation();
   const t = i18n.getFixedT(resumeLocale);
