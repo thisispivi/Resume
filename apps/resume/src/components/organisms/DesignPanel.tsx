@@ -5,6 +5,7 @@ import { useSectionSpy } from "@/context/useSectionSpy";
 import { LayoutTemplate, Palette, Pipette, SlidersHorizontal, Type } from "lucide-react";
 import type { CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
+import Button from "@/components/atoms/Button";
 import CollapsibleSection from "@/components/atoms/CollapsibleSection";
 import TextInput from "@/components/atoms/TextInput";
 import Toggle from "@/components/atoms/Toggle";
@@ -143,7 +144,14 @@ function DesignPanel({
           placeholder={t("templateSearchPlaceholder")}
           value={search}
         />
-        {matchingTemplates.length === 0 ? <p role="status">{t("templateSearchEmpty")}</p> : null}
+        {matchingTemplates.length === 0 ? (
+          <div role="status">
+            <p>{t("templateSearchEmpty")}</p>
+            <Button onClick={() => onSearchChange("")} size="sm" variant="ghost">
+              {t("templateSearchClear")}
+            </Button>
+          </div>
+        ) : null}
         <TemplateGallery
           onChange={onTemplateChange}
           templates={matchingTemplates}

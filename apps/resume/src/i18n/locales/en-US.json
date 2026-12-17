@@ -3,7 +3,8 @@
   "templateLabel": "Template",
   "templateSearchLabel": "Search templates",
   "templateSearchPlaceholder": "e.g. Classic, two columns, serif",
-  "templateSearchEmpty": "No matching templates",
+  "templateSearchEmpty": "No template matches your search.",
+  "templateSearchClear": "Clear search",
   "paletteLabel": "Palette",
   "paletteGroupClassic": "Classic",
   "paletteGroupBold": "Bold",
@@ -65,7 +66,7 @@
   "closeDialogLabel": "Close dialog",
   "loadingLabel": "Loading",
   "dismissLabel": "Dismiss",
-  "uploadErrorInvalid": "Invalid JSON. Please upload a valid resume data file.",
+  "uploadErrorInvalid": "This file could not be opened. Choose a backup saved from Resume Builder.",
   "uploadErrorInvalidLocale": "Resume language keys must be valid language tags, such as en-US.",
   "workspace": {
     "resize": "Resize the editor",
