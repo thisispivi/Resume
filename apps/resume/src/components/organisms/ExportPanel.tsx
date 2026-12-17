@@ -23,7 +23,7 @@ import LocalePicker from "@/components/molecules/LocalePicker";
 import { SUPPORTED_LOCALES } from "@/i18n";
 
 interface ExportPanelProps {
-  showGuide: boolean;
+  isGuideVisible: boolean;
   onDownloadPdf: () => void;
   availableLocales: string[];
   onAddLocale: (locale: string) => void;
@@ -57,7 +57,7 @@ function ExportPanel({
   pendingBackup,
   resumeLocale,
   uploadError,
-  showGuide,
+  isGuideVisible,
 }: ExportPanelProps) {
   const { t } = useTranslation();
   const panelRef = useRef<HTMLDivElement>(null);
@@ -96,7 +96,7 @@ function ExportPanel({
         ]}
         onSelect={selectSection}
       />
-      {showGuide ? (
+      {isGuideVisible ? (
         <div>
           <p className="panel-hint">{t("guide.steps.download.action")}</p>
           <Button onClick={onDownloadPdf} size="sm">

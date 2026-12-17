@@ -17,7 +17,7 @@ import type { TemplateId, TemplateOption, ThemeColors, ThemePalette } from "@/ty
 import { matchesSearch } from "@/utils/search";
 
 interface DesignPanelProps {
-  showGuide: boolean;
+  isGuideVisible: boolean;
   activeCustomPalette: ThemePalette | null;
   colors: ThemeColors;
   fontOverride: string | null;
@@ -62,7 +62,7 @@ function DesignPanel({
   palettes,
   search,
   suggestedPaletteIds,
-  showGuide,
+  isGuideVisible,
   templateId,
   templates,
 }: DesignPanelProps) {
@@ -137,7 +137,7 @@ function DesignPanel({
         isOpenByDefault
         title={t("templateLabel")}
       >
-        {showGuide ? <p className="panel-hint">{t("guide.steps.style.action")}</p> : null}
+        {isGuideVisible ? <p className="panel-hint">{t("guide.steps.style.action")}</p> : null}
         <TextInput
           label={t("templateSearchLabel")}
           onChange={(event) => onSearchChange(event.target.value)}

@@ -85,8 +85,8 @@ function ResumeBuilderPage() {
             content: resumeData ? (
               <ContentPanel
                 data={resumeData}
+                isGuideVisible={builder.isGuideVisible}
                 onChange={builder.onResumeChange}
-                showGuide={builder.showGuide}
               />
             ) : null,
             design: <DesignPanel {...builder.designPanel} />,
