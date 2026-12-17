@@ -26,6 +26,9 @@ export const CREDITS = [
     license: "MIT",
     href: "https://github.com/mosch/react-avatar-editor",
   },
+  { name: "Ark UI", license: "MIT", href: "https://ark-ui.com" },
+  { name: "Sonner", license: "MIT", href: "https://sonner.emilkowal.ski" },
+  { name: "react-colorful", license: "MIT", href: "https://github.com/omgovich/react-colorful" },
   { name: "React", license: "MIT", href: "https://react.dev" },
   { name: "i18next", license: "MIT", href: "https://www.i18next.com" },
 ] as const;
