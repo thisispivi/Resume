@@ -5,7 +5,7 @@ import {
   LIST_SECTION_IDS,
   PERSONAL_DETAIL_FIELDS,
 } from "@/data/resumeSections";
-import { buildResumeTemplate } from "@/utils/resume";
+import { buildBlankFile } from "@/utils/resume";
 import { validateResumeDataMap } from "@/utils/validateResumeData";
 
 // The data shape is written in the types, the validator, the editor fields and
@@ -22,12 +22,12 @@ function keyPaths(value: unknown, prefix = ""): string[] {
   );
 }
 
-const template = buildResumeTemplate()["en-US"];
+const template = buildBlankFile()["en-US"];
 const templatePaths = new Set(keyPaths(template));
 
 describe("resume data shape", () => {
   it("keeps every field of the blank file through the validator", () => {
-    const validated = validateResumeDataMap(buildResumeTemplate()).data?.["en-US"];
+    const validated = validateResumeDataMap(buildBlankFile()).data?.["en-US"];
     // The blank file leaves the photo empty, which the validator drops on purpose.
     const expected = [...templatePaths].filter((path) => path !== "photo").sort();
     expect([...new Set(keyPaths(validated))].sort()).toEqual(expected);

@@ -1,7 +1,7 @@
 import { useCallback, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
-import rawData from "@/assets/template/data.json";
+import rawData from "@/assets/example/data.json";
 import { DEFAULT_LOCALE } from "@/i18n";
 import type { PersistedBuilderState } from "@/context/resumeBuilderStorage";
 import type { ResumeData, ResumeDataMap, ThemePalette } from "@/types";

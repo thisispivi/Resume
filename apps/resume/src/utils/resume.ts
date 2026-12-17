@@ -17,7 +17,7 @@ export function hasPersonalDetails(details?: PersonalDetails) {
  * field. `_comment` keys provide guidance — they are ignored by the app
  * validator and can be removed before uploading.
  */
-export function buildResumeTemplate(): Record<string, unknown> {
+export function buildBlankFile(): Record<string, unknown> {
   return {
     _comment: "Each top-level key is a locale code (e.g. en-US). Add as many locales as you need.",
     "en-US": {
