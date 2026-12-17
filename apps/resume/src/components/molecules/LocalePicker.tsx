@@ -4,7 +4,7 @@ import Dropdown from "@/components/atoms/Dropdown";
 import Flag from "@/components/atoms/Flag";
 
 interface LocalePickerProps {
-  label?: string;
+  label: string;
   locales: readonly string[];
   onChange: (value: string) => void;
   value: string;
@@ -24,14 +24,7 @@ function LocalePicker({ label, locales, onChange, value }: LocalePickerProps) {
     [locales, t],
   );
 
-  return (
-    <Dropdown
-      label={label ?? t("localeLabel")}
-      onChange={onChange}
-      options={options}
-      value={value}
-    />
-  );
+  return <Dropdown label={label} onChange={onChange} options={options} value={value} />;
 }
 
 export default LocalePicker;

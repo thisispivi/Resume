@@ -9,29 +9,15 @@ import { formatPeriod } from "@/utils/resumeFormat";
 interface ProjectsSectionProps {
   entries: Project[];
   resumeLocale: string;
-  featured?: boolean;
 }
 
-function ProjectsSection({ entries, featured = false, resumeLocale }: ProjectsSectionProps) {
+function ProjectsSection({ entries, resumeLocale }: ProjectsSectionProps) {
   const { i18n } = useTranslation();
   const t = i18n.getFixedT(resumeLocale);
 
   return entries.map((entry, index) => {
     const date = formatPeriod(entry, resumeLocale, t);
-    const highlights = <ResumeHighlights items={entry.highlights} />;
-    const link = <ResumeLink href={entry.link} />;
-    return featured ? (
-      <article className="template-portfolio__project" key={index}>
-        <span>{String(index + 1).padStart(2, "0")}</span>
-        <h3>{entry.name}</h3>
-        {entry.role ? <p>{entry.role}</p> : null}
-        {date ? <span>{date}</span> : null}
-        {entry.description ? <p>{entry.description}</p> : null}
-        {highlights}
-        {entry.technologies?.length ? <small>{entry.technologies.join(" / ")}</small> : null}
-        {link}
-      </article>
-    ) : (
+    return (
       <ResumeEntry
         date={date}
         description={entry.description}
@@ -39,9 +25,9 @@ function ProjectsSection({ entries, featured = false, resumeLocale }: ProjectsSe
         subtitle={entry.role || undefined}
         title={entry.name}
       >
-        {highlights}
+        <ResumeHighlights items={entry.highlights} />
         <ResumeTags items={entry.technologies} />
-        {link}
+        <ResumeLink href={entry.link} />
       </ResumeEntry>
     );
   });

@@ -11,7 +11,7 @@ const MIN_SCALE = 1;
 const MAX_SCALE = 3;
 
 interface PhotoEditorModalProps {
-  image: File | string;
+  image: File;
   isOpen: boolean;
   onCancel: () => void;
   onSave: (dataUrl: string) => void;
