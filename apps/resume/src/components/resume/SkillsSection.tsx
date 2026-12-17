@@ -33,14 +33,18 @@ function SkillsSection({
     if (layout === "inline") {
       return (
         <p className={className} key={index}>
-          <span className={nameClassName}>{category}:</span>{" "}
+          {category ? (
+            <>
+              <span className={nameClassName}>{category}:</span>{" "}
+            </>
+          ) : null}
           <span className={itemsClassName}>{items.join(", ")}</span>
         </p>
       );
     }
     return (
       <div className={className} key={index}>
-        <h3 className={nameClassName}>{category}</h3>
+        {category ? <h3 className={nameClassName}>{category}</h3> : null}
         {layout === "groupedTags" ? (
           <ResumeTags items={items} />
         ) : (
