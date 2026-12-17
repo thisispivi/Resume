@@ -10,6 +10,7 @@
   "paletteGroupBold": "Bold",
   "customColorsLabel": "Custom colors",
   "pickColor": "Pick {{color}}",
+  "colorInvalid": "Enter a color like #1a2b3c.",
   "noTemplateColors": "This template has no adjustable colors in the current resume mode.",
   "primaryColorLabel": "Primary",
   "secondaryColorLabel": "Secondary",

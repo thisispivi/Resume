@@ -10,6 +10,11 @@
   font-size: $fs-sm;
 
   // The label gets its own line so it never competes with the swatch and field.
+  &__error {
+    grid-column: 1 / -1;
+    margin: 0;
+  }
+
   &__label {
     grid-column: 1 / -1;
     font-weight: $fw-semibold;
