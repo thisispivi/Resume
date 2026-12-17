@@ -10,6 +10,7 @@
   "paletteGroupBold": "Audaci",
   "customColorsLabel": "Colori personalizzati",
   "pickColor": "Scegli {{color}}",
+  "colorInvalid": "Inserisci un colore come #1a2b3c.",
   "noTemplateColors": "Questo modello non ha colori modificabili nella modalità attuale del curriculum.",
   "primaryColorLabel": "Primario",
   "secondaryColorLabel": "Secondario",
