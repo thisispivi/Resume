@@ -2,7 +2,7 @@
 @use "../../styles/base/mixins" as *;
 
 .about {
-  @include flex-col($space-4);
+  @include flex-col($space-3);
 
   &__heading {
     display: flex;
@@ -14,13 +14,30 @@
     color: var(--ui-ink);
   }
 
-  &__facts {
-    @include flex-col($space-4);
+  &__hero,
+  &__author {
+    display: flex;
+    align-items: center;
+    gap: $space-3;
     margin: 0;
+    font-size: $fs-md;
   }
 
-  &__fact {
-    @include flex-col($space-1);
+  &__logo {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  &__name {
+    margin: 0;
+    font-weight: $fw-semibold;
+    color: var(--ui-ink);
+  }
+
+  &__avatar {
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 50%;
   }
 
   &__label {
@@ -28,45 +45,37 @@
     display: flex;
     align-items: center;
     gap: $space-2;
-  }
-
-  &__icon {
-    color: var(--ui-ink-muted);
-  }
-
-  &__value {
-    @include flex-col($space-1);
-    align-items: flex-start;
     margin: 0;
-    font-size: $fs-md;
   }
 
-  &__name {
-    font-weight: $fw-semibold;
-    color: var(--ui-ink);
-  }
-
-  &__credits {
-    a {
-      display: inline-flex;
-      align-items: center;
-      min-height: 1.5rem;
-    }
-
+  &__list {
     @include flex-col($space-1);
     margin: 0;
     padding: 0;
     list-style: none;
+  }
 
-    li {
-      display: flex;
-      align-items: center;
-      gap: $space-2;
+  &__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $space-2;
+    min-height: 2.75rem;
+    font-size: $fs-md;
+    color: var(--ui-ink);
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
     }
   }
 
-  &__license {
-    font-size: $fs-sm;
-    color: var(--ui-ink-muted);
+  &__credit {
+    @include flex-col(0);
+
+    small {
+      font-size: $fs-sm;
+      color: var(--ui-ink-muted);
+    }
   }
 }

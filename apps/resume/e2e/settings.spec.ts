@@ -15,10 +15,12 @@ test("settings hold the preferences and credit the author, build and third parti
   const dialog = page.getByRole("dialog", { name: "Settings" });
   await expect(dialog).toContainText("Andrea Piras (Pivi)");
   await expect(dialog).toContainText(`v${version}`);
-  for (const name of ["github.com/thisispivi", "linktree.pivi.dev", "Lucide", "circle-flags"]) {
+  for (const name of ["GitHub profile", "Author", "Source code"]) {
     await expect(dialog.getByRole("link", { name: `${name} (opens in a new tab)` })).toBeVisible();
   }
-  await expect(dialog.getByRole("link", { name: /github\.com\/thisispivi\/Resume/ })).toBeVisible();
+  for (const name of [/^Lucide, /, /^circle-flags, /]) {
+    await expect(dialog.getByRole("link", { name })).toBeVisible();
+  }
 
   for (const link of await dialog.getByRole("link").all()) {
     await expect(link).toHaveAttribute("target", "_blank");
