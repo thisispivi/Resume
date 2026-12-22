@@ -20,8 +20,9 @@
     align-items: center;
     gap: $space-4;
     padding: $space-4;
+    border: 0.0625rem solid var(--ui-border-subtle);
     border-radius: $radius-lg;
-    background: linear-gradient(135deg, var(--ui-accent-subtle), var(--ui-surface-sunken) 70%);
+    background: var(--ui-surface-sunken);
   }
 
   &__logo {
@@ -44,6 +45,7 @@
 
   &__name {
     margin: 0;
+    font-size: $fs-lg;
     font-weight: $fw-semibold;
     color: var(--ui-ink);
   }
@@ -94,7 +96,7 @@
 
   &__credits {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
     gap: $space-2;
   }
 

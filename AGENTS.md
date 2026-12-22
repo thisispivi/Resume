@@ -35,6 +35,9 @@ Install the browser for `pnpm test:e2e` with
 
 ## Repository rules
 
+- New UI follows the builder's own style in [docs/design.md](./docs/design.md) (flat
+  surfaces, thin borders, one accent) unless the task says otherwise. A design
+  borrowed from another project lends its layout, not its look.
 - Use CSS custom properties defined in the shared tokens. Use PDF-compatible colors in the resume preview.
 
 - Render resume sections with shared components in `apps/resume/src/components/resume/`. Templates arrange and style those sections.

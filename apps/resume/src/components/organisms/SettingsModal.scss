@@ -2,25 +2,12 @@
 @use "../../styles/base/mixins" as *;
 
 .settings {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: $space-8;
-
-  @include below($bp-md) {
-    grid-template-columns: minmax(0, 1fr);
-    gap: $space-6;
-  }
+  @include flex-col($space-6);
 
   &__preferences {
     @include flex-col($space-5);
-    padding-right: $space-8;
-    border-right: 0.0625rem solid var(--ui-border-subtle);
-
-    @include below($bp-md) {
-      padding: 0 0 $space-6;
-      border-right: 0;
-      border-bottom: 0.0625rem solid var(--ui-border-subtle);
-    }
+    padding-bottom: $space-6;
+    border-bottom: 0.0625rem solid var(--ui-border-subtle);
   }
 
   &__heading {

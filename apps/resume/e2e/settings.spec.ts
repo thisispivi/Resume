@@ -73,7 +73,7 @@ test("the language menu works inside the settings dialog by mouse and keyboard",
   await expect(page.getByRole("dialog", { name: "Settings" })).toHaveCount(0);
 });
 
-test("the navbar keeps only brand, settings and download while settings use the width", async ({
+test("the navbar keeps only brand, settings and download and settings stack the preferences over the About", async ({
   page,
 }) => {
   await page.goto("/");
@@ -101,7 +101,7 @@ test("the navbar keeps only brand, settings and download while settings use the 
       .locator(".settings__preferences, .about")
       .evaluateAll((sections) => sections.map((section) => section.getBoundingClientRect().top));
   const [preferencesTop, aboutTop] = await columns();
-  expect(aboutTop).toBe(preferencesTop);
+  expect(aboutTop).toBeGreaterThan(preferencesTop);
 
   for (const theme of ["light", "dark"]) {
     if (theme === "dark") await dialog.getByRole("switch", { name: "Dark mode" }).click();
