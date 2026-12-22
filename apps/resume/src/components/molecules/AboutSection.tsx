@@ -19,7 +19,7 @@ function AboutSection() {
         <img alt="" className="about__logo" src={`${import.meta.env.BASE_URL}favicon.svg`} />
         <div className="about__identity">
           <div className="about__title">
-            <p className="about__name">Resume</p>
+            <p className="about__name">Resume Builder</p>
             <ExternalLink
               className="about__version"
               href={`${REPOSITORY_URL}/releases/tag/v${__APP_VERSION__}`}

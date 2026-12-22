@@ -16,7 +16,7 @@ interface SettingsModalProps {
   onToggleDark: () => void;
 }
 
-/** App preferences (language, theme) beside the About section. */
+/** App preferences (language, theme) above the About section. */
 function SettingsModal({
   appLocale,
   isDark,
@@ -29,7 +29,7 @@ function SettingsModal({
   const ThemeIcon = isDark ? Moon : Sun;
 
   return (
-    <Modal isOpen={isOpen} isWide onClose={onClose} title={t("settings.title")}>
+    <Modal isOpen={isOpen} onClose={onClose} title={t("settings.title")}>
       <div className="settings">
         <section className="settings__preferences">
           <h3 className="settings__heading">
