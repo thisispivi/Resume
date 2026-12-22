@@ -1,7 +1,9 @@
-import { ArrowUpRight, Heart, Info } from "lucide-react";
+import { ArrowUpRight, Code, FolderGit2, Heart, Info, UserRound } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import ExternalLink from "@/components/atoms/ExternalLink";
 import { AUTHOR, CREDITS, NOTICES_URL, REPOSITORY_URL } from "@/data/about";
+
+const LINK_ICONS = { source: Code, githubProfile: FolderGit2, author: UserRound };
 
 /** Who made the app, which build is running, where the code is, and what it ships. */
 function AboutSection() {
@@ -15,38 +17,53 @@ function AboutSection() {
       </h3>
       <div className="about__hero">
         <img alt="" className="about__logo" src={`${import.meta.env.BASE_URL}favicon.svg`} />
-        <div>
-          <p className="about__name">Resume</p>
-          <ExternalLink href={`${REPOSITORY_URL}/releases/tag/v${__APP_VERSION__}`}>
-            {`v${__APP_VERSION__} (${__APP_COMMIT__})`}
-          </ExternalLink>
+        <div className="about__identity">
+          <div className="about__title">
+            <p className="about__name">Resume</p>
+            <ExternalLink
+              className="about__version"
+              href={`${REPOSITORY_URL}/releases/tag/v${__APP_VERSION__}`}
+            >
+              {`v${__APP_VERSION__} (${__APP_COMMIT__})`}
+            </ExternalLink>
+          </div>
+          <p className="about__author">
+            <img alt="" className="about__avatar" src={`${import.meta.env.BASE_URL}author.png`} />
+            {t("settings.madeByName", { name: AUTHOR.name })}
+          </p>
         </div>
       </div>
-      <p className="about__author">
-        <img alt="" className="about__avatar" src={`${import.meta.env.BASE_URL}author.png`} />
-        {t("settings.madeByName", { name: AUTHOR.name })}
-      </p>
-      <ul className="about__list">
-        {AUTHOR.links.map((link) => (
-          <li key={link.href}>
-            <ExternalLink className="about__row" href={link.href}>
-              {t(`settings.${link.label}`)}
-            </ExternalLink>
-          </li>
-        ))}
+      <ul className="about__links">
+        {AUTHOR.links.map((link) => {
+          const Icon = LINK_ICONS[link.label];
+          return (
+            <li key={link.href}>
+              <a
+                aria-label={t("settings.opensInNewTab", { name: t(`settings.${link.label}`) })}
+                className="about__link"
+                href={link.href}
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                <Icon aria-hidden="true" className="icon icon--sm" />
+                {t(`settings.${link.label}`)}
+              </a>
+            </li>
+          );
+        })}
       </ul>
       <h4 className="about__label">
         <Heart aria-hidden="true" className="icon icon--sm" />
         {t("settings.credits")}
       </h4>
-      <ul className="about__list">
+      <ul className="about__credits">
         {CREDITS.map((credit) => (
           <li key={credit.name}>
             <a
               aria-label={t("settings.opensInNewTab", {
                 name: `${credit.name}, ${t(`settings.creditUse.${credit.use}`)}, ${credit.license}`,
               })}
-              className="about__row"
+              className="about__card"
               href={credit.href}
               rel="noopener noreferrer"
               target="_blank"

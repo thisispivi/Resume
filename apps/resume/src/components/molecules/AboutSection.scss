@@ -14,18 +14,32 @@
     color: var(--ui-ink);
   }
 
-  &__hero,
-  &__author {
+  &__hero {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: $space-3;
-    margin: 0;
-    font-size: $fs-md;
+    gap: $space-4;
+    padding: $space-4;
+    border-radius: $radius-lg;
+    background: linear-gradient(135deg, var(--ui-accent-subtle), var(--ui-surface-sunken) 70%);
   }
 
   &__logo {
-    width: 2.5rem;
-    height: 2.5rem;
+    width: 3rem;
+    height: 3rem;
+  }
+
+  &__identity {
+    flex: 1 1 11rem;
+    min-width: 0;
+  }
+
+  &__title,
+  &__author {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: $space-2;
   }
 
   &__name {
@@ -34,10 +48,27 @@
     color: var(--ui-ink);
   }
 
+  &__version {
+    padding: 0.125rem $space-2;
+    border-radius: 999px;
+    background: var(--ui-surface);
+    font-size: $fs-sm;
+  }
+
+  &__author {
+    flex-wrap: nowrap;
+    margin: $space-2 0 0;
+    font-size: $fs-md;
+    color: var(--ui-ink-muted);
+  }
+
   &__avatar {
-    width: 1.75rem;
-    height: 1.75rem;
+    flex: none;
+    width: 2rem;
+    height: 2rem;
+    border: 1px solid var(--ui-border);
     border-radius: 50%;
+    background: var(--ui-surface);
   }
 
   &__label {
@@ -48,17 +79,29 @@
     margin: 0;
   }
 
-  &__list {
-    @include flex-col($space-1);
+  &__links,
+  &__credits {
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  &__row {
+  &__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-2;
+  }
+
+  &__credits {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+    gap: $space-2;
+  }
+
+  &__link,
+  &__card {
     display: flex;
     align-items: center;
-    justify-content: space-between;
     gap: $space-2;
     min-height: 2.75rem;
     font-size: $fs-md;
@@ -66,12 +109,28 @@
     text-decoration: none;
 
     &:hover {
-      text-decoration: underline;
+      background: var(--ui-surface-hover);
     }
+  }
+
+  &__link {
+    padding: 0 $space-4;
+    border: 1px solid var(--ui-border);
+    border-radius: 999px;
+  }
+
+  &__card {
+    justify-content: space-between;
+    height: 100%;
+    padding: $space-2 $space-3;
+    border-radius: $radius-md;
+    background: var(--ui-surface-sunken);
   }
 
   &__credit {
     @include flex-col(0);
+
+    min-width: 0;
 
     small {
       font-size: $fs-sm;
