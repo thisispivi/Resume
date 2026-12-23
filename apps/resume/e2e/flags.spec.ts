@@ -15,16 +15,12 @@ test("shows bundled round flags next to language names", async ({ page }) => {
     createRequire(import.meta.url).resolve("circle-flags/flags/gb.svg"),
     "utf8",
   );
-  const matchesBritishFlag = await englishFlag.evaluate((image: HTMLImageElement, expected) => {
-    const parser = new DOMParser();
-    const actualSvg = parser.parseFromString(
-      decodeURIComponent(image.src.split(",")[1]),
-      "image/svg+xml",
-    );
-    const expectedSvg = parser.parseFromString(expected, "image/svg+xml");
-    return actualSvg.documentElement.isEqualNode(expectedSvg.documentElement);
-  }, britishFlag);
-  expect(matchesBritishFlag).toBe(true);
+  // Vite swaps the quotes when it inlines an SVG.
+  const normalize = (svg: string) => svg.trim().replaceAll("'", '"');
+  const englishSrc = (await englishFlag.getAttribute("src")) ?? "";
+  expect(normalize(decodeURIComponent(englishSrc.slice(englishSrc.indexOf(",") + 1)))).toBe(
+    normalize(britishFlag),
+  );
   for (const option of await options.all()) {
     await expect(option).not.toContainText(/\p{Regional_Indicator}/u);
     const flag = option.locator("img.flag");
