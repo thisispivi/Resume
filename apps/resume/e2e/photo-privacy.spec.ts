@@ -68,7 +68,7 @@ test("drops remote photos and permits uploaded photos, fonts, and PDF export", a
 
   await printPdf(page);
   expect(await page.locator("html").getAttribute("data-violations")).toBeNull();
-  expect(externalRequests.filter((url) => !url.startsWith("https://images.example.test"))).toEqual(
-    [],
-  );
+  expect(
+    externalRequests.filter((url) => new URL(url).origin !== "https://images.example.test"),
+  ).toEqual([]);
 });
