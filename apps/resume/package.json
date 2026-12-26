@@ -1,6 +1,6 @@
 {
   "name": "resume",
-  "version": "1.36.0",
+  "version": "1.36.1",
   "private": true,
   "type": "module",
   "homepage": "https://resume.pivi.dev",
@@ -125,7 +125,7 @@
     "lint-staged": "^17.7.1",
     "postcss": "^8.5.35",
     "prettier": "^3.10.3",
-    "sass": "^1.109.0",
+    "sass": "^2.3.0",
     "typescript": "6.0.3",
     "vite": "^8.4.5",
     "vite-plugin-qrcode": "^0.4.1",

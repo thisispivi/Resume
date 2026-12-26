@@ -17,3 +17,9 @@ allowBuilds:
 
 overrides:
   "cross-spawn@>=7.0.0 <7.1.0": ^7.1.2
+
+# Vite still declares sass 1 as its peer. The build uses the modern compiler API,
+# which sass 2 keeps. Drop this once Vite's peer range includes sass 2.
+peerDependencyRules:
+  allowedVersions:
+    "vite>sass": "2"
