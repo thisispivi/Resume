@@ -261,8 +261,8 @@ importers:
         specifier: ^5.3.1
         version: 5.3.1
       '@fontsource-variable/oswald':
-        specifier: ^5.3.1
-        version: 5.3.1
+        specifier: ^6.0.1
+        version: 6.0.1
       '@fontsource-variable/outfit':
         specifier: ^5.3.1
         version: 5.3.1
@@ -740,8 +740,8 @@ packages:
   '@fontsource-variable/orbitron@5.3.1':
     resolution: {integrity: sha512-0+QdxEAhUfhdNWCOGPcZSwZWFgpHYfsCMjag+jBUJX0ngq4Hzu8MSjiCv3qBTpVKuci8xIy6UZXNyCGC+RT63g==}
 
-  '@fontsource-variable/oswald@5.3.1':
-    resolution: {integrity: sha512-UDeUPQDpMDP9V1PKDAcbP7YOtdy/9Uu3Zardqx9ZOXsqEnlM2zPO0eMyN9M/OTJEGb8M4vkNGyWA63SigYvHhA==}
+  '@fontsource-variable/oswald@6.0.1':
+    resolution: {integrity: sha512-9n5axjN6gRUGZbFTTTCpwJM/ZH8TOYV5fFTznE9Jr71AsYzAZWU0tuZK5Udt86Qw6E75v7qFdxxw9LQa+c4eig==}
 
   '@fontsource-variable/outfit@5.3.1':
     resolution: {integrity: sha512-o4c2iq5H9aqz5Rwq+JIG+HWDWms24n1FBPsAFp8r5a02iez7e6OYfv5bjpopzeDEhm+UC2k4azdkyMyFlLNfxg==}
@@ -3248,7 +3248,7 @@ snapshots:
 
   '@fontsource-variable/orbitron@5.3.1': {}
 
-  '@fontsource-variable/oswald@5.3.1': {}
+  '@fontsource-variable/oswald@6.0.1': {}
 
   '@fontsource-variable/outfit@5.3.1': {}
 
