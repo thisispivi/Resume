@@ -267,8 +267,8 @@ importers:
         specifier: ^5.3.1
         version: 5.3.1
       '@fontsource-variable/playfair-display':
-        specifier: ^5.3.1
-        version: 5.3.1
+        specifier: ^6.0.1
+        version: 6.0.1
       '@fontsource-variable/plus-jakarta-sans':
         specifier: ^5.3.1
         version: 5.3.1
@@ -746,8 +746,8 @@ packages:
   '@fontsource-variable/outfit@5.3.1':
     resolution: {integrity: sha512-o4c2iq5H9aqz5Rwq+JIG+HWDWms24n1FBPsAFp8r5a02iez7e6OYfv5bjpopzeDEhm+UC2k4azdkyMyFlLNfxg==}
 
-  '@fontsource-variable/playfair-display@5.3.1':
-    resolution: {integrity: sha512-mdMgIReoDsChVlJ+HMEVLtSV0TdeMA0mCQxmMuBZhPQvJ2Cz92swOUx7L+f7tgZBj+iJF51auwTsAoItvL+ehw==}
+  '@fontsource-variable/playfair-display@6.0.1':
+    resolution: {integrity: sha512-B4OlQd9TevJ37IcT9n5Bdxh5UCnnALbQ2v+c5GLtAiblL0QptKZ6oMN5LpZQt3qZygaCP2vzSXKiXNd66GtylQ==}
 
   '@fontsource-variable/plus-jakarta-sans@5.3.1':
     resolution: {integrity: sha512-gAU0yNCltN+rvUKNdc5KkVfI8fli4yNd9LFvxQd+EQ7qArbV9CmcfrrDQMZvKYQat6XDqpQSOVZr0OKOJopqEg==}
@@ -3252,7 +3252,7 @@ snapshots:
 
   '@fontsource-variable/outfit@5.3.1': {}
 
-  '@fontsource-variable/playfair-display@5.3.1': {}
+  '@fontsource-variable/playfair-display@6.0.1': {}
 
   '@fontsource-variable/plus-jakarta-sans@5.3.1': {}
 
