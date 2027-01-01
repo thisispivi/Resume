@@ -16,6 +16,10 @@ allowBuilds:
   "core-js": false
 
 overrides:
+  # GHSA-2xrw-5p2q-h55j: remove once tooling requires js-yaml 4.3.3.
+  "js-yaml@>=4 <4.3.3": ^4.3.3
+  # Remove when the lint tools require a patched minimatch.
+  "minimatch@>=11 <11.0.25": ^11.0.25
   "cross-spawn@>=7.0.0 <7.1.0": ^7.1.2
 
 # Vite still declares sass 1 as its peer. The build uses the modern compiler API,
